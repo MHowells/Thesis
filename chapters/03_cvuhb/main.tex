@@ -1,0 +1,178 @@
+\chapter{Data Exploration}
+
+\section{Elective Orthopaedic Clinical Pathway}
+
+A clinical pathway is a management plan that outlines the steps in a clinical process of care for patients with a specific medical condition or undergoing a particular medical procedure within a healthcare institution. It aims to standardise and streamline the care for a specific medical problem, thus improving patient outcomes, ensuring patient safety and reducing hospital costs \cite{rotter2019clinical}. 
+
+Patients referred to the Trauma \& Orthopaedics unit at the University Hospital of Llandough in CVUHB are typically expected to follow the orthopaedic clinical pathway of the department. Through discussions with the department, valuable insights were gained into the key components and usual procedures involved in this pathway for patients within the service.
+
+The T\&O department initiates the patient care process by receiving referrals from the patient's GP or community healthcare team.  Upon receipt of the referral, the department conducts triage to assess the patient's suitability for the service, and if the patient meets the necessary criteria, a decision is made to proceed with treatment. Subsequently, the patient is scheduled for their first appointment with a consultant and is added to the outpatients waiting list. Their target is to ensure that outpatients are seen within 16 weeks of their initial referral.
+
+The department's consultant clinics run from 8 am to 5 pm daily, with each consultant overseeing their own pool of patients, resulting in individual backlogs. After the patient has received their first appointment with the consultant, it is first decided if further diagnosis is needed before a decision is made regarding surgery. This further diagnosis could include procedures such as an MRI scan, which has its own waiting list that could impact patient waiting times in the T\&O department. 
+
+After completing all necessary diagnostic assessments, the consultant can make a decision on whether the patient requires surgery. If the patient does not, then alternative forms of treatment can be offered to them such as injections or community-based care. Patients that will require surgery however are added to the inpatient wait list. The department maintains a conversion rate, that is based off historical data, to estimate the proportion of patients initially added to the outpatient wait list who are likely to be converted into inpatients at a later stage. 
+
+Before the patient's surgical appointment, they undergo a HSQ triage. Based on this assessment, if it is determined that the patient necessitates major surgery, they will require a full pre-assessment. Once the patient is deemed fit for the surgical procedure, they can provide their consent to proceed. It is important to note that fitness assessments are valid for a period of six months before expiring. Additionally, patients who require major hip or knee surgery are also provided with patient education before their scheduled surgery, to ensure they are well-informed about the procedure they will undergo. 
+
+The pathway for patients requiring minor surgery is more simplified. While not all of these patients will need a full pre-assessment, a fitness assessment is still necessary. However, after completing the fitness assessment, the patient only needs to provide consent for their surgery.
+
+When scheduling the fit patient for surgery, the weekly availability of operating theatres in considered - there has to be the same number available or more as weekly surgical cases. The relevant details for the surgery, including the date, site, assigned operating theatre, and whether it falls under the morning or afternoon list, can be viewed. Each consultant has a number of available slots. The target for inpatients is that they are seen within 26 weeks. 
+
+On the scheduled surgical appointment date, the patient will undergo the T\&O department's pre-admission procedures. The patient will then be admitted for the surgery, where the procedure is then performed. Subsequently, the patient is moved to a ward to recover. This creates a series of admissions to wards everyday, each with its own length of stay. 
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/Picture2.png}
+    \end{center}
+    \caption{Visualisation of the referral and outpatient pathways within CVUHB}
+    \label{refout}
+\end{figure}
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/Picture3.png}
+    \end{center}
+    \caption{Visualisation of the inpatient pathways within CVUHB}
+    \label{inpatient}
+\end{figure}
+
+After the recovery period, a decision will be made regarding the patient's discharge. Depending on their condition and circumstances, they may be discharged to return home or released into community or residential care. In cases where discharge is possible, the patient will be scheduled for a follow-up appointment to monitor their wound and condition over time. If the patient cannot be discharged, then they have to remain in the ward. Factors such as the occupancy status of community and residential homes can influence this decision, potentially leading to bottlenecks in the system due to increased ward occupancy.
+
+Maintaining a balance in managing the waiting list is important, by considering the number of patients treated in theatres and the rate at which new patients are added to the waiting list. Striking this balance is essential to ensure timely treatment for patients while avoiding overwhelming the wait list. Equally important is finding a balance between providing follow-up appointments for post-surgery patients and attending to new patients.
+
+A visualisation of the elective care pathways is presented in Figures \ref{refout} and \ref{inpatient}.
+
+
+
+\section{Data Introduction}
+
+This sections presents an overview of data received from the T\&O department at CVUHB, encompassing patient activity within the pathway from April 2017 to October 2022. The data comprises four data sets, containing pseudoanonymised patient information on department referrals, outpatient activity, inpatient activity, and open clock data (patients currently on a waiting list in the pathway). 
+
+Conducting exploratory data analysis on these data sets can help to quantitatively inspect the data to gain a deeper understanding of the data. Thus, identify patterns, trends, relationships, and potential anomalies can be identified, providing valuable insights for further analysis and decision making in the modelling process. 
+
+For each data set, the missing value distribution of each column was examined to identify potentially irrelevant columns for the analysis. Additionally, rows with missing pathway ID values were excluded from the data sets since patients without a unique pathway identifier cannot be tracked through the system effectively.
+
+To investigate the impact of the COVID-19 pandemic, the data sets were divided into two subsets: pre-COVID-19 (before March 2022) and post-COVID-19 (from March 2022). This separation enables a focused analysis on how the pandemic may have affected patient activity within the pathway.
+
+
+\subsection{Outpatient Referrals Analysis}
+
+The outpatient referrals data set contains pseudoanonymised information on patients that have been referred to the T\&O department for treatment. It was found within this set that 3696 patients have multiple referrals all on the same day, amassing 4566 duplicated referrals in total. These have been removed as they are assumed to be errors as the rows are identical.
+
+Due to the introduction of public health measures to curb the COVID-19 pandemic from March 2020, which resulted in the closing or slowing down of GP services, the T\&O department at CVUHB saw a considerable drop-off in the number of referrals. This is evidenced in Figure \ref{refrolling}. Over time, the number of daily referrals to the department has increased, although it has only from 2022 reached a level comparable with that pre-pandemic. It suggests the potential of unmet demand within the community, with people who likely would have been referred had the pandemic not happened missing out on treatment. 
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/referral_date_counts_rolling.pdf}
+    \end{center}
+    \caption{Decomposition of the daily 7-day moving average of referrals to the T\&O department.}
+    \label{refrolling}
+\end{figure}
+
+Table \ref{refstatus} highlights significant changes in the status of referrals as a result of the pandemic. Prior to March 2020, the T\&O department rejected nearly 11\% of referrals, whereas this proportion reduced to 5.4\% from March 2020 onward. It could be hypothesised that in response to the pandemic-induced pressures on the department, GPs might have been referring only the most urgent cases, leading to an increase in the quality of referrals and subsequently reducing the number of rejections. 
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{4cm}|p{4cm}|p{4cm}}
+\hline
+\textbf{Referral Status Description} & \textbf{Pre-pandemic Proportion (\%)} & \textbf{Post-pandemic Proportion (\%)} \\ \hline
+Accepted                             & 45.9464                               & 58.4530                                \\
+Completed                            & 38.5170                               & 27.1126                                \\
+Rejected                             & 10.9413                               & 5.4847                                 \\
+Cancelled                            & 3.8202                                & 5.1557                                 \\
+Requested                            & 0.3001                                & 3.2260                                 \\
+Reopened after DNA                   & 0.2742                                & 0.4861                                 \\
+Closed due to merge                  & 0.1304                                & 0.0573                                 \\
+Transferred                          & 0.0704                                & 0.0246                                
+\end{tabular}
+\caption{Proportion of patients by their referral status description, by both pre-pandemic (before March 2020) and post-pandemic (from March 2020) levels.}
+\label{refstatus}
+\end{table}
+
+
+\subsection{Outpatient Activity Analysis}
+
+The T\&O department has consistently held more follow-up outpatient appointments daily, than new outpatient appointments. Before the pandemic, the department saw an average of 2.1 follow-up appointments for each new outpatient appointment. Since March 2020 however, that ratio has increased to 2.8 follow-up to new appointments. It is noted though that this ratio started to increase in the months leading to the start of the pandemic.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/activity_date_counts_both.pdf}
+    \end{center}
+    \caption{7-day moving average of new and follow-up outpatient appointments in the T\&O department.}
+    \label{oprolling}
+\end{figure}
+
+
+
+
+
+
+
+\subsection{Inpatient Activity Analysis}
+
+The inpatient activity at CVUHB was also significantly impacted by the pandemic. However, this part of the pathway has not shown the same level of recovery to pre-pandemic levels as other parts of the pathway have, as illustrated in Figure \ref{iprolling}. Discussions with the spinal team at the health board have further confirmed that the inpatient service has felt the greatest impact, facing the most substantial bottleneck.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/inpatient_date_counts_rolling.pdf}
+    \end{center}
+    \caption{Decomposition of the daily 7-day moving average of inpatient activity in the T\&O department.}
+    \label{iprolling}
+\end{figure}
+
+Out of the 31,461 recorded inpatient activities in this dataset, the admission method for patients is split across three categories: emergency, elective, and transfer. The majority of inpatient activity at CVUHB involves emergency patients, accounting for 51.9\% of the recorded cases. Elective admissions comprise 40.2\% of the patients, while transferred patients make up 7.9\% of the total.
+
+Figure \ref{iptrend} shows the trend components of the data series for elective and emergency appointments. From this, we can see that elective inpatient admissions have in fact stayed consistently around the lowest level of activity that they hit in early 2021. In contrast, emergency admissions have increased since the pandemic, and are now at a level much higher than prior to 2020. 
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.65\textwidth]{chapters/03_cvuhb/figures/inpatient_trends.pdf}
+    \end{center}
+    \caption{Trend lines for the daily inpatient admissions to the T\&O department.}
+    \label{iptrend}
+\end{figure}
+
+The age of the patient significantly influences their admission method, as evidenced in Figure \ref{agemethodadmission}. Elective admissions show distinct patterns within two specific age cohorts. The first being patients in their teenage years, likely due to early detection and treatment of musculoskeletal conditions. The second cohort comprises patients aged over 50, who may experience increased frailty and have a greater demand for orthopaedic services.
+
+The number of patients requiring emergency admissions is largely consistent across all ages, with only a slight skew towards very elderly patients, who could suffer musculoskeletal trauma from falls. In contrast, transfer admissions are predominantly driven by very elderly patients, who require more medically complex needs.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.7\textwidth]{chapters/03_cvuhb/figures/Age_on_Admission.pdf}
+    \end{center}
+    \caption{Age of inpatient admission of the patient by their admission method.}
+    \label{agemethodadmission}
+\end{figure}
+
+The effect of the patient's age on their length of stay spell can also be seen in Figure \ref{agelos}. Generally, elderly patients tend to have longer lengths of stay compared to younger patients. This is likely due to factors such as age-related frailty and the need for a more extended recovery period after surgery.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.55\textwidth]{chapters/03_cvuhb/figures/age_group_los.pdf}
+    \end{center}
+    \caption{Inpatient length of stay (90th percentile) for patients at CVUHB, by age cohort.}
+    \label{agelos}
+\end{figure}
+
+
+\section{Data Conclusions} 
+
+The patient data clearly indicates a significant impact of the COVID-19 pandemic on the T\&O pathway at CVUHB. While certain aspects of the pathway, such as referrals and new outpatient appointments, have shown a recovery to near pre-pandemic levels, other parts, notably inpatient admissions, have not.
+
+It provokes a worrying thought of the whereabouts of the patients who likely would have been referred to the T\&O service had the trend in referrals followed pre-pandemic levels. Especially so, since less referrals are being rejected from March 2020, being suggestive of only the more urgent cases being referred. 
+
+Potentially, this could mean that a large number of people, who would previously have received a hospital referral, are essentially stuck in Primary care. Not only do we then have patients degenerating on the wait list within Secondary care, but also within the community, funnelling a possible surge in emergency entries into the Secondary care pathway.
+
+Since the pandemic, there has been a significant surge in the number of emergency inpatient admissions to the hospital, as depicted in Figure \ref{iptrend}. This increase has resulted in emergency admissions substantially outnumbering elective inpatient admissions. As a consequence, the rise in emergency procedures may impact elective services, leading to a higher likelihood of elective procedures getting canceled more frequently to prioritise more urgent emergency cases.
+
+Addressing this issue becomes crucial to prevent a backlog of patients and to ensure timely and appropriate care for those in need. Strategies must be put in place to manage patient flow effectively and to prioritize urgent cases while minimizing the impact on non-emergency patients and the community's health.
+
+The data also highlights the heterogeneity of patients that use the T\&O service. Patients from different age cohorts have varying admissions methods and lengths of stays. This will be important to consider in the modelling process, as the variation in these patients could have a noticeable effect on the system. 
+
+Some further points and questions to consider going forward from the data exploration include:
+
+\begin{itemize}
+    \item What could the potential impact of an influx of people with orthopaedic conditions who have not yet been referred to Secondary care be on the clinical pathway? How would this effect both elective and emergency entries into the system?
+    \item What effect does the patient's orthopaedic condition have on their progression through the pathway?
+    \item How reflective are real world patient pathways to what the health board describes as the T\&O pathway?
+\end{itemize}

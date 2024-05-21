@@ -1,0 +1,247 @@
+\chapter{Simulation Modelling}
+
+\section{Theoretical Contribution}
+
+\section{System Dynamics Model}\label{systemdynamics}
+
+System dynamics (SD) emerged during the 1950s for industrial engineering, as an approach to study complex systems and their behaviour over time \cite{mustafee2010profiling}. By incorporating feedback loops, stocks and flow interactions and time delays, it allows us to gain insights into how various components influence each other and the system's overall behaviour \cite{mustafee2010profiling}. 
+
+Stocks in system dynamics represent the accumulations of dynamic objects that flow through the system. These stocks change in quantity over time due to inflows and outflows. Flows, on the other hand, describe the movement of these objects over specific time periods in the model \cite{mielczarek2016review}. 
+
+The aim is create an SD model that considers the burden of orthopaedic conditions within the community, and how they progress over time. The model simplifies the large population into different age cohorts, each with three stocks; one for those in the population cohort with no clinical condition; one for those with a clinical condition that has not been referred to Secondary Care; one for those with a clinical condition that has been referred to Secondary Care. 
+
+The transition from no clinical condition to a clinical condition without referral is governed by the parameter $r_i$, which is the rate at which an individual of that age cohort develops an orthopaedic condition. The rate at which those with orthopaedic conditions proceed to having a referral to Secondary Care by their General Practitioner is given as $g_i$. Over time, the individuals within each age cohort can progress to the next, older age cohort, at rate $\alpha$.
+
+Currently, the flow from having a referred clinical condition back to having no clinical condition is dictated by parameter $\mathscr{C}$, which is the rate at which patients are treated of their clinical condition.
+
+%The aim is to link this SD model to a Discrete-Event Simulation (DES) of the orthopaedic surgery pathway within Secondary Care. The patient flow into Secondary Care of elective and emergency appointments is then governed by the stocks in the SD model. It is then assumed that following completion of the patient's pathway, they would be cured of their condition, which influences the flow back into the relevant no clinical condition stock.
+
+This model is built using the \textit{SciPy} library within Python. 
+
+
+
+
+\subsection{Stocks, Initial Conditions and Parameters}
+
+\subsubsection{Stocks}
+
+Within this simulation, the stocks represent the different age cohorts of the population, along with their level of health. These are variables that will change over time based on the flows within the system, and allow us to assess how the population health changes over time given certain parameters and conditions. The stocks used within this model are given as follows:
+
+\begin{itemize}
+    \item Let $P_n$ be the paediatric cohort in the population with no clinical need.
+    \item Let $P_c$ be the paediatric cohort in the population with a clinical need, that has not yet been referred to Secondary Care.
+    \item Let $P_k$ be the paediatric cohort in the population that have a clinical need that has also been referred to Secondary Care.
+    \item Let $A_n$ be the adult cohort in the population with no clinical need.
+    \item Let $A_c$ be the adult cohort in the population with a clinical need, that has not yet been referred to Secondary Care.
+    \item Let $A_k$ be the adult cohort in the population that have a clinical need that has also been referred to Secondary Care.
+\end{itemize}
+
+\subsubsection{Initial Conditions}
+
+The system dynamics model receives initial conditions that dictate the sizes of each stock at the start of the simulation. The model considers the following conditions:
+
+\begin{itemize}
+    \item Let $N_P$ be the total paediatric population at time, $t=0$.
+    \item Let $N_A$ be the total adult population at time, $t=0$.
+    \item Let $u$ be the proportion of the population of the population that has a clinical need, but has not yet been referred to Secondary Care at time, $t=0$.
+    \item Let $w$ be the proportion of the population that has a clinical need, and has been referred to Secondary Care at time, $t=0$.
+\end{itemize}
+
+\subsubsection{Parameters}
+
+The population of this system can be described by the following parameters:
+
+\begin{itemize}
+    \item Let $\alpha$ be the rate at which an individual considered a paediatric becomes an adult.
+    \item Let $r_1$ be the rate a paediatric individual develops an orthopaedic clinical need.
+    \item Let $r_2$ be the rate an adult individual develops an orthopaedic clinical need.
+    \item Let $g_1$ be the rate a paediatric individual gets referred to Secondary Care due to their clinical need.
+    \item Let $g_2$ be the rate an adult individual gets referred to Secondary Care due to their clinical need.
+    \item Let $\mathscr{C}$ be the rate at which an individual is cured of their clinical need.
+    \item Let $b$ be the rate at which people are born into the population.
+    \item Let $q$ be the proportion of adults that are fertile.
+    \item Let $d_P$ be the death rate for paediatric individuals.
+    \item Let $d_A$ be the death rate for adult individuals.
+\end{itemize}
+
+
+
+\subsection{Differential Equations}
+
+The change in the stock levels over time are expressed as differential equations. These equations express how the rates of change in the stocks are related to the flows entering and leaving the stocks. The differential equations used to describe the behaviour of this model are given as follows:
+
+\begin{align*} \frac{dP_n}{dt} &= P_k \mathscr{C} + P_n (\alpha + r_1) + b q (A_n + A_c + A_k) - d_P P_n \\ \frac{dP_c}{dt} &= r_1 P_n - P_c (\alpha + g_1) - d_P P_c \\ \frac{dP_k}{dt} &= g_1 P_c + P_k (\alpha + \mathscr{C}) - d_P P_k \\ \frac{dA_n}{dt} &= \alpha P_n + \mathscr{C} A_k - r_2 A_n - d_A A_n \\ \frac{dA_c}{dt} &= \alpha P_c + r_2 A_n - g_2 A_c - d_A A_c \\ \frac{dA_k}{dt} &= \alpha P_k + g_2 A_c - \mathscr{C} A_k - d_A A_k \\ \end{align*}
+
+
+\subsection{Balancing Birth and Death Rates}
+
+When inputting test parameters into the model, we can reach a steady state for the total population size by balancing the birth and death rates within the model. To do so, we can set the following parameter values; $\frac{1}{\alpha} = 18$, $\frac{1}{d_A} = 85 - 18 = 67$, $q = \frac{18}{67}$.
+
+%\begin{align*}
+%    b q (A_N + A_C + A_K) = d_P (P_N + P_C + P_K) + d_A (A_N + A_C + A_K)\\
+%    f_1 (A_N + A_C + A_K) + f_2 (A_N + A_C + A_K) = d_P (P_N + P_C + P_K) + d_A (A_N + A_C + A_K)\\
+%\end{align*}
+
+\begin{align*}
+    b q = d_A + \frac{d_A}{\alpha} d_p\\
+    b = (d_A + \frac{d_A}{\alpha} d_p) \frac{1}{q} 
+\end{align*}
+
+
+\subsection{Running the Model}
+%results of running the model for each stock
+Population estimates for each population age cohort in the system have been obtained from the UK's Office for National Statistics \citep{onspopulation}. 2021 mid-year population estimates were obtained for the Cardiff, and the Vale of Glamorgan, unitary authorities. The Cardiff unitary authority was estimated to have 73,736 persons aged 0-17, and 285,776 persons aged 18 and over. The Vale of Glamorgan unitary authority was estimated to have 27,565 persons aged 0-17, and 104,969 persons aged 18 and over.
+
+By running our model over a time frame of 200 years, we can gather information on how the health of the population changes over time by monitoring the levels of the stocks for each population cohort. 
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=0.8\textwidth]{chapters/04_simulation/sd_figures/population_numbers.pdf}
+    \end{center}
+    \caption{Stock levels for the population cohorts over a 200-year time horizon.}
+    \label{PrimaryArea}
+\end{figure}
+
+\subsection{Effect of Parameters}
+
+% changing the r/c values
+
+Changing the parameters of the model can have a noticeable effect on the stock levels over the duration of the simulation.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=1.0\textwidth]{chapters/04_simulation/sd_figures/varying_c.pdf}
+    \end{center}
+    \caption{Stock levels for the population cohorts over a 200 year time horizon, with a varying treatment rate.}
+    \label{PrimaryArea}
+\end{figure}
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=0.6\textwidth]{chapters/04_simulation/sd_figures/percentage_population_cs.pdf}
+    \end{center}
+    \caption{Percentage of population by health at the end of the simulation for varying treatment rates.}
+    \label{PrimaryArea}
+\end{figure}
+
+\subsection{Steady State}
+% time to steady state plots, t vs.c 
+% very reliant on initial conditions (backlog)
+% takes ages to clear backlog! => transient stuff
+
+We can find the time the simulation takes to reach a steady state.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=0.6\textwidth]{chapters/04_simulation/sd_figures/time_to_steady_state.pdf}
+    \end{center}
+    \caption{Time for the simulation to reach it's steady state, for varying treatment rates}
+    \label{PrimaryArea}
+\end{figure}
+
+
+\subsection{Transient Period}
+% zoom in to find timeframe we care about
+
+
+\subsubsection{Effect of Parameters Across the Transient Period}
+
+% changing c's over transient period
+%summarise as meaning ful number
+% max. wait list size , total # seen, how much of the backlog can we get through?
+% table different c's, max wait, total seen
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=1.0\textwidth]{chapters/04_simulation/sd_figures/transient_varying_cs.pdf}
+    \end{center}
+    \caption{Stock levels for the population cohorts over a 25 year time horizon, with a varying treatment rate.}
+    \label{PrimaryArea}
+\end{figure}
+
+
+
+
+% \begin{table}[H]
+% \centering
+% \begin{tabular}{lll}
+% \toprule
+% \textbf{$\mathscr{C}$} & \textbf{Max. Wait} & \textbf{Total Seen} \\
+% \midrule
+% \textbf{0.1} & & \\
+% \textbf{0.2} & & \\
+% \textbf{0.3} & & \\
+% \textbf{0.4} & & \\
+% \textbf{0.5} & & \\
+% \bottomrule 
+% \end{tabular}
+% \end{table}
+
+
+
+
+\subsubsection{Effect of Initial Condition Across the Transient Period} 
+
+
+%\subsection{Random}
+
+
+\section{Discrete-Event Simulation Model}
+
+Discrete-event simulation (DES) is used to analyse the behaviour of systems involving discrete, sequential events, with the simulation progressing by modelling the occurrence of these events. These models follow dynamic entities that interact with the system's resources \cite{mielczarek2016review}. 
+
+Given the heterogeneity between the patients that progress throughout the T\&O pathway, including varying conditions and treatments, discrete event simulation (DES) emerges as a suitable tool for effectively modelling the department.
+
+The DES model aims to provide a robust analysis of the current system's performance, as well as any adaptations that could be made to improve the patient flow within the pathways. Such adaptions or scenarios include considering the effect of staffing or resource allocations throughout the department, as well as the routing of patients in the pathway. 
+
+Prior to assumption, the DES model is populated with data from the current wait list to the department, in order to reflect the current backlog that the service experiences. This should include data including the length of time the patient has been on the list, as well as any assigned priority class to their condition. Patients can then enter the simulation according to an assigned queuing discipline.
+
+\subsubsection{Inputs and Parameters}
+
+Given inputs and parameters used, or intended to be used, within the DES model are outlined in Table \ref{parameters}. The intention is for the model to be populated using suitably anonymised patient data obtained from CVUHB. The process of obtaining a data processing agreement in order to achieve this lasted much of the first 6 months of this research, though the agreement is now in place and we are in the process of discussing with the health board what data is needed and/or available to us.
+
+A future addition hoped to be added to the simulation is the implementation of dynamic patient prioritisation classes within the waitlist, to account for the degeneration of patient conditions for those on there for a long period. As of its 2.3.0 release, \textit{ciw} allows for the customer class to be changed whilst queuing. Here, the customer class would be the patient prioritisation level, which can perhaps be incremented after they pass a designated waiting threshold. 
+
+\begin{longtable}[h!]{p{4.5cm}p{11.5cm}}
+\hline
+\textbf{Parameter} & \textbf{Description} \\
+\hline
+Current wait list & List of all patients currently on the outpatient wait list at \textit{t}=0\\
+Arrival rate & Rate at which patients receive a referral to the department and are added to the wait list\\
+Patient priority class & Level of prioritisation for treatment based on the patient's condition\\
+Outpatient appointment service distribution & Distribution which the service times for outpatient appointments are derived from \\
+Surgical appointment service distribution & Distribution which the service times for surgical appointments are derived from\\
+Post-op length of stay distribution & Distribution which the service times for post-operative length of stay are derived from\\
+Fitness rate & Rate at which patients are deemed fit to receive surgery\\
+DNA rate & Rate at which patients do not attend a given appointment\\
+\hline
+\caption{List of inputs and parameters used, or intended to be used, in the simulation}
+\label{parameters}
+\end{longtable}
+
+
+
+
+
+\section{Hybrid Simulation}
+
+This section outlines the plan for a hybrid simulation model that combines the simulation paradigms of DES and SD. Doing so, we can map out the interactions between the Secondary care patient pathway and the general population health. The model will be built using the \textit{SciPy} and \textit{Ciw} libraries in Python. The approach taken to create this hybrid model is adapted from \citet{palmer2023implementing}.
+
+As previously outlined in Section \ref{systemdynamics}, the SD model simplifies the population into stocks and flows 
+and considers the burden of musculoskeletal conditions in the community and how they progress over time. Acting within the SD model is the DES component, which replicates the T\&O patient clinical pathway from referral through to follow-up. 
+
+A key consideration in the technical aspect of hybrid models is the synchronicity. This relates to the time advancement mechanism of the model components and ensuring that this mechanism does not result in causality errors \cite{brailsford2019hybrid}. Following the outline in \citet{palmer2023implementing}, upon each discrete-event, the simulation clock is advanced to the current event. Then, the model numerically solves the differential equations of the SD component for the period of time from the previous event to the current event, using the DES parameters from the previous event. This updates the parameters within the SD component, which are then used to run the discrete-event. Doing so ensures that each time the DES component carries out an event, or each time the SD components are solved, the corresponding component is also kept up to date, and hence no synchronicity issues arise. 
+
+The inter-arrival times of entities within the DES model is sampled from the exponential distribution using the stock size corresponding to a particular population cohort's patients that have been referred to Secondary care. Relating to this, one caveat to synchronisation that this research will consider is the scenario where the stock level in the SD component is 0 when a discrete-event occurs. In this circumstance, the sampled inter-arrival time would be infinite, meaning that we would not see another discrete-event for the rest of the hybrid model's running time. This would not be reflective of the real world, as although the stock of patients referred to Secondary care would currently be 0, it is very likely that in the future more people would have a need for treatment and be referred. One theorised approach to circumvent this could be to have set times throughout the simulation where an event is triggered and the SD and DES components are solved.
+
+The aim is that using this model, we can assess how the T\&O pathway in CVUHB can perform with varying arrival rates based on the systems capacity, and what could be considered to be the `true' burden of orthopaedic conditions within the community. If there are indeed a large quantity of people with orthopaedic conditions who are stuck in Primary care, then this model could assess how GPs varying varying the rate at which they refer these individuals to Secondary care has an impact on the performance of the T\&O department. 
+
+Work towards this model is presented at \url{github.com/MHowells/HybridSimModel}. An illustrative overview of the proposed hybrid framework for this research is shown in Figure \ref{hybridframework}.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=0.6\textwidth]{chapters/04_simulation/hybrid_plots/Picture11.png}
+    \end{center}
+    \caption{Illustrative overview of the proposed hybrid framework.}
+    \label{hybridframework}
+\end{figure}

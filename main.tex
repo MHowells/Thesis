@@ -1,0 +1,38 @@
+\documentclass[12pt]{CardMathsThesis}
+
+\input{packages.tex}
+
+\begin{document}
+
+    \pagestyle{none}
+
+    \maketitle
+    
+    \pagestyle{normal}
+    
+    
+    \begin{romanpages}
+        % \input{Frontmatter/abstract.tex}
+        % \input{Frontmatter/acknowledgements.tex}
+        \input{dissemination.tex}
+        \tableofcontents
+        \listoffigures
+        \listoftables
+        %\lstlistoflistings
+    \end{romanpages}
+
+    \pagenumbering{arabic}
+
+    \input{chapters/01_introduction/main.tex}
+    %\input{chapters/02_literature_review/main.tex}
+    \input{chapters/03_cvuhb/main.tex}
+    \input{chapters/04_pathway_mining/main}
+    %\input{chapters/04_simulation/main.tex}
+
+    % \bibliographystyle{plain}
+    % \bibliography{bibliography.bib}
+    \printbibliography
+
+    %\input{appendix}
+    
+\end{document}
