@@ -1,0 +1,17 @@
+\contentsline {chapter}{Dissemination}{i}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Trauma \& Orthopaedics}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Research questions}{3}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Data Exploration}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Elective Orthopaedic Clinical Pathway}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Data Introduction}{8}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Outpatient Referrals Analysis}{9}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Outpatient Activity Analysis}{10}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Inpatient Activity Analysis}{10}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Data Conclusions}{13}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Clinical Pathway Mining}{15}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Sequential Pattern Mining}{15}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Pathway evaluation methods}{17}{subsection.3.1.1}%
+\contentsline {paragraph}{\numberline {3.1.1.0.1}Mean absolute deviation (MAD) between clinical pathway probabilities}{17}{paragraph.3.1.1.0.1}%
+\contentsline {paragraph}{\numberline {3.1.1.0.2}Significant clinical pathways}{17}{paragraph.3.1.1.0.2}%
+\contentsline {section}{\numberline {3.2}Iterative process (discussions with HB)}{18}{section.3.2}%
