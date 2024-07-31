@@ -1,6 +1,6 @@
-PWD C:\Users\c1611232\OneDrive - Cardiff University\Desktop\thesis\64c7c5f0995f670ead290cc7
+PWD C:\Users\c1611232\OneDrive - Cardiff University\Desktop\Thesis\64c7c5f0995f670ead290cc7
 INPUT C:\Users\c1611232\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT c:\Users\c1611232\OneDrive - Cardiff University\Desktop\thesis\64c7c5f0995f670ead290cc7\main.tex
+INPUT c:\Users\c1611232\OneDrive - Cardiff University\Desktop\Thesis\64c7c5f0995f670ead290cc7\main.tex
 OUTPUT main.log
 INPUT .\CardMathsThesis.cls
 INPUT CardMathsThesis.cls
@@ -376,6 +376,12 @@ INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\amsfonts\euscrip
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\amsfonts\euscript.sty
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\titlesec\titlesec.sty
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\titlesec\titlesec.sty
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\algorithm2e\algorithm2e.sty
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\algorithm2e\algorithm2e.sty
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\tools\xspace.sty
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\tools\xspace.sty
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\relsize\relsize.sty
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\relsize\relsize.sty
 INPUT .\main.aux
 INPUT .\main.aux
 INPUT main.aux
@@ -533,8 +539,26 @@ INPUT .\chapters\04_pathway_mining\main.tex
 INPUT chapters\04_pathway_mining\main.tex
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmti8.tfm
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmti7.tfm
-INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmcsc10.tfm
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx8.tfm
+INPUT .\chapters\04_pathway_mining\figures\toy_model_ppta.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_ppta.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_ppta.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_ppta.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_ppta.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_ppta.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_pdfa.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_pdfa.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_pdfa.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_pdfa.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_pdfa.pdf
+INPUT .\chapters\04_pathway_mining\figures\toy_model_pdfa.pdf
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmtt12.tfm
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmtt8.tfm
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmitt10.tfm
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmcsc10.tfm
 INPUT main.aux
 INPUT .\main.out
 INPUT .\main.out
@@ -544,18 +568,26 @@ INPUT C:\Users\c1611232\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\
 INPUT C:\Users\c1611232\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\tcrm1200.pk
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx12.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx12.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx8.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx8.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmcsc10.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmcsc10.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmex10.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmex10.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmitt10.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmitt10.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi12.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi12.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi6.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi6.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi8.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi8.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr12.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr12.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr17.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr17.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr6.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr6.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr8.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr8.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmsl10.pfb
@@ -568,7 +600,11 @@ INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfont
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy8.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmti12.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmti12.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmti8.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmti8.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmtt12.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmtt12.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmtt8.pfb
+INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmtt8.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\symbols\msbm10.pfb
 INPUT C:\Users\c1611232\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\symbols\msbm10.pfb

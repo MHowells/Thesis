@@ -10,8 +10,14 @@
 \contentsline {subsection}{\numberline {2.2.3}Inpatient Activity Analysis}{10}{subsection.2.2.3}%
 \contentsline {section}{\numberline {2.3}Data Conclusions}{13}{section.2.3}%
 \contentsline {chapter}{\numberline {3}Clinical Pathway Mining}{15}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Sequential Pattern Mining}{15}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Pathway evaluation methods}{17}{subsection.3.1.1}%
-\contentsline {paragraph}{\numberline {3.1.1.0.1}Mean absolute deviation (MAD) between clinical pathway probabilities}{17}{paragraph.3.1.1.0.1}%
-\contentsline {paragraph}{\numberline {3.1.1.0.2}Significant clinical pathways}{17}{paragraph.3.1.1.0.2}%
-\contentsline {section}{\numberline {3.2}Iterative process (discussions with HB)}{18}{section.3.2}%
+\contentsline {section}{\numberline {3.1}Introduction}{15}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Learning a Probabilistic Deterministic Finite Automaton (PDFA)}{16}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Matrix Representation of ALERGIA}{20}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Sequential Pattern Mining/Pathway evaluation methods}{22}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Probability of a Pattern or Sequence}{22}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Proportion Test}{22}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Mean absolute deviation (MAD) between pathway probabilities}{23}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Python Implementation of ALERGIA}{23}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Validation of Previous Publications}{26}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Application to Health Board Data}{26}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Iterative process (discussions with HB)}{26}{section.3.8}%

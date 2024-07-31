@@ -2375,12 +2375,28 @@
     <bcf:citekey order="11" intorder="1">Royston2009</bcf:citekey>
     <bcf:citekey order="12" intorder="1">rais2011operations</bcf:citekey>
     <bcf:citekey order="13" intorder="1">rotter2019clinical</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">carrasco1994learning</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">carrasco1994learning</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">jacquemont2009mining</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">jacquemont2009mining</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">hoeffding1963probability</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">jacquemont2009mining</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">aspland2021clinical</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">higuera2010grammatical</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">higuera2010grammatical</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">mao2016learning</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">carrasco1994learning</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">carrasco1994learning</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">jacquemont2009mining</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">jacquemont2009mining</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">arnolds2018improving</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">hoeffding1963probability</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">carrasco1999learning</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">carrasco1999learning</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">de2000identification</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">de2000identification</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">jacquemont2009mining</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">arnolds2018improving</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">arnolds2018improving</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">harris2020array</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">carrasco1994learning</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">carrasco1994learning</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">jacquemont2009mining</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">jacquemont2009mining</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">
