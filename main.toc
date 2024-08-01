@@ -18,6 +18,6 @@
 \contentsline {subsection}{\numberline {3.4.2}Proportion Test}{22}{subsection.3.4.2}%
 \contentsline {subsection}{\numberline {3.4.3}Mean absolute deviation (MAD) between pathway probabilities}{23}{subsection.3.4.3}%
 \contentsline {section}{\numberline {3.5}Python Implementation of ALERGIA}{23}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Validation of Previous Publications}{26}{section.3.6}%
-\contentsline {section}{\numberline {3.7}Application to Health Board Data}{26}{section.3.7}%
-\contentsline {section}{\numberline {3.8}Iterative process (discussions with HB)}{26}{section.3.8}%
+\contentsline {section}{\numberline {3.6}Validation of Previous Publications}{27}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Application to Health Board Data}{27}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Iterative process (discussions with HB)}{27}{section.3.8}%

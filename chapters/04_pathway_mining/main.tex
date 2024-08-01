@@ -374,8 +374,31 @@ The function first determines which of the two states has the lowest number, so 
 ...     return pathway_matrix_copy, states_copy
 \end{lstlisting}
 
+After each merge, the transition matrix has to be checked for non-deterministic pairs of offspring states. This can be done using the \texttt{check\_non\_deterministic} function (Code snippet \ref{lst:check_non_deterministic}). Non-deterministic pairs are identified by checking if any rows sum to more than one, and appending these pairs to a list. If any are found, Hoeffding's bound is checked for each of them and they are merged as part of a recursive process in a separate function that calls both \texttt{hoeffding\_bound} and \texttt{merge\_two\_states}. This process is repeated until all states and letters satisfy the condition in Equation \ref{non-deterministic}, and the array is thus deterministic.
 
-
+\begin{lstlisting}[
+    style=pystyle,
+    caption={The \texttt{check\_non\_deterministic} function used to check for non-deterministic pairs of offspring states.},
+    label={lst:check_non_deterministic},
+]
+>>> def check_is_deterministic(pathway_matrix, states, alphabet):
+...     """
+...     Checks whether the newly created state is deterministic.
+...     Returns a list of non-deterministic state pairs.
+...     """ 
+...     nondeterministic_pairs = []
+...     for a in range(len(alphabet)):
+...         rows = np.where((pathway_matrix[a, :, :] > 0).sum(axis=1) > 1)[0]
+...         pathway_matrix[a, rows, :] > 0
+...         for row in rows:
+...             where_non_det = np.where(pathway_matrix[a, row, :] > 0)[0]
+...             if len(where_non_det) > 2:
+...                 nond_pairs = np.reshape(where_non_det[:2], (1, 2))
+...             else: 
+...                 nond_pairs = np.reshape(where_non_det, (1, 2))
+...             nondeterministic_pairs += [tuple(states[i] for i in r) for r in nond_pairs]
+...     return nondeterministic_pairs
+\end{lstlisting}
 
 
 \section{Validation of Previous Publications}
