@@ -407,6 +407,33 @@
       \field{pages}{357\bibrangedash 362}
       \range{pages}{6}
     \endentry
+    \entry{hingston2002using}{inproceedings}{}
+      \name{author}{1}{}{%
+        {{hash=cc74c3e30b5eec457c511184aa21ab4e}{%
+           family={Hingston},
+           familyi={H\bibinitperiod},
+           given={Philip},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Citeseer}%
+      }
+      \strng{namehash}{cc74c3e30b5eec457c511184aa21ab4e}
+      \strng{fullhash}{cc74c3e30b5eec457c511184aa21ab4e}
+      \strng{bibnamehash}{cc74c3e30b5eec457c511184aa21ab4e}
+      \strng{authorbibnamehash}{cc74c3e30b5eec457c511184aa21ab4e}
+      \strng{authornamehash}{cc74c3e30b5eec457c511184aa21ab4e}
+      \strng{authorfullhash}{cc74c3e30b5eec457c511184aa21ab4e}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{ACSC}
+      \field{title}{Using finite state automata for sequence mining}
+      \field{year}{2002}
+      \field{pages}{105\bibrangedash 110}
+      \range{pages}{6}
+    \endentry
     \entry{hoeffding1963probability}{article}{}
       \name{author}{1}{}{%
         {{hash=26d3c01664dc4b0c60afbdf4153437e2}{%

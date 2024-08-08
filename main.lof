@@ -9,5 +9,11 @@
 \contentsline {figure}{\numberline {2.7}{\ignorespaces Age of inpatient admission of the patient by their admission method.}}{12}{figure.caption.12}%
 \contentsline {figure}{\numberline {2.8}{\ignorespaces Inpatient length of stay (90th percentile) for patients at CVUHB, by age cohort.}}{12}{figure.caption.13}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces An example of a Prefix Tree Acceptor (PTA) with raw values.}}{18}{figure.caption.15}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces An example of a Probabilistic Deterministic Finite Automaton (PDFA), the generalised version of the PPTA in Figure \ref {ppta}.}}{19}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces An example of a Prefix Tree Acceptor (PTA) with raw values.}}{18}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces The first pair of states checked for this tree are states 0 and 1.}}{21}{figure.caption.18}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces The non-deterministic tree produced by merging states 0 and 2.}}{22}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces The deterministic tree produced by merging states 1 and 2.}}{22}{figure.caption.20}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces An example of a Probabilistic Deterministic Finite Automaton (PDFA), the generalised version of the PPTA in Figure \ref {ppta}.}}{23}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Initial PTA constructed by \citet {carrasco1994learning}.}}{34}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Final PDFA constructed by \citet {carrasco1994learning}.}}{35}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Initial PTA constructed by \citet {arnolds2018improving}.}}{36}{figure.caption.24}%
