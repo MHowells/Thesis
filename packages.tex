@@ -108,6 +108,7 @@
 \usepackage{titlesec}
 \usepackage[ruled, linesnumbered]{algorithm2e}
 \usepackage{sidecap}
+\usepackage{subcaption}
 
 \usepackage[toc,page]{appendix}
 
@@ -157,6 +158,32 @@
    keywords=[1]{import, as, for, def, len, class, None, True, False, if, self, return},
    keywordstyle=[1]\color{keywordcolor1},
    keywords=[2]{in, and, or, not},
+   keywordstyle=[2]\bfseries\color{keywordcolor3},
+   %stringstyle=\color{maroon},
+   %commentstyle=\color{black},
+   xleftmargin=5pt,
+   xrightmargin=5pt,
+   aboveskip=\bigskipamount,
+   belowskip=\bigskipamount,
+   backgroundcolor=\color{backcolor}, #1
+}}
+{}
+
+\lstnewenvironment{lstpy2}[1][]
+  {\lstset{%
+   language=python,
+   numbers=left,numberstyle=\tiny,stepnumber=1,numbersep=5pt,
+   framesep=5pt,
+   frame=lines,
+   commentstyle=\itshape\color{commentcolor},
+   basicstyle=\bfseries\ttfamily\scriptsize,
+   showstringspaces=false,
+   breaklines=true,
+   captionpos=b,
+   keepspaces=true,
+   keywords=[1]{import, as, def, len, class, None, True, False, if, self, return},
+   keywordstyle=[1]\color{keywordcolor1},
+   keywords=[2]{in, and, or},
    keywordstyle=[2]\bfseries\color{keywordcolor3},
    %stringstyle=\color{maroon},
    %commentstyle=\color{black},

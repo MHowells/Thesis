@@ -13,14 +13,16 @@
 \contentsline {section}{\numberline {3.1}Introduction}{15}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Learning a Probabilistic Deterministic Finite Automaton (PDFA)}{17}{section.3.2}%
 \contentsline {section}{\numberline {3.3}Alternative Representation of ALERGIA}{23}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Pathway evaluation methods}{25}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Probability of a Pattern or Sequence}{25}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Mean absolute deviation (MAD) between pathway probabilities}{27}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Significant Sequences}{28}{subsection.3.4.3}%
-\contentsline {section}{\numberline {3.5}Python Implementation of ALERGIA}{28}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Example Application to Synthetic Data}{32}{section.3.6}%
-\contentsline {section}{\numberline {3.7}Verification of Previous Publications}{33}{section.3.7}%
-\contentsline {subsection}{\numberline {3.7.1}\citet {carrasco1994learning}}{33}{subsection.3.7.1}%
-\contentsline {subsection}{\numberline {3.7.2}\citet {arnolds2018improving}}{35}{subsection.3.7.2}%
-\contentsline {section}{\numberline {3.8}Application to Health Board Data}{36}{section.3.8}%
-\contentsline {section}{\numberline {3.9}Iterative process (discussions with HB)}{36}{section.3.9}%
+\contentsline {subsection}{\numberline {3.3.1}Example of ALERGIA in Matrix Form}{25}{subsection.3.3.1}%
+\contentsline {section}{\numberline {3.4}Pathway evaluation methods}{27}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Probability of a Pattern or Sequence}{27}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Mean absolute deviation (MAD) between pathway probabilities}{29}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Significant Sequences}{29}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Python Implementation of ALERGIA}{30}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Example Application to Synthetic Data}{34}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Verification of Previous Publications}{35}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}\citet {carrasco1994learning}}{36}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}\citet {arnolds2018improving}}{37}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}\citet {higuera2010grammatical}}{39}{subsection.3.7.3}%
+\contentsline {section}{\numberline {3.8}Application to Health Board Data}{43}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Iterative process (discussions with HB)}{43}{section.3.9}%

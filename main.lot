@@ -2,4 +2,5 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{\ignorespaces Proportion of patients by their referral status description, by both pre-pandemic (before March 2020) and post-pandemic (from March 2020) levels.}}{10}{table.caption.8}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces An example set of 30 strings $S$ from alphabet $\mathit {\Sigma } = \{A, B, C\}$.}}{18}{table.caption.15}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces An example set of 30 strings $S$ from the alphabet $\mathit {Z} = \{A, B, C\}$.}}{18}{table.caption.15}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Example set of sequences from \citet {higuera2010grammatical}.}}{39}{table.caption.26}%
