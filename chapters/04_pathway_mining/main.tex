@@ -30,6 +30,8 @@ A recent review into clinical pathway modelling highlighted the popularity of ma
 
 Learning finite automata models for clinical pathway extraction holds some advantages of other techniques such as clustering. For example, the tree structure of the automata provides a more interpretable model of the data, being of benefit to healthcare professionals. It also allows for the inclusion of potential strings that may not have been observed in the initial dataset, enhancing the robustness of the results. 
 
+The probabilistic output of the automata is also beneficial in this context, as it can be used for the parameterisation of a Discrete Event Simulation (DES) model of the T\&O department at the health board. The extracted pathways can be used to inform the transitions between activities in the DES model, allowing for a more accurate representation of patient flow through the department.
+
 This chapter outlines how clinical pathways can be extracted from patient data using a probabilistic deterministic finite automaton (PDFA) model. It is structured as follows:
 
 \begin{itemize}
@@ -51,11 +53,11 @@ In a PDFA, each state has a probability distribution over the possible transitio
 
 % change q as a function, third bullet
 
-A PDFA $\mathcal{A}$, can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $q(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$) where:
+A PDFA $\mathcal{A}$, can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$) where:
 \begin{itemize}
     \item $\mathcal{Q}$ is a finite set of states with state $q_i \in \mathcal{Q}, \forall i \in \mathbb{N}_{\geq0}$.
     \item $\mathit{Z}$ is an alphabet with letters $z \in Z$ and $z =$ $\tau$ denoting the terminating letter of a sequence.
-    \item $q(q_i, z) \rightarrow  q_j$ is the injective transition function leading to state $q_j$ from state $q_i$ with letter $z$.
+    \item $\nu(q_i, z) \rightarrow  q_j$ is the injective transition function leading to state $q_j$ from state $q_i$ with letter $z$.
     \item $q_0 \in \mathcal{Q}$ is the initial state.
     \item $\pi(q_i, z) \in [0, 1]$ is a probabilistic transition function that maps transition to the probability it can be taken.
     \item $\pi_\tau(q_i)$ is a function that assigns each state a probability to be final.
@@ -95,9 +97,8 @@ One of the first, and most successful, algorithms for learning a PDFA from a set
 
 The ALERGIA algorithm first constructs a Probabilistic Prefix-Tree Acceptor (PPTA) from the input sequences, which models the sequences from the initial state, $q_0$, to the final state as a prefix tree. Each node in the tree represents a state, and the edges between the nodes correspond to the associated transition probabilities when a letter or symbol is read.  With this structure, each path from the root node to a leaf node represents a unique prefix of a string. An example of this is shown in Figure \ref{ppta}, which is built from an example set of 30 strings given in Table \ref{tab:toy_model}.
 
-\begin{SCtable}[]
-    \caption{An example set of 30 strings $S$ from the alphabet \\ $\mathit{Z} = \{A, B, C\}$.}
-    \label{tab:toy_model}
+\begin{table}[]
+    \centering
     \begin{tabular}{ccccccccccc}
     \hline
     \textit{A} & \textit{A} & \textit{A} & \textit{A} & \textit{A} & \textit{A} & \textit{A} & \textit{A} & \textit{AB} & \textit{AB} \\
@@ -105,40 +106,24 @@ The ALERGIA algorithm first constructs a Probabilistic Prefix-Tree Acceptor (PPT
     \textit{BA} & \textit{BA} & \textit{BA} & \textit{BB} & \textit{BB} & \textit{BB} & \textit{BB} & \textit{BB} & \textit{BC} & \textit{BC} \\
     \hline
     \end{tabular}
-    \hspace{-1.0cm}
-    \end{SCtable}
-
-%\begin{figure}[H]
-%    \begin{center}
-%        \includegraphics[width=0.7\textwidth]{chapters/04_pathway_mining/figures/toy_model_ppta.pdf}
-%    \end{center}
-%    \vspace{-0.8cm}\caption{An example of a Prefix Tree Acceptor (PTA) with raw values.}
-%    \label{ppta}
-%\end{figure}
-
-%\begin{figure}[H]
-%    \centering
-%    \subfloat[]{\includegraphics[width=0.6\textwidth]{chapters/04_pathway_mining/figures/%toy_model_ppta.pdf}\label{ppta}}
-%    \hfill
-%    \subfloat[]{\includegraphics[width=0.4\textwidth]{chapters/04_pathway_mining/figures/%example_tree.gv.pdf}\label{ex_tree}}
-%    \caption{(a) An example of a Prefix Tree Acceptor (PTA) with raw values. (b) Key for the PTA. %Double circle nodes are final states.}
-%\end{figure}
+    \caption{An example set of 30 strings $S$ from the alphabet $\mathit{Z} = \{A, B, C\}$.}
+    \label{tab:toy_model}
+\end{table}
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}{.59\linewidth}
+    \begin{subfigure}{1.0\linewidth}
         \centering
-        \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/toy_model_ppta.pdf}
-        \caption{}
+        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_model_ppta.pdf}
+        \caption{An example of a Prefix Tree Acceptor (PTA).}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{.39\linewidth}
+    \begin{subfigure}{0.8\linewidth}
         \centering 
-        \includegraphics[width=1.2\textwidth]{chapters/04_pathway_mining/figures/example_tree.gv.pdf}
-        \vspace{0.75cm}
-        \caption{}
+        \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/example_tree.gv.pdf}
+        \caption{Key for the PTA. Double circle nodes are final states.}
     \end{subfigure} 
-    \caption{(a) An example of a Prefix Tree Acceptor (PTA) with raw values. (b) Key for the PTA. Double circle nodes are final states.}
+    \caption{A Prefix Tree Acceptor (PTA) with key, built from the example set of strings in Table \ref{tab:toy_model}.}
     \label{ppta}
 \end{figure}
 
@@ -180,7 +165,7 @@ Here, $\alpha^{aut}$ is a generalisation parameter, while $n(q_1)$ and $n(q_2)$ 
 
 % this needs to be reworded
 
-From here, the new transition probabilities of the resulting automaton can be calculated. Let $\mathcal{A}' = (\mathcal{Q}'$, $\mathit{Z}$, $q'(q'_i, z)$, ${q'}_0$, $\pi'(q'_i, z)$, $\pi'_F(q'_i)$) be the PDFA obtained after a given state merging from the PDFA $\mathcal{A} = (\mathcal{Q}$, $\mathit{Z}$, $q(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$). Suppose that state $S' \in Q'$ is the result of the merge of the set of states $\{S_j, S_j \in Q\}$, then the new probabilities can be calculated as shown:
+From here, the new transition probabilities of the resulting automaton can be calculated. Let $\mathcal{A}' = (\mathcal{Q}'$, $\mathit{Z}$, $\nu'(q'_i, z)$, ${q'}_0$, $\pi'(q'_i, z)$, $\pi'_\tau(q'_i)$) be the resulting PDFA obtained follwing the merging of states in the PDFA $\mathcal{A} = (\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$). Suppose that state $S' \in Q'$ is the result of the merge of the set of states $\{S_j, S_j \in Q\}$, then the new probabilities can be calculated as shown:
 
 \begin{equation}
     \pi(S', z) = \frac{\Sigma_{j}n(S_j, z)}{\Sigma_{j}\Sigma_{z' \in Z \cup \{\tau\}}n(S_j, z')},\hspace{0.5cm} \forall z \in \mathit{Z} \cup \{\tau\}, \forall S' = \{S_j, S_j \in Q\}
@@ -216,11 +201,11 @@ Here, $n(S_j, z)$ is the number of sequences outgoing from state $S_j$ and follo
     \caption{compatibility}\label{Alg:compatibility}
 \end{algorithm}\DecMargin{1em}
 
-The example in Figure \ref{ppta} and Table \ref{tab:toy_model} will be used to illustrate the merging process of the algorithm. The first state to consider is state 0. By line 3 of the algorithm (\ref{Alg:Alergia}), the first state to check for compatibility with state 0 is state 1. This is highlighted in Figure \ref{ppta_merge_one} To check this, Hoeffding's bound (Equation \ref{hoeffding}) must hold for all symbols in the alphabet, as well as the terminating symbol $\tau$. If this is the case, and is also so for the successor states of states 0 and 1, then the two states can be merged.
+The example in Figure \ref{ppta} and Table \ref{tab:toy_model} will be used to illustrate the merging process of the algorithm. The first state to consider is state $q_0$. By line 3 of the algorithm (\ref{Alg:Alergia}), the first state to check for compatibility with state $q_0$ is state $q_1$. This is highlighted in Figure \ref{ppta_merge_one} To check this, Hoeffding's bound (Equation \ref{hoeffding}) must hold for all symbols in the alphabet, as well as the terminating symbol $\tau$. If this is the case, and is also so for the successor states of states 0 and 1, then the two states can be merged.
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.7\textwidth]{chapters/04_pathway_mining/figures/test_first_merge.gv.pdf}
+        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/test_first_merge.gv.pdf}
     \end{center}
     \vspace{-0.8cm}\caption{The first pair of states checked for this tree are states 0 and 1.}
     \label{ppta_merge_one}
@@ -228,30 +213,29 @@ The example in Figure \ref{ppta} and Table \ref{tab:toy_model} will be used to i
 
 With the value of $\alpha^{aut}$ set to 0.2, the right hand side of Hoeffding's bound is found to be:
 
-\begin{equation*}\label{eq:hoeffding_example}
+\begin{equation}\label{eq:hoeffding_example}
     \sqrt{\frac{1}{2}\ln{\frac{2}{0.2}}} \cdot \left(\frac{1}{\sqrt{n(0)}} + \frac{1}{\sqrt{n(1)}}\right) \approx 0.4729
-\end{equation*}
+\end{equation}
 
 The left hand side of the bound is then calculated for each symbol in the alphabet, as well as the terminating symbol $\tau$. 
 
-{\centering
-$ \displaystyle
-\begin{aligned}
-    \abs{\pi(0, A) - \pi(1, A)} &= \abs{0.5 - 0} &= \textbf{0.5} \\
-    \abs{\pi(0, B) - \pi(1, B)} &= \abs{0.5 - 0.47} &= 0.03 \\
-    \abs{\pi(0, C) - \pi(1, C)} &= \abs{0 - 0} &= 0 \\
-    \abs{\pi(0, \tau) - \pi(1, \tau)} &= \abs{0 - 0.53} &= \textbf{0.53}
-\end{aligned}
-$
-\par}
+\begin{subequations}
+    \centering
+    \begin{align}
+        \abs{\pi(0, A) - \pi(1, A)} &= \abs{0.5 - 0} = 0.5 \label{eq:sub1} \\
+        \abs{\pi(0, B) - \pi(1, B)} &= \abs{0.5 - 0.47} = 0.03 \label{eq:sub2} \\
+        \abs{\pi(0, C) - \pi(1, C)} &= \abs{0 - 0} = 0 \label{eq:sub3} \\
+        \abs{\pi(0, \tau) - \pi(1, \tau)} &= \abs{0 - 0.53} = 0.53 \label{eq:sub4} 
+    \end{align}
+\end{subequations}
 
-It can be seen then Hoeffding's bound does not hold for symbols $A$ and $\tau$, and so the states cannot be merged. 
+It can be seen then Hoeffding's bound does not hold for symbols $A$ (\ref{eq:sub1}) and $\tau$ (\ref{eq:sub4}), and so the states cannot be merged. 
 
-The algorithm then moves on to the next possible merge for state 0, which is state 2. By repeating the above steps, it can be seen that Hoeffding's bound is satisfied for this pair. However, as seen in Figure {\ref{ppta_merge_two}}, this merge results in the tree becoming non-deterministic, with two possible transitions from state 0 to state 1 via both letters $A$ and $B$.
+The algorithm then moves on to the next possible merge for state $q_0$, which is state $q_2$. By repeating the above steps, it can be seen that Hoeffding's bound is satisfied for this pair. However, as seen in Figure {\ref{ppta_merge_two}}, this merge results in the tree becoming non-deterministic, with two possible transitions from state $q_0$ to state $q_1$ via both letters $A$ and $B$.
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.7\textwidth]{chapters/04_pathway_mining/figures/test_second_merge.gv.pdf}
+        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/test_second_merge.gv.pdf}
     \end{center}
     \vspace{-0.8cm}\caption{The non-deterministic tree produced by merging states 0 and 2.}
     \label{ppta_merge_two}
@@ -259,12 +243,11 @@ The algorithm then moves on to the next possible merge for state 0, which is sta
 
 The pairs of non-deterministic states produced are thus, states 1 and 4, and states 0 and 5. Hoeffding's bound is checked and is satisfied for states 1 and 4, and produces no new non-deterministic pairs. However, for states 0 and 5, the bound is not satisfied. As a result, the initial merge of states 0 and 2 is undone, returning the tree to its original state in Figure \ref{ppta}, and the algorithm moves on to the next pair of states.
 
-Since all successor states of state 0 have been checked, the algorithm then moves on to state 1.
-The first state to check for compatibility with state 1 is state 2. By repeating the above steps, it can be seen that Hoeffding's bound is satisfied for this pair. Once again, this merge produces a non-deterministic pair of states, states 3 and 5. However, this time, Hoeffding's bound holds for the non-deterministic pair, allowing the states to be merged, and the tree thus becomes deterministic. This is shown in Figure \ref{ppta_merge_three}.
+Since all successor states of state $q_0$ have been checked, the algorithm then moves on to state $q_1$. The first state to check for compatibility with state $q_1$ is state $q_2$. By repeating the above steps, it can be seen that Hoeffding's bound is satisfied for this pair. Once again, this merge produces a non-deterministic pair of states, states $q_3$ and $q_5$. However, this time, Hoeffding's bound holds for the non-deterministic pair, allowing the states to be merged, and the tree thus becomes deterministic. This is shown in Figure \ref{ppta_merge_three}.
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.7\textwidth]{chapters/04_pathway_mining/figures/test_third_merge.gv.pdf}
+        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/test_third_merge.gv.pdf}
     \end{center}
     \vspace{-0.8cm}\caption{The deterministic tree produced by merging states 1 and 2.}
     \label{ppta_merge_three}
@@ -282,19 +265,18 @@ ALERGIA stops when there are no more possible merges according to the compatibil
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}{.59\linewidth}
+    \begin{subfigure}{1.0\linewidth}
         \centering
-        \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/toy_model_pdfa.pdf}
-        \caption{}
+        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_model_pdfa.pdf}
+        \caption{An example of a Probabilistic Deterministic Finite Automaton (PDFA), the generalised version of the PPTA in Figure \ref{ppta}.}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{.39\linewidth}
+    \begin{subfigure}{1.0\linewidth}
         \centering 
-        \includegraphics[width=1.2\textwidth]{chapters/04_pathway_mining/figures/example_pdfa.gv.pdf}
-        \vspace{-1.24cm}
-        \caption{}
+        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/example_pdfa.gv.pdf}
+        \caption{Key for the PDFA. Double circle nodes are final states.}
     \end{subfigure} 
-    \caption{(a) An example of a Probabilistic Deterministic Finite Automaton (PDFA), the generalised version of the PPTA in Figure \ref{ppta}. (b) Key for the PDFA. Double circle nodes are final states.}
+    \caption{A Probabilistic Deterministic Finite Automaton (PDFA) with key, generalised from the PPTA in Figure \ref{ppta}.}
     \label{pdfa}
 \end{figure}
 
@@ -334,19 +316,25 @@ The final probability of a state being final, $\pi_\tau(q_i)$, can be calculated
 
 Now that the probabilities of transitioning between states (\ref{Eq:probtransition}) and the probability of a state being final (\ref{Eq:probfinal}) have been defined, these can be applied in the compatibility function to determine if two states can be merged. Recall that this is doing using Hoeffding's bound given in \ref{hoeffding}.
 
-Should the compatibility function hold, then it can be explored if the two states can be merged. To merge two states $q_i$ and $q_j$, the probabilities of transitioning to the two states to all other states are summed, as well as the probabilities of transitioning from the two states to all other states. This creates a new row and a new column representing the transitions to and from the new state respectively. The new state takes the place of the lowest numbered state ($i$ or $j$), whilst the highest numbered state is then removed from the array. The row and column sums to create the new state are calculated in \ref{newstaterow} and \ref{newstatecol} respectively.
+Should the compatibility function hold, then it can be explored if the two states can be merged. To merge two states $q_i$ and $q_j$, the probabilities of transitioning to the two states from all other states are summed, as well as the probabilities of transitioning from the two states to all other states. 
+
+The row addition to create the new row representing the transitions to the new state is shown in Equation \ref{newstaterow}. Here, the new state is indexed by $\min(i,j)$, since it takes the place of the lowest indexed state.
 
 % update set Q. Give new column index, add that new index to set Q and remove things from set Q.
 % making new column is i+1
 % Q could be indexed by i. Q U set difference taking the others out
 
 \begin{equation}\label{newstaterow}
-    m'_{z, \min(i,j), k} = m_{z, i, k} + m_{z, j, k}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall k \in \mathcal{Q}
+    m'_{z, q_{\min(i,j)}, k} = m_{z, i, k} + m_{z, j, k}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall k \in \mathcal{Q},\quad i,j \in \mathbb{N}_{\geq0}
 \end{equation}
 
+The column addition to create the new columns representing the transitions from the new state is then shown in Equation \ref{newstatecol}. Again, the new state is indexed by $\min(i,j)$, since it takes the place of the lowest indexed state.
+
 \begin{equation}\label{newstatecol}
-    m'_{z, k, \min(i,j)} = m_{z, k, i} + m_{z, k, j}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall k \in \mathcal{Q}
+    m'_{z, k, q_{\min(i,j)}} = m_{z, k, i} + m_{z, k, j}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall k \in \mathcal{Q},\quad i,j \in \mathbb{N}_{\geq0}
 \end{equation}
+
+The row and column of the highest indexed state are then removed from the array, resulting in all rows and columns then belonging to the new set $\mathcal{Q}\setminus q_{\max(i,j)}$. Simultaneously, this creates a new matrix $M'$ of size $|\mathit{Z}| \times |\mathcal{Q}\setminus\max(i,j)| \times |\mathcal{Q}\setminus\max(i,j)|$, with entries $m'_{z,i,j}$. This matrix will then be used as the matrix $M$ in the next iteration of the algorithm.
 
 During the merging process, non-deterministic pairs of offspring states can be identified through the presence of any rows that sum to more than one. Any pairs of offspring states that are non-deterministic are then merged as part of a recursive process. This recursive process is repeated until, at most, only one entry in each row is non-zero, and thus the automaton is deterministic.
 
@@ -356,7 +344,7 @@ During the merging process, non-deterministic pairs of offspring states can be i
 %
 %\textcolor{blue}{The above equation is wrong. Need a way of saying that only one entry in each row %can be non-zero.}
 
-Once all pairs of states have been checked for compatibility and merged, the probabilities of each transition can be recalculated, and the final PDFA, $P$, is obtained. 
+Once all pairs of states have been checked for compatibility and merged, the probabilities of each transition can be recalculated, and the final PDFA, $P$, with entries $p_{z, i, j}$, is obtained. 
 
 \begin{equation}
     p_{z, i, j} = \frac{m_{z, i, j}}{n(i)}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall i, j \in \mathit{Q}
@@ -364,7 +352,7 @@ Once all pairs of states have been checked for compatibility and merged, the pro
 
 \subsection{Example of ALERGIA in Matrix Form}
 
-For example, the array $T$ for the example set of strings in Table \ref{tab:toy_model} is:
+For example, the array $T$, with entries $t_{z, i, j}$ where $z \in \mathit{Z}$, $i, j \in \mathcal{Q}$, can be used to represent the example set of strings in Table \ref{tab:toy_model} as shown:
 
 \begin{equation*}
     \centering
@@ -403,24 +391,23 @@ For example, the array $T$ for the example set of strings in Table \ref{tab:toy_
     \right)
 \end{equation*}
 
-This array is holds the same information as the PTA in Figure \ref{ppta}. The 15 sequences that transition from state 0 to state 1 via letter $A$ in Figure \ref{ppta} are shown as the value in $m_{A, 1, 2}$ in this array. 
+This array is holds the same information as the PTA in Figure \ref{ppta}. The 15 sequences that transition from state $q_0$ to state $q_1$ via letter $A$ in Figure \ref{ppta} are shown as the value in $m_{A, q_0, q_1}$ in this array, i.e. the second row and third column of the first matrix.  
 
-The value of $\alpha^{aut}$ is again set to 0.2, as in Section \ref{sec:pdfa}. Recall that the first pair of states to check for compatibility are states 0 and 1, which are represented by rows 1 and 2 in the array. The right hand side of Hoeffding's bound was calculated to be approximately 0.4729 in Equation \ref{eq:hoeffding_example}. Using the array, the left hand side of the bound is then calculated from each matrix, and the terminating probability, as shown:
+The value of $\alpha^{aut}$ is again set to 0.2, as in Section \ref{sec:pdfa}. Recall that the first pair of states to check for compatibility are states $q_0$ and $q_1$, which are represented by rows 1 and 2 in the array. The right hand side of Hoeffding's bound was calculated to be approximately 0.4729 in Equation \ref{eq:hoeffding_example}. Using the array, the left hand side of the bound is then calculated from each matrix, and the terminating probability, as shown:
 
-{\centering
-$ \displaystyle
-\begin{aligned}
-    \abs{\pi(0, A) - \pi(1, A)} &= \abs{\frac{\sum_{j \in \mathcal{Q}}t_{A, 1, j}}{n(q_0)} - \frac{\sum_{j \in \mathcal{Q}}t_{A, 2, j}}{n(q_1)}} &= \textbf{0.5}\\
-    \abs{\pi(0, B) - \pi(1, B)} &= \abs{\frac{\sum_{j \in \mathcal{Q}}t_{B, 1, j}}{n(q_0)} - \frac{\sum_{j \in \mathcal{Q}}t_{B, 2, j}}{n(q_1)}} &= 0.03\\
-    \abs{\pi(0, C) - \pi(1, C)} &= \abs{\frac{\sum_{j \in \mathcal{Q}}t_{C, 1, j}}{n(q_0)} - \frac{\sum_{j \in \mathcal{Q}}t_{C, 2, j}}{n(q_1)}} &= 0\\
-    \abs{\pi(0, \tau) - \pi(1, \tau)} &= \abs{\sum_{z \in \mathit{Z}}\pi(q_0, z) + \sum_{z \in \mathit{Z}}\pi(q_1, z)} &= \textbf{0.53}
-\end{aligned}
-$
-\par}
+\begin{subequations}
+    \centering
+    \begin{align}
+        \abs{\pi(0, A) - \pi(1, A)} &= \abs[\bigg]{\frac{\sum_{j \in \mathcal{Q}}t_{A, 1, j}}{n(q_0)} - \frac{\sum_{j \in \mathcal{Q}}t_{A, 2, j}}{n(q_1)}} = 0.5 \label{eq:sub5} \\
+        \abs{\pi(0, B) - \pi(1, B)} &= \abs[\bigg]{\frac{\sum_{j \in \mathcal{Q}}t_{B, 1, j}}{n(q_0)} - \frac{\sum_{j \in \mathcal{Q}}t_{B, 2, j}}{n(q_1)}} = 0.03 \label{eq:sub6} \\
+        \abs{\pi(0, C) - \pi(1, C)} &= \abs[\bigg]{\frac{\sum_{j \in \mathcal{Q}}t_{C, 1, j}}{n(q_0)} - \frac{\sum_{j \in \mathcal{Q}}t_{C, 2, j}}{n(q_1)}} = 0 \label{eq:sub7} \\
+        \abs{\pi(0, \tau) - \pi(1, \tau)} &= \abs[\bigg]{\sum_{z \in \mathit{Z}}\pi(q_0, z) + \sum_{z \in \mathit{Z}}\pi(q_1, z)} = 0.53 \label{eq:sub8} 
+    \end{align}
+\end{subequations}
 
-As before, Hoeffding's bound does not hold for symbols $A$ and $\tau$, and so the states cannot be merged.
+As before, Hoeffding's bound does not hold for symbols $A$ (\ref{eq:sub5}) and $\tau$ (\ref{eq:sub8}), and so the states cannot be merged.
 
-It was further shown in Section \ref{sec:pdfa} that the next pair of states to check for compatibility, states 0 and 2, for which, Hoeffding's bound holds. The new row and column for the merging of states 0 and 2 are then calculated using Equations \ref{newstaterow} and \ref{newstatecol} as follows:
+It was further shown in Section \ref{sec:pdfa} that the next pair of states to check for compatibility, states $q_0$ and $q_2$, for which, Hoeffding's bound holds. The new row and column for the merging of states $q_0$ and $q_2$ are then calculated using Equations \ref{newstaterow} and \ref{newstatecol} as follows:
 
 \begin{equation*}
     t'_{z, \min(1,3), k} = t_{z, 1, k} + t_{z, 3, k}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall k \in \mathcal{Q}
@@ -430,7 +417,7 @@ It was further shown in Section \ref{sec:pdfa} that the next pair of states to c
     t'_{z, k, \min(1,3)} = t_{z, k, 1} + t_{z, k, 3}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall k \in \mathcal{Q}
 \end{equation*}
 
-The array equivalent of the non-deterministic tree produced by merging states 0 and 2 in Figure \ref{ppta_merge_two} is as follows:
+The array equivalent of the non-deterministic tree produced by merging states $q_0$ and $q_2$ in Figure \ref{ppta_merge_two} is as follows:
 
 \begin{equation*}
     \centering
@@ -466,7 +453,7 @@ The array equivalent of the non-deterministic tree produced by merging states 0 
     \right)
 \end{equation*}
 
-Recall that states 0 and 2 ultimiately could not be merged due to a failure of Hoeffding's bound during the recursive merge process. The next pair of states to check for compatibility are states 1 and 2, for which, Hoeffding's bound holds, as well as for the non-deterministic pair of states 3 and 5. Following the same steps as above, the array equivalent of the deterministic tree produced by merging states 1 and 2 in Figure \ref{ppta_merge_three} is as follows:
+Recall that states $q_0$ and $q_2$ ultimiately could not be merged due to a failure of Hoeffding's bound during the recursive merge process. The next pair of states to check for compatibility are states $q_1$ and $q_2$, for which, Hoeffding's bound holds, as well as for the non-deterministic pair of states $q_3$ and $q_5$. Following the same steps as above, the array equivalent of the deterministic tree produced by merging states $q_1$ and $q_2$ in Figure \ref{ppta_merge_three} is as follows:
 
 \begin{equation*}
     \centering
@@ -524,8 +511,6 @@ Continuing this process, the final PDFA can be obtained. The array equivalent of
     \end{pmatrix}
     \right)
 \end{equation*}
-
-\textcolor{blue}{Go back and make sure the i's and j's take into account the starting state throughout this section - Should the $m_{0, 1, 2}$ be $m_{A, q_0, q_1}$?}
 
 
 \section{Pathway evaluation methods}\label{sec:evaluation}
@@ -958,7 +943,7 @@ The worked example in the paper runs the algorithm with a generalisation paramet
     \label{arnoldspta}
 \end{figure}
 
-Using the code in Code snippet \ref{lst:arnolds}, the final transition matrix returned by the algorithm is visualised in Figure \ref{arnoldsdfa}, and matches the PDFA constructed by the authors. The output of the algorithm is further set to \texttt{"Truncated"}, to demonstrate that the merges are equivalent to those in the paper.
+Using the code in Code snippet \ref{lst:arnolds}, the final transition matrix returned by the algorithm is visualised in Figure \ref{arnoldsdfa}, and matches the PDFA constructed by the authors. 
 
 \begin{lstpy2}[label=lst:arnolds, caption=Running the ALERGIA algorithm on the data from \citet{arnolds2018improving}.]
 >>> arnolds_sequences = ["AB", "ABA", "ABB", "ABCA", "AC", "ACC", "BA", "BAA", "BC", "BCA"]
@@ -970,17 +955,8 @@ Using the code in Code snippet \ref{lst:arnolds}, the final transition matrix re
 ...     states=arnolds_states, 
 ...     alphabet=arnolds_alphabet, 
 ...     alpha=0.2, 
-...     output="Truncated"
+...     output="Suppressed"
 ... )
-The next pair of states to check is: (1, 0)
-Hoeffding Bound satisfied for (1, 0)
-Recursively merged states. Successfully merged (1, 0)
-The next pair of states to check is: (2, 0)
-Hoeffding Bound satisfied for (2, 0)
-Recursively merged states. Successfully merged (2, 0)
-The next pair of states to check is: (4, 0)
-Hoeffding Bound satisfied for (4, 0)
-Recursively merged states. Successfully merged (4, 0)
 (array([[[ 0, 10],
          [ 0, 12]],
  
@@ -1080,6 +1056,7 @@ Hoeffding Bound not satisfied for (2, 0)
         \centering 
         \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/higuera_pdfa.gv.pdf}
         \caption{}
+        \label{fig:higuera_python}
     \end{subfigure} 
     \caption{Final PDFA obtained from the data in Table \ref{tab:higuera}. (a) Constructed by \citet{higuera2010grammatical}. (b) Constructed by the Python implementation.}
     \label{fig:higuera}
@@ -1112,9 +1089,51 @@ $ \displaystyle
 $
 \par}
 
-Hoeffding's bound is satisfied for each letter in the alphabet and the terminating probability, and so states 0 and 11 can be merged and assessed for non-determinism. Proceeding with the rest of the algorithm from here, the final PDFA is constructed, and is shown in Figure \ref{fig:higuera}(b).
+Hoeffding's bound is satisfied for each letter in the alphabet and the terminating probability, and so states 0 and 11 can be merged and assessed for non-determinism. Proceeding with the rest of the algorithm from here, the final PDFA is constructed, and is shown in Figure \ref{fig:higuera_python}.
 
 \section{Application to Health Board Data}\label{sec:application}
+
+The Python implementation of the ALERGIA algorithm was applied to a large dataset of patient pathways from the Trauma \& Orthopaedics department in Cardiff and Vale University Health Board. 
+
+Initially, the data consisted of four separate datasets: referral data, outpatient activity, inpatient data, and open clock data (currently active pathways). These datasets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with help from the health board. 
+
+All activities in each dataset with empty values for a patient's pathway identifier were removed, as these activities could not be linked to a pathway. Further, dates were standardised to the format \texttt{YYYY-MM-DD}, and were set as the ``Received date", ``Appointment Date" and ``Admission date" for the referral, outpatient and inpatient datasets respectively. 
+
+Many patients had duplicate referrals on the same date, so it was agreed these would be removed. Rejected referrals and non-attenders were also removed, as these patients did not have a pathway.
+
+A dictionary was created to link each activity to a letter, which would later serve as the fourteen letter alphabet for the automaton. The dictionary created is shown in Table \ref{tab:alphabet}.
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{ll}
+        \toprule
+        Letter & Activity \\
+        \midrule
+        A & Referral \\
+        B & New Elective Outpatient Appointment \\
+        C & New Emergency Outpatient Appointment \\
+        D & Diagnostics \& Therapeutics Activity \\
+        E & New Pre-Operative Assessment Appointment \\
+        F & Follow-Up Pre-Operative Assessment Appointment \\
+        G & Elective Surgical Procedure \\
+        H & Emergency Surgical Procedure \\
+        I & Transfer Surgical Procedure \\
+        J & Elective Non-Surgical Admission \\
+        K & Emergency Non-Surgical Admission \\
+        L & Transfer Non-Surgical Admission \\
+        M & Follow-Up Elective Outpatient Appointment \\
+        N & Follow-Up Emergency Outpatient Appointment \\
+        \bottomrule
+    \end{tabular}
+    \caption{Dictionary linking activities to letters.}
+    \label{tab:alphabet}
+\end{table}
+
+At this point, the referrals dataset, outpatient dataset and inpatient dataset were concatenated into a single dataset, and activities were ordered by patient and date. This dataset was further reduced to the pathway identifiers that were included in the referrals dataset, but not in the open clock dataset. This was done to ensure that the pathways were complete, and that the automaton would not be biased by the current state of the pathway.
+
+Activity letters were then grouped by pathway identifier, constructing a list of sequences for each pathway. Each pathway was then assigned a subspecialty, first by the procedure code, and then by the consultant's subspecialty if the procedure code was not available.
+
+
 
 
 \section{Iterative process (discussions with HB)}\label{sec:iterative}
