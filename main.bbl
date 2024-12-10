@@ -167,6 +167,55 @@
       \field{pages}{139\bibrangedash 152}
       \range{pages}{14}
     \endentry
+    \entry{caruana2023machine}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=8a25954edfcac9c50a7f1bb68f028854}{%
+           family={Caruana},
+           familyi={C\bibinitperiod},
+           given={Adrian},
+           giveni={A\bibinitperiod}}}%
+        {{hash=169578b1e6d148ddb7f786b30821e918}{%
+           family={Bandara},
+           familyi={B\bibinitperiod},
+           given={Madhushi},
+           giveni={M\bibinitperiod}}}%
+        {{hash=7b80e1161038add50fe80961999adc2d}{%
+           family={Musial},
+           familyi={M\bibinitperiod},
+           given={Katarzyna},
+           giveni={K\bibinitperiod}}}%
+        {{hash=07c101da81cc90f8bb39abd45553e4bc}{%
+           family={Catchpoole},
+           familyi={C\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=0d05ab3c8ecdbb9bccba96258bfe0ac7}{%
+           family={Kennedy},
+           familyi={K\bibinitperiod},
+           given={Paul\bibnamedelima J},
+           giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{762f68b7bb940ffac10b923b4e0bd0fd}
+      \strng{fullhash}{e2872f35fabee8c9b8adf019b1d0c1a9}
+      \strng{fullhashraw}{e2872f35fabee8c9b8adf019b1d0c1a9}
+      \strng{bibnamehash}{762f68b7bb940ffac10b923b4e0bd0fd}
+      \strng{authorbibnamehash}{762f68b7bb940ffac10b923b4e0bd0fd}
+      \strng{authornamehash}{762f68b7bb940ffac10b923b4e0bd0fd}
+      \strng{authorfullhash}{e2872f35fabee8c9b8adf019b1d0c1a9}
+      \strng{authorfullhashraw}{e2872f35fabee8c9b8adf019b1d0c1a9}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Artificial Intelligence in Medicine}
+      \field{title}{Machine learning for administrative health records: A systematic review of techniques and applications}
+      \field{year}{2023}
+      \field{pages}{102642}
+      \range{pages}{1}
+    \endentry
     \entry{clement2021number}{article}{}{}
       \name{author}{6}{}{%
         {{hash=d6d1aa0a04e029261e558695c370ae9f}{%
@@ -318,6 +367,45 @@
       \field{year}{2000}
       \field{pages}{141\bibrangedash 156}
       \range{pages}{16}
+    \endentry
+    \entry{gartner2015improving}{incollection}{}{}
+      \name{author}{3}{}{%
+        {{hash=44bef5927075718d409b7d337d4138b9}{%
+           family={Gartner},
+           familyi={G\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=78ffaa5a48a9c17e3b5b580affbeecef}{%
+           family={Arnolds},
+           familyi={A\bibinitperiod},
+           given={Ines\bibnamedelima V},
+           giveni={I\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=39a12b6a5f3a92e4a258219395d5188e}{%
+           family={Nickel},
+           familyi={N\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IOS Press}%
+      }
+      \strng{namehash}{416fa7c5889bce1c5ee9122017f7c741}
+      \strng{fullhash}{416fa7c5889bce1c5ee9122017f7c741}
+      \strng{fullhashraw}{416fa7c5889bce1c5ee9122017f7c741}
+      \strng{bibnamehash}{416fa7c5889bce1c5ee9122017f7c741}
+      \strng{authorbibnamehash}{416fa7c5889bce1c5ee9122017f7c741}
+      \strng{authornamehash}{416fa7c5889bce1c5ee9122017f7c741}
+      \strng{authorfullhash}{416fa7c5889bce1c5ee9122017f7c741}
+      \strng{authorfullhashraw}{416fa7c5889bce1c5ee9122017f7c741}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{MEDINFO 2015: eHealth-enabled Health}
+      \field{title}{Improving hospital-wide patient scheduling decisions by clinical pathway mining}
+      \field{year}{2015}
+      \field{pages}{1066\bibrangedash 1066}
+      \range{pages}{1}
     \endentry
     \entry{graichen2020role}{article}{}{}
       \name{author}{1}{}{%
@@ -729,6 +817,45 @@
       \field{pages}{1185\bibrangedash 1194}
       \range{pages}{10}
     \endentry
+    \entry{lang1998results}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=b7ac5c2bfcba9434508edd5df8f2c195}{%
+           family={Lang},
+           familyi={L\bibinitperiod},
+           given={Kevin\bibnamedelima J},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=6724042a399c2e67a6f3a2ec5612519e}{%
+           family={Pearlmutter},
+           familyi={P\bibinitperiod},
+           given={Barak\bibnamedelima A},
+           giveni={B\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=99ee2dcedce078551c1ce8098e595b7d}{%
+           family={Price},
+           familyi={P\bibinitperiod},
+           given={Rodney\bibnamedelima A},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{d4c3ce725894c58b9ff443a3595a11ad}
+      \strng{fullhash}{d4c3ce725894c58b9ff443a3595a11ad}
+      \strng{fullhashraw}{d4c3ce725894c58b9ff443a3595a11ad}
+      \strng{bibnamehash}{d4c3ce725894c58b9ff443a3595a11ad}
+      \strng{authorbibnamehash}{d4c3ce725894c58b9ff443a3595a11ad}
+      \strng{authornamehash}{d4c3ce725894c58b9ff443a3595a11ad}
+      \strng{authorfullhash}{d4c3ce725894c58b9ff443a3595a11ad}
+      \strng{authorfullhashraw}{d4c3ce725894c58b9ff443a3595a11ad}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Colloquium on Grammatical Inference}
+      \field{title}{Results of the abbadingo one DFA learning competition and a new evidence-driven state merging algorithm}
+      \field{year}{1998}
+      \field{pages}{1\bibrangedash 12}
+      \range{pages}{12}
+    \endentry
     \entry{lunenfeld2013clinical}{article}{}{}
       \name{author}{2}{}{%
         {{hash=540453ea98f50fe9034a96863eef7b02}{%
@@ -819,6 +946,45 @@
       \field{year}{2016}
       \field{pages}{255\bibrangedash 299}
       \range{pages}{45}
+    \endentry
+    \entry{muyama2024machine}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=077182a3db2404a65e73eeb20ffc1a3d}{%
+           family={Muyama},
+           familyi={M\bibinitperiod},
+           given={Lillian},
+           giveni={L\bibinitperiod}}}%
+        {{hash=3323cbd1bf7facf6e0cd49a4c94b3461}{%
+           family={Neuraz},
+           familyi={N\bibinitperiod},
+           given={Antoine},
+           giveni={A\bibinitperiod}}}%
+        {{hash=118c4bb896db61dc1bd752e658c5e1d6}{%
+           family={Coulet},
+           familyi={C\bibinitperiod},
+           given={Adrien},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{7d6fcc974308161d6ed3fb1fcb515aeb}
+      \strng{fullhash}{7d6fcc974308161d6ed3fb1fcb515aeb}
+      \strng{fullhashraw}{7d6fcc974308161d6ed3fb1fcb515aeb}
+      \strng{bibnamehash}{7d6fcc974308161d6ed3fb1fcb515aeb}
+      \strng{authorbibnamehash}{7d6fcc974308161d6ed3fb1fcb515aeb}
+      \strng{authornamehash}{7d6fcc974308161d6ed3fb1fcb515aeb}
+      \strng{authorfullhash}{7d6fcc974308161d6ed3fb1fcb515aeb}
+      \strng{authorfullhashraw}{7d6fcc974308161d6ed3fb1fcb515aeb}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Biomedical Informatics}
+      \field{title}{Machine learning approaches for the discovery of clinical pathways from patient data: A systematic review}
+      \field{year}{2024}
+      \field{pages}{104746}
+      \range{pages}{1}
     \endentry
     \entry{rais2011operations}{article}{}{}
       \name{author}{2}{}{%
@@ -1018,6 +1184,110 @@
       \verb{url}
       \verb https://www.un.org/en/development/desa/population/publications/pdf/ageing/WorldPopulationAgeing2019-Report.pdf
       \endverb
+    \endentry
+    \entry{vidal2005probabilistic}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=c300fc143e52bc64946e1ac739f3d802}{%
+           family={Vidal},
+           familyi={V\bibinitperiod},
+           given={Enrique},
+           giveni={E\bibinitperiod}}}%
+        {{hash=3b1a58d5a94898b37fe6c864a4d98b4a}{%
+           family={Thollard},
+           familyi={T\bibinitperiod},
+           given={Franck},
+           giveni={F\bibinitperiod}}}%
+        {{hash=493efcc72e93415b73de4251452e8b48}{%
+           family={De\bibnamedelima La\bibnamedelima Higuera},
+           familyi={D\bibinitperiod\bibinitdelim L\bibinitperiod\bibinitdelim H\bibinitperiod},
+           given={Colin},
+           giveni={C\bibinitperiod}}}%
+        {{hash=31d6ff484b01fbebe1dbbd3b9999fc98}{%
+           family={Casacuberta},
+           familyi={C\bibinitperiod},
+           given={Francisco},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a007a7cee072b41f567301918d6f820d}{%
+           family={Carrasco},
+           familyi={C\bibinitperiod},
+           given={Rafael\bibnamedelima C},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{09e3bce6fda186e6097cdf6bb24f1e59}
+      \strng{fullhash}{2579bf3ab477fc2b47a37e0fd3271ca5}
+      \strng{fullhashraw}{2579bf3ab477fc2b47a37e0fd3271ca5}
+      \strng{bibnamehash}{09e3bce6fda186e6097cdf6bb24f1e59}
+      \strng{authorbibnamehash}{09e3bce6fda186e6097cdf6bb24f1e59}
+      \strng{authornamehash}{09e3bce6fda186e6097cdf6bb24f1e59}
+      \strng{authorfullhash}{2579bf3ab477fc2b47a37e0fd3271ca5}
+      \strng{authorfullhashraw}{2579bf3ab477fc2b47a37e0fd3271ca5}
+      \field{extraname}{1}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE transactions on pattern analysis and machine intelligence}
+      \field{number}{7}
+      \field{title}{Probabilistic finite-state machines-part I}
+      \field{volume}{27}
+      \field{year}{2005}
+      \field{pages}{1013\bibrangedash 1025}
+      \range{pages}{13}
+    \endentry
+    \entry{vidal2005probabilistic2}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=c300fc143e52bc64946e1ac739f3d802}{%
+           family={Vidal},
+           familyi={V\bibinitperiod},
+           given={Enrique},
+           giveni={E\bibinitperiod}}}%
+        {{hash=81946bec43e3cc6faafef40b4255c27d}{%
+           family={Thollard},
+           familyi={T\bibinitperiod},
+           given={Frank},
+           giveni={F\bibinitperiod}}}%
+        {{hash=493efcc72e93415b73de4251452e8b48}{%
+           family={De\bibnamedelima La\bibnamedelima Higuera},
+           familyi={D\bibinitperiod\bibinitdelim L\bibinitperiod\bibinitdelim H\bibinitperiod},
+           given={Colin},
+           giveni={C\bibinitperiod}}}%
+        {{hash=31d6ff484b01fbebe1dbbd3b9999fc98}{%
+           family={Casacuberta},
+           familyi={C\bibinitperiod},
+           given={Francisco},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a007a7cee072b41f567301918d6f820d}{%
+           family={Carrasco},
+           familyi={C\bibinitperiod},
+           given={Rafael\bibnamedelima C},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{09e3bce6fda186e6097cdf6bb24f1e59}
+      \strng{fullhash}{99200fc3531c4b61634af62d64f7fde4}
+      \strng{fullhashraw}{99200fc3531c4b61634af62d64f7fde4}
+      \strng{bibnamehash}{09e3bce6fda186e6097cdf6bb24f1e59}
+      \strng{authorbibnamehash}{09e3bce6fda186e6097cdf6bb24f1e59}
+      \strng{authornamehash}{09e3bce6fda186e6097cdf6bb24f1e59}
+      \strng{authorfullhash}{99200fc3531c4b61634af62d64f7fde4}
+      \strng{authorfullhashraw}{99200fc3531c4b61634af62d64f7fde4}
+      \field{extraname}{2}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE transactions on pattern analysis and machine intelligence}
+      \field{number}{7}
+      \field{title}{Probabilistic finite-state machines-part II}
+      \field{volume}{27}
+      \field{year}{2005}
+      \field{pages}{1026\bibrangedash 1039}
+      \range{pages}{14}
     \endentry
     \entry{whoageing}{online}{}{}
       \name{author}{1}{}{%

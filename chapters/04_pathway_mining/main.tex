@@ -12,32 +12,41 @@
 
 \section{Introduction}
 
+As previously outlined in Section \ref{sec:dataelec}, a clinical pathway maps the sequence of healthcare interventions that a patient undergoes in a healthcare institution for the treatment of a specific condition. Clinical pathways help to standardise and streamline patient care, and help improve patient outcomes, reduce costs, and enhance patient satisfaction \citep{rotter2019clinical}.
+
 Extracting clinical pathways from large datasets of patient activities is highly beneficial for healthcare providers and researchers. Doing so is essential in understanding pathway adherence and variations, enhancing operational efficiency, and improving quality of care, among other benefits.
 
 % maybe put in a picture of a pathway. chapters generally written independently 
 
-Given the complexity of healthcare datasets, it is not always straightforward to identify patient pathways. Patient journeys through healthcare systems are often highly individualised, and the timing and order of activities is crucial for accurate pathway reconstruction. A common approach in the literature for extracting clinical pathways is to represent the data as a series of strings \citep{aspland2021clinical}. Doing so presents the data in a compact, standardised format that can be analysed using various techniques. 
+Given the complexity and heterogeneity of healthcare datasets, identifying clinical pathways can be challenging. Patient journeys through healthcare systems are often highly individualised, and the timing and order of activities may vary significantly depending on patient characteristics, disease progression, and the resources of the healthcare institution. Further to this, clinical datasets often include irregularities and incomplete records, adding further complexity to the pathway extraction process.
 
-In this form, activities are grouped by their unique pathway IDs and are sorted into temporal order, before being represented by a letter. The sequence of activities is then formed as a string of letters, creating a pathway. For example, the letter `A' could be assigned to an initial outpatient appointment, `B' to diagnostics, and `C' to surgery. If a patient had their initial outpatient appointment on 1st January 2024, followed by diagnostics on 2nd January 2024 and then surgery on 3rd January 2024, the clinical pathway would be represented as the string `ABC'.
+A common approach in the literature for extracting clinical pathways is to represent the data as a series of strings, where each string represents a sequence the sequence of activities of a pathway \cite{aspland2021clinical, caruana2023machine}. Doing so presents the data in a compact, standardised format that can be analysed using various string-processing and sequence-learning techniques. 
 
-Grammatical inference is a field of machine learning that focuses on the automatic construction of formal grammars or automata from data that consists of strings over a given alphabet \citep{higuera2010grammatical}. In the context of clinical pathways that are represented as strings, grammatical inference can be used to extract patterns from the data, allowing us to identify common pathways that patients follow, as well as variations and anomalies in patient care. It can further assist in helping to predict future patient pathways based on historic data, enabling healthcare providers to make more informed decisions. 
+In representing clinical pathways this way, activities are grouped by their unique pathway IDs and are sorted into temporal order, before being encoded as a letter. The sequence of activities is then formed as a string of letters, creating a pathway. For example, the letter `A' could be assigned to an initial outpatient appointment, `B' to diagnostics, and `C' to surgery. If a patient had their initial outpatient appointment on 1st January 2024, followed by diagnostics on 2nd January 2024 and then surgery on 3rd January 2024, the clinical pathway would be represented as the string `ABC'.
 
-Automata are a particular type of finite state machines that can be used to recognise strings in a language. These types of models process strings by moving between states, with the next state determined by the current state and the input symbol. Automata can be deterministic or non-deterministic, depending on the number of possible transitions from each state. \citep{higuera2010grammatical}. 
+Grammatical inference is a field of machine learning that focuses on the automatic construction of formal grammars or automata from data that consists of strings over a given alphabet \citep{higuera2010grammatical}. In the context of clinical pathways represented as strings, grammatical inference enables the extraction of patterns from healthcare data. This allows for the identification of common pathways that patients follow, as well as variations or anomalies in patient care. Additionally, grammatical inference facilitates the prediction of future patient pathways based on historic data, through the modeling of probabilistic transitions between activities. Doing so enables healthcare providers to make more informed decisions and imrpove planning and resource allocation. 
 
-Broadly, learning finite automata models can be broadly classified into two categories: active and passive learning. Active learning involves a proces where there algorithm queries the user for information relating to membership of a language. Passive learning, on the other hand, involves the algorithm learning from a fixed set of observational data, and are typically based on state merging algorithms \citep{mao2016learning}.
+Automata are a specific type of finite state machines used to recognise strings in a language. These models process strings by moving between states, with the next state determined by the current state and the input symbol. Automata can be deterministic or non-deterministic, depending on the number of possible transitions from each state. \citep{higuera2010grammatical}. Deterministic automata have a single possible transition for each state and input symbol, while non-deterministic automata have multiple possible transitions.
 
-A recent review into clinical pathway modelling highlighted the popularity of machine learning techniques in this area \citep{aspland2021clinical}. The review found that the most common machine learning techniques used for clinical pathway modelling were clustering, process mining, and then sequential pattern mining, with the latter being a useful result of finite automata learning. 
+Broadly, learning finite automata models can be broadly classified into two categories: active and passive learning. Active learning involves a proces where there algorithm queries the user, or an oracle, for information about membership of a language, making it useful when interactive feedback from an expert is available. Passive learning, on the other hand, relies solely on a fixed set of observational data, as is typically the case with healthcare datasets. Passive approaches are usually based on state merging algorithms that generalise patterns from this data \citep{mao2016learning}.
+% State-merging is particularly well-suited for clinical pathway mining, as it enables the creation of compact models that capture the essential structure of pathways without overfitting to rare sequences.
 
-Learning finite automata models for clinical pathway extraction holds some advantages of other techniques such as clustering. For example, the tree structure of the automata provides a more interpretable model of the data, being of benefit to healthcare professionals. It also allows for the inclusion of potential strings that may not have been observed in the initial dataset, enhancing the robustness of the results. 
+A review into clinical pathway modelling highlighted the popularity of machine learning techniques in this area \citep{aspland2021clinical}. The review found that the most common machine learning techniques used for clinical pathway modelling were clustering, process mining, and then sequential pattern mining, with the latter being a useful result of finite automata learning. 
 
-The probabilistic output of the automata is also beneficial in this context, as it can be used for the parameterisation of a Discrete Event Simulation (DES) model of the T\&O department at the health board. The extracted pathways can be used to inform the transitions between activities in the DES model, allowing for a more accurate representation of patient flow through the department.
+This review was further supported by a recent systematic review of machine learning techniques used for the discovery of clinical pathways from patient data \citep{muyama2024machine}. The review also found that the unsupervised learning techniques of clustering, process mining, and sequence mining were the most commonly used, making up 26.7\%, 26.7\%, and 17.6\% of the studies reviewed, respectively. 
 
-This chapter outlines how clinical pathways can be extracted from patient data using a probabilistic deterministic finite automaton (PDFA) model. It is structured as follows:
+Of the six identified publications that used sequence mining, two were based on learning finite automata models \citep{gartner2015improving, arnolds2018improving}. The first, by \citet{gartner2015improving}, used a probabilistic deterministic finite automaton (PDFA) to model patient pathways as part of a mathematical model to improve patient scheduling decisions. Similarly, the second, by \citet{arnolds2018improving}, used a PDFA to identify significant pathways as part of a model to improve hospital layout planning.
+
+Learning finite automata models for clinical pathway extraction offers some advantages of other techniques such as clustering. For example, the tree-like structure of automata models provides a more interpretable model of the data, being being more intuitive for healthcare professionals. The structure provides a clear representation of each step in the pathway, highlighting common transitions and unique deviations between activities. Further, the probabilistic nature of the automaton is beneficial, as it allows for the representation of the stochastic nature of patient pathways and the inclusion of potential strings that may not have been observed in the initial dataset.
+
+The probabilistic output of the automata is also beneficial in this context, as it can be used for the parameterisation of a Discrete Event Simulation (DES) model of patient flow, creating a more detailed and accurate represenation of patient transitions within a healthcare institution. In this instance, the output can guide transitions in a DES model for the Trauma \% Orthopaedics (T\&O) department.
+
+This chapter outlines the extraction of clinical pathways from patient data using a PDFA model. It is structured as follows:
 
 \begin{itemize}
     \item Section \ref{sec:pdfa} provides an overview of learning a PDFA using the ALERGIA algorithm.
-    \item Section \ref{matrixrepresentation} presents an alternative representation of the ALERGIA algorithm using matrices.
-    \item Section \ref{sec:evaluation} discusses how the extracted clinical pathways can be evaluated.
+    \item Section \ref{matrixrepresentation} presents an alternative representation of the ALERGIA algorithm using arrays.
+    \item Section \ref{sec:evaluation} discusses evaluation of extracted clinical pathways.
     \item Section \ref{sec:python} presents an implementation of the ALERGIA algorithm in Python.
     \item Section \ref{sec:examplealergia} provides an example of the Python implementation using a toy dataset.
     \item Section \ref{sec:verification} provides a verification of previous published research using the Python implementation.
@@ -47,9 +56,7 @@ This chapter outlines how clinical pathways can be extracted from patient data u
 
 \section{Learning a Probabilistic Deterministic Finite Automaton (PDFA)}\label{sec:pdfa}
 
-Since this research is based on historic observational data from the health board, a passive learning approach is used to extract clinical pathways. This work is concerned with learning a PDFA from a set of strings, these being the patient pathways. The deterministic nature of the finite automoaton ensures that for each state and input symbol, there is only one possible transition to the next state, so as to obtain a unique pathway. 
-
-In a PDFA, each state has a probability distribution over the possible transitions to the next state, allowing for the representation of uncertainty in the data. The probabilistic nature of the automaton is particularly useful in this context, as it allows for the representation of the stochastic nature of patient pathways and the inclusion of potential strings that may not have been observed in the initial dataset.
+Given that this research is based on historic observational data from the health board, a passive learning approach is used to extract clinical pathways. This work focuses on learning a PDFA from a set of strings, with each string representing a clinical pathway. The deterministic nature of the finite automoaton ensures that for each state and input symbol, there is only one possible transition to the next state, so as to obtain a unique pathway. Each state has a probability distribution over the possible transitions to the next state, allowing for the representation of uncertainty in the data. 
 
 % change q as a function, third bullet
 
@@ -63,12 +70,22 @@ A PDFA $\mathcal{A}$, can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $\
     \item $\pi_\tau(q_i)$ is a function that assigns each state a probability to be final.
 \end{itemize}
 
+A PDFA can be used to generate a set of strings using the transition probabilities. This set is referred to as the language of the PDFA, and is denoted as $L(\mathcal{A})$. It contains all possible strings that can be generated with a probability greater than zero, with the sum of these probabilities being equal to 1, giving a probability distribution. The language of the PDFA is defined as,
+
+\begin{equation}
+    L(\mathcal{A}) = \{w \in \mathit{Z}^* \mid p(\omega) > 0\}
+\end{equation}
+
+where $\mathit{Z}^*$ is the set of all possible strings over the alphabet $\mathit{Z}$, and $p(\omega)$ is the probability of the string $\omega$ being generated by the PDFA.
+
 % Add in the steps of the algorithm
 % one diagram for merge a step and no recursion
 % three in total
 % can recreate for matrices
 
-One of the first, and most successful, algorithms for learning a PDFA from a set of strings is the ALERGIA algorithm (Algorithm \ref{Alg:Alergia}) that was developed by \citet{carrasco1994learning}. The algorithm has previously been successfully applied in the extaction of clinical pathways from patient data for hospital layout planning \citep{arnolds2018improving}.
+\subsection{The ALERGIA Algorithm}
+
+The ALERGIA algorithm (Algorithm \ref{Alg:Alergia}), developed by \citet{carrasco1994learning}, is one of the first, and well-established, algorithms for learning a PDFA from a set of strings. The algorithm has previously been successfully applied in the extraction of clinical pathways from patient data for hospital layout planning \citep{arnolds2018improving}.
 
 \IncMargin{1em}
 \begin{algorithm}
@@ -95,7 +112,7 @@ One of the first, and most successful, algorithms for learning a PDFA from a set
     \caption{ALERGIA}\label{Alg:Alergia}
 \end{algorithm}\DecMargin{1em}
 
-The ALERGIA algorithm first constructs a Probabilistic Prefix-Tree Acceptor (PPTA) from the input sequences, which models the sequences from the initial state, $q_0$, to the final state as a prefix tree. Each node in the tree represents a state, and the edges between the nodes correspond to the associated transition probabilities when a letter or symbol is read.  With this structure, each path from the root node to a leaf node represents a unique prefix of a string. An example of this is shown in Figure \ref{ppta}, which is built from an example set of 30 strings given in Table \ref{tab:toy_model}.
+It first constructs a Prefix-Tree Acceptor (PTA) from the input sequences, which is an exhaustive tree representation, where each path from the root node, $q_0$, to a terminating leaf node represents a distinct sequence from the data. Each node in the tree represents a state, or position of a letter in a string, and the edges between nodes correspond to the associated transition probabilities when a letter or symbol is read. Nodes are ordered lexicographically, first sorted by length and then by alphabetical order within each length. An example of this is shown in Figure \ref{ppta}, which is built from an example set of 30 strings given in Table \ref{tab:toy_model}.
 
 \begin{table}[]
     \centering
@@ -127,9 +144,12 @@ The ALERGIA algorithm first constructs a Probabilistic Prefix-Tree Acceptor (PPT
     \label{ppta}
 \end{figure}
 
-The algorithm then attempts to merge states that are deemed sufficiently similar, so as to avoid overfitting. States are chosen by their lexicographic ordering and are merged if deemed sufficiently similar according to a compatibility function. 
+ %i.e. if they are drawn from the same distribution or not. States are chosen by their lexicographic ordering and are merged if deemed sufficiently similar according to a compatibility function. 
+The algorithm then selects states for merging in a lexicographical order, and attempts to merge states that are deemed sufficiently similar, or ``compatible", according to a given compatibility function. The compatibility function used in ALERGIA is determined through a statistical test based on Hoeffding's bound \citep{hoeffding1963probability}, which provides a threshold for determining when two states have sufficiently similar outgoing transition probabilities within a given confidence interval. 
 
-The compatibility function is based on Hoeffding's bound \citep{hoeffding1963probability}, which tests if the frequencies of each letter outgoing from the two considered states are not statistically different. It was shown by \citet{carrasco1999learning} and \citet{de2000identification} that by using this compatibility function, the algorithm converges to the target PDFA with probability one. Specifically, the algorithm then effectively learns the structure of the PDFA, within polynomial time complexity.
+By merging states in this way, the final model is sensitive to the merge order, with different merge orders potentially resulting in different PDFAs. Exhaustively searching for an optimal state merging order can be computationally expensive, so finding an acceptable trade-off between generalisation and precision is important.
+
+It was shown, however, by \citet{carrasco1999learning} and \citet{de2000identification} that by using this compatibility function, the algorithm will converge to the target PDFA with probability one. Specifically, if provided with enough data for the model to learn all possible variations, the algorithm will eventually learn the correct underlying structure of the PDFA, along with the transition probabilities, with certainty within polynomial time complexity.
 
 Given two states, $q_1$ and $q_2$, the function decides that they can be merged if and only if the condition described in Eq. (\ref{hoeffding}) holds true.
 
@@ -137,7 +157,11 @@ Given two states, $q_1$ and $q_2$, the function decides that they can be merged 
     \abs{\pi(q_1, z) - \pi(q_2, z)} < \sqrt{\frac{1}{2}\ln{\frac{2}{\alpha^{aut}}}} \cdot \left(\frac{1}{\sqrt{n(q_1)}} + \frac{1}{\sqrt{n(q_2)}}\right),\hspace{0.5cm} \forall z \in \mathit{Z} \cup \{\tau\}
 \end{equation}
 
-Here, $\alpha^{aut}$ is a generalisation parameter, while $n(q_1)$ and $n(q_2)$ are the number of sequences entering $q_1$ and $q_2$, respectively. The bound is also checked for the successor states of $q_1$ and $q_2$. For a deterministic automaton to be obtained, non-deterministic pairs of offspring states have to be merged as part of a recursive process. In the event that any of these succeeding tests for Hoeffding's bound fail, the initial two states cannot be merged.
+Here, $\alpha^{aut}$ is a generalisation parameter, while $n(q_1)$ and $n(q_2)$ are the number of sequences entering $q_1$ and $q_2$, respectively. The generalistaion parameter is used to control the level of similarity required to merge states. A lower value of $\alpha^{aut}$ results in a lower threshold for merging states, resulting in more state merging, and a more generalised model. Conversely, a higher value of $\alpha^{aut}$ results in a higher threshold for merging states, resulting in fewer state merges and a more specific model.
+
+In this case, a lower value of $\alpha^{aut}$ can capture typical sequences in the data, while smoothing out rarer sequences that may not be relevant. A higher value of $\alpha^{aut}$ can capture more specific sequences, but may also capture noise in the data. 
+
+The bound is also checked for the successor states of $q_1$ and $q_2$. For a deterministic automaton to be obtained, non-deterministic pairs of offspring states have to be merged as part of a recursive process. In the event that any of these succeeding tests for Hoeffding's bound fail, the initial two states cannot be merged.
 
 \IncMargin{1em}
 \begin{algorithm}[H]
@@ -179,7 +203,7 @@ Here, $n(S_j, z)$ is the number of sequences outgoing from state $S_j$ and follo
     \SetKwFunction{Union}{Union}\SetKwFunction{FindCompress}{FindCompress}
     \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output}
     
-    \Input{PPTA $\mathcal{A}$ \\
+    \Input{PTA $\mathcal{A}$ \\
            Nodes $q_i$ and $q_j$ \\
            A generalisation parameter $\alpha^{aut}$}
     \Output{Boolean value indicating if states can be merged}
@@ -198,7 +222,7 @@ Here, $n(S_j, z)$ is the number of sequences outgoing from state $S_j$ and follo
         }
         \Return{true}
     }
-    \caption{compatibility}\label{Alg:compatibility}
+    \caption{Compatibility}\label{Alg:compatibility}
 \end{algorithm}\DecMargin{1em}
 
 The example in Figure \ref{ppta} and Table \ref{tab:toy_model} will be used to illustrate the merging process of the algorithm. The first state to consider is state $q_0$. By line 3 of the algorithm (\ref{Alg:Alergia}), the first state to check for compatibility with state $q_0$ is state $q_1$. This is highlighted in Figure \ref{ppta_merge_one} To check this, Hoeffding's bound (Equation \ref{hoeffding}) must hold for all symbols in the alphabet, as well as the terminating symbol $\tau$. If this is the case, and is also so for the successor states of states 0 and 1, then the two states can be merged.
@@ -276,13 +300,53 @@ ALERGIA stops when there are no more possible merges according to the compatibil
         \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/example_pdfa.gv.pdf}
         \caption{Key for the PDFA. Double circle nodes are final states.}
     \end{subfigure} 
-    \caption{A Probabilistic Deterministic Finite Automaton (PDFA) with key, generalised from the PPTA in Figure \ref{ppta}.}
+    \caption{A Probabilistic Deterministic Finite Automaton (PDFA) with key, generalised from the PTA in Figure \ref{ppta}.}
     \label{pdfa}
 \end{figure}
 
+The flow of the algorithm was adapted by \citet{higuera2010grammatical}, to incorporate the red-blue based framework of \citet{lang1998results}. This approach focuses on merging certain adjacent states in the tree, rather than exhaustively comparing all state pairs. This reduces the number of comparisons needed, and thus the computational complexity of the algorithm. The algorithm with the red-blue framework is shown in Algorithm \ref{Alg:Alergia2}.
+
+\IncMargin{1em}
+\begin{algorithm}
+    \SetKwData{Left}{left}\SetKwData{This}{this}\SetKwData{Up}{up}
+    \SetKwFunction{Union}{Union}\SetKwFunction{FindCompress}{FindCompress}
+    \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output}
+    
+    \Input{A set of strings $S$ \\
+           A generalisation parameter $\alpha^{aut}$}
+    \Output{A Probabilistic Deterministic Finite Automaton $\mathcal{A}$}
+    \BlankLine
+    \Begin{
+        $\mathcal{A}$ = Probabilistic Prefix Tree Acceptor built from $S$ \\
+        RED $\leftarrow$ $\{q_0\}$ \\
+        BLUE $\leftarrow$ $\{q : q \in successor\_nodes(q_0), q_r \in RED\}$ \\
+    \While{BLUE $\neq \emptyset$}{
+        $q\_b$ $\leftarrow$ lexicographically minimal q $\in$ BLUE \\
+        merged $\leftarrow$ false \\
+        \For{$q\_{r}$ $\in$ RED \& !merged}{
+            \If{compatibility($\mathcal{A}$, $q_r$, $q_b$)}{
+                Merge states $q_r$ and $q_b$\\
+                merged $\leftarrow$ true \\
+            }
+        }
+        \If{!merged}{
+            RED $\leftarrow$ RED $\cup$ $\{q_b\}$ \\
+            RED $\leftarrow$ sort(RED) \\
+        }
+        BLUE $\leftarrow$ $\{q : q \notin RED, q \in successor\_nodes(q_r), q_r \in RED\}$ \\
+    }
+        %\While{$MSE^{n} >$0 \normalfont{\textbf{ or}} \textit{ stopping criterion not met}}{
+    }
+    \caption{ALERGIA with red-blue framework}\label{Alg:Alergia2}
+\end{algorithm}\DecMargin{1em}
+
+In this form, the algorithm first defines two sets, RED and BLUE. The RED states are those that have been merged and will be included in the final PDFA, while the BLUE states are those that are candidates for merging. On initialisation, the RED set contains only the initial state $q_0$, and the BLUE set contains all immediate successor states of $q_0$. 
+
+The algorithm then iterates through the BLUE states lexicographically, starting with the minimal, attempting to merge each with a state in the RED set. If a merge is successful, the BLUE set is updated to include the new states immediately succeeding the newly merged state. If there are no viable merges available for a state in the BLUE set, it is `promoted' to the RED set, and the BLUE set is updated to include the new states immediately succeeding the newly promoted state. This process continues until there are no more states in the BLUE set, at which point the final PDFA is returned.
+
 \section{Alternative Representation of ALERGIA}\label{matrixrepresentation}
 
-It is possible to express the initial PPTA, PDFA and algorithmic steps of ALERGIA in an alternative, algebraic representation. Consider the initial PPTA as a 3-dimensional array $M$ of size $|\mathit{Z}| \times |\mathcal{Q}| \times |\mathcal{Q}|$. Here, an entry of the array $m_{z, i, j}$ is the probability of transitioning from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via letter $z \in \mathit{Z}$. This array can then be manipulated following the ALERGIA algorithm to obtain the final PDFA.
+It is possible to express the initial PTA, PDFA and algorithmic steps of ALERGIA in an alternative, algebraic representation. Consider the initial PTA as a 3-dimensional array $M$ of size $|\mathit{Z}| \times |\mathcal{Q}| \times |\mathcal{Q}|$. Here, an entry of the array $m_{z, i, j}$ is the probability of transitioning from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via letter $z \in \mathit{Z}$. This array can then be manipulated following the ALERGIA algorithm to obtain the final PDFA.
 
 % "Neccarry for matrix representation" - explained
 
@@ -513,9 +577,9 @@ Continuing this process, the final PDFA can be obtained. The array equivalent of
 \end{equation*}
 
 
-\section{Pathway evaluation methods}\label{sec:evaluation}
+\section{PDFA Evaluation Methods}\label{sec:evaluation}
 
-The extracted clinical pathways can be evaluated using several different methods and metrics, as outlined below.
+The resulting PDFAs and subsequently extracted clinical pathways can be evaluated using several different methods and metrics, as outlined below.
 
 % define difference between pattern and sequence
 
@@ -636,9 +700,62 @@ $
 %
 %The MSE can be used to evaluate the difference between the probabilities of two sequences, and to determine how similar or different they are.
 
-\subsection{Mean absolute deviation (MAD) between pathway probabilities}
+\subsection{Comparing Probability Distributions of PDFAs}
 
-As in \citet{arnolds2018improving}, the mean absolute deviation (MAD) between clinical pathway probabilities can be used to evaluate the extracted pathways. The data can first be split into training and testing sets, and the relative frequency for each pathway can be calculated from the PDFA obtained from the training set. The absolute differences in probabilities between the PDFA from the training set and the testing set can then be calculated and averaged. Doing so allows for the evaluation of the robustness of the extracted pathways, and the extent to which they can be generalised to new data. 
+As previously outlined, the language generated by a PDFA defines a probability distribution over the set of all possible sequences that the automaton can generate. When learning a PDFA from a training set, it is important to assess how well the probability distribution of the learned PDFA aligns with that of a test set. Doing so can provide insight into the quality of the learned PDFA and its ability to generalize to unseen data. Various methods exist that can be used as similarity measures between two probability distributions, including $L_{P}$ norms, the Kullback-Leibler divergence, and the Jensen-Shannon divergence.
+
+\subsubsection{Mean absolute deviation (MAD) between pathway probabilities}
+
+As in \citet{arnolds2018improving}, the mean absolute deviation (MAD) between clinical pathway probabilities is one such metric that can be used to evaluate the extracted pathways. It is computed by averaging the absolute differences in probabilities assigned to sequences the PDFA and the observed probabilities in the test data. The result provides a straightforward comparison of the distributions. The MAD can be calculated as,
+
+\begin{equation}
+    MAD = \frac{1}{N}\sum_{i=1}^{N}\abs{p(\omega_i) - \hat{p}(\omega_i)}
+\end{equation}
+
+where $N$ is the number of sequences in the test data, $p(\omega_i)$ is the probability of the sequence $\omega_i$ according to the PDFA, and $\hat{p}(\omega_i)$ is the observed probability of the sequence $\omega_i$ in the test data. 
+
+
+\subsubsection{$L_{n}$ Distances}
+
+The $L_{n}$ distances, or $L_{n}$ norms, are a family of measures that can be used to evaluate the difference between two probability distributions. They are given as the $n^{th}$ root of the sum of the absolute differences raised to the power of $n$. Smaller values of $n$ give more weight to the cumulative differences, whilst larger values of $n$ give more weight to significant outliers. These distances are typical measures used to evaluate the quality of a learned PDFA \citep{vidal2005probabilistic}.
+
+The $L_{1}$ distance, also known as the Manhattan distance, provides a measure of the total difference between two probability distributions. The $L_{1}$ distance can be calculated as:
+
+\begin{equation}
+    L_{1} = \sum_{i=1}^{N}\abs{p(\omega_i) - \hat{p}(\omega_i)}
+\end{equation}
+
+The $L_{2}$ distance, also known as the Euclidean distance, provides a measure of the straight-line distance between two probability distributions. It measures the overall difference between the two distributions, while giving more weight to sequences with larger differences. The $L_{2}$ distance can be calculated as:
+
+\begin{equation}
+    L_{2} = \sqrt{\sum_{i=1}^{N}(p(\omega_i) - \hat{p}(\omega_i))^2}
+\end{equation}
+
+The $L_{\infty}$ distance, also known as the Chebyshev distance, provides a measure of the maximum absolute distance between two probability distributions. This helps to evaluate the worst-case error, ensuring that no single sequence has a large impact on the overall distance. The $L_{\infty}$ distance can be calculated as:
+
+\begin{equation}
+    L_{\infty} = \max_{i}\abs{p(\omega_i) - \hat{p}(\omega_i)}
+\end{equation}
+
+\subsubsection{Jensen-Shannon Divergence}
+
+It is possible to measure the divergence between two probability distributions. One such way to do so would be to use the Kullback-Leibler divergence, a measure of the amount of information lost when one probability distribution is used to approximate another \citep{vidal2005probabilistic}. The Kullback-Leibler divergence can be calculated as:
+
+\begin{equation}
+    D_{KL}(P||\hat{P}) = \sum_{i=1}^{N}p(\omega_i)\log_2\left(\frac{p(\omega_i)}{\hat{p}(\omega_i)}\right)
+\end{equation}
+
+A drawback of using the Kullback-Leibler divergence in this instance is that in the instance where at least one sequence has a null probability in one of the distributions, the divergence will be infinite. This is occasionally the case when learning PDFAs, as the training data may not contain all possible sequences, and is problematic since it does not provide a meaningful comparison between the two distributions.
+
+One such approach to overcome this is to incorporate a level of smoothing into the PDFA to ensure that all sequences have a non-zero probability. Smoothing automata is a difficult process, is computationally expensive, and can result in a loss of information \citep{vidal2005probabilistic2}. It is further noted that there is a lot of room for further answers in relation to smoothing \citep{higuera2010grammatical}. Since the scope of this research does not need a way to exhaustively capture every possible pathway, smoothing is not implemented, and instead the focus is on learning possible significant transitions based on the historic data.  
+
+As an a more robust alternative, the Jensen-Shannon divergence can be used. It is a derivation of the Kullback-Leibler divergence, but addresses its asymmetry and infinite divergence issues, instead providing a symmetric and smoothed version of the divergence. It does this by calculating the average of the Kullback-Leibler divergence of each distribution from their average, or mixture, distribution. The Jensen-Shannon divergence can be calculated as,
+
+\begin{equation}
+    D_{JS} = \frac{1}{2}D_{KL}(P||M) + \frac{1}{2}D_{KL}(\hat{P}||M)
+\end{equation}
+
+where $M = \frac{1}{2}(P + \hat{P})$ is the average distribution of $P$ and $\hat{P}$. The Jensen-Shannon divergence is bounded between 0 and 1, with the similarity of the two distributions increasing as the divergence approaches 0.
 
 \subsection{Significant Sequences}
 
@@ -680,11 +797,11 @@ Possible sequences can then be specified having lengths $1, 2, \ldots, l$, where
 
 The Alergia algorithm, as well as the pathway evaluation methods for the corresponding PDFA, have been implemented in Python. The code makes use of the \texttt{numpy} library \cite{harris2020array}, a powerful, user-friendly tool for operations on large, multi-dimensional arrays and matrices. This approach allows for the implementation of the ALERGIA algorithm in a computationally efficient manner, using the matrix representation outlined in Section \ref{matrixrepresentation}.
 
-As a starting point, the code requires a set of strings $S$ in order to construct the initial PPTA. From which, the alphabet $\mathit{Z}$ and the transition matrix that represents the tree structure of the PPTA can be obtained. The transition matrix is a 3-dimensional array, where the entries $m_{z, i, j}$ represent the probability of transitioning from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via letter $z \in \mathit{Z}$.
+As a starting point, the code requires a set of strings $S$ in order to construct the initial PTA. From which, the alphabet $\mathit{Z}$ and the transition matrix that represents the tree structure of the PTA can be obtained. The transition matrix is a 3-dimensional array, where the entries $m_{z, i, j}$ represent the probability of transitioning from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via letter $z \in \mathit{Z}$.
 
 %The \texttt{get\_state\_paths} function is used to obtain the sequences that lead to each state in the PPTA, and does so in a way that essentially places the states in the required lexicographic order. Note that the function can be used to build the PPTA in either a breadth-first or depth-first manner. For example, \citet{carrasco1994learning} number the states in a depth-first manner, whilst \citet{jacquemont2009mining} number the states in a breadth-first manner. 
 
-\textcolor{blue}{It is worth going back and building each initial PPTA the opposite way, to comment further on the effect of breadth-first vs depth-first numbering.}
+%\textcolor{blue}{It is worth going back and building each initial PTA the opposite way, to comment further on the effect of breadth-first vs depth-first numbering.}
 
 \texttt{Numpy} can then be used to calculate the number of sequences entering each state, $n(q_i)$, the number of sequences that terminate at each state, $n_F(q_i)$, the probabilities of transitioning between states, $\pi(q_i, z)$, and the probability of a state being final, $\pi_\tau(q_i)$. This is all done using matrix operations to the array that are analogous to Equations \ref{Eq:entering}, \ref{Eq:terminating}, \ref{Eq:probtransition} and \ref{Eq:probfinal}, respectively.
 
