@@ -57,17 +57,21 @@ To investigate the impact of the COVID-19 pandemic, the data sets were divided i
 
 \subsection{Outpatient Referrals Analysis}
 
-The outpatient referrals data set contains pseudoanonymised information on patients that have been referred to the T\&O department for treatment. It was found within this set that 3696 patients have multiple referrals all on the same day, amassing 4566 duplicated referrals in total. These have been removed as they are assumed to be errors as the rows are identical.
+The outpatient referrals dataset contains pseudo-anonymised information on patients referred to the T\&O department for treatment. Within this dataset, 3,696 patients were found to have multiple referrals recorded on the same day, resulting in 4,566 duplicated referrals. These referrals were confirmed to be errors by the T\&O department, and were subsequently removed from the dataset.
 
-Due to the introduction of public health measures to curb the COVID-19 pandemic from March 2020, which resulted in the closing or slowing down of GP services, the T\&O department at CVUHB saw a considerable drop-off in the number of referrals. This is evidenced in Figure \ref{refrolling}. Over time, the number of daily referrals to the department has increased, although it has only from 2022 reached a level comparable with that pre-pandemic. It suggests the potential of unmet demand within the community, with people who likely would have been referred had the pandemic not happened missing out on treatment. 
+The introduction of public health measures during the COVID-19 pandemic had a significant impact on referral activity, primarily due to the closing or slowing down of GP services. This is evident in Figure \ref{refrolling}, which shows considerable declines in referrals that coincide with the introduction of measures in March 2020, and again in the Winter of 2020/2021. 
+
+The trend component of the time series shows that referral activity had been steadily increasing before the pandemic. A noticeable decline in activity is seen in March 2020, followed by a partial recovery. While referral numbers have since risen, they have not returned to pre-pandemic levels. This suggests the possibility of unmet demand within the community, with individuals who might otherwise have been referred potentially missing out on treatment due to the disruptions caused by the pandemic.
 
 \begin{figure}[H]
     \begin{center}
         \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/referral_date_counts_rolling.pdf}
     \end{center}
-    \caption{Decomposition of the daily 7-day moving average of referrals to the T\&O department.}
+    \caption{Decomposition of the daily 7-day moving average of referrals to the CVUHB T\&O department.}
     \label{refrolling}
 \end{figure}
+
+Further, seasonal trends in referral activity are observed, with peaks in early Autumn, and significant declines in late December, likely due to the holiday season when GP services are less available.
 
 Table \ref{refstatus} highlights significant changes in the status of referrals as a result of the pandemic. Prior to March 2020, the T\&O department rejected nearly 11\% of referrals, whereas this proportion reduced to 5.4\% from March 2020 onward. It could be hypothesised that in response to the pandemic-induced pressures on the department, GPs might have been referring only the most urgent cases, leading to an increase in the quality of referrals and subsequently reducing the number of rejections. 
 
@@ -92,44 +96,59 @@ Transferred                          & 0.0704                                & 0
 
 \subsection{Outpatient Activity Analysis}
 
-The T\&O department has consistently held more follow-up outpatient appointments daily, than new outpatient appointments. Before the pandemic, the department saw an average of 2.1 follow-up appointments for each new outpatient appointment. Since March 2020 however, that ratio has increased to 2.8 follow-up to new appointments. It is noted though that this ratio started to increase in the months leading to the start of the pandemic.
+The outpatient activity within the T\&O department encompasses elective and trauma outpatient clinics, pre-operative assessment clinics, and diagnostic and therapeutic procedures. 
+
+The T\&O department has consistently conducted more daily follow-up outpatient appointments than new outpatient appointments across both elective and trauma outpatient clinics. This pattern is evident in Figure \ref{oprolling}. However, as with referrals, the COVID-19 pandemic had a substantial impact on outpatient activity, causing a sharp decline in appointments in March 2020.
+
+While some aspects of outpatient activity have recovered, others remain below pre-pandemic levels. New elective outpatient appointments and follow-up trauma appointments have both returned to pre-pandemic volumes, doing so by summer 2021.
+
+In contrast, follow-up elective appointments and new trauma appointments have not demonstrated the same level of recovery, remaining below pre-pandemic levels.
+
+This has led to notable shifts in the ratio of follow-up to new appointments. The ratio of new to follow-up elective appointments has narrowed, now fluctuating around 1.5:1, compared to over 2:1 pre-pandemic. Additionally, The ratio of new to follow-up trauma appointments has increased significantly, beginning even before the pandemic. It now fluctuates around 3:1, compared to just over 1:1 in early 2019.
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/activity_date_counts_both.pdf}
+        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/op_clinics.pdf}
     \end{center}
-    \caption{7-day moving average of new and follow-up outpatient appointments in the T\&O department.}
+    \caption{7-day moving average of new and follow-up outpatient appointments in the T\&O department for elective (top) and trauma (bottom) clinics.}
     \label{oprolling}
 \end{figure}
 
+The number of pre-operative assessment clinics was also impacted by the pandemic, with the reduction in inpatient activity restricting these numbers. This is shown in Figure \ref{fig:preop}. New pre-operative assessments have started to show a recovery to pre-pandemic levels since the beginning of 2022, while follow-up pre-operative assessments have remained below pre-pandemic levels.  
 
+\begin{figure}[]
+    \begin{center}
+        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/pre_op_clinics.pdf}
+    \end{center}
+    \caption{7-day moving average of new and follow-up pre-operative assessment clinics in the T\&O department.}
+    \label{fig:preop}
+\end{figure}
 
-
+The ratio of new to follow-up pre-operative assessments remains high however, with far more follow-up assessments being conducted than new assessments. This could be the result of a number of factors that suggest suboptimal performance within the care process. Patients referred from Primary Care are not triaged for surgical fitness, so many may reach the pre-operative assessment stage only to be deemed unfit for surgery, and need to return later for a follow-up. For others, the long waiting times for surgery could mean that the six-month period that their pre-operative assessment is valid for could expire, requiring a new assessment.
 
 
 
 \subsection{Inpatient Activity Analysis}
 
-The inpatient activity at CVUHB was also significantly impacted by the pandemic. However, this part of the pathway has not shown the same level of recovery to pre-pandemic levels as other parts of the pathway have, as illustrated in Figure \ref{iprolling}. Discussions with the spinal team at the health board have further confirmed that the inpatient service has felt the greatest impact, facing the most substantial bottleneck.
+The inpatient activity at CVUHB was also significantly impacted by the pandemic. 
+Elective inpatient admissions experienced the most discription, with nearly all elective inpatient procedures cancelled during the initial phase of public health measures. Since, the number of elective inpatient admissions has increased, but operates at around half the capacity it did pre-pandemic. This is evident in Figure \ref{fig:ip_elective}. With elective outpatient referrals and appointments beginning to reach pre-pandemic levels, this highlights a potential bottleneck in the pathway. Discussions with the spinal team at the health board have further supporting this finding, confirming that inpatient services have been the most severely impacted and continue to face the greatest constraints.
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/inpatient_date_counts_rolling.pdf}
+        \includegraphics[width=.7\textwidth]{chapters/03_cvuhb/figures/ip_elective_decompose.pdf}
     \end{center}
-    \caption{Decomposition of the daily 7-day moving average of inpatient activity in the T\&O department.}
-    \label{iprolling}
+    \caption{Decomposition of the 7-day moving average of elective inpatient admissions in the T\&O department.}
+    \label{fig:ip_elective}
 \end{figure}
 
-Out of the 31,461 recorded inpatient activities in this dataset, the admission method for patients is split across three categories: emergency, elective, and transfer. The majority of inpatient activity at CVUHB involves emergency patients, accounting for 51.9\% of the recorded cases. Elective admissions comprise 40.2\% of the patients, while transferred patients make up 7.9\% of the total.
-
-Figure \ref{iptrend} shows the trend components of the data series for elective and emergency appointments. From this, we can see that elective inpatient admissions have in fact stayed consistently around the lowest level of activity that they hit in early 2021. In contrast, emergency admissions have increased since the pandemic, and are now at a level much higher than prior to 2020. 
+By contrast, trauma inpatient admissions have shown a different pattern. While they experienced a decline during the first period of public health measures, the number of admissions has since recovered to, and actually surpassed pre-pandemic levels. The increasing trend in trauma inpatient admissions is shown in Figure \ref{fig:ip_trauma}. 
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=.65\textwidth]{chapters/03_cvuhb/figures/inpatient_trends.pdf}
+        \includegraphics[width=.65\textwidth]{chapters/03_cvuhb/figures/ip_trauma_decompose.pdf}
     \end{center}
-    \caption{Trend lines for the daily inpatient admissions to the T\&O department.}
-    \label{iptrend}
+    \caption{Decomposition of the 7-day moving average of trauma inpatient admissions in the T\&O department.}
+    \label{fig:ip_trauma}
 \end{figure}
 
 The age of the patient significantly influences their admission method, as evidenced in Figure \ref{agemethodadmission}. Elective admissions show distinct patterns within two specific age cohorts. The first being patients in their teenage years, likely due to early detection and treatment of musculoskeletal conditions. The second cohort comprises patients aged over 50, who may experience increased frailty and have a greater demand for orthopaedic services.
@@ -155,6 +174,207 @@ The effect of the patient's age on their length of stay spell can also be seen i
 \end{figure}
 
 
+\section{Extraction and Classification of Pathways}
+
+The data sets provided by the T\&O department at CVUHB contain a wealth of information on patient activity within the hospital. By combining these data sets, it is possible to extract and classify clinical pathways, which can provide valuable insights into patient journeys through the T\&O service.
+
+Extracting clinical pathways from large datasets of patient activities is highly beneficial for healthcare providers and researchers. Doing so is essential in understanding pathway adherence and variations, enhancing operational efficiency, and improving quality of care, among other benefits.
+
+Given the complexity and heterogeneity of healthcare datasets, identifying clinical pathways can be challenging. Patient journeys through healthcare systems are often highly individualised, and the timing and order of activities may vary significantly depending on patient characteristics, health conditions, and the resources of the healthcare institution. 
+
+Further to this, clinical datasets often include irregularities and incomplete records, adding further complexity to the pathway extraction process. To mitigate this, these datasets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with help from the health board. 
+
+All activities in each dataset with empty values for a patient's pathway identifier were removed, as these activities could not be linked to a pathway. Further, dates were standardised to the format \texttt{YYYY-MM-DD}, and were set as the ``Received date", ``Appointment Date" and ``Admission date" for the referral, outpatient and inpatient datasets respectively. 
+
+By combining the data sets provided by the T\&O department, activities can be sorted into temporal order and grouped by their unique pathway IDs. Then, for each pathway ID, an ordered list of the activities in that pathway is obtained and can be analysed.
+
+The extracted pathways can then be classified by their T\&O subspecialty, and pathway type (elective or trauma). This process was done as part of an iterative process that closely involved the general manager of the T\&O department at CVUHB, to ensure the pathways were accurately classified according their clinical expertise. 
+
+In total, 204,119 pathways were extracted from the data sets, of which, 131,179 could be considered complete pathways. The complete pathways are the ones of interest for further analysis, as they provide a definitive patient journey through the T\&O service. The other pathways encompasss those that were active prior to the earliest date in the data set, and those that are still ongoing.
+
+
+\subsection{Pathway Type Classification}
+
+The classification of pathways into elective and trauma types is crucial for understanding the patient flow through the T\&O service. Elective activities are planned in advance and involve patients on a waiting list for treatment, allowing for resources and staff to be allocated ahead of time. In contrast, trauma activities are unforseen and involve patients who require urgent care due to an injury or accident.
+
+Throughtout a patient's clinical pathway, they may transition between elective and trauma activities, depending on their health condition and the urgency of their treatment. Of the 131,179 complete pathways extracted, 60,933 (46.5\%) contained at least one trauma activity. As such, care must be taken when deciding if a patient is on an elective or a trauma pathway.
+
+In accordance with the T\&O department's clinical expertise, the most important characteristics of a pathway to be classified as elective are the inclusion of an pre-operative assessment or elective surgery. Additonally, any pathways outside of this that soley contain elective activities or trauma activities are classified as elective or trauma respectively.
+
+Through inspecting the remaining pathways, the remaining pathways were made up of amalgamations of elective and trauma activities. From here, it was decided that pathways that have an elective referral but the remainder of the pathway is trauma, are classified as trauma. Outside of these, any pathways containing at least one elective activity are classified as elective, since the patient was at some point added to an elective outpatient waiting list. Any remaining pathways are classified as trauma.
+
+Combining these steps, this process can be summarised algorithmically by Algorithm \ref{Alg:Elem}. Through following this process, the 131,179 complete pathways were classified into 115,009 elective pathways and 16,170 trauma pathways.
+
+\IncMargin{1em}
+\begin{algorithm}
+    \SetKwData{Left}{left}\SetKwData{This}{this}\SetKwData{Up}{up}
+    \SetKwFunction{Union}{Union}\SetKwFunction{FindCompress}{FindCompress}
+    \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output}
+    
+    \Input{A list of activities in a pathway}
+    \Output{A classification of the pathway as elective or trauma}
+    \BlankLine
+    \Begin{
+        $\mathcal{P}$ = list of activities in pathway\\
+        $\mathcal{C}$ = unknown\\
+        \If{$\mathcal{P}$ contains pre-operative assessment or elective surgery}{
+            $\mathcal{C}$ = Elective\\
+        }
+        \ElseIf{all activities in $\mathcal{P}$ are elective}{
+            $\mathcal{C}$ = Elective\\
+        }
+        \ElseIf{all activities in $\mathcal{P}$ are trauma}{
+            $\mathcal{C}$ = Trauma\\
+        }
+        \ElseIf{pathway contains an elective referral}{
+            remove elective referral from $\mathcal{P}$\\
+            \If{all activities in $\mathcal{P}$ are trauma}{
+                $\mathcal{C}$ = Trauma\\
+            }
+            \Else{
+                $\mathcal{C}$ = Elective\\
+            }
+        }
+        \ElseIf{$\mathcal{P}$ contains an elective appointment}{
+            $\mathcal{C}$ = Elective\\
+        }
+        \Else{
+            $\mathcal{C}$ = Trauma\\
+        }
+    }
+    \caption{Pathway Type}\label{Alg:Elem}
+\end{algorithm}\DecMargin{1em}
+
+
+\subsection{Pathway Subspecialty Classification}
+
+Pathways were further classified into the eight T\&O subspecialties at CVUHB. These subspecialties are: foot and ankle, hand, hip, knee, paediatrics, shoulder and elbow, and spine. Due to inconsistencies in the data, some pathways could not be classified into a subspecialty, and instead were classified as one of: knee/shoulder, hip/knee, or unknown. Separating the pathways into subspecialties allows for the analysis and comparison of pathway adherence and variations within and across subspecialties.
+
+The first issue was to decide on the criteria for classifying a single activity to a subspecialty. For referrals, this was straightforward, as the subspecialty of the consultant the patient was the referred to was the sole indicator. 
+
+Outpatient activities followed a similar process, with the subspecialty of the consultant the patient saw, or was under, being the indicator. In the event the consultant subspecialty was unknown or mixed, the subspecialty of the clinic code was used.
+
+Classifying inpatient activities followed a more intricate procedure. First, the subspecialty of the procedure code was used as the identifier. If this was not available, the subspecialty of the consultant who performed the procedure was used. As before, if this was unknown or mixed, then the subspecialty of the Healthcare Resource Groups (HRG) code for the activity was used instead, if available.
+
+With the individual activities classified, each individual pathway could then be classified based on a set of rules. The process for classifying a pathway to a subspecialty was as follows:
+
+\begin{enumerate}
+    \item If the pathway contains has an elective inpatient admission:
+    \begin{enumerate}
+        \item Ignoring activities classified as `Unknown', if all elective procedures in the pathway are of the same subspecialty, the pathway is classified as that subspecialty.
+        \item If there are two subspecialties identified in the pathway, one being a mixed subspecialty (e.g. ``Hip/Knee'') and the other being one of the subspecialties within the mixed subspecialty (e.g. ``Hip''), the pathway is classified as the subspecialty of the non-mixed activity.
+        \item Otherwise, proceed to the next step.
+    \end{enumerate}
+    \item Consider the elective events in the pathway up to the elective inpatient admission, if there is one.
+    \begin{enumerate}
+        \item Ignoring activities classified as `Unknown', if all activites in the pathway are of the same subspecialty, the pathway is classified as that subspecialty.
+        \item If there are two subspecialties identified in the pathway, one being a mixed subspecialty and the other being one of the subspecialties within the mixed subspecialty, the pathway is classified as the subspecialty of the non-mixed activity.
+        \item Otherwise, proceed to the next step.
+    \end{enumerate}
+    \item Consider the elective events in the pathway up to the elective inpatient admission, and without `Unknown' or `Trauma' activities.
+    \begin{enumerate}
+        \item If all activities in the pathway are of the same subspecialty, the pathway is classified as that subspecialty.
+        \item If there are two subspecialties identified in the pathway, one being a mixed subspecialty and the other being one of the subspecialties within the mixed subspecialty, the pathway is classified as the subspecialty of the non-mixed activity.
+        \item Otherwise, proceed to the next step.
+    \end{enumerate}
+    \item Consider the elective events in the pathway up to the elective inpatient admission, and without `Unknown' or `Trauma' activities, and with more than one mixed subspecialty.
+    \begin{enumerate}
+        \item If there is a shared subspecialty between the mixed subspecialties (e.g "Knee" from "Hip/Knee" and "Knee/Shoulder"), and that subspecialty is part of all other activities, then the pathway is classified as that subspecialty.
+        \item Otherwise, the pathway is classified as `Unknown'.
+    \end{enumerate}
+    \item If there is an elective referrals in the pathway and an elective surgery:
+    \begin{enumerate}
+        \item If the subspecialty of the referral and surgery are the same, the pathway is classified as that subspecialty.
+        \item Otherwise, set the pathway to the subspecialty of the elective surgery.
+    \end{enumerate}
+    \item For remaining pathways:
+    \begin{enumerate}
+        \item If there is an elective referral, set as the subspecialty of the first elective activity after the referral.
+        \item Otherwise, set as the subspecialty of the first elective activity in the pathway.
+    \end{enumerate}
+\end{enumerate}
+
+Once this process was completed, one final step was taken to ensure that the subspecialty classification was accurate. For all the pathways that were not classified as `Spine', if the patient was under the age of 17 on referral or the start of their pathway, the pathway was reclassified as `Paediatrics'. 
+
+
+\section{Clinical Pathway Analysis}
+
+The classification of pathways into elective and trauma types, and further into T\&O subspecialties, provides a comprehensive overview of patient activity within the T\&O service at CVUHB. This classification allows for a detailed analysis of patient pathways, enabling the identification of patterns, trends, and potential anomalies within the service.
+
+To aid in the analysis of the pathways, it is useful to represent the patient's journey in a more succinct and readable manner. A common approach in the literature for representing clinical pathways is to present the data as a series of strings, where each string represents the sequence of activities of a pathway \cite{aspland2021clinical, caruana2023machine}. Doing so presents the data in a compact, standardised format that can be also analysed using various string-processing and sequence-learning techniques. 
+
+In representing clinical pathways this way, activities are grouped by their unique pathway IDs and are sorted into temporal order, before being encoded as a letter. The sequence of activities is then formed as a string of letters, creating a pathway. For example, the letter `A' could be assigned to an initial outpatient appointment, `B' to diagnostics, and `C' to surgery. If a patient had their initial outpatient appointment on 1st January 2024, followed by diagnostics on 2nd January 2024 and then surgery on 3rd January 2024, the clinical pathway would be represented as the string `ABC'.
+
+A dictionary was created to link each possible activity along an elective clinical pathway to a letter. The dictionary created is shown in Table \ref{tab:alphabet}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ll}
+        \toprule
+        Letter & Activity \\
+        \midrule
+        A & GP Referral \\
+        B & Trauma Referral \\
+        C & New Elective Outpatient Appointment \\
+        D & New Emergency Outpatient Appointment \\
+        E & Diagnostics \& Therapeutics Activity \\
+        F & New Pre-Operative Assessment Appointment \\
+        G & Follow-Up Pre-Operative Assessment Appointment \\
+        H & Elective Surgical Procedure \\
+        I & Trauma Surgical Procedure \\
+        J & Elective Non-Surgical Admission \\
+        K & Trauma Non-Surgical Admission \\
+        L & Follow-Up Elective Outpatient Appointment \\
+        M & Follow-Up Emergency Outpatient Appointment \\
+        \bottomrule
+    \end{tabular}
+    \caption{Dictionary linking activities to letters.}
+    \label{tab:alphabet}
+\end{table}
+
+A summary of the elective clinical pathways across different sibspecialties at CVUHB is presented in Table \ref{tab:elecpath}, revealing notable variations in pathway volume, diversity, and complexity. 
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{llll}
+        \toprule
+        Subspecialty & Pathways & Unique Pathways & Normalised Shannon-Entropy \\
+        \midrule
+        Foot and Ankle & 11663 & 887 & 0.35 \\
+        Hand & 22846 & 1313 & 0.33 \\
+        Hip & 6449 & 1189 & 0.37 \\
+        Knee & 9046 & 788 & 0.44 \\
+        Paediatrics & 9046 & 788 & 0.26 \\
+        Shoulder and Elbow & 3438 & 539 & 0.44 \\
+        Spine & 8673 & 828 & 0.37 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Overview of the elective clinical pathways by subspecialty.}
+    \label{tab:elecpath}
+\end{table}
+
+The total number of pathways varies considerably across subspecialties. The hand subspecialty has the highest number of recorded pathways (22,846), followed by foot and ankle (11,663), while shoulder and elbow has a comparatively lower volume (3,438). 
+
+The normalised Shannon Entropy metric provides a measure of how diverse and complex the clinical pathways are within each subspecialty. A higher entropy value indicates a greater diversity in patient jounreys, whereas a lower value suggests the pathways are standardised and follow a more consistent pattern.
+
+The knee and shoulder and elbow subspecialties have the highest entropy values (0.44), indicating a higher degree of variability in patient management. This could reflect the complexity of the conditions treated within these subspecialties, as well as the diversity of treatment options available. It is possible that these subspecialities may benefit from more standardised care pathways where appropriate, to improve efficiency and patient outcomes.
+
+In contrast, the paediatrics subspecialty has the lowest entropy value (0.26), suggesting a more standardised and consistent patient pathway. Outside of paediatrics, the hand subspecialty has the lowest entropy value (0.33), indicating a more standardised patient journey compared to other adult subspecialties.
+
+The pathways within a subspecialty can further be visualised as a Prefix Tree Acceptor (PTA), a tree-based representation of a set of sequences where each unique sequence is mapped onto a hierarchical structure that branches from a root node according to its prefixes. In this context, each node in the PTA represents an activity at a certain point in the pathway, and each edge represents a transition from one activity to another. 
+
+The breadth of the tree reflects the length of the pathways, with the root node representing the start of the pathway and the leaf nodes representing the end of the pathway. Transition probabilities can be included along the edges of the PTA to form a Probabilistic Prefix Tree Acceptor (PPTA), which can be used to model the likelihood of a sequence of activities occurring within a pathway.
+
+To visualise the diversity and complexity of the elective clinical pathways within the T\&O service at CVUHB, a PTA was constructed for each subspecialty. The PTA for the knee subspecialty is presented in Figure \ref{fig:shoulderpta}, illustrating the hierarchical structure of the pathways and the transitions between activities.
+
+\begin{figure}[]
+    \begin{center}
+        \includegraphics[width=.32\textwidth]{chapters/03_cvuhb/figures/shoulder_elbow_elective_pta.pdf}
+    \end{center}
+    \caption{Prefix Tree Acceptor (PTA) for the shoulder and elbow subspecialty's elective pathways.}
+    \label{fig:shoulderpta}
+\end{figure}
+
 \section{Data Conclusions} 
 
 The patient data clearly indicates a significant impact of the COVID-19 pandemic on the T\&O pathway at CVUHB. While certain aspects of the pathway, such as referrals and new outpatient appointments, have shown a recovery to near pre-pandemic levels, other parts, notably inpatient admissions, have not.
@@ -163,7 +383,7 @@ It provokes a worrying thought of the whereabouts of the patients who likely wou
 
 Potentially, this could mean that a large number of people, who would previously have received a hospital referral, are essentially stuck in Primary care. Not only do we then have patients degenerating on the wait list within Secondary care, but also within the community, funnelling a possible surge in emergency entries into the Secondary care pathway.
 
-Since the pandemic, there has been a significant surge in the number of emergency inpatient admissions to the hospital, as depicted in Figure \ref{iptrend}. This increase has resulted in emergency admissions substantially outnumbering elective inpatient admissions. As a consequence, the rise in emergency procedures may impact elective services, leading to a higher likelihood of elective procedures getting canceled more frequently to prioritise more urgent emergency cases.
+Since the pandemic, there has been a significant surge in the number of emergency inpatient admissions to the hospital, as depicted in Figure \ref{fig:ip_trauma}. This increase has resulted in emergency admissions substantially outnumbering elective inpatient admissions. As a consequence, the rise in emergency procedures may impact elective services, leading to a higher likelihood of elective procedures getting canceled more frequently to prioritise more urgent emergency cases.
 
 Addressing this issue becomes crucial to prevent a backlog of patients and to ensure timely and appropriate care for those in need. Strategies must be put in place to manage patient flow effectively and to prioritize urgent cases while minimizing the impact on non-emergency patients and the community's health.
 
@@ -172,7 +392,7 @@ The data also highlights the heterogeneity of patients that use the T\&O service
 Some further points and questions to consider going forward from the data exploration include:
 
 \begin{itemize}
-    \item What could the potential impact of an influx of people with orthopaedic conditions who have not yet been referred to Secondary care be on the clinical pathway? How would this effect both elective and emergency entries into the system?
+    \item What could the potential impact of an influx of people with orthopaedic conditions who have not yet been referred to Secondary care be on the clinical pathway?
     \item What effect does the patient's orthopaedic condition have on their progression through the pathway?
     \item How reflective are real world patient pathways to what the health board describes as the T\&O pathway?
 \end{itemize}

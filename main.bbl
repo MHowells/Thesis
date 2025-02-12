@@ -986,6 +986,37 @@
       \field{pages}{104746}
       \range{pages}{1}
     \endentry
+    \entry{peng2015reproducibility}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=88d8fbb26c5b7268ae35571dc1201d1d}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Roger},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{88d8fbb26c5b7268ae35571dc1201d1d}
+      \strng{fullhash}{88d8fbb26c5b7268ae35571dc1201d1d}
+      \strng{fullhashraw}{88d8fbb26c5b7268ae35571dc1201d1d}
+      \strng{bibnamehash}{88d8fbb26c5b7268ae35571dc1201d1d}
+      \strng{authorbibnamehash}{88d8fbb26c5b7268ae35571dc1201d1d}
+      \strng{authornamehash}{88d8fbb26c5b7268ae35571dc1201d1d}
+      \strng{authorfullhash}{88d8fbb26c5b7268ae35571dc1201d1d}
+      \strng{authorfullhashraw}{88d8fbb26c5b7268ae35571dc1201d1d}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Significance}
+      \field{number}{3}
+      \field{title}{The reproducibility crisis in science: A statistical counterattack}
+      \field{volume}{12}
+      \field{year}{2015}
+      \field{pages}{30\bibrangedash 32}
+      \range{pages}{3}
+    \endentry
     \entry{rais2011operations}{article}{}{}
       \name{author}{2}{}{%
         {{hash=f572fbe4e9edbef25feea2f63eb314e4}{%

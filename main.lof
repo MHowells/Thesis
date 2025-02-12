@@ -2,22 +2,25 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Visualisation of the referral and outpatient pathways within CVUHB}}{6}{figure.caption.5}%
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Visualisation of the inpatient pathways within CVUHB}}{7}{figure.caption.6}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Decomposition of the daily 7-day moving average of referrals to the T\&O department.}}{9}{figure.caption.7}%
-\contentsline {figure}{\numberline {2.4}{\ignorespaces 7-day moving average of new and follow-up outpatient appointments in the T\&O department.}}{10}{figure.caption.9}%
-\contentsline {figure}{\numberline {2.5}{\ignorespaces Decomposition of the daily 7-day moving average of inpatient activity in the T\&O department.}}{11}{figure.caption.10}%
-\contentsline {figure}{\numberline {2.6}{\ignorespaces Trend lines for the daily inpatient admissions to the T\&O department.}}{11}{figure.caption.11}%
-\contentsline {figure}{\numberline {2.7}{\ignorespaces Age of inpatient admission of the patient by their admission method.}}{12}{figure.caption.12}%
-\contentsline {figure}{\numberline {2.8}{\ignorespaces Inpatient length of stay (90th percentile) for patients at CVUHB, by age cohort.}}{12}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Decomposition of the daily 7-day moving average of referrals to the CVUHB T\&O department.}}{9}{figure.caption.7}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces 7-day moving average of new and follow-up outpatient appointments in the T\&O department for elective (top) and trauma (bottom) clinics.}}{11}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces 7-day moving average of new and follow-up pre-operative assessment clinics in the T\&O department.}}{12}{figure.caption.10}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Decomposition of the 7-day moving average of elective inpatient admissions in the T\&O department.}}{12}{figure.caption.11}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Decomposition of the 7-day moving average of trauma inpatient admissions in the T\&O department.}}{13}{figure.caption.12}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Age of inpatient admission of the patient by their admission method.}}{14}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Inpatient length of stay (90th percentile) for patients at CVUHB, by age cohort.}}{14}{figure.caption.14}%
+\contentsline {figure}{\numberline {2.10}{\ignorespaces Prefix Tree Acceptor (PTA) for the shoulder and elbow subspecialty's elective pathways.}}{23}{figure.caption.18}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces A Prefix Tree Acceptor (PTA) with key, built from the example set of strings in Table \ref {tab:toy_model}.}}{20}{figure.caption.16}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces The first pair of states checked for this tree are states 0 and 1.}}{23}{figure.caption.18}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces The non-deterministic tree produced by merging states 0 and 2.}}{24}{figure.caption.19}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces The deterministic tree produced by merging states 1 and 2.}}{25}{figure.caption.20}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces A Probabilistic Deterministic Finite Automaton (PDFA) with key, generalised from the PTA in Figure \ref {ppta}.}}{26}{figure.caption.21}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Initial PTA constructed by \citet {carrasco1994learning}.}}{43}{figure.caption.23}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Final PDFA constructed by \citet {carrasco1994learning} and the Python implementation.}}{44}{figure.caption.24}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Initial PTA constructed by \citet {arnolds2018improving}.}}{45}{figure.caption.25}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Final PDFA constructed by \citet {arnolds2018improving} and the Python implementation.}}{46}{figure.caption.26}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Initial PTA constructed by \citet {higuera2010grammatical} and the Python implementation.}}{47}{figure.caption.28}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Final PDFA obtained from the data in Table \ref {tab:higuera}. (a) Constructed by \citet {higuera2010grammatical}. (b) Constructed by the Python implementation.}}{48}{figure.caption.29}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces The tree produced after merging states 0 and 1 by \citet {higuera2010grammatical} and the Python implementation.}}{49}{figure.caption.30}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces A Prefix Tree Acceptor (PTA) with key, built from the example set of strings in Table \ref {tab:toy_model}.}}{30}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces The first pair of states checked for this tree are states 0 and 1.}}{33}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces The non-deterministic tree produced by merging states 0 and 2.}}{34}{figure.caption.24}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces The deterministic tree produced by merging states 1 and 2.}}{35}{figure.caption.25}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces A Probabilistic Deterministic Finite Automaton (PDFA) with key, generalised from the PTA in Figure \ref {ppta}.}}{36}{figure.caption.26}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Initial PTA constructed by \citet {carrasco1994learning}.}}{56}{figure.caption.28}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Final PDFA constructed by \citet {carrasco1994learning} and the Python implementation.}}{57}{figure.caption.29}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Initial PTA constructed by \citet {arnolds2018improving}.}}{58}{figure.caption.30}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Final PDFA constructed by \citet {arnolds2018improving} and the Python implementation, using $\alpha = 0.2$.}}{59}{figure.caption.31}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Final PDFA constructed by \citet {arnolds2018improving} and the Python implementation, using $\alpha = 0.8$.}}{59}{figure.caption.32}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Initial PTA constructed by \citet {higuera2010grammatical} and the Python implementation.}}{61}{figure.caption.34}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Final PDFA obtained from the data in Table \ref {tab:higuera}. (a) Constructed by \citet {higuera2010grammatical}. (b) Constructed by the Python implementation.}}{62}{figure.caption.35}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces The tree produced after merging states 0 and 1 by \citet {higuera2010grammatical} and the Python implementation.}}{62}{figure.caption.36}%

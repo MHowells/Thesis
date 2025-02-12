@@ -7,26 +7,31 @@
 \contentsline {section}{\numberline {2.2}Data Introduction}{8}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}Outpatient Referrals Analysis}{9}{subsection.2.2.1}%
 \contentsline {subsection}{\numberline {2.2.2}Outpatient Activity Analysis}{10}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Inpatient Activity Analysis}{10}{subsection.2.2.3}%
-\contentsline {section}{\numberline {2.3}Data Conclusions}{13}{section.2.3}%
-\contentsline {chapter}{\numberline {3}Clinical Pathway Mining}{15}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Introduction}{15}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Learning a Probabilistic Deterministic Finite Automaton (PDFA)}{18}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}The ALERGIA Algorithm}{19}{subsection.3.2.1}%
-\contentsline {section}{\numberline {3.3}Alternative Representation of ALERGIA}{28}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Example of ALERGIA in Matrix Form}{30}{subsection.3.3.1}%
-\contentsline {section}{\numberline {3.4}PDFA Evaluation Methods}{32}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Probability of a Pattern or Sequence}{32}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Comparing Probability Distributions of PDFAs}{34}{subsection.3.4.2}%
-\contentsline {subsubsection}{\numberline {3.4.2.1}Mean absolute deviation (MAD) between pathway probabilities}{34}{subsubsection.3.4.2.1}%
-\contentsline {subsubsection}{\numberline {3.4.2.2}$L_{n}$ Distances}{35}{subsubsection.3.4.2.2}%
-\contentsline {subsubsection}{\numberline {3.4.2.3}Jensen-Shannon Divergence}{36}{subsubsection.3.4.2.3}%
-\contentsline {subsection}{\numberline {3.4.3}Significant Sequences}{37}{subsection.3.4.3}%
-\contentsline {section}{\numberline {3.5}Python Implementation of ALERGIA}{38}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Example Application to Synthetic Data}{42}{section.3.6}%
-\contentsline {section}{\numberline {3.7}Verification of Previous Publications}{42}{section.3.7}%
-\contentsline {subsection}{\numberline {3.7.1}\citet {carrasco1994learning}}{43}{subsection.3.7.1}%
-\contentsline {subsection}{\numberline {3.7.2}\citet {arnolds2018improving}}{44}{subsection.3.7.2}%
-\contentsline {subsection}{\numberline {3.7.3}\citet {higuera2010grammatical}}{46}{subsection.3.7.3}%
-\contentsline {section}{\numberline {3.8}Application to Health Board Data}{50}{section.3.8}%
-\contentsline {section}{\numberline {3.9}Iterative process (discussions with HB)}{51}{section.3.9}%
+\contentsline {subsection}{\numberline {2.2.3}Inpatient Activity Analysis}{12}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Extraction and Classification of Pathways}{14}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Pathway Type Classification}{15}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Pathway Subspecialty Classification}{16}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Clinical Pathway Analysis}{19}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Data Conclusions}{22}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Clinical Pathway Mining}{25}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{25}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Learning a Probabilistic Deterministic Finite Automaton (PDFA)}{28}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}The ALERGIA Algorithm}{29}{subsection.3.2.1}%
+\contentsline {section}{\numberline {3.3}Alternative Representation of ALERGIA}{38}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Example of ALERGIA in Matrix Form}{40}{subsection.3.3.1}%
+\contentsline {section}{\numberline {3.4}PDFA Evaluation Methods}{42}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Probability of a Pattern or Sequence}{42}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Comparing Probability Distributions of PDFAs}{44}{subsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.2.1}Mean absolute deviation (MAD) between pathway probabilities}{45}{subsubsection.3.4.2.1}%
+\contentsline {subsubsection}{\numberline {3.4.2.2}$L_{n}$ Distances}{45}{subsubsection.3.4.2.2}%
+\contentsline {subsubsection}{\numberline {3.4.2.3}Jensen-Shannon Divergence}{46}{subsubsection.3.4.2.3}%
+\contentsline {subsection}{\numberline {3.4.3}Significant Sequences}{47}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Python Implementation of ALERGIA}{48}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Example Application to Synthetic Data}{54}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Verification of Previous Publications}{55}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}\citet {carrasco1994learning}}{55}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}\citet {arnolds2018improving}}{57}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}\citet {higuera2010grammatical}}{59}{subsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.7.4}\citet {jacquemont2009mining}}{63}{subsection.3.7.4}%
+\contentsline {section}{\numberline {3.8}Application to Health Board Data}{64}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Iterative process (discussions with HB)}{65}{section.3.9}%
