@@ -1,0 +1,209 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{brailsford2019hybrid}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=ac1f5f19c81797fd14763d636eaa0327}{%
+           family={Brailsford},
+           familyi={B\bibinitperiod},
+           given={S.C.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=9e778993c9ac3e553df587143185b6a8}{%
+           family={Eldabi},
+           familyi={E\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=7d0311c43ea940f7b23609e45be194d0}{%
+           family={Kunc},
+           familyi={K\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=35f1eae8467c11f585a40ed12a19ca76}{%
+           family={Mustafee},
+           familyi={M\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=80b6e7dcc11733d5afe97f8b2a36c2d5}{%
+           family={Osorio},
+           familyi={O\bibinitperiod},
+           given={A.F.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{78abfd353318ae9e8ab853bcdd7cf496}
+      \strng{fullhash}{b545ca15c0c4ec061f2eac7611786ec4}
+      \strng{fullhashraw}{b545ca15c0c4ec061f2eac7611786ec4}
+      \strng{bibnamehash}{78abfd353318ae9e8ab853bcdd7cf496}
+      \strng{authorbibnamehash}{78abfd353318ae9e8ab853bcdd7cf496}
+      \strng{authornamehash}{78abfd353318ae9e8ab853bcdd7cf496}
+      \strng{authorfullhash}{b545ca15c0c4ec061f2eac7611786ec4}
+      \strng{authorfullhashraw}{b545ca15c0c4ec061f2eac7611786ec4}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{European Journal of Operational Research}
+      \field{number}{3}
+      \field{title}{Hybrid simulation modelling in operational research: A state-of-the-art review}
+      \field{volume}{278}
+      \field{year}{2019}
+      \field{pages}{721\bibrangedash 737}
+      \range{pages}{17}
+    \endentry
+    \entry{mielczarek2016review}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=57b255e38b7a52eba367d78de4445649}{%
+           family={Mielczarek},
+           familyi={M\bibinitperiod},
+           given={Bozena},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{57b255e38b7a52eba367d78de4445649}
+      \strng{fullhash}{57b255e38b7a52eba367d78de4445649}
+      \strng{fullhashraw}{57b255e38b7a52eba367d78de4445649}
+      \strng{bibnamehash}{57b255e38b7a52eba367d78de4445649}
+      \strng{authorbibnamehash}{57b255e38b7a52eba367d78de4445649}
+      \strng{authornamehash}{57b255e38b7a52eba367d78de4445649}
+      \strng{authorfullhash}{57b255e38b7a52eba367d78de4445649}
+      \strng{authorfullhashraw}{57b255e38b7a52eba367d78de4445649}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Operations Research and Decisions}
+      \field{title}{Review of modelling approaches for healthcare simulation}
+      \field{volume}{26}
+      \field{year}{2016}
+    \endentry
+    \entry{mustafee2010profiling}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=5162c3886920e8cb7119be44d6b04cb0}{%
+           family={Mustafee},
+           familyi={M\bibinitperiod},
+           given={Navonil},
+           giveni={N\bibinitperiod}}}%
+        {{hash=8a7ca1f2ad2878cd47d6a495444596bc}{%
+           family={Katsaliaki},
+           familyi={K\bibinitperiod},
+           given={Korina},
+           giveni={K\bibinitperiod}}}%
+        {{hash=625506f405918e45dc45c4b96142c87b}{%
+           family={Taylor},
+           familyi={T\bibinitperiod},
+           given={Simon\bibnamedelima JE},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Sage Publications Sage UK: London, England}%
+      }
+      \strng{namehash}{1f307969a56dcba209e471cfff6f0e18}
+      \strng{fullhash}{1f307969a56dcba209e471cfff6f0e18}
+      \strng{fullhashraw}{1f307969a56dcba209e471cfff6f0e18}
+      \strng{bibnamehash}{1f307969a56dcba209e471cfff6f0e18}
+      \strng{authorbibnamehash}{1f307969a56dcba209e471cfff6f0e18}
+      \strng{authornamehash}{1f307969a56dcba209e471cfff6f0e18}
+      \strng{authorfullhash}{1f307969a56dcba209e471cfff6f0e18}
+      \strng{authorfullhashraw}{1f307969a56dcba209e471cfff6f0e18}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Simulation}
+      \field{number}{8-9}
+      \field{title}{Profiling literature in healthcare simulation}
+      \field{volume}{86}
+      \field{year}{2010}
+      \field{pages}{543\bibrangedash 558}
+      \range{pages}{16}
+    \endentry
+    \entry{onspopulation}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=7c09c61c48c28e8c07dd16d821ede8eb}{%
+           family={Office\bibnamedelima for\bibnamedelima National\bibnamedelima Statistics},
+           familyi={O\bibinitperiod\bibinitdelim f\bibinitperiod\bibinitdelim N\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \strng{namehash}{7c09c61c48c28e8c07dd16d821ede8eb}
+      \strng{fullhash}{7c09c61c48c28e8c07dd16d821ede8eb}
+      \strng{fullhashraw}{7c09c61c48c28e8c07dd16d821ede8eb}
+      \strng{bibnamehash}{7c09c61c48c28e8c07dd16d821ede8eb}
+      \strng{authorbibnamehash}{7c09c61c48c28e8c07dd16d821ede8eb}
+      \strng{authornamehash}{7c09c61c48c28e8c07dd16d821ede8eb}
+      \strng{authorfullhash}{7c09c61c48c28e8c07dd16d821ede8eb}
+      \strng{authorfullhashraw}{7c09c61c48c28e8c07dd16d821ede8eb}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Population estimates for the UK, England, Wales, Scotland and Northern Ireland: mid-2021}
+      \field{urlday}{6}
+      \field{urlmonth}{8}
+      \field{urlyear}{2023}
+      \field{year}{2022}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2021
+      \endverb
+      \verb{url}
+      \verb https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2021
+      \endverb
+    \endentry
+    \entry{palmer2023implementing}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=f3ed6a418446b640171553728e2e1a49}{%
+           family={Palmer},
+           familyi={P\bibinitperiod},
+           given={Geraint\bibnamedelima I},
+           giveni={G\bibinitperiod\bibinitdelim I\bibinitperiod}}}%
+        {{hash=682641ab7fd74d129f32c9a6c19d99c9}{%
+           family={Tian},
+           familyi={T\bibinitperiod},
+           given={Yawen},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{60395b8c1c5a9dd9cc466fb6fcef6b80}
+      \strng{fullhash}{60395b8c1c5a9dd9cc466fb6fcef6b80}
+      \strng{fullhashraw}{60395b8c1c5a9dd9cc466fb6fcef6b80}
+      \strng{bibnamehash}{60395b8c1c5a9dd9cc466fb6fcef6b80}
+      \strng{authorbibnamehash}{60395b8c1c5a9dd9cc466fb6fcef6b80}
+      \strng{authornamehash}{60395b8c1c5a9dd9cc466fb6fcef6b80}
+      \strng{authorfullhash}{60395b8c1c5a9dd9cc466fb6fcef6b80}
+      \strng{authorfullhashraw}{60395b8c1c5a9dd9cc466fb6fcef6b80}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Simulation}
+      \field{number}{3}
+      \field{title}{Implementing hybrid simulations that integrate DES+ SD in Python}
+      \field{volume}{17}
+      \field{year}{2023}
+      \field{pages}{240\bibrangedash 256}
+      \range{pages}{17}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

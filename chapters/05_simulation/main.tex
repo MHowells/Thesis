@@ -1,50 +1,69 @@
 \chapter{Simulation Modelling}
 
-\section{Theoretical Contribution}
-
 \section{System Dynamics Model}\label{systemdynamics}
 
-System dynamics (SD) emerged during the 1950s for industrial engineering, as an approach to study complex systems and their behaviour over time \cite{mustafee2010profiling}. By incorporating feedback loops, stocks and flow interactions and time delays, it allows us to gain insights into how various components influence each other and the system's overall behaviour \cite{mustafee2010profiling}. 
+System dynamics (SD) emerged during the 1950s for industrial engineering, as an approach to study complex systems and their behaviour over time. By incorporating feedback loops, stocks and flow interactions and time delays, it allows us to gain insights into how various components influence each other and the system's overall behaviour \cite{mustafee2010profiling}. 
 
 Stocks in system dynamics represent the accumulations of dynamic objects that flow through the system. These stocks change in quantity over time due to inflows and outflows. Flows, on the other hand, describe the movement of these objects over specific time periods in the model \cite{mielczarek2016review}. 
 
-The aim is create an SD model that considers the burden of orthopaedic conditions within the community, and how they progress over time. The model simplifies the large population into different age cohorts, each with three stocks; one for those in the population cohort with no clinical condition; one for those with a clinical condition that has not been referred to Secondary Care; one for those with a clinical condition that has been referred to Secondary Care. 
+The SD model considers the burden and severity of orthopaedic conditions within Primary Care, and how they progress over time. It is comprised of three stocks, $P_i$, each representing a severity level; low, medium and high. As the model progresses, the patients' conditions deteriorate, and they move from one stock to the next, governed by the deterioration rate parameter $d_i$.
 
-The transition from no clinical condition to a clinical condition without referral is governed by the parameter $r_i$, which is the rate at which an individual of that age cohort develops an orthopaedic condition. The rate at which those with orthopaedic conditions proceed to having a referral to Secondary Care by their General Practitioner is given as $g_i$. Over time, the individuals within each age cohort can progress to the next, older age cohort, at rate $\alpha$.
+Given that the quality of referrals to Secondary Care has increased since the COVID-19 pandemic, the model considers that patients are referred according to a gatekeeping rate, $g$. Here it is assumed that of the proportion of patients with orthopaedic conditions that visit their GP in the Cardiff and Vale area daily, $p$, only a factor of $g$ of these patients are referred to Secondary Care, with those of the highest severity being prioritised. 
 
-Currently, the flow from having a referred clinical condition back to having no clinical condition is dictated by parameter $\mathscr{C}$, which is the rate at which patients are treated of their clinical condition.
+The rate at which patients flow out of stocks by receiving a referral to Secondary Care is dictated by the parameter $\Lambda_i$, which is a function of the number of patients in each stock, $P_i$, the gatekeeping rate, $g$, the proportion of patients that visit their GP, $p$, and the given time, $t$. This is shown in Equation \ref{eq:lambda}. 
 
-%The aim is to link this SD model to a Discrete-Event Simulation (DES) of the orthopaedic surgery pathway within Secondary Care. The patient flow into Secondary Care of elective and emergency appointments is then governed by the stocks in the SD model. It is then assumed that following completion of the patient's pathway, they would be cured of their condition, which influences the flow back into the relevant no clinical condition stock.
+\begin{equation}\label{eq:lambda}
+    \Lambda_i(t) = P_i(t) \cdot p \cdot \min\left(\max\left(\frac{g\cdot\sum_{j}P_j(t) - (\sum_{j=1}^{i-1}P_j(t))}{P_i(t)}, 0\right), 1\right), \hspace{0.2cm} \forall i,j \in \{1,2,3\}
+\end{equation}
+
+For example, assume there are 100,000 patients with a condition in the population, where 60\% of these patients are in the low severity stock ($P_3$), 30\% in the medium severity stock ($P_2$) and 10\% in the high severity stock ($P_1$). Here, the proportion of patients that visit their GP, $p$, is 0.01, and the gatekeeping rate, $g$, is 0.3, meaning that on the first time step of the simulation, 1,000 patients present to their GP, and 300 of these patients are referred to Secondary Care. The number of patients that are referred to Secondary Care from each stock at the initial time step, $t_0$, is as follows:
+
+\begin{align*}
+    \Lambda_1(t_0) &= P_1(t_0) \cdot p \cdot \min\left(\max\left(\frac{g\cdot\sum_{j}P_j(t_0)}{P_1(t_0)}, 0\right), 1\right) \\
+    &= 10,000 \cdot 0.01 \cdot \min\left(\max\left(\frac{0.3\cdot100,000}{10,000}, 0\right), 1\right) \\
+    &= 100 \\
+\end{align*}
+
+\vspace{-2cm}
+
+\begin{align*}
+    \Lambda_2(t_0) &= P_2(t_0) \cdot p \cdot \min\left(\max\left(\frac{g\cdot\sum_{j}P_j(t_0) - (\sum_{j=1}^{1}P_j(t_0))}{P_2(t_0)}, 0\right), 1\right) \\
+    &= 30,000 \cdot 0.01 \cdot \min\left(\max\left(\frac{0.3\cdot100,000 - 10,000}{30,000}, 0\right), 1\right) \\
+    &= 200 \\
+\end{align*}
+
+\vspace{-2cm}
+
+\begin{align*}
+    \Lambda_3(t_0) &= P_3(t_0) \cdot p \cdot \min\left(\max\left(\frac{g\cdot\sum_{j}P_j(t_0) - (\sum_{j=1}^{2}P_j(t_0))}{P_3(t_0)}, 0\right), 1\right) \\
+    &= 60,000 \cdot 0.01 \cdot \min\left(\max\left(\frac{0.3\cdot100,000 - (10,000 + 30,000)}{60,000}, 0\right), 1\right) \\
+    &= 0 \\
+\end{align*}
+
+So in this example, 100 patients are referred from the high severity stock, 200 patients are referred from the medium severity stock, and no patients are referred from the low severity stock. Visually, this is represented in Figure \ref{fig:gatekeeping}.
+
+\begin{figure}
+    \begin{center}
+        \includegraphics[width=0.3\textwidth]{chapters/05_simulation/hybrid_plots/gatekeeping_chart.png}
+    \end{center}
+    \caption{Example of the $\Lambda_i(t)$ calculation for a population of 100,000 patients with an orthopaedic condition.}
+    \label{fig:gatekeeping}
+\end{figure}
 
 This model is built using the \textit{SciPy} library within Python. 
 
 
 
-
-\subsection{Stocks, Initial Conditions and Parameters}
-
-\subsubsection{Stocks}
-
-Within this simulation, the stocks represent the different age cohorts of the population, along with their level of health. These are variables that will change over time based on the flows within the system, and allow us to assess how the population health changes over time given certain parameters and conditions. The stocks used within this model are given as follows:
-
-\begin{itemize}
-    \item Let $P_n$ be the paediatric cohort in the population with no clinical need.
-    \item Let $P_c$ be the paediatric cohort in the population with a clinical need, that has not yet been referred to Secondary Care.
-    \item Let $P_k$ be the paediatric cohort in the population that have a clinical need that has also been referred to Secondary Care.
-    \item Let $A_n$ be the adult cohort in the population with no clinical need.
-    \item Let $A_c$ be the adult cohort in the population with a clinical need, that has not yet been referred to Secondary Care.
-    \item Let $A_k$ be the adult cohort in the population that have a clinical need that has also been referred to Secondary Care.
-\end{itemize}
+\subsection{Initial Conditions and Parameters}
 
 \subsubsection{Initial Conditions}
 
-The system dynamics model receives initial conditions that dictate the sizes of each stock at the start of the simulation. The model considers the following conditions:
+The SD model receives initial conditions that dictate the sizes of each stock at the start of the simulation. The model considers the following conditions:
 
 \begin{itemize}
-    \item Let $N_P$ be the total paediatric population at time, $t=0$.
-    \item Let $N_A$ be the total adult population at time, $t=0$.
-    \item Let $u$ be the proportion of the population of the population that has a clinical need, but has not yet been referred to Secondary Care at time, $t=0$.
-    \item Let $w$ be the proportion of the population that has a clinical need, and has been referred to Secondary Care at time, $t=0$.
+    \item Let $N_{pop}$ be the total population in the Cardiff and Vale area at time, $t=0$.
+    \item Let $\kappa$ be the proportion of the total population, $N_pop$, in Primary Care that has an orthopaedic condition at time, $t=0$.
+    \item Let $w_i$ be proportion of the population that has an orthopaedic condition corresponding to severity stock $P_i$ at time, $t=0$.
 \end{itemize}
 
 \subsubsection{Parameters}
@@ -96,7 +115,7 @@ By running our model over a time frame of 200 years, we can gather information o
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.8\textwidth]{chapters/04_simulation/sd_figures/population_numbers.pdf}
+        \includegraphics[width=0.8\textwidth]{chapters/05_simulation/sd_figures/population_numbers.pdf}
     \end{center}
     \caption{Stock levels for the population cohorts over a 200-year time horizon.}
     \label{PrimaryArea}
@@ -110,7 +129,7 @@ Changing the parameters of the model can have a noticeable effect on the stock l
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=1.0\textwidth]{chapters/04_simulation/sd_figures/varying_c.pdf}
+        \includegraphics[width=1.0\textwidth]{chapters/05_simulation/sd_figures/varying_c.pdf}
     \end{center}
     \caption{Stock levels for the population cohorts over a 200 year time horizon, with a varying treatment rate.}
     \label{PrimaryArea}
@@ -118,7 +137,7 @@ Changing the parameters of the model can have a noticeable effect on the stock l
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.6\textwidth]{chapters/04_simulation/sd_figures/percentage_population_cs.pdf}
+        \includegraphics[width=0.6\textwidth]{chapters/05_simulation/sd_figures/percentage_population_cs.pdf}
     \end{center}
     \caption{Percentage of population by health at the end of the simulation for varying treatment rates.}
     \label{PrimaryArea}
@@ -133,7 +152,7 @@ We can find the time the simulation takes to reach a steady state.
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.6\textwidth]{chapters/04_simulation/sd_figures/time_to_steady_state.pdf}
+        \includegraphics[width=0.6\textwidth]{chapters/05_simulation/sd_figures/time_to_steady_state.pdf}
     \end{center}
     \caption{Time for the simulation to reach it's steady state, for varying treatment rates}
     \label{PrimaryArea}
@@ -153,7 +172,7 @@ We can find the time the simulation takes to reach a steady state.
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=1.0\textwidth]{chapters/04_simulation/sd_figures/transient_varying_cs.pdf}
+        \includegraphics[width=1.0\textwidth]{chapters/05_simulation/sd_figures/transient_varying_cs.pdf}
     \end{center}
     \caption{Stock levels for the population cohorts over a 25 year time horizon, with a varying treatment rate.}
     \label{PrimaryArea}
@@ -240,7 +259,7 @@ Work towards this model is presented at \url{github.com/MHowells/HybridSimModel}
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.6\textwidth]{chapters/04_simulation/hybrid_plots/Picture11.png}
+        \includegraphics[width=0.6\textwidth]{chapters/05_simulation/hybrid_plots/Picture11.png}
     \end{center}
     \caption{Illustrative overview of the proposed hybrid framework.}
     \label{hybridframework}
