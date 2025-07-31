@@ -1,14 +1,16 @@
 \chapter{Simulation Modelling}
 
-\section{System Dynamics Model}\label{systemdynamics}
+\section{System Dynamics Component}\label{systemdynamics}
 
 System dynamics (SD) emerged during the 1950s for industrial engineering, as an approach to study complex systems and their behaviour over time. By incorporating feedback loops, stocks and flow interactions and time delays, it allows us to gain insights into how various components influence each other and the system's overall behaviour \cite{mustafee2010profiling}. 
 
-Stocks in system dynamics represent the accumulations of dynamic objects that flow through the system. These stocks change in quantity over time due to inflows and outflows. Flows, on the other hand, describe the movement of these objects over specific time periods in the model \cite{mielczarek2016review}. 
+Stocks in SD models represent the accumulations of dynamic objects that flow through the system. These stocks change in quantity over time due to inflows and outflows. Flows, on the other hand, describe the movement of these objects over specific time periods in the model \cite{mielczarek2016review}. 
 
-The SD model considers the burden and severity of orthopaedic conditions within Primary Care, and how they progress over time. It is comprised of three stocks, $P_i$, each representing a severity level; low, medium and high. As the model progresses, the patients' conditions deteriorate, and they move from one stock to the next, governed by the deterioration rate parameter $d_i$.
+In this context, SD is applied to model the prevalence and progression of musculoskeletal (MSK) conditions within the Cardiff and Vale of Glamorgan area, and how these conditions progress over time. The model is designed to capture the rate at which patients with MSK conditions present to their GP in Primary Care, and how these patients are referred to Secondary Care. 
 
-Given that the quality of referrals to Secondary Care has increased since the COVID-19 pandemic, the model considers that patients are referred according to a gatekeeping rate, $g$. Here it is assumed that of the proportion of patients with orthopaedic conditions that visit their GP in the Cardiff and Vale area daily, $p$, only a factor of $g$ of these patients are referred to Secondary Care, with those of the highest severity being prioritised. 
+It is comprised of three stocks, $P_i$, each representing a severity level; low, medium and high. As the model progresses, the patients' conditions deteriorate, and they move from one stock to the next, governed by the deterioration rate parameter $d_i$.
+
+Given that the quality of referrals to Secondary Care has increased since the COVID-19 pandemic, the model considers that patients are referred according to a gatekeeping rate, $g$. Here it is assumed that of the proportion of patients with orthopaedic conditions that visit their GP in the Cardiff and Vale area daily, $p$, only a factor $g$ of these patients are referred to Secondary Care, with those of the highest severity being prioritised. 
 
 The rate at which patients flow out of stocks by receiving a referral to Secondary Care is dictated by the parameter $\Lambda_i$, which is a function of the number of patients in each stock, $P_i$, the gatekeeping rate, $g$, the proportion of patients that visit their GP, $p$, and the given time, $t$. This is shown in Equation \ref{eq:lambda}. 
 
@@ -61,8 +63,8 @@ This model is built using the \textit{SciPy} library within Python.
 The SD model receives initial conditions that dictate the sizes of each stock at the start of the simulation. The model considers the following conditions:
 
 \begin{itemize}
-    \item Let $N_{pop}$ be the total population in the Cardiff and Vale area at time, $t=0$.
-    \item Let $\kappa$ be the proportion of the total population, $N_pop$, in Primary Care that has an orthopaedic condition at time, $t=0$.
+    \item Let $N_{pop}$ be the total population of the area at time, $t=0$.
+    \item Let $\kappa$ be the proportion of the total population, $N_{pop}$, in Primary Care, that has an orthopaedic condition at time, $t=0$.
     \item Let $w_i$ be proportion of the population that has an orthopaedic condition corresponding to severity stock $P_i$ at time, $t=0$.
 \end{itemize}
 

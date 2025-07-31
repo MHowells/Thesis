@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1751293820.47742 "main.bcf" "main.bbl" "main" 1751293897.73944 0
-  "bibliography.bib" 1733927833.69363 245724 9192c30b81bdab2264758705d18761e6 ""
-  "main.bcf" 1751293895.81214 109169 7f4b3d0db45d51625b61a1f0b36d1b2d "pdflatex"
+["biber main"] 1753447616.79973 "main.bcf" "main.bbl" "main" 1753800980.1432 0
+  "bibliography.bib" 1752500006.50552 245930 540f6e50d4b3a6fa5e3123d9d632fdca ""
+  "main.bcf" 1753800978.74826 109169 7f4b3d0db45d51625b61a1f0b36d1b2d "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1751293892.36736 "c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/main.tex" "main.pdf" "main" 1751293897.75073 0
+["pdflatex"] 1753800975.18054 "c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/main.tex" "main.pdf" "main" 1753800980.14887 0
   "C:/Users/c1611232/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1742826107.9923 83563 1a5f5c2bcce965db131996d225a77efa ""
   "C:/Users/c1611232/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk" 1716993080.38488 14064 952f0f03315ff25d2ba2137ed34f1286 ""
   "C:/Users/c1611232/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1723731273.43365 24266749 28bc6b3ec8cc20d8ddd5677dc14b172d ""
@@ -257,22 +257,22 @@
   "C:/Users/c1611232/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
   "CardMathsThesis.cls" 1716992846.15375 7485 1f976d43070a7284a949db10f4901b15 ""
   "Cardifflogo.pdf" 1716992846.16122 120242 9533be79c9dc35f5c90fa1c2683eefb6 ""
-  "c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/main.tex" 1745846149.91302 884 8fec6dc049e3cbc0422529d2ff758b20 ""
+  "c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/main.tex" 1753447549.7617 884 8fec6dc049e3cbc0422529d2ff758b20 ""
   "chapters/05_simulation/hybrid_plots/Picture11.png" 1716992846.31042 149566 8247105ad38cf6ab40d1b9a047e64bf2 ""
   "chapters/05_simulation/hybrid_plots/gatekeeping_chart.png" 1743248343.18868 16628 d6c32d3cf3c2c827a899b7d99d70e016 ""
-  "chapters/05_simulation/main.tex" 1751293812.35423 18328 04dce95667afccae36f533cd8b28de24 ""
+  "chapters/05_simulation/main.tex" 1753800973.47786 18557 1a1868c343a90946bd9a61e4d269c246 ""
   "chapters/05_simulation/sd_figures/percentage_population_cs.pdf" 1716992846.33957 12253 4bca36bafab62a2ec7f2d48b52e5a788 ""
   "chapters/05_simulation/sd_figures/population_numbers.pdf" 1716992846.34627 17251 33d3cc8485eaa7b353e8febb4adae42d ""
   "chapters/05_simulation/sd_figures/time_to_steady_state.pdf" 1716992846.35278 11820 ac8a25baa8da92caa69fa087a74e0335 ""
   "chapters/05_simulation/sd_figures/transient_varying_cs.pdf" 1716992846.36028 25942 2690122714da2688b5ea5afef1b978a6 ""
   "chapters/05_simulation/sd_figures/varying_c.pdf" 1716992846.3673 25570 f5c83a58e93df9be0377e719a0133a7b ""
-  "main.aux" 1751293895.79087 6753 b38b0db6f91918303ea3ea18f8b30675 "pdflatex"
-  "main.bbl" 1751293891.95276 8751 64e258ff95b66c7d09a89e3243070664 "biber main"
-  "main.lof" 1751293895.82188 1186 76e5dd2b59a8270eadcda01965c1fb98 "pdflatex"
-  "main.lot" 1751293895.82283 169 c7649dcef69233314312b8f84b9f9155 "pdflatex"
-  "main.out" 1751293895.8008 1894 da71ac3fa4e248ec257fa9ffd09874ef "pdflatex"
-  "main.run.xml" 1751293895.82084 2341 e77e80f2d5f863b8f3db0a97b95be30e "pdflatex"
-  "main.toc" 1751293895.82188 1518 7459a3919e2d5ffe972fe5367fa259b5 "pdflatex"
+  "main.aux" 1753800978.73216 6765 41cac6f6580ef7992c673c20bc45fa86 "pdflatex"
+  "main.bbl" 1753447622.17389 8751 64e258ff95b66c7d09a89e3243070664 "biber main"
+  "main.lof" 1753800978.75426 1186 9b451e0d0a5fdabb886c81de9856a197 "pdflatex"
+  "main.lot" 1753800978.75426 169 c7649dcef69233314312b8f84b9f9155 "pdflatex"
+  "main.out" 1753800978.73815 1914 79d4cb749ebee2b6efe34b8d65c81596 "pdflatex"
+  "main.run.xml" 1753800978.75326 2341 e77e80f2d5f863b8f3db0a97b95be30e "pdflatex"
+  "main.toc" 1753800978.75326 1522 d0236d2c6467a1d46250f95f6d71f98c "pdflatex"
   "packages.tex" 1730461145.50454 6726 6cc0efbda5153b1afd8dbf7dcc8e9e95 ""
   (generated)
   "main.aux"
