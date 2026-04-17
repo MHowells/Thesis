@@ -103,9 +103,16 @@ The population of this system can be described by the following parameters:
     \item Let $\mathscr{C}$ be the rate at which an individual is cured of their clinical need.
 \end{itemize}
 
-The population parameters are obtained from the UK's Office for National Statistics (ONS). The ONS provides mid-year population estimates for the Cardiff and Vale of Glamorgan local authorities, which are used to set the initial conditions of the model. For the year XXXX, this population was estimated to be XXX,XXX. 
+The initial conditions and parameters of the SD model define both the starting state of the system and the rates governing the dynamics of the system over time. These parameters are informed by a combination of data sources, including population statistics, epidemiological studies, and healthcare utilisation data. 
 
-Data on the prevalence and incidence of musculoskeletal (MSK) conditions were obtained from the Institute for Health Metrics and Evaluation's Global Burden of Disease (GBD) study. The GBD is a comprehensive global epidemiological study that quantifies the impact of diseases, injuries and risk factors on population health, using metrics such as prevalence, incidence, and Disability-Adjusted Life Years (DALYs). It provides estimates across countries, age groups and time periods. The burden of MSK conditions in the GBD study encompasses six subcategories: rheumatoid arthritis, osteoarthritis, low back pain, neck pain, gout, and a residual category of other musculoskeletal conditions.
+Let $N_{pop}(t)$ denote the total population of the Cardiff and Vale of Glamorgan area at time $t$. This population is taken from mid-year population estimates for the Cardiff and Vale of Glamorgan local authorities, which are published by the UK's Office for National Statistics (ONS). Where a dynamic population is considered, changes in population size over time are modelled, otherwise, the initial population $N_{pop}(0)$ provides a static population for the model.
+
+
+
+Prevalence, incidence, and recovery paramters of musculoskeletal (MSK) conditions were obtained from the Institute for Health Metrics and Evaluation's Global Burden of Disease (GBD) study. The GBD is a comprehensive global epidemiological study that quantifies the impact of diseases, injuries and risk factors on population health, using metrics such as prevalence, incidence, and Disability-Adjusted Life Years (DALYs). It provides estimates across countries, age groups and time periods. The burden of MSK conditions in the GBD study encompasses six subcategories: rheumatoid arthritis, osteoarthritis, low back pain, neck pain, gout, and a residual category of other musculoskeletal conditions.
+
+Since no equivalent GBD estimate is available directly for Cardiff and Vale, a two-stage approach is adopted. Firstly, national-level epidemiological rates for Wales are derived using GBD Wales epidemiogological counts together with the corresponding GBD Wales population denominators, in order to preserve internal consistency between the epidemiological parameters. Secondly, these national-level rates are then transferred to the Cardiff and Vale of Glamorgan area, using StatsWales local population estimates. This approach assumes that the epidemiological rates for MSK conditions are spacially uniform across Wales. It is acknowledged that this assumption may not hold in practice, as there may be regional variations in the prevalence and incidence of MSK conditions due to factors such as socioeconomic status, and access to healthcare services. However, in the absence of more granular data, this approach provides a reasonable estimate for the parameters needed to populate the model.
+
 
 Since the GBD data is reported at a national level as its most detailed level, the regional prevalence and incidence in the Cardiff and Vale of Glamorgan area were estimated by scaling the national estimates to the population size of the area. This assumes an even distribution of MSK conditions across the Welsh population, which is a necessary simplification given the lack of more granular data. Socioeconomic and demographic factors that may influence the prevalence of MSK conditions are not considered in this model.
 
@@ -150,45 +157,289 @@ Let $P_1$, $P_2$ and $P_3$ be the stocks representing the number of individuals 
 
 Given that the quality of referrals to Secondary Care has increased since the COVID-19 pandemic, the model considers that patients are referred according to a gatekeeping rate, $g$. Here it is assumed that of the proportion of patients with orthopaedic conditions that visit their GP in the Cardiff and Vale area daily, $p$, only a factor $g$ of these patients are referred to Secondary Care, with those of the highest severity being prioritised. 
 
-The rate at which patients flow out of stocks by receiving a referral to Secondary Care is dictated by the parameter $\Lambda_i$, which is a function of the number of patients in each stock, $P_i$, the gatekeeping rate, $g$, the proportion of patients that visit their GP, $p$, and the given time, $t$. This is shown in Equation \ref{eq:lambda}. 
+A gatekeeping mechanism is implemented within the model in order to represent the constrained transition of patients from Primary Care presentation to Secondary Care referral. This mechanism is designed to reflect that in practice, not all patients that present to Primary Care are referred onwards for Secondary Care treatment. Rather, a referral is assumed to be governed by an access policy that allocates limited access across patient cohorts according to their severity.
 
-\begin{equation}\label{eq:lambda}
-    \Lambda_i(t) = P_i(t) \cdot p \cdot \min\left(\max\left(\frac{g\cdot\sum_{j}P_j(t) - (\sum_{j=1}^{i-1}P_j(t))}{P_i(t)}, 0\right), 1\right), \hspace{0.2cm} \forall i,j \in \{1,2,3\}
+Let $\rho \in [0,1]$ denote the proportion of each severity stock presenting to Primary Care per unit time. Then, the presenting demand from severity group $i$ is given by
+
+\begin{equation}
+    d_i(t) = \rho P_i(t), \hspace{0.2cm} \forall i \in \{1,2,3\}.
 \end{equation}
 
-For example, assume there are 100,000 patients with a condition in the population, where 60\% of these patients are in the low severity stock ($P_3$), 30\% in the medium severity stock ($P_2$) and 10\% in the high severity stock ($P_1$). Here, the proportion of patients that visit their GP, $p$, is 0.01, and the gatekeeping rate, $g$, is 0.3, meaning that on the first time step of the simulation, 1,000 patients present to their GP, and 300 of these patients are referred to Secondary Care. The number of patients that are referred to Secondary Care from each stock at the initial time step, $t_0$, is as follows:
+The total presenting demand across all severity groups at time $t$ is then given by
 
-\begin{align*}
-    \Lambda_1(t_0) &= P_1(t_0) \cdot p \cdot \min\left(\max\left(\frac{g\cdot\sum_{j}P_j(t_0)}{P_1(t_0)}, 0\right), 1\right) \\
-    &= 10,000 \cdot 0.01 \cdot \min\left(\max\left(\frac{0.3\cdot100,000}{10,000}, 0\right), 1\right) \\
-    &= 100 \\
-\end{align*}
+\begin{equation}
+    D(t) = \sum_{i=1}^{3} d_i(t).
+\end{equation}
 
-\vspace{-2cm}
+The gatekeeping function determines the referral flow $\Lambda_i(t)$ from each severity stock $i$ to Secondary Care, such that
 
-\begin{align*}
-    \Lambda_2(t_0) &= P_2(t_0) \cdot p \cdot \min\left(\max\left(\frac{g\cdot\sum_{j}P_j(t_0) - (\sum_{j=1}^{1}P_j(t_0))}{P_2(t_0)}, 0\right), 1\right) \\
-    &= 30,000 \cdot 0.01 \cdot \min\left(\max\left(\frac{0.3\cdot100,000 - 10,000}{30,000}, 0\right), 1\right) \\
-    &= 200 \\
-\end{align*}
+\begin{equation}
+    \Lambda_i(t) = G_i(P(t), \rho, t), \hspace{0.2cm} \forall i \in \{1,2,3\},
+\end{equation}
 
-\vspace{-2cm}
+where $G_i(\cdot)$ denotes the gatekeeping policy that is under consideration. By construction, all policies satisfy the constraint that the number referred from each stock cannot exceed the presenting demand from that stock.
 
-\begin{align*}
-    \Lambda_3(t_0) &= P_3(t_0) \cdot p \cdot \min\left(\max\left(\frac{g\cdot\sum_{j}P_j(t_0) - (\sum_{j=1}^{2}P_j(t_0))}{P_3(t_0)}, 0\right), 1\right) \\
-    &= 60,000 \cdot 0.01 \cdot \min\left(\max\left(\frac{0.3\cdot100,000 - (10,000 + 30,000)}{60,000}, 0\right), 1\right) \\
-    &= 0 \\
-\end{align*}
+The policies considered in this research were designed to represent a range of referral scenarios regarding referral restriction, prioritisation, and responsiveness. These include strict severity-priority policies, proportional access policies, adaptive policies that respond to changes in the system, and policies that vary across time to reflect changes in referral practices. 
 
-So in this example, 100 patients are referred from the high severity stock, 200 patients are referred from the medium severity stock, and no patients are referred from the low severity stock. Visually, this is represented in Figure \ref{fig:gatekeeping}.
+\subsubsection{Strict severity-priority gatekeeping with a proportional referral cap}
 
-\begin{figure}
-    \begin{center}
-        \includegraphics[width=0.3\textwidth]{chapters/05_simulation/hybrid_plots/gatekeeping_chart.png}
-    \end{center}
-    \caption{Example of the $\Lambda_i(t)$ calculation for a population of 100,000 patients with an orthopaedic condition.}
-    \label{fig:gatekeeping}
+This policy considers a strict severity-priority rule with a referral capacity that is proportional to the total presenting demand. Let $\theta \in [0,1]$ denote the proportion of the total presenting demand that can be referred at time $t$. Then, the total referral capacity at time $t$ is given by
+
+\begin{equation}
+    C(t) = \theta D(t).
+\end{equation}
+
+Under this policy, patients are referred sequentially from the highest severity stock to the lowest, until the referral capacity is reached. Let $R_i(t)$ denote the residual referral capacity available when considering referrals from stock $i$. Recursively, this can be defined as
+
+\begin{equation}
+\begin{aligned}
+    R_1(t) &= C(t),\\
+    R_{i+1}(t) &= \max\{0,\, R_i(t) - \lambda_i(t)\},
+    \qquad &&\forall i \in \{1,2\},\\
+    \lambda_i(t) &= \min\{d_i(t), R_i(t)\},
+    \qquad &&\forall i \in \{1,2,3\}.
+\end{aligned}
+\end{equation}
+
+This formulation allows for a strict prioritisation of patients based on severity, with the higher severity stocks being fully referred before any referrals are made from the lower severity stocks. The referral capacity is dynamically adjusted based on the presenting demand, allowing for responsiveness to changes in the system.
+
+A worked example of this policy is as follows. Assume there are 1,000 patients with a MSK condition within a population, with 600 patients in the low severity stock ($P_3$), 300 patients in the medium severity stock ($P_2$) and 100 patients in the high severity stock ($P_1$). In this population, the proportion of patients that visit their GP on a given day is $\rho = 0.1$, and the referral threshold is $\theta = 0.3$. Then, the presenting demand from each severity stock is given by $d_1(t) = 10$, $d_2(t) = 30$ and $d_3(t) = 60$, with a total presenting demand of $D(t) = 100$. The referral capacity at time $t$ is then given by $C(t) = \theta D(t) = 30$.
+
+Under the strict severity-priority rule, patients are referred sequentially from the highest severity stock to the lowest. Starting with the high severity stock ($P_1$), the referral flow is given by
+
+\begin{equation*}
+    \lambda_1(t) = \min\{d_1(t), R_1(t)\} = \min\{10, 30\} = 10.
+\end{equation*}
+
+The residual referral capacity after considering referrals from the high severity stock is then given by
+
+\begin{equation*}
+    R_2(t) = \max\{0, R_1(t) - \lambda_1(t)\} = \max\{0, 30 - 10\} = 20.
+\end{equation*}
+
+Next, the referral flow from the medium severity stock ($P_2$) is given by
+
+\begin{equation*}
+    \lambda_2(t) = \min\{d_2(t), R_2(t)\} = \min\{30, 20\} = 20.
+\end{equation*}
+
+The residual referral capacity after considering referrals from the medium severity stock is then given by
+
+\begin{equation*}
+    R_3(t) = \max\{0, R_2(t) - \lambda_2(t)\} = \max\{0, 20 - 20\} = 0.
+\end{equation*}
+
+Finally, the referral flow from the low severity stock ($P_3$) is given by
+
+\begin{equation*}
+    \lambda_3(t) = \min\{d_3(t), R_3(t)\} = \min\{60, 0\} = 0.
+\end{equation*}
+
+Under this policy, all 10 presentations from the high severity stock are referred, 20 presentations from the medium severity stock are referred, and no presentations from the low severity stock are referred, due to the referral capacity being exhausted by the higher severity stocks. This illustrates how the strict severity-priority rule operates under a proportional referral cap, with patients from higher severity stocks being prioritised for referral until the capacity is reached. 
+
+Visually, this can be represented as shown in Figure \ref{fig:lambda-calculation-example}, where the referral capacity is represented by the horizontal lines, and the presenting demand from each severity stock is represented by the filled regions. 
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >=Stealth,
+    line join=round,
+    line cap=round,
+    every node/.style={font=\small}
+]
+
+\def\W{1.0}      % width of the vertical bar
+\def\H{6.4}      % total height
+\def\yA{1.25}    % top of P1
+\def\yB{3.20}    % top of P2
+\def\yD{2.62}    % dotted line inside P2
+
+% Main stacked column
+\draw[thick] (0,0) rectangle (\W,\H);
+
+% Filled regions
+\fill[green!50] (0,0) rectangle (\W,\yA);      % P1
+\fill[green!35] (0,\yA) rectangle (\W,\yD);    % P2
+
+% Internal boundaries
+\draw[thick] (0,\yA) -- (\W,\yA);
+\draw[thick] (0,\yB) -- (\W,\yB);
+
+% Dotted line within P2
+\draw[densely dotted, gray] (0,\yD) -- (\W,\yD);
+
+% Labels inside compartments
+\node at (0.5,0.58) {$P_1$};
+\node at (0.5,2.18) {$P_2$};
+\node at (0.5,4.85) {$P_3$};
+
+% Right-hand labels
+\node[anchor=west] at (\W+0.23,\yA) {$\rho.100$};
+\node[anchor=west] at (\W+0.23,\yB) {$\rho.400$};
+\node[anchor=west] at (\W+0.23,\yD) {$\theta.D(t)$};
+
+% Top label
+\node[anchor=east] at (-0.08,\H) {$D(t)\!=\!\rho.1000$};
+
+% Lambda arrows on the left
+\draw[<->,thick] (-0.32,0.00) -- (-0.32,\yA);
+\draw[<->,thick] (-0.32,\yA) -- (-0.32,\yB);
+
+% Small central divider mark between lambda arrows
+\draw[thick] (-0.38,\yA) -- (-0.26,\yA);
+\draw[thick] (-0.35,\yA-0.09) -- (-0.29,\yA+0.09);
+\draw[thick] (-0.35,\yA+0.09) -- (-0.29,\yA-0.09);
+
+% Lambda labels
+\node[anchor=east] at (-0.40,0.63) {$\Lambda_1$};
+\node[anchor=east] at (-0.40,2.02) {$\Lambda_2$};
+
+\end{tikzpicture}
+\caption{Example of the $\Lambda_i(t)$ calculation for a population of 1{,}000 patients with a MSK condition.}
+\label{fig:lambda-calculation-example}
 \end{figure}
+
+
+\subsubsection{Strict severity-priority gatekeeping with a fixed referral capacity}
+
+A second strict severity-priority policy is considered, in which the referral capacity is fixed rather than defined as a proportion of the presenting demand. Let $K \geq 0$ denote the maximum number of patients that can be referred to Secondary Care per unit time. The total referral capacity at time $t$ is then given by
+
+\begin{equation}
+    C(t) = K.
+\end{equation}
+
+The allocation of this fixed capacity across the severity stocks follows the same sequential prioritisation as in the previous policy, with patients being referred from the highest severity stock to the lowest until the referral capacity is reached. 
+
+
+
+
+This policy differs from the proportional-cap formulation in that the referral capacity does not scale with the presenting demand. Consequently, whe presenting demand increases, the proportion of patients that can be referred decreases, and vice versa. This policy may reflect a scenario where referral capacity is constrained by fixed resources, such as a limited number of specialist appointments available per day.
+
+
+\subsubsection{Fixed-capacity proportional gatekeeping}
+
+In contrast to the strict severity-priority policies, a proportional allocation rule is considered with a fixed referral capacity. Under this formulation, the available capacity $K$ is allocated across the severity stocks in proportion to their presenting demand. For $D(t) \geq 0$, the referral flow is given by
+
+\begin{equation}
+    \Lambda_i(t) = \min \left( \frac{d_i(t)}{D(t)} K, \right), \hspace{0.2cm} \forall i \in \{1,2,3\}.
+\end{equation}
+
+In the case where $D(t) = 0$, no patients are presenting to Primary Care, and hence no referrals are made. 
+
+This policy preserves a fixed referral capacity, while removing the strict competition between severity stocks. Groups with higher presenting demand receive a larger share of the referral capacity, but no group is completely excluded provided that they have some presenting demand. An interpretation of this policy is that it reflects a more uniform referral practice across patient cohorts, or demand-responsive referral practice that scales with the presenting demand from each cohort.
+
+
+\subsubsection{Seasonal strict severity-priority gatekeeping}
+
+To represent cyclical variation in referral access, a seasonal gatekeeping policy is considered. Under this policy, the total referral capacity varies over time according to a sinusoidal function. Let $a \geq 0$ denote the amplitude of the seasonal variation, $b \geq 0$ denote the baseline referral capacity, $T$ the period of the seasonal cycle, and $\phi$ the phase shift. The total referral capacity at time $t$ is given by
+
+\begin{equation}
+    C(t) = \max \left\{0, a \sin \left( \frac{2\pi t}{T} + \phi \right) + b \right\}.
+\end{equation}
+
+The $\max$ function ensures that the referral capacity is non-negative at all times. Referral allocation across the severity stocks follows the same strict severity-priority rule as in the previous policies, with patients being referred from the highest severity stock to the lowest until the referral capacity is reached.
+
+
+
+
+This policy allows the model to represent recurring fluctuations in referral access, which may be due to factors such as seasonal variations in healthcare demand, staffing levels, or other systemic factors. 
+
+
+\subsubsection{Proportional access gatekeeping}
+
+A similar proportional access policy is considered, in which the same proportion of presenting demand from each severity stock is referred to Secondary Care. Let $\theta \in [0,1]$ denote the proportion of demand from each group that is referred. Then, the referral flow from stock $i$ is given by
+
+\begin{equation}
+    \Lambda_i(t) = \theta d_i(t) = \theta \rho P_i(t), \hspace{0.2cm} \forall i \in \{1,2,3\}.
+\end{equation}
+
+Under this policy, the referral rate is directly proportional to the number of patients presenting from each severity stock, with no prioritisation based on severity. This contrasts with the strict severity-priority policies, where patients from higher severity stocks dominate the referral flow. This policy may reflect a scenario where referral decisions are made based on a uniform threshold across patient cohorts, or where referral practices are not influenced by patient severity.
+
+
+\subsubsection{Severity-specific gatekeeping}
+
+A more flexible generalisation of proportional access is considered, in which the proportion of presenting demand that is referred can vary across severity stocks. Let $\theta_i \in [0,1]$ denote the referral proportion for severity stock $i$. Then, the referral flow from stock $i$ is given by
+
+\begin{equation}
+    \Lambda_i(t) = \theta_i d_i(t) = \theta_i \rho P_i(t), \hspace{0.2cm} \forall i \in \{1,2,3\}.
+\end{equation}
+
+In the case where $\theta_i = \theta$ for all $i$, this policy reduces to the proportional access policy. 
+
+This policy allows for different referral rates across severity stocks, without imposing competition between stocks for referral capacity as in the strict severity-priority policies. If therefore provides a means of encoding referral preferences or clinical thesholds that vary by patient severity. For example, a higher referral proportion could be set for the high severity stock compared to the low severity stock, reflecting a clinical preference to refer patients with more severe conditions.
+
+
+\subsubsection{Partial priority gatekeeping}
+
+An intermediate policy is introduced in order to represent referral systems that are neither fully strict in their severity prioritisation nor fully proportional in their allocation. Let $\Lambda_i^{S}(t)$ denote the referral flow from stock $i$ under a strict severity-priority policy with capacity $K$, and let $\Lambda_i^{P}(t)$ denote the referral flow from stock $i$ under a fixed-capacity proportional allocation policy with the same capacity $K$. A relaxation parameter $\omega \in [0,1]$ is then introduced to blend these two policies, such that the referral flow from stock $i$ is given by
+
+\begin{equation}
+    \Lambda_i(t) = (1 - \omega) \Lambda_i^{S}(t) + \omega \Lambda_i^{P}(t), \hspace{0.2cm} \forall i \in \{1,2,3\}.
+\end{equation}
+
+In the case where $\omega = 0$, this policy reduces to the strict severity-priority policy, and in the case where $\omega = 1$, it reduces to the fixed-capacity proportional allocation policy. 
+
+This policy allows for a continuous range of referral practices between strict severity prioritisation and proportional allocation. By adjusting the relaxation parameter $\omega$, the model can represent a range of referral systems that may exist in practice, where there is some degree of prioritisation based on severity, but also some allocation of referral capacity across patient cohorts.
+
+
+\subsubsection{Severity-responsive gatekeeping}
+
+A further adaptive policy is considered, in which the referral capacity is dependent on the case mix of the presenting demand. Let $\gamma \in [0,1]$ denote a threshold for the proportion of presenting demand attributable to the high severity stock. Define the high severity stock share of presenting demand as
+
+\begin{equation}
+    q_H(t)=
+        \begin{cases}
+            \frac{d_1(t)}{D(t)}, & \text{if } D(t)>0,\\
+            0, & \text{if } D(t)=0.
+        \end{cases}
+\end{equation}
+
+Let $K_{low}$ denote the referral capacity applied when the high severity stock share is below the threshold, and let $K_{high}$ denote the referral capacity applied when the threshold is met or exceeded. The referral capacity at time $t$ is then given by
+
+\begin{equation}
+    C(t) =
+        \begin{cases}
+            K_{low}, & \text{if } q_H(t) < \gamma,\\
+            K_{high}, & \text{if } q_H(t) \geq \gamma.
+        \end{cases}
+\end{equation}
+
+The capacity is then subsequently allocated across the severity stocks according to a strict severity-priority rule, with patients being referred from the highest severity stock to the lowest until the referral capacity is reached.
+
+This policy allows the model to represent a referral system that adapts its capacity based on the severity composition of the presenting demand. For example, in response to increased severity pressure, the system may increase its referral capacity to accommodate more patients, or conversely, it may reduce capacity when severity pressure is low to manage resources more efficiently. This policy captures a dynamic referral practice that responds to changes in the system's state.
+
+
+\subsubsection{Time-phased gatekeeping}
+
+Finally, a time-phased policy is considered, in order to allow different referral policies to operate over different time intervals. Suppose there are $M$ policy phases, with change points at times $t_1 < t_2 < \ldots < t_{M-1}$, and corresponding referral policies $G_i^m(\cdot)$ for phase $m \in \{1,2,\ldots,M\}$. The active referral policy at time $t$ is then given by
+
+\begin{equation}
+    G_i(t) =
+        \begin{cases}
+            G_i^1(\cdot), & \text{if } t < t_1,\\
+            G_i^2(\cdot), & \text{if } t_1 \leq t < t_2,\\
+            \vdots & \\
+            G_i^M(\cdot), & \text{if } t_{M-1} \leq t.
+        \end{cases}
+\end{equation}
+
+The referral flow from stock $i$ at time $t$ can then be expressed as
+
+\begin{equation}
+    \Lambda_i(t) = G_i^j(t)(P(t), \rho, t), \hspace{0.2cm} \text{where } t_{j-1} \leq t < t_j, \forall j \in \{1,2,\ldots,M\}. 
+\end{equation}
+
+This policy allows the model to represent changes in referral practices over time, which may be due to factors such as policy reforms, changes in clinical guidelines, or shifts in healthcare demand. By specifying different referral policies for different time intervals, the model can capture the impact of these changes on the system's behaviour and outcomes.
+
+
+\subsubsection{Summary}
+
+The referral functions outlined above provide a range of policies that can be implemented within the SD model to represent different referral practices from Primary Care to Secondary Care. The policies are distinct not only in the referral capacity they impose, but also in the logic by which referrals are allocated across patient cohorts. Some policies impose strict prioritisation of higher severity patients, while others allow for more proportional allocation of referrals across severity stocks. Some policies are static, while others allow for dynamic adjustment of referral capacity based on changes in the system. By implementing these policies within the SD model, it is possible to analyze their impact on the dynamics of the system and the outcomes for patients with MSK conditions.
+
+In terms of implementation, all the gatekeeping functions are defined using a common interface so that they can be evaluated within the same SD model structure. The time input $t$ is used explicitly only in the seasonal and time-phased policies, but it is retained as an input throughout for consistency. Similarly, the total population argument is included for compatability within the modelling framework, even though it is not directly used in the gatekeeping functions. 
+
+These policies are subject to several simplifying assumptions. Most notably, the adoption of a gatekeeping policy is assumed to be uniform across Primary Care providers, with decision-makers following the same referral logic and parameters. In practice, there may be variation in referral practices across providers. Decision-makers are also assumed to identify patient severity correctly and consistently, to always prioritise patients in the appropriate order, and to apply this decision rule consistently across time and patient cohorts. This provides an idealised representation of referral practices, which may differ from real-world practices due to factors such as clinical judgement, patient preferences, and systemic constraints. Despite these limitations, the gatekeeping functions provide a useful means of representing different referral scenarios within the SD model and analyzing their impact on the system's behaviour, and may be used as a blanket representation of referral practices in the absence of more detailed data on referral patterns and decision-making processes. 
 
 
 
