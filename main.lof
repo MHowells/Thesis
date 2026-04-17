@@ -1,8 +1,52 @@
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Example of the $\Lambda _i(t)$ calculation for a population of 100,000 patients with an orthopaedic condition.}}{3}{figure.caption.4}%
-\contentsline {figure}{\numberline {1.2}{\ignorespaces Stock levels for the population cohorts over a 200-year time horizon.}}{6}{figure.caption.5}%
-\contentsline {figure}{\numberline {1.3}{\ignorespaces Stock levels for the population cohorts over a 200 year time horizon, with a varying treatment rate.}}{6}{figure.caption.6}%
-\contentsline {figure}{\numberline {1.4}{\ignorespaces Percentage of population by health at the end of the simulation for varying treatment rates.}}{6}{figure.caption.7}%
-\contentsline {figure}{\numberline {1.5}{\ignorespaces Time for the simulation to reach it's steady state, for varying treatment rates}}{7}{figure.caption.8}%
-\contentsline {figure}{\numberline {1.6}{\ignorespaces Stock levels for the population cohorts over a 25 year time horizon, with a varying treatment rate.}}{7}{figure.caption.9}%
-\contentsline {figure}{\numberline {1.7}{\ignorespaces Illustrative overview of the proposed hybrid framework.}}{10}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Flow diagram of the literature review search process}}{20}{figure.caption.4}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Number of papers by their year of publication (up to 2021).}}{21}{figure.caption.5}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Number of papers by their JCR Category. Papers with an ISSN not within any of the six JCR categories have been classified within `Other'.}}{22}{figure.caption.6}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Number of papers by their JCR Category and the Scopus search they were identified.}}{23}{figure.caption.7}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Number of papers by their continent of application.}}{24}{figure.caption.8}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Number of papers by their funding source.}}{25}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Number of papers by the Trauma and Orthopaedics specialties they consider.}}{26}{figure.caption.10}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Number of papers by their care area within the care system.}}{26}{figure.caption.11}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Number of papers by the number of parts of the secondary/tertiary pathway that they have modelled.}}{27}{figure.caption.12}%
+\contentsline {figure}{\numberline {2.10}{\ignorespaces Number of papers by their modelling perspective.}}{28}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.11}{\ignorespaces Number of papers by their planning decision level.}}{29}{figure.caption.14}%
+\contentsline {figure}{\numberline {2.12}{\ignorespaces Number of papers by research aims.}}{30}{figure.caption.15}%
+\contentsline {figure}{\numberline {2.13}{\ignorespaces Number of papers by their research outcomes.}}{31}{figure.caption.16}%
+\contentsline {figure}{\numberline {2.14}{\ignorespaces Number of papers by the level of implementation in a real world setting.}}{32}{figure.caption.17}%
+\contentsline {figure}{\numberline {2.15}{\ignorespaces Number of papers by their research aims and level of implementation.}}{32}{figure.caption.18}%
+\contentsline {figure}{\numberline {2.16}{\ignorespaces Number of papers by how the data was obtained.}}{33}{figure.caption.19}%
+\contentsline {figure}{\numberline {2.17}{\ignorespaces Number of papers by their primary OR/MS method area.}}{35}{figure.caption.21}%
+\contentsline {figure}{\numberline {2.18}{\ignorespaces Number of papers by their year published for the four most applied OR/MS areas (Markov models, Decision analysis, Soft OR, Simulation).}}{37}{figure.caption.23}%
+\contentsline {figure}{\numberline {2.19}{\ignorespaces Number of papers by their primary OR/MS method area and level of implementation.}}{38}{figure.caption.24}%
+\contentsline {figure}{\numberline {2.20}{\ignorespaces Violin plots showing the distribution of the number of secondary/tertiary care areas modelled by each primary OR area.}}{39}{figure.caption.25}%
+\contentsline {figure}{\numberline {2.21}{\ignorespaces Number of papers by their research outcomes and primary OR/MS method.}}{40}{figure.caption.26}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Visualisation of the referral and outpatient pathways within CVUHB}}{50}{figure.caption.27}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Visualisation of the inpatient pathways within CVUHB}}{51}{figure.caption.28}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Decomposition of the daily 7-day moving average of referrals to the CVUHB T\&O department.}}{53}{figure.caption.29}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces 7-day moving average of new and follow-up outpatient appointments in the T\&O department for elective (top) and trauma (bottom) clinics.}}{55}{figure.caption.31}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces 7-day moving average of new and follow-up pre-operative assessment clinics in the T\&O department.}}{56}{figure.caption.32}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Decomposition of the 7-day moving average of elective inpatient admissions in the T\&O department.}}{57}{figure.caption.33}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Decomposition of the 7-day moving average of trauma inpatient admissions in the T\&O department.}}{57}{figure.caption.34}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Age of inpatient admission of the patient by their admission method.}}{58}{figure.caption.35}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Inpatient length of stay (90th percentile) for patients at CVUHB, by age cohort.}}{58}{figure.caption.36}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Prefix Tree Acceptor (PTA) for the shoulder and elbow subspecialty's elective pathways.}}{67}{figure.caption.40}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces A Prefix Tree Acceptor (PTA) with key, built from the example set of strings in Table \ref {tab:toy_model}.}}{75}{figure.caption.43}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces The first pair of states checked for this tree are states 0 and 1.}}{78}{figure.caption.45}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces The non-deterministic tree produced by merging states 0 and 2.}}{79}{figure.caption.46}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces The deterministic tree produced by merging states 1 and 2.}}{80}{figure.caption.47}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces A Probabilistic Deterministic Finite Automaton (PDFA) with key, generalised from the PTA in Figure \ref {ppta}.}}{81}{figure.caption.48}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Initial PTA constructed by \citet {carrasco1994learning}.}}{101}{figure.caption.50}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Final PDFA constructed by \citet {carrasco1994learning} and the Python implementation.}}{102}{figure.caption.51}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Initial PTA constructed by \citet {arnolds2018improving}.}}{103}{figure.caption.52}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Final PDFA constructed by \citet {arnolds2018improving} and the Python implementation, using $\alpha = 0.2$.}}{104}{figure.caption.53}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Final PDFA constructed by \citet {arnolds2018improving} and the Python implementation, using $\alpha = 0.8$.}}{104}{figure.caption.54}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Initial PTA constructed by \citet {higuera2010grammatical} and the Python implementation.}}{106}{figure.caption.56}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Final PDFA obtained from the data in Table \ref {tab:higuera}. (a) Constructed by \citet {higuera2010grammatical}. (b) Constructed by the Python implementation.}}{107}{figure.caption.57}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces The tree produced after merging states 0 and 1 by \citet {higuera2010grammatical} and the Python implementation.}}{107}{figure.caption.58}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Example of the $\Lambda _i(t)$ calculation for a population of 100,000 patients with an orthopaedic condition.}}{122}{figure.caption.60}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

@@ -1,14 +1,152 @@
 \chapter{Simulation Modelling}
 
+Simulation is a powerful tool within operational research to model the behaviour of complex systems over time. It enables decision-makers to create virtual representations of real-world processes and systems, allowing for exploration and analysis in a risk-free environment. This makes simulation a valuable approach in tackling problems in sectors such as manufacturing, defence, and healthcare, where decisions are often made under uncertainty with limited resources.
+
+The most common simulation paradigms include discrete-event simulation (DES), system dynamics (SD) and agent-based modelling (ABM) \citep{jahangirian2010simulation}. In brief, SD focuses on the high-level behaviour of systems over time, using stocks, flows and feedback loops to represent the interactions between system components. DES models the operation of a queuing system as a sequence of discrete events that occur at specific points in time, tracking individual entities as they move through the system. ABM simulates the actions and interactions of agents within an environment, capturing the behaviours that arise from these. Each approach has its own strengths and weaknesses, and the choice of which to use depends on the specific characteristics of the system being modelled and the research questions being addressed.
+
+Simulation modelling is an established tool for modelling healthcare systems, with applications spanning service operations and design, the progression and spread of diseases, and policy evaluation \citep{brailsford2009analysis, katsaliaki2011applications,mielczarek2016review}. An umbrella review identified 37 systematic reviews published between 1990 and 2017 of simulation modelling in healthcare, highlighting a growth in interest across multiple domains \citep{salleh2017simulation}.
+
+Healthcare systems are inherently complex and dynamic, exhibiting time delays, emergent behaviours and interdependencies that complicate decision-making and policy implementation \citep{eldabi2007simulation}. In Wales, the NHS serves a population of over 3 million people through hospital and community-based services, that are supported by nearly 100,000 full-time equivalent staff \citep{nhswalesworkforce}. The complexity is compounded by rising demand through demographic shifts, the increasing burden of chronic conditions, and evolving patient expectations, alongside constrained resources, create further challenges for healthcare providers.
+
+Simulation enables healthcare decision-makers to explore interventions and strategies in a cost-effective manner as a means of forecasting outcomes, evaluating policies and identifying inefficiencies. Doing so also allows new approaches to be tested without disrupting real-world operations, which is particularly important in healthcare settings where patient safety is paramount.
+
+The benefits of these methodologies have been demonstrated across multiple decision-making levels in healthcare\citep{hulshof2012taxonomic}. At an operational level, the day-to-day management of healthcare services can be optimised through simulation, including staff and surgery scheduling \citep{gul2011bi} and emergency care resource allocation \citep{wu2009using}. At a tactical level, simulation can inform medium-term planning and resource allocation, such as capacity planning for hospital wards \citep{harper2002modelling} and patient routing \citep{brailsford2004emergency}. At a strategic level, simulation can support long-term decision-making and policy development, including capacity dimensioning \citep{lane2000looking} and facility layout design \citep{marjamaa2009best}.
+
+Typically, operational level problems are modelled using DES, allowing for detailed representation of patient flows and resource interactions, providing quantitative insights into system performance. Strategic level problems on the other hand, are often modelled using SD, capturing macro level dynamics and providing qualitative insights into system behaviour \citep{mielczarek2016review}.
+
+Given the multifaceted nature of healthcare systems, hybrid simulation models that combine multiple paradigms are increasingly being used to capture different aspects of the system and provide a more comprehensive analysis \citep{brailsford2019hybrid}. Leveraging the strengths of each approach, hybrid models can provide a more holistic view of the system and support more informed decision-making across multiple decision-making levels.
+
+This chapter outlines the simulation methodology developed for this research, which involves a hybrid simulation model that combines system dynamics (SD) and discrete-event simulation (DES) to examine the population-level burden and service-level implications of musculoskeletal (MSK) disorders and orthopaedics treatment within Cardiff and Vale University Health Board (CVUHB). It is structured as follows:
+
+\begin{itemize}
+    \item Section 5.1 introduces the concept of hybrid simulation, its application areas, and the rationale for using a hybrid approach in this research.
+    \item Section 5.2 details the system dynamics component of the hybrid model, including the model structure, parameters, and equations used to represent the burden of musculoskeletal conditions in the community.
+    \item Section 5.3 describes the discrete-event simulation component of the hybrid model, focusing on the orthopaedic outpatient pathway, including patient flow, resource allocation, and performance metrics.
+\end{itemize}
+
+\section{Hybrid Simulation}
+
+A hybrid simulation model combines two or more simulation paradigms to leverage the strengths of each approach and, theoretically, provide a more comprehensive representation of the system being studied. Typically, these approaches include the mixing of discrete-event simulation (DES), system dynamics (SD) and agent-based modelling (ABM) \citep{brailsford2019hybrid}.
+
+Within operational research, hybrid simulation has been applied in various areas, with the complexity of certain systems necessitating the use of multiple simulation approaches to capture different modelling scopes and levels of detail. A recent review of hybrid simulation in operational research is provided in \citet{brailsford2019hybrid}, which identified 139 papers published between 2000 and 2016 that use hybrid simulation. Most commonly, the authors found that hybrid simulation has been applied in healthcare (31 papers), supply chain management (26 papers) and in manufacturing (23 papers). 
+
+The nature in which the simulation paradigms interact with each other has been classified in various ways \citep{palmer2023implementing}. The most relevant to this research is the classification outlined in \citet{brailsford2019hybrid}, which builds upon the classification in \citet{morgan2017toolkit}. Here, the modes of hybridisation are classified as follows:
+
+\begin{itemize}
+    \item \textbf{Enriching} - Models that predominantly use one simulation paradigm, but incorporate minor elements of another paradigm as an enhancement.
+    \item \textbf{Sequential} - Models that are executed in a fixed order, where the output of one model serves as the input to the next.
+    \item \textbf{Interaction} - Models where the different paradigms are executed in an order dynamically determined during the simulation run.
+    \item \textbf{Integrated} - Seamless models where the different paradigms are inseparably combined.
+\end{itemize}
+
+
+As previously outlined in Section \ref{systemdynamics}, the SD model simplifies the population into stocks and flows and considers the burden of musculoskeletal conditions in the community and how they progress over time. Acting within the SD model is the DES component, which replicates the T\&O patient clinical pathway from referral through to follow-up. 
+
+%A key consideration in the technical aspect of hybrid models is the synchronicity. This relates to the time advancement mechanism of the model components and ensuring that this mechanism does not result in causality errors \cite{brailsford2019hybrid}. Following the outline in \citet{palmer2023implementing}, upon each discrete-event, the simulation clock is advanced to the current event. Then, the model numerically solves the differential equations of the SD component for the period of time from the previous event to the current event, using the DES parameters from the previous event. This updates the parameters within the SD component, which are then used to run the discrete-event. Doing so ensures that each time the DES component carries out an event, or each time the SD components are solved, the corresponding component is also kept up to date, and hence no synchronicity issues arise. 
+
+%The inter-arrival times of entities within the DES model is sampled from the exponential distribution using the stock size corresponding to a particular population cohort's patients that have been referred to Secondary care. Relating to this, one caveat to synchronisation that this research will consider is the scenario where the stock level in the SD component is 0 when a discrete-event occurs. In this circumstance, the sampled inter-arrival time would be infinite, meaning that we would not see another discrete-event for the rest of the hybrid model's running time. This would not be reflective of the real world, as although the stock of patients referred to Secondary care would currently be 0, it is very likely that in the future more people would have a need for treatment and be referred. One theorised approach to circumvent this could be to have set times throughout the simulation where an event is triggered and the SD and DES components are solved.
+
+The initial area of concern for this research was identified as the Trauma and Orthopaedics (T\&O) department within CVUHB, which is currently experiencing significant challenges in managing the demand for orthopaedic services. The department has a substantial backlog of patients awaiting treatment, which has been exacerbated by the COVID-19 pandemic. This backlog has led to extended waiting times for patients, with some individuals waiting years for their treatment. 
+
+More detailed analysis into the sources of referrals to the T\&O department has revealed a change in the referral patterns from Primary care since the pandemic, with a reductions in referrals made to the department, as well as to the proportion of these referrals being rejected. It is suspected that a significant number of patients with musculoskeletal conditions are not being referred to Secondary care, and are instead remaining in Primary care. If these patients are those who would benefit from orthopaedic treatment, as they might have received prior to the pandemic, then this could lead to a further increase in demand for orthopaedic services in the future. Their time spent waiting in Primary care could also lead to a deterioration in their condition, resulting in a higher severity of cases being referred to Secondary care. An ageing population in Wales, coupled with the increasing prevalence of musculoskeletal conditions, is expected to further increase the demand for orthopaedic services in the coming years.
+
+This presents modelling challenges at both a macro and micro level. At a macro level, there is a need to understand the burden of musculoskeletal conditions in the community, how these conditions progress over time, and how they translate into demand for orthopaedic services in the form of GP referrals to Secondary care. At a micro level, there is a need to understand the patient flow through the T\&O department, including the outpatient and surgical pathways, and how these can be optimised to improve patient outcomes and reduce waiting times.
+
+Combining these two levels of analysis, a hybrid simulation model is proposed that integrates a system dynamics (SD) component to model the burden of musculoskeletal conditions in the community, and a discrete-event simulation (DES) component to model the patient flow through the T\&O department.
+
+The models interact in a sequential manner, where the SD component is solved first, and the output of this model, specifically the number of patients referred to Secondary care, is then used as an input to the DES component as the arrival rate of patients to the T\&O department. This approach allows for a comprehensive analysis of the entire orthopaedic pathway, from the burden of musculoskeletal conditions in the community to the patient flow through the T\&O department.
+
+Supplementing the DES component is are the Probabilistic Deterministic Finite Automata (PDFA) models developed in Chapter 4, learned from the historical patient data. These PDFAs are used to model the patient flow through the activities in the T\&O department, capturing the heterogeneity in patient pathways and providing a more accurate representation of the system.
+
+% Work towards this model is presented at \url{github.com/MHowells/HybridSimModel}. An illustrative overview of the proposed hybrid framework for this research is shown in Figure \ref{hybridframework}.
+
+A more detailed overview of each component of the hybrid simulation model is provided in the following sections, along with the rationale for their selection and the connectivity between them. An illustrative overview of the proposed hybrid framework for this research is shown in Figure \ref{hybridframework}.
+
+%\begin{figure}[H]
+%    \begin{center}
+%        \includegraphics[width=0.6\textwidth]{chapters/05_simulation/hybrid_plots/Picture11.png}
+%    \end{center}
+%    \caption{Illustrative overview of the proposed hybrid framework.}
+%    \label{hybridframework}
+%\end{figure}
+
+
 \section{System Dynamics Component}\label{systemdynamics}
 
 System dynamics (SD) emerged during the 1950s for industrial engineering, as an approach to study complex systems and their behaviour over time. By incorporating feedback loops, stocks and flow interactions and time delays, it allows us to gain insights into how various components influence each other and the system's overall behaviour \cite{mustafee2010profiling}. 
 
 Stocks in SD models represent the accumulations of dynamic objects that flow through the system. These stocks change in quantity over time due to inflows and outflows. Flows, on the other hand, describe the movement of these objects over specific time periods in the model \cite{mielczarek2016review}. 
 
-In this context, SD is applied to model the prevalence and progression of musculoskeletal (MSK) conditions within the Cardiff and Vale of Glamorgan area, and how these conditions progress over time. The model is designed to capture the rate at which patients with MSK conditions present to their GP in Primary Care, and how these patients are referred to Secondary Care. 
+In this context, SD is applied to model the prevalence and progression of musculoskeletal (MSK) conditions within the Cardiff and Vale of Glamorgan area, and how these conditions progress over time. Given the high-level nature of this analysis, SD is a suitable approach to capture the macro-level dynamics of the system and provide insights into the burden of MSK conditions in the population.
 
-It is comprised of three stocks, $P_i$, each representing a severity level; low, medium and high. As the model progresses, the patients' conditions deteriorate, and they move from one stock to the next, governed by the deterioration rate parameter $d_i$.
+The model is then designed to capture the change over time of the population with MSK conditions in Primary Care, as well as the rate at which patients with MSK conditions present to their GP in Primary Care, and how these patients are then referred to Secondary Care. 
+
+It is comprised of three stocks, $P_i$, each representing a complexity level; low, medium and high. We consider a patient of low complexity to be one with a mild condition that likely requires minimal intervention, resulting a less `complex' treatment pathway when they are referred to Secondary Care. Conversely, a patient of high complexity is one with a severe condition that likely requires significant intervention, resulting in a more `complex' treatment pathway when they are referred to Secondary Care. A more complex treatment pathway may involve multiple consultations in outpatients, and potentially at least one surgical intervention, whereas a less complex treatment pathway may involve only one or two outpatient consultations and no surgical intervention. As the model progresses, the patients' conditions deteriorate, and they move from one stock to the next, governed by the deterioration rate parameter $d_i$.
+
+The rate at which patients flow out of each stock is determined by the GP referral rate to Secondary Care, $\Lambda_i(t)$, which is a function of the number of patients in each stock, the proportion of patients that visit their GP on a given day, $p$, as well as the selection process for referrals. The selection process is changeable, and can be adjusted to reflect different referral policies. For example, a gatekeeping rate, $g$, can be implemented to reflect a scenario where only a proportion of patients that visit their GP are referred to Secondary Care, with those of the highest severity being prioritised.
+
+This model is implemented using the \texttt{SciPy} library within Python, which provides a suite of numerical methods for solving ordinary differential equations (ODEs) \citep{virtanen2020scipy}. The SD class is defined to encapsulate the model's structure, parameters, and methods for simulating the system's behaviour over time. It is initialised with the initial stock levels, parameters, and the time span for the simulation. The differential equations that represent the change in stock levels over time are defined within the class. Using the \texttt{odeint} function from \texttt{SciPy}, the model numerically solves these equations over the specified time span, providing insights into the dynamics of the system. It is then possible to access the results of the simulation, including the stock levels at each time step and the referrals to Secondary Care, for further analysis and visualization.
+
+
+\subsection{Initial Conditions and Parameters}
+
+The population of this system can be described by the following parameters:
+
+\begin{itemize}
+    \item Let $N_{pop}(t)$ be the function defining total population of the area at time $t$.
+    \item Let $\kappa$ be the initial proportion of the total population, $N_{pop}(0)$, in Primary Care, that has an orthopaedic condition.
+    \item Let $w_i$ be initial proportion of the population that has an orthopaedic condition corresponding to severity stock $P_i$.
+    \item Let $I(t)$ be the incidence function defining the rate a paediatric individual develops an orthopaedic clinical need at time $t$.
+    \item Let $p$ be the proportion of individuals with an orthopaedic condition that visit their GP on a given day.
+    \item Let $\Lambda(t)$ be the referral function that defines the policy that a GP follows in referring an individual to Secondary Care at time $t$.
+    \item Let $d(t)$ be the function defining the rate at which an individual with an orthopaedic condition deteriorates to a more severe state at time $t$.
+    \item Let $\mathscr{C}$ be the rate at which an individual is cured of their clinical need.
+\end{itemize}
+
+The population parameters are obtained from the UK's Office for National Statistics (ONS). The ONS provides mid-year population estimates for the Cardiff and Vale of Glamorgan local authorities, which are used to set the initial conditions of the model. For the year XXXX, this population was estimated to be XXX,XXX. 
+
+Data on the prevalence and incidence of musculoskeletal (MSK) conditions were obtained from the Institute for Health Metrics and Evaluation's Global Burden of Disease (GBD) study. The GBD is a comprehensive global epidemiological study that quantifies the impact of diseases, injuries and risk factors on population health, using metrics such as prevalence, incidence, and Disability-Adjusted Life Years (DALYs). It provides estimates across countries, age groups and time periods. The burden of MSK conditions in the GBD study encompasses six subcategories: rheumatoid arthritis, osteoarthritis, low back pain, neck pain, gout, and a residual category of other musculoskeletal conditions.
+
+Since the GBD data is reported at a national level as its most detailed level, the regional prevalence and incidence in the Cardiff and Vale of Glamorgan area were estimated by scaling the national estimates to the population size of the area. This assumes an even distribution of MSK conditions across the Welsh population, which is a necessary simplification given the lack of more granular data. Socioeconomic and demographic factors that may influence the prevalence of MSK conditions are not considered in this model.
+
+Dividing the total estimated MSK cases for Wales by the Welsh population size yields the proportion of the population that has an MSK condition, $\kappa$. For the year XXXX, this calculation provides a value of XX, indicating that approximately YY\% of the population is affected. This estimate is consistent with figures from the NHS, and Healthy Working Wales, which both estimate that almost one third of the population in the UK and Wales are living with an MSK condition. 
+
+The incidence rate of MSK conditions in the GBD study is reported as the number of new cases per 100,000 population per year. Dividing this rate by 100,000 and again by 365 gives the new cases per person per day. This value is then multiplied by the population size of the Cardiff and Vale of Glamorgan area to obtain the daily incidence of MSK conditions in the area. Within the model, this is defined as:
+
+\begin{equation}
+    I(t) = \frac{\text{GBD Incidence Rate}}{100,000} \cdot \frac{1}{365} \cdot N_{pop}
+\end{equation}
+
+The number of monthly General Practitioner (GP) appointments for Cardiff and Vale University Health Board (CVUHB) is published by the Welsh Government. These figures are not disaggregated by condition, so there are no exact published figures for the number of GP appointments for MSK conditions. Instead, the number of GP appointments for MSK conditions is estimated according to a varity of sources, given as follows:
+
+\begin{itemize}
+    \item NHS England estimates that up to 30\% of GP appointments are for MSK conditions.
+    \item The British Orthopaedic Association estimates that 1 in 3 GP appointments are for MSK conditions.
+    \item The Welsh Government has cited <THESE PAPERS> that approximate that 20\% to 30\% of GP appointments are for MSK conditions.
+    \item Versus Arthritis cite <THIS PAPER> as estimating that 1 in 7 GP appointments are for MSK conditions.
+\end{itemize}
+
+To achieve an estimate for $C$, the rate at which a patient is cured of their clinical need, we again use data from the GBD study. Taking subtracting the sum of the prevalence number for MSK conditions in Wales in year $n -1$ and incidence number for year $n$ from the prevalence number for year $n$ gives an estimate for the number of patients that are cured of their clinical need in year $n$. Dividing this by the prevalence number for year $n - 1$ gives an estimate for the proportion of patients that are cured of their clinical need in year $n$. This is then divided by 365 to give a daily cure rate. Before calculating the daily rate, this value can be even further broken down by subtracting the number of patients that finish treatment in Secondary care from it, to give an estimate for the number of patients that are cured of their clinical need through other means, such as Primary/Community care treatment, or privitised treatment.
+
+Capturing the deterioration rates, $d_i$, is more challenging, given the lack of published data on this. It is accepted that MSK conditions are progressive and that patients can deteriorate over time the longer they remain untreated \citep{williams2020yet}. For example, osteoarthritis is a degenerative joint disease that worsens over time. However, there is no blanket deterioration rate that has been established for MSK conditions, with previous studies often focusing on specific conditions or surgical patient cohorts. Adding to this, these existing studies are often based over waiting times of up to one year. Given that some patients on current orthopaedic waiting lists have been waiting much longer than this since the COVID-19 pandemic, these rates may not give the necessary insights into the deterioration of patients over longer time periods \citep{williams2020yet}.
+
+One study conducted by \citep{morris2020waiting} examined the deterioration of patients with symptomatic joint arthritis while they were left without treatment over a two-month period at the start of the COVID-19 pandemic. The study leveraged the EQ-5D-5L questionnaire, which is a standardised instrument for measuring health-related quality of life. The questionnaire covers five dimensions: mobility, self-care, usual activities, pain/discomfort, and anxiety/depression. It includes a visual analogue scale (EQ-VAS) where patients rate their overall health on a scale from 0 (worst imaginable health) to 100 (best imaginable health). Of the 111 patients that completed the study, 79\% reported a deterioration in their health status over the two-month period. Those that reported a deterioration in their condition also reported poorer health status at baseline, with a mean EQ-VAS score of 59.6, compared to 70.6 for those that did not report a deterioration.
+
+Another study conducted during the pandemic by \citep{clement2021number} examined the deterioration of patients waiting for elective primary hip and knee arthroplasty surgery. Of the 843 patients that completed the study, 80\% reported a deterioration in their condition while waiting for surgery. Analysis by the authors found that for each additional six months on the waiting list, patients may experience a clinically significant deterioration in their health-related quality of life, as measured by the EQ-5D index.
+
+Due to the lack of published deterioration rates for MSK conditions, and the heterogeneity in patient conditions and treatments, the deterioration rates in this model are set as adjustable parameters. This allows for sensitivity analysis to be conducted to understand how changes in these rates impact the model's behaviour and outcomes.
+
+
+\subsection{Differential Equations}
+
+The structure of an SD model is described through a set of differential equations that express how the values of the stocks change continuously over time. The change in stock levels is determined by the inflows and outflows, which are functions of the current stock levels and other model parameters. In this model, the stocks represent subpopulations of individuals with MSK conditions at different severity levels, whilst the flows represent the rates at which individuals enter and exit these subpopulations, as governed by the parameters outlined in the previous subsection.
+
+Let $P_1$, $P_2$ and $P_3$ be the stocks representing the number of individuals with low, medium and high severity MSK conditions, respectively. The change in these stock levels over time is governed by the following differential equations:
+
+\begin{align*} \frac{dP_1}{dt} &= I(t, N_{current}) - (d + \mathscr{C}) P_1 - \Lambda_3(P_1, P_2, P_3, N_{current}, p, t) \\ \frac{dP_2}{dt} &= d (P_1 - P_2) - \Lambda_2(P_1, P_2, P_3, N_{current}, p, t) \\ \frac{dP_3}{dt} &= d P_2 - \Lambda_1(P_1, P_2, P_3, N_{current}, p, t) \\ \end{align*}
+
+
+\subsection{Referral Functions}
 
 Given that the quality of referrals to Secondary Care has increased since the COVID-19 pandemic, the model considers that patients are referred according to a gatekeeping rate, $g$. Here it is assumed that of the proportion of patients with orthopaedic conditions that visit their GP in the Cardiff and Vale area daily, $p$, only a factor $g$ of these patients are referred to Secondary Care, with those of the highest severity being prioritised. 
 
@@ -52,217 +190,93 @@ So in this example, 100 patients are referred from the high severity stock, 200 
     \label{fig:gatekeeping}
 \end{figure}
 
-This model is built using the \textit{SciPy} library within Python. 
 
 
+%\subsection{Balancing Birth and Death Rates}
 
-\subsection{Initial Conditions and Parameters}
-
-\subsubsection{Initial Conditions}
-
-The SD model receives initial conditions that dictate the sizes of each stock at the start of the simulation. The model considers the following conditions:
-
-\begin{itemize}
-    \item Let $N_{pop}$ be the total population of the area at time, $t=0$.
-    \item Let $\kappa$ be the proportion of the total population, $N_{pop}$, in Primary Care, that has an orthopaedic condition at time, $t=0$.
-    \item Let $w_i$ be proportion of the population that has an orthopaedic condition corresponding to severity stock $P_i$ at time, $t=0$.
-\end{itemize}
-
-\subsubsection{Parameters}
-
-The population of this system can be described by the following parameters:
-
-\begin{itemize}
-    \item Let $\alpha$ be the rate at which an individual considered a paediatric becomes an adult.
-    \item Let $r_1$ be the rate a paediatric individual develops an orthopaedic clinical need.
-    \item Let $r_2$ be the rate an adult individual develops an orthopaedic clinical need.
-    \item Let $g_1$ be the rate a paediatric individual gets referred to Secondary Care due to their clinical need.
-    \item Let $g_2$ be the rate an adult individual gets referred to Secondary Care due to their clinical need.
-    \item Let $\mathscr{C}$ be the rate at which an individual is cured of their clinical need.
-    \item Let $b$ be the rate at which people are born into the population.
-    \item Let $q$ be the proportion of adults that are fertile.
-    \item Let $d_P$ be the death rate for paediatric individuals.
-    \item Let $d_A$ be the death rate for adult individuals.
-\end{itemize}
-
-
-
-\subsection{Differential Equations}
-
-The change in the stock levels over time are expressed as differential equations. These equations express how the rates of change in the stocks are related to the flows entering and leaving the stocks. The differential equations used to describe the behaviour of this model are given as follows:
-
-\begin{align*} \frac{dP_n}{dt} &= P_k \mathscr{C} + P_n (\alpha + r_1) + b q (A_n + A_c + A_k) - d_P P_n \\ \frac{dP_c}{dt} &= r_1 P_n - P_c (\alpha + g_1) - d_P P_c \\ \frac{dP_k}{dt} &= g_1 P_c + P_k (\alpha + \mathscr{C}) - d_P P_k \\ \frac{dA_n}{dt} &= \alpha P_n + \mathscr{C} A_k - r_2 A_n - d_A A_n \\ \frac{dA_c}{dt} &= \alpha P_c + r_2 A_n - g_2 A_c - d_A A_c \\ \frac{dA_k}{dt} &= \alpha P_k + g_2 A_c - \mathscr{C} A_k - d_A A_k \\ \end{align*}
-
-
-\subsection{Balancing Birth and Death Rates}
-
-When inputting test parameters into the model, we can reach a steady state for the total population size by balancing the birth and death rates within the model. To do so, we can set the following parameter values; $\frac{1}{\alpha} = 18$, $\frac{1}{d_A} = 85 - 18 = 67$, $q = \frac{18}{67}$.
+%When inputting test parameters into the model, we can reach a steady state for the total population size by balancing the birth and death rates within the model. To do so, we can set the following parameter values; $\frac{1}{\alpha} = 18$, $\frac{1}{d_A} = 85 - 18 = 67$, $q = \frac{18}{67}$.
 
 %\begin{align*}
 %    b q (A_N + A_C + A_K) = d_P (P_N + P_C + P_K) + d_A (A_N + A_C + A_K)\\
 %    f_1 (A_N + A_C + A_K) + f_2 (A_N + A_C + A_K) = d_P (P_N + P_C + P_K) + d_A (A_N + A_C + A_K)\\
 %\end{align*}
 
-\begin{align*}
-    b q = d_A + \frac{d_A}{\alpha} d_p\\
-    b = (d_A + \frac{d_A}{\alpha} d_p) \frac{1}{q} 
-\end{align*}
+%\begin{align*}
+%    b q = d_A + \frac{d_A}{\alpha} d_p\\
+%    b = (d_A + \frac{d_A}{\alpha} d_p) \frac{1}{q} 
+%\end{align*}
 
 
 \subsection{Running the Model}
-%results of running the model for each stock
-Population estimates for each population age cohort in the system have been obtained from the UK's Office for National Statistics \citep{onspopulation}. 2021 mid-year population estimates were obtained for the Cardiff, and the Vale of Glamorgan, unitary authorities. The Cardiff unitary authority was estimated to have 73,736 persons aged 0-17, and 285,776 persons aged 18 and over. The Vale of Glamorgan unitary authority was estimated to have 27,565 persons aged 0-17, and 104,969 persons aged 18 and over.
 
-By running our model over a time frame of 200 years, we can gather information on how the health of the population changes over time by monitoring the levels of the stocks for each population cohort. 
+To demonstrate the behaviour of the SD model, an example simulation is shown over a 5-year time horizon, using the parameters outlined in Table \ref{parameters}. 
 
-\begin{figure}[H]
-    \begin{center}
-        \includegraphics[width=0.8\textwidth]{chapters/05_simulation/sd_figures/population_numbers.pdf}
-    \end{center}
-    \caption{Stock levels for the population cohorts over a 200-year time horizon.}
-    \label{PrimaryArea}
-\end{figure}
+%\begin{figure}[H]
+%    \begin{center}
+%        \includegraphics[width=0.8\textwidth]{chapters/05_simulation/sd_figures/population_numbers.pdf}
+%    \end{center}
+%    \caption{Stock levels for the population cohorts over a 200-year time horizon.}
+%    \label{PrimaryArea}
+%\end{figure}
 
-\subsection{Effect of Parameters}
+%\subsection{Effect of Parameters}
 
 % changing the r/c values
 
-Changing the parameters of the model can have a noticeable effect on the stock levels over the duration of the simulation.
-
-\begin{figure}[H]
-    \begin{center}
-        \includegraphics[width=1.0\textwidth]{chapters/05_simulation/sd_figures/varying_c.pdf}
-    \end{center}
-    \caption{Stock levels for the population cohorts over a 200 year time horizon, with a varying treatment rate.}
-    \label{PrimaryArea}
-\end{figure}
-
-\begin{figure}[H]
-    \begin{center}
-        \includegraphics[width=0.6\textwidth]{chapters/05_simulation/sd_figures/percentage_population_cs.pdf}
-    \end{center}
-    \caption{Percentage of population by health at the end of the simulation for varying treatment rates.}
-    \label{PrimaryArea}
-\end{figure}
-
-\subsection{Steady State}
-% time to steady state plots, t vs.c 
-% very reliant on initial conditions (backlog)
-% takes ages to clear backlog! => transient stuff
-
-We can find the time the simulation takes to reach a steady state.
-
-\begin{figure}[H]
-    \begin{center}
-        \includegraphics[width=0.6\textwidth]{chapters/05_simulation/sd_figures/time_to_steady_state.pdf}
-    \end{center}
-    \caption{Time for the simulation to reach it's steady state, for varying treatment rates}
-    \label{PrimaryArea}
-\end{figure}
+%Changing the parameters of the model can have a noticeable effect on the stock levels over the duration of the simulation.
 
 
-\subsection{Transient Period}
-% zoom in to find timeframe we care about
-
-
-\subsubsection{Effect of Parameters Across the Transient Period}
-
-% changing c's over transient period
-%summarise as meaning ful number
-% max. wait list size , total # seen, how much of the backlog can we get through?
-% table different c's, max wait, total seen
-
-\begin{figure}[H]
-    \begin{center}
-        \includegraphics[width=1.0\textwidth]{chapters/05_simulation/sd_figures/transient_varying_cs.pdf}
-    \end{center}
-    \caption{Stock levels for the population cohorts over a 25 year time horizon, with a varying treatment rate.}
-    \label{PrimaryArea}
-\end{figure}
-
-
-
-
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{lll}
-% \toprule
-% \textbf{$\mathscr{C}$} & \textbf{Max. Wait} & \textbf{Total Seen} \\
-% \midrule
-% \textbf{0.1} & & \\
-% \textbf{0.2} & & \\
-% \textbf{0.3} & & \\
-% \textbf{0.4} & & \\
-% \textbf{0.5} & & \\
-% \bottomrule 
-% \end{tabular}
-% \end{table}
-
-
-
-
-\subsubsection{Effect of Initial Condition Across the Transient Period} 
-
-
-%\subsection{Random}
 
 
 \section{Discrete-Event Simulation Model}
 
-Discrete-event simulation (DES) is used to analyse the behaviour of systems involving discrete, sequential events, with the simulation progressing by modelling the occurrence of these events. These models follow dynamic entities that interact with the system's resources \cite{mielczarek2016review}. 
+DES is a modelling technique commonly used to represent complex systems in which discrete entities interact with resources and processes over time. These interactions occur as discrete events, which change the state of the system at specific points in time. \cite{mielczarek2016review}. 
 
-Given the heterogeneity between the patients that progress throughout the T\&O pathway, including varying conditions and treatments, discrete event simulation (DES) emerges as a suitable tool for effectively modelling the department.
+Given the heterogeneity in patient pathways across the elective T\&O outpatient pathway, that includes multiple subspecialties, severity levels and care processes, DES is a suitable approach to capture the detailed patient flows and resource interactions within the department. 
 
-The DES model aims to provide a robust analysis of the current system's performance, as well as any adaptations that could be made to improve the patient flow within the pathways. Such adaptions or scenarios include considering the effect of staffing or resource allocations throughout the department, as well as the routing of patients in the pathway. 
+The DES model focuses on the elective T\&O outpatient pathway within CVUHB. It captures the end-to-end clinical journey of a journey from referral to discharge from referral and through the patient's clinical journey. The activities within the pathway include outpatient appointments, surgical interventions and post-operative follow-ups, both as planned elective care and unplanned emergency care. These activities are essentially analogous to the alphabet used in the PDFA models developed in Chapter 4, as shown in Table \ref{tab:alphabet}.
 
-Prior to assumption, the DES model is populated with data from the current wait list to the department, in order to reflect the current backlog that the service experiences. This should include data including the length of time the patient has been on the list, as well as any assigned priority class to their condition. Patients can then enter the simulation according to an assigned queuing discipline.
+Importantly, the model integrates patient pathway sequences that are generated by the PDFA models developed in Chapter 4, enabling the DES to reflect the heterogeneity in patient pathways across different subspecialties and severity levels. The model also supports the analysis of various performance metrics, such as patient waiting times and resource utilisation, to evaluate the efficiency and effectiveness of the T\&O outpatient pathway under different scenarios.
 
-\subsubsection{Inputs and Parameters}
+The model is implemented using the \texttt{ciw} library within Python, which provides a flexible framework for building and analysing discrete-event simulation models \citep{palmer2019ciw}. The system structure, including the entities, activities, resources and queues, is defined based on real-world data and expert knowledge from the T\&O department. Further details on the model structure and parameters are provided in the following subsections.
 
-Given inputs and parameters used, or intended to be used, within the DES model are outlined in Table \ref{parameters}. The intention is for the model to be populated using suitably anonymised patient data obtained from CVUHB. The process of obtaining a data processing agreement in order to achieve this lasted much of the first 6 months of this research, though the agreement is now in place and we are in the process of discussing with the health board what data is needed and/or available to us.
+\subsection{Inputs and Parameters}
 
-A future addition hoped to be added to the simulation is the implementation of dynamic patient prioritisation classes within the waitlist, to account for the degeneration of patient conditions for those on there for a long period. As of its 2.3.0 release, \textit{ciw} allows for the customer class to be changed whilst queuing. Here, the customer class would be the patient prioritisation level, which can perhaps be incremented after they pass a designated waiting threshold. 
+%Given inputs and parameters used, or intended to be used, within the DES model are outlined in Table \ref{parameters}. The intention is for the model to be populated using suitably anonymised patient data obtained from CVUHB. The process of obtaining a data processing agreement in order to achieve this lasted much of the first 6 months of this research, though the agreement is now in place and we are in the process of discussing with the health board what data is needed and/or available to us.
+
+%A future addition hoped to be added to the simulation is the implementation of dynamic patient prioritisation classes within the waitlist, to account for the degeneration of patient conditions for those on there for a long period. As of its 2.3.0 release, \textit{ciw} allows for the customer class to be changed whilst queuing. Here, the customer class would be the patient prioritisation level, which can perhaps be incremented after they pass a designated waiting threshold. 
 
 \begin{longtable}[h!]{p{4.5cm}p{11.5cm}}
 \hline
 \textbf{Parameter} & \textbf{Description} \\
 \hline
-Current wait list & List of all patients currently on the outpatient wait list at \textit{t}=0\\
-Arrival rate & Rate at which patients receive a referral to the department and are added to the wait list\\
-Patient priority class & Level of prioritisation for treatment based on the patient's condition\\
-Outpatient appointment service distribution & Distribution which the service times for outpatient appointments are derived from \\
-Surgical appointment service distribution & Distribution which the service times for surgical appointments are derived from\\
-Post-op length of stay distribution & Distribution which the service times for post-operative length of stay are derived from\\
-Fitness rate & Rate at which patients are deemed fit to receive surgery\\
-DNA rate & Rate at which patients do not attend a given appointment\\
+%Current wait list & List of all patients currently on the outpatient wait list at \textit{t}=0\\
+GP Arrival rate & Rate at which GP referrals are made to the department and are added to the wait list.\\
+Other Arrival rate & Rate at which other referrals are made to the department via other routes, e.g. A\&E, and are added to the wait list.\\
+Rejection rate & Rate at which a referral is rejected by the department.\\
+%Patient priority class & Level of prioritisation for treatment based on the patient's condition\\
+Service distributions & Distribution which the service times for activities are derived from. Separate distributions for each subspecialty class. \\
+Post-op length of stay distribution & Distribution which the service times for post-operative length of stay are derived from.\\
+%Fitness rate & Rate at which patients are deemed fit to receive surgery\\
+Routing classes & Classes that define the routing of entities through the system. Here, the classes are defined by the PDFA models for each subspecialty and severity cohort.\\
 \hline
 \caption{List of inputs and parameters used, or intended to be used, in the simulation}
 \label{parameters}
 \end{longtable}
 
+The arrival rates for GP referrals to the department are derived from the output of the SD component of the hybrid model, specifically the number of patients referred to Secondary Care from each severity stock, $\Lambda_i(t)$. Entities in the DES model are created according to these arrival rates, and each arrives in the system in a corresponding dummy node. The dummy nodes are used to probabilistically change the entity's class, so that they are assigned a subspecialty. Entities also receive an attribute corresponding to their severity cohort, based on the stock they arrived from in the SD component. These dummy nodes have an infinite number of servers, and deterministic service times of 0, meaning that they have no effect on the simulation's performance.
+
+The routing of entities through the simulation model is then dictated by PDFA models for each severity cohort and subspecialty, as developed in Chapter 4. These models are learned from historical patient data and capture the heterogeneity in patient pathways through the T\&O department. This method allows for a more accurate representation of the system, learning the most common pathways taken by patients, as well as 
+
+Commonly, entities may be routed around a DES model using a transition matrix, which defines the probabilities of moving from one activity to another. This being an $n \times n$ matrix, where $n$ is the number of activities in the system. The $i,j$th entry in the matrix then defines the probability of moving to activity $j$, following service at activity $i$. 
+
+Using the matrix representation of the PDFA models, as outlined in Chapter 4, the entities within the DES model can be routed according to the transition probabilities defined in these matrices. This is done by defining a custome routing distribution for each activity in the DES model, which uses the transition probabilities from the PDFA models to determine the next activity for an entity. Recall that these 3D matrices have dimensions $|\mathit{Z}| \times |\mathcal{Q}| \times |\mathcal{Q}|$, where $|\mathit{Z}|$ is the number of letters in the alphabet (i.e. activities in the DES model), and $|\mathcal{Q}|$ is the number of states in the PDFA model. 
+
+In each routing class, entities are given an attribute corresponding to the PDFA node that they are currently at. This attribute is then used to look up the appropriate index in the second dimension of the PDFA matrix, which gives the transition probabilities from the current node to all other nodes in the PDFA model, by each letter. This vector of probabilities is then used to define a categorical distribution, from which the next activity in the DES for the entity is sampled. The entity's PDFA node attribute is then updated to reflect the new node that they have transitioned to. This process is repeated at each activity in the DES model, allowing entities to be routed through the system according to the PDFA models.
 
 
+\subsection{Running the Model}
 
+To demonstrate the behaviour of the DES model, an example simulation is shown over a 5-year time horizon, using the parameters outlined in Table \ref{parameters}. 
 
-\section{Hybrid Simulation}
-
-This section outlines the plan for a hybrid simulation model that combines the simulation paradigms of DES and SD. Doing so, we can map out the interactions between the Secondary care patient pathway and the general population health. The model will be built using the \textit{SciPy} and \textit{Ciw} libraries in Python. The approach taken to create this hybrid model is adapted from \citet{palmer2023implementing}.
-
-As previously outlined in Section \ref{systemdynamics}, the SD model simplifies the population into stocks and flows 
-and considers the burden of musculoskeletal conditions in the community and how they progress over time. Acting within the SD model is the DES component, which replicates the T\&O patient clinical pathway from referral through to follow-up. 
-
-A key consideration in the technical aspect of hybrid models is the synchronicity. This relates to the time advancement mechanism of the model components and ensuring that this mechanism does not result in causality errors \cite{brailsford2019hybrid}. Following the outline in \citet{palmer2023implementing}, upon each discrete-event, the simulation clock is advanced to the current event. Then, the model numerically solves the differential equations of the SD component for the period of time from the previous event to the current event, using the DES parameters from the previous event. This updates the parameters within the SD component, which are then used to run the discrete-event. Doing so ensures that each time the DES component carries out an event, or each time the SD components are solved, the corresponding component is also kept up to date, and hence no synchronicity issues arise. 
-
-The inter-arrival times of entities within the DES model is sampled from the exponential distribution using the stock size corresponding to a particular population cohort's patients that have been referred to Secondary care. Relating to this, one caveat to synchronisation that this research will consider is the scenario where the stock level in the SD component is 0 when a discrete-event occurs. In this circumstance, the sampled inter-arrival time would be infinite, meaning that we would not see another discrete-event for the rest of the hybrid model's running time. This would not be reflective of the real world, as although the stock of patients referred to Secondary care would currently be 0, it is very likely that in the future more people would have a need for treatment and be referred. One theorised approach to circumvent this could be to have set times throughout the simulation where an event is triggered and the SD and DES components are solved.
-
-The aim is that using this model, we can assess how the T\&O pathway in CVUHB can perform with varying arrival rates based on the systems capacity, and what could be considered to be the `true' burden of orthopaedic conditions within the community. If there are indeed a large quantity of people with orthopaedic conditions who are stuck in Primary care, then this model could assess how GPs varying varying the rate at which they refer these individuals to Secondary care has an impact on the performance of the T\&O department. 
-
-Work towards this model is presented at \url{github.com/MHowells/HybridSimModel}. An illustrative overview of the proposed hybrid framework for this research is shown in Figure \ref{hybridframework}.
-
-\begin{figure}[H]
-    \begin{center}
-        \includegraphics[width=0.6\textwidth]{chapters/05_simulation/hybrid_plots/Picture11.png}
-    \end{center}
-    \caption{Illustrative overview of the proposed hybrid framework.}
-    \label{hybridframework}
-\end{figure}
+\section{Hybrid Model Integration}

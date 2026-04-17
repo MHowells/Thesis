@@ -19,6 +19,53 @@
 
 \refsection{0}
   \datalist[entry]{nty/global//global/global/global}
+    \entry{brailsford2009analysis}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=ac1f5f19c81797fd14763d636eaa0327}{%
+           family={Brailsford},
+           familyi={B\bibinitperiod},
+           given={S.C.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=d11203e0685ba56cf3fcd5ada404c3c6}{%
+           family={Harper},
+           familyi={H\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=8bcb2ff9e73954d9ec69641612e284a2}{%
+           family={Patel},
+           familyi={P\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=d4451d0a4e178b59b16c42864c1c91ac}{%
+           family={Pitt},
+           familyi={P\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{78abfd353318ae9e8ab853bcdd7cf496}
+      \strng{fullhash}{e35673b82ce9b2d8583785b2532e8773}
+      \strng{fullhashraw}{e35673b82ce9b2d8583785b2532e8773}
+      \strng{bibnamehash}{78abfd353318ae9e8ab853bcdd7cf496}
+      \strng{authorbibnamehash}{78abfd353318ae9e8ab853bcdd7cf496}
+      \strng{authornamehash}{78abfd353318ae9e8ab853bcdd7cf496}
+      \strng{authorfullhash}{e35673b82ce9b2d8583785b2532e8773}
+      \strng{authorfullhashraw}{e35673b82ce9b2d8583785b2532e8773}
+      \field{extraname}{1}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Simulation}
+      \field{number}{3}
+      \field{title}{An analysis of the academic literature on simulation and modelling in health care}
+      \field{volume}{3}
+      \field{year}{2009}
+      \field{pages}{130\bibrangedash 140}
+      \range{pages}{11}
+    \endentry
     \entry{brailsford2019hybrid}{article}{}{}
       \name{author}{5}{}{%
         {{hash=ac1f5f19c81797fd14763d636eaa0327}{%
@@ -58,6 +105,7 @@
       \strng{authornamehash}{78abfd353318ae9e8ab853bcdd7cf496}
       \strng{authorfullhash}{b545ca15c0c4ec061f2eac7611786ec4}
       \strng{authorfullhashraw}{b545ca15c0c4ec061f2eac7611786ec4}
+      \field{extraname}{2}
       \field{sortinit}{B}
       \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
       \field{labelnamesource}{author}
@@ -69,6 +117,457 @@
       \field{year}{2019}
       \field{pages}{721\bibrangedash 737}
       \range{pages}{17}
+    \endentry
+    \entry{brailsford2004emergency}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=215aaa3b3e327955064e158573580eca}{%
+           family={Brailsford},
+           familyi={B\bibinitperiod},
+           given={Sally\bibnamedelima C},
+           giveni={S\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=7dbf8fb8a1d6eb54ca0c847dd1c88cca}{%
+           family={Lattimer},
+           familyi={L\bibinitperiod},
+           given={Valerie\bibnamedelima A},
+           giveni={V\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=ca729ac95e4ac418ee11b3e6bf540146}{%
+           family={Tarnaras},
+           familyi={T\bibinitperiod},
+           given={P},
+           giveni={P\bibinitperiod}}}%
+        {{hash=a3396b15e1b2768159ce7009548e8689}{%
+           family={Turnbull},
+           familyi={T\bibinitperiod},
+           given={JC},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{b5cbb77f26eadf56566a99df447a624d}
+      \strng{fullhash}{2957436afc0b15450c3bd8986ad28e03}
+      \strng{fullhashraw}{2957436afc0b15450c3bd8986ad28e03}
+      \strng{bibnamehash}{b5cbb77f26eadf56566a99df447a624d}
+      \strng{authorbibnamehash}{b5cbb77f26eadf56566a99df447a624d}
+      \strng{authornamehash}{b5cbb77f26eadf56566a99df447a624d}
+      \strng{authorfullhash}{2957436afc0b15450c3bd8986ad28e03}
+      \strng{authorfullhashraw}{2957436afc0b15450c3bd8986ad28e03}
+      \field{extraname}{3}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the Operational Research Society}
+      \field{number}{1}
+      \field{title}{Emergency and on-demand health care: modelling a large complex system}
+      \field{volume}{55}
+      \field{year}{2004}
+      \field{pages}{34\bibrangedash 42}
+      \range{pages}{9}
+    \endentry
+    \entry{clement2021number}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=d6d1aa0a04e029261e558695c370ae9f}{%
+           family={Clement},
+           familyi={C\bibinitperiod},
+           given={N.D.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=ab238820a71167b6b685742895340588}{%
+           family={Scott},
+           familyi={S\bibinitperiod},
+           given={C.E.H.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=fc52c7feafa6ccdbc1b562c751cca975}{%
+           family={Murray},
+           familyi={M\bibinitperiod},
+           given={J.R.D.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=ff0caaf99fd69f307438fb41f4e6c4c8}{%
+           family={Howie},
+           familyi={H\bibinitperiod},
+           given={C.R.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=69cc8933a72ca089bcb9e1250061ea7c}{%
+           family={Deehan},
+           familyi={D\bibinitperiod},
+           given={D.J.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=55e7d1eb8957cd093115710636c43a69}{%
+           family={Collaboration},
+           familyi={C\bibinitperiod},
+           given={IMPACT-Restart},
+           giveni={I\bibinithyphendelim R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {The British Editorial Society of Bone \& Joint Surgery London}%
+      }
+      \strng{namehash}{49177954a3593678a6e62dff592a86e8}
+      \strng{fullhash}{c31973d2df3d3699e5c0bf115d4d8ac3}
+      \strng{fullhashraw}{c31973d2df3d3699e5c0bf115d4d8ac3}
+      \strng{bibnamehash}{49177954a3593678a6e62dff592a86e8}
+      \strng{authorbibnamehash}{49177954a3593678a6e62dff592a86e8}
+      \strng{authornamehash}{49177954a3593678a6e62dff592a86e8}
+      \strng{authorfullhash}{c31973d2df3d3699e5c0bf115d4d8ac3}
+      \strng{authorfullhashraw}{c31973d2df3d3699e5c0bf115d4d8ac3}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Bone \& Joint Journal}
+      \field{number}{4}
+      \field{title}{The number of patients “worse than death” while waiting for a hip or knee arthroplasty has nearly doubled during the COVID-19 pandemic: a UK nationwide survey}
+      \field{volume}{103}
+      \field{year}{2021}
+      \field{pages}{672\bibrangedash 680}
+      \range{pages}{9}
+    \endentry
+    \entry{eldabi2007simulation}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=3e26467679e0ad5ca2a0f6b928feb7d5}{%
+           family={Eldabi},
+           familyi={E\bibinitperiod},
+           given={Tillal},
+           giveni={T\bibinitperiod}}}%
+        {{hash=16c89092be762893157a1b8a9fa08c3e}{%
+           family={Paul},
+           familyi={P\bibinitperiod},
+           given={Ray\bibnamedelima J},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=6a321aa9f3d1440c0b792342f6f2b40b}{%
+           family={Young},
+           familyi={Y\bibinitperiod},
+           given={Terry},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{98bb8749ef9e0374291ea300ff5b871f}
+      \strng{fullhash}{98bb8749ef9e0374291ea300ff5b871f}
+      \strng{fullhashraw}{98bb8749ef9e0374291ea300ff5b871f}
+      \strng{bibnamehash}{98bb8749ef9e0374291ea300ff5b871f}
+      \strng{authorbibnamehash}{98bb8749ef9e0374291ea300ff5b871f}
+      \strng{authornamehash}{98bb8749ef9e0374291ea300ff5b871f}
+      \strng{authorfullhash}{98bb8749ef9e0374291ea300ff5b871f}
+      \strng{authorfullhashraw}{98bb8749ef9e0374291ea300ff5b871f}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the Operational Research Society}
+      \field{number}{2}
+      \field{title}{Simulation modelling in healthcare: reviewing legacies and investigating futures}
+      \field{volume}{58}
+      \field{year}{2007}
+      \field{pages}{262\bibrangedash 270}
+      \range{pages}{9}
+    \endentry
+    \entry{gul2011bi}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=9fbcc4cbe3440333a45cabfeda245148}{%
+           family={Gul},
+           familyi={G\bibinitperiod},
+           given={Serhat},
+           giveni={S\bibinitperiod}}}%
+        {{hash=8f17b800f84325be57d0f2a0085e4b6e}{%
+           family={Denton},
+           familyi={D\bibinitperiod},
+           given={Brian\bibnamedelima T},
+           giveni={B\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=63aee225bdf604470226ddefe82fe6ce}{%
+           family={Fowler},
+           familyi={F\bibinitperiod},
+           given={John\bibnamedelima W},
+           giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=762523bd4c3439393d4ff726e37e92f3}{%
+           family={Huschka},
+           familyi={H\bibinitperiod},
+           given={Todd},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {SAGE Publications Sage CA: Los Angeles, CA}%
+      }
+      \strng{namehash}{d6e0cf2783d1748ec06533e6cd42c2e9}
+      \strng{fullhash}{c03de21632e0a421a48318e5b1bd3ddf}
+      \strng{fullhashraw}{c03de21632e0a421a48318e5b1bd3ddf}
+      \strng{bibnamehash}{d6e0cf2783d1748ec06533e6cd42c2e9}
+      \strng{authorbibnamehash}{d6e0cf2783d1748ec06533e6cd42c2e9}
+      \strng{authornamehash}{d6e0cf2783d1748ec06533e6cd42c2e9}
+      \strng{authorfullhash}{c03de21632e0a421a48318e5b1bd3ddf}
+      \strng{authorfullhashraw}{c03de21632e0a421a48318e5b1bd3ddf}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Production and Operations management}
+      \field{number}{3}
+      \field{title}{Bi-criteria scheduling of surgical services for an outpatient procedure center}
+      \field{volume}{20}
+      \field{year}{2011}
+      \field{pages}{406\bibrangedash 417}
+      \range{pages}{12}
+    \endentry
+    \entry{harper2002modelling}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=d73025c9657f0dcf6cf014eac3072ce3}{%
+           family={Harper},
+           familyi={H\bibinitperiod},
+           given={Paul\bibnamedelima R},
+           giveni={P\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=f21bcb81819fbd34769c0d94d1c864cb}{%
+           family={Shahani},
+           familyi={S\bibinitperiod},
+           given={Arjan\bibnamedelima K},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{95a900ba4808ae4c4f5fc83e977cdf05}
+      \strng{fullhash}{95a900ba4808ae4c4f5fc83e977cdf05}
+      \strng{fullhashraw}{95a900ba4808ae4c4f5fc83e977cdf05}
+      \strng{bibnamehash}{95a900ba4808ae4c4f5fc83e977cdf05}
+      \strng{authorbibnamehash}{95a900ba4808ae4c4f5fc83e977cdf05}
+      \strng{authornamehash}{95a900ba4808ae4c4f5fc83e977cdf05}
+      \strng{authorfullhash}{95a900ba4808ae4c4f5fc83e977cdf05}
+      \strng{authorfullhashraw}{95a900ba4808ae4c4f5fc83e977cdf05}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the Operational research Society}
+      \field{number}{1}
+      \field{title}{Modelling for the planning and management of bed capacities in hospitals}
+      \field{volume}{53}
+      \field{year}{2002}
+      \field{pages}{11\bibrangedash 18}
+      \range{pages}{8}
+    \endentry
+    \entry{hulshof2012taxonomic}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=b2c3c7af2ea8a9560b5eadad14134a25}{%
+           family={Hulshof},
+           familyi={H\bibinitperiod},
+           given={P.J.H.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=9512c8850fef1132f56bd5d70f72df10}{%
+           family={Kortbeek},
+           familyi={K\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=02fea0939f6571632c4637e1ed12cc20}{%
+           family={Boucherie},
+           familyi={B\bibinitperiod},
+           given={R.J.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=7e3a4fdbdfdb12281ebd3af18668abf0}{%
+           family={Hans},
+           familyi={H\bibinitperiod},
+           given={E.W.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=f27f8e5eb3e6bcc49008b27fc077ab87}{%
+           family={Bakker},
+           familyi={B\bibinitperiod},
+           given={P.J.M.},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{fb3d9024ab4dd6bbb56ac48ae2297beb}
+      \strng{fullhash}{591d955e9ee572f644eff2573b185a5e}
+      \strng{fullhashraw}{591d955e9ee572f644eff2573b185a5e}
+      \strng{bibnamehash}{fb3d9024ab4dd6bbb56ac48ae2297beb}
+      \strng{authorbibnamehash}{fb3d9024ab4dd6bbb56ac48ae2297beb}
+      \strng{authornamehash}{fb3d9024ab4dd6bbb56ac48ae2297beb}
+      \strng{authorfullhash}{591d955e9ee572f644eff2573b185a5e}
+      \strng{authorfullhashraw}{591d955e9ee572f644eff2573b185a5e}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Health Systems}
+      \field{number}{2}
+      \field{title}{Taxonomic classification of planning decisions in health care: a structured review of the state of the art in OR/MS}
+      \field{volume}{1}
+      \field{year}{2012}
+      \field{pages}{129\bibrangedash 175}
+      \range{pages}{47}
+    \endentry
+    \entry{jahangirian2010simulation}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=11d1390bd8d1ec409d37c30fc967bf46}{%
+           family={Jahangirian},
+           familyi={J\bibinitperiod},
+           given={Mohsen},
+           giveni={M\bibinitperiod}}}%
+        {{hash=3e26467679e0ad5ca2a0f6b928feb7d5}{%
+           family={Eldabi},
+           familyi={E\bibinitperiod},
+           given={Tillal},
+           giveni={T\bibinitperiod}}}%
+        {{hash=46aa8eef4da69e5ddc7cedc051605749}{%
+           family={Naseer},
+           familyi={N\bibinitperiod},
+           given={Aisha},
+           giveni={A\bibinitperiod}}}%
+        {{hash=378b9e7203047a0b211f28343c9124b1}{%
+           family={Stergioulas},
+           familyi={S\bibinitperiod},
+           given={Lampros\bibnamedelima K},
+           giveni={L\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=6a321aa9f3d1440c0b792342f6f2b40b}{%
+           family={Young},
+           familyi={Y\bibinitperiod},
+           given={Terry},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{beff7b62e45686d2dd168ecc66253682}
+      \strng{fullhash}{ab9dbcf4022e75346b5f5c6396c7491d}
+      \strng{fullhashraw}{ab9dbcf4022e75346b5f5c6396c7491d}
+      \strng{bibnamehash}{beff7b62e45686d2dd168ecc66253682}
+      \strng{authorbibnamehash}{beff7b62e45686d2dd168ecc66253682}
+      \strng{authornamehash}{beff7b62e45686d2dd168ecc66253682}
+      \strng{authorfullhash}{ab9dbcf4022e75346b5f5c6396c7491d}
+      \strng{authorfullhashraw}{ab9dbcf4022e75346b5f5c6396c7491d}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{European journal of operational research}
+      \field{number}{1}
+      \field{title}{Simulation in manufacturing and business: A review}
+      \field{volume}{203}
+      \field{year}{2010}
+      \field{pages}{1\bibrangedash 13}
+      \range{pages}{13}
+    \endentry
+    \entry{katsaliaki2011applications}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=8a7ca1f2ad2878cd47d6a495444596bc}{%
+           family={Katsaliaki},
+           familyi={K\bibinitperiod},
+           given={Korina},
+           giveni={K\bibinitperiod}}}%
+        {{hash=5162c3886920e8cb7119be44d6b04cb0}{%
+           family={Mustafee},
+           familyi={M\bibinitperiod},
+           given={Navonil},
+           giveni={N\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{581554fec440713d2fd42b3a68ed7cc8}
+      \strng{fullhash}{581554fec440713d2fd42b3a68ed7cc8}
+      \strng{fullhashraw}{581554fec440713d2fd42b3a68ed7cc8}
+      \strng{bibnamehash}{581554fec440713d2fd42b3a68ed7cc8}
+      \strng{authorbibnamehash}{581554fec440713d2fd42b3a68ed7cc8}
+      \strng{authornamehash}{581554fec440713d2fd42b3a68ed7cc8}
+      \strng{authorfullhash}{581554fec440713d2fd42b3a68ed7cc8}
+      \strng{authorfullhashraw}{581554fec440713d2fd42b3a68ed7cc8}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the operational research society}
+      \field{number}{8}
+      \field{title}{Applications of simulation within the healthcare context}
+      \field{volume}{62}
+      \field{year}{2011}
+      \field{pages}{1431\bibrangedash 1451}
+      \range{pages}{21}
+    \endentry
+    \entry{lane2000looking}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=17c0d66bf9a1a646448bb09e46950d2c}{%
+           family={Lane},
+           familyi={L\bibinitperiod},
+           given={David\bibnamedelima C},
+           giveni={D\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=cb06efc67c94b1144e3fa9145489336d}{%
+           family={Monefeldt},
+           familyi={M\bibinitperiod},
+           given={Camilla},
+           giveni={C\bibinitperiod}}}%
+        {{hash=5fb1d3d52ab567663a141218070946db}{%
+           family={Rosenhead},
+           familyi={R\bibinitperiod},
+           given={Johnathan\bibnamedelima V},
+           giveni={J\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{6cdb42425161fc8022df0e9f329f8563}
+      \strng{fullhash}{6cdb42425161fc8022df0e9f329f8563}
+      \strng{fullhashraw}{6cdb42425161fc8022df0e9f329f8563}
+      \strng{bibnamehash}{6cdb42425161fc8022df0e9f329f8563}
+      \strng{authorbibnamehash}{6cdb42425161fc8022df0e9f329f8563}
+      \strng{authornamehash}{6cdb42425161fc8022df0e9f329f8563}
+      \strng{authorfullhash}{6cdb42425161fc8022df0e9f329f8563}
+      \strng{authorfullhashraw}{6cdb42425161fc8022df0e9f329f8563}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the operational Research Society}
+      \field{number}{5}
+      \field{title}{Looking in the wrong place for healthcare improvements: A system dynamics study of an accident and emergency department}
+      \field{volume}{51}
+      \field{year}{2000}
+      \field{pages}{518\bibrangedash 531}
+      \range{pages}{14}
+    \endentry
+    \entry{marjamaa2009best}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=c5fbb3de99e3ecf3f9758e1562436183}{%
+           family={Marjamaa},
+           familyi={M\bibinitperiod},
+           given={Riitta\bibnamedelima A},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=50905a68b7c3564579bf5344543dbb0b}{%
+           family={Torkki},
+           familyi={T\bibinitperiod},
+           given={Paulus\bibnamedelima M},
+           giveni={P\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=ef8683ffeceb534893949c32e433b2c9}{%
+           family={Hirvensalo},
+           familyi={H\bibinitperiod},
+           given={Eero\bibnamedelima J},
+           giveni={E\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=68867696393752cb0e119d8b1c322e9c}{%
+           family={Kirvelä},
+           familyi={K\bibinitperiod},
+           given={Olli\bibnamedelima A},
+           giveni={O\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{e46b20097bc2fde02312f5f4828646e7}
+      \strng{fullhash}{eb7c0d06556fec318c12e0437b891d7b}
+      \strng{fullhashraw}{eb7c0d06556fec318c12e0437b891d7b}
+      \strng{bibnamehash}{e46b20097bc2fde02312f5f4828646e7}
+      \strng{authorbibnamehash}{e46b20097bc2fde02312f5f4828646e7}
+      \strng{authornamehash}{e46b20097bc2fde02312f5f4828646e7}
+      \strng{authorfullhash}{eb7c0d06556fec318c12e0437b891d7b}
+      \strng{authorfullhashraw}{eb7c0d06556fec318c12e0437b891d7b}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Health care management science}
+      \field{number}{2}
+      \field{title}{What is the best workflow for an operating room? A simulation study of five scenarios}
+      \field{volume}{12}
+      \field{year}{2009}
+      \field{pages}{142\bibrangedash 146}
+      \range{pages}{5}
     \endentry
     \entry{mielczarek2016review}{article}{}{}
       \name{author}{1}{}{%
@@ -94,6 +593,103 @@
       \field{title}{Review of modelling approaches for healthcare simulation}
       \field{volume}{26}
       \field{year}{2016}
+    \endentry
+    \entry{morgan2017toolkit}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=202ff8baa4b418754c146ed62863b266}{%
+           family={Morgan},
+           familyi={M\bibinitperiod},
+           given={Jennifer\bibnamedelima Sian},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=6521d8436535a9f4a61bf90de1f5fb0e}{%
+           family={Howick},
+           familyi={H\bibinitperiod},
+           given={Susan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=f2060ca14fe6fe810ac8b32075fc69d4}{%
+           family={Belton},
+           familyi={B\bibinitperiod},
+           given={Valerie},
+           giveni={V\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{cb3c4ec35cc24b58d72e9804a8d5ac0e}
+      \strng{fullhash}{cb3c4ec35cc24b58d72e9804a8d5ac0e}
+      \strng{fullhashraw}{cb3c4ec35cc24b58d72e9804a8d5ac0e}
+      \strng{bibnamehash}{cb3c4ec35cc24b58d72e9804a8d5ac0e}
+      \strng{authorbibnamehash}{cb3c4ec35cc24b58d72e9804a8d5ac0e}
+      \strng{authornamehash}{cb3c4ec35cc24b58d72e9804a8d5ac0e}
+      \strng{authorfullhash}{cb3c4ec35cc24b58d72e9804a8d5ac0e}
+      \strng{authorfullhashraw}{cb3c4ec35cc24b58d72e9804a8d5ac0e}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{European Journal of Operational Research}
+      \field{number}{3}
+      \field{title}{A toolkit of designs for mixing discrete event simulation and system dynamics}
+      \field{volume}{257}
+      \field{year}{2017}
+      \field{pages}{907\bibrangedash 918}
+      \range{pages}{12}
+    \endentry
+    \entry{morris2020waiting}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=ce061d35a209185d3f0ade42af22a30b}{%
+           family={Morris},
+           familyi={M\bibinitperiod},
+           given={James\bibnamedelima Alexander},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=bd7c6c7f3347b2f283eaf2ce55ed33fa}{%
+           family={Super},
+           familyi={S\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f8c506d333600f2c089e985b0af8a06a}{%
+           family={Huntley},
+           familyi={H\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=16e5c89448ce2848edf114f31a76270d}{%
+           family={Ashdown},
+           familyi={A\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod}}}%
+        {{hash=bc16f3bbfb36ad40a2e3535ce4ab2462}{%
+           family={Harland},
+           familyi={H\bibinitperiod},
+           given={William},
+           giveni={W\bibinitperiod}}}%
+        {{hash=c66a3c39f6ccfddebd1c728edbb774c5}{%
+           family={Anakwe},
+           familyi={A\bibinitperiod},
+           given={Raymond},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Bone \& Joint}%
+      }
+      \strng{namehash}{457e5fec3d8a255f5e7e517c063af3a8}
+      \strng{fullhash}{544a3a1b0e215ae1447867bce8c84af2}
+      \strng{fullhashraw}{544a3a1b0e215ae1447867bce8c84af2}
+      \strng{bibnamehash}{457e5fec3d8a255f5e7e517c063af3a8}
+      \strng{authorbibnamehash}{457e5fec3d8a255f5e7e517c063af3a8}
+      \strng{authornamehash}{457e5fec3d8a255f5e7e517c063af3a8}
+      \strng{authorfullhash}{544a3a1b0e215ae1447867bce8c84af2}
+      \strng{authorfullhashraw}{544a3a1b0e215ae1447867bce8c84af2}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Bone \& joint open}
+      \field{number}{8}
+      \field{title}{Waiting lists for symptomatic joint arthritis are not benign: prioritizing patients for surgery in the setting of COVID-19}
+      \field{volume}{1}
+      \field{year}{2020}
+      \field{pages}{508\bibrangedash 511}
+      \range{pages}{4}
     \endentry
     \entry{mustafee2010profiling}{article}{}{}
       \name{author}{3}{}{%
@@ -136,37 +732,6 @@
       \field{pages}{543\bibrangedash 558}
       \range{pages}{16}
     \endentry
-    \entry{onspopulation}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=7c09c61c48c28e8c07dd16d821ede8eb}{%
-           family={Office\bibnamedelima for\bibnamedelima National\bibnamedelima Statistics},
-           familyi={O\bibinitperiod\bibinitdelim f\bibinitperiod\bibinitdelim N\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
-      }
-      \strng{namehash}{7c09c61c48c28e8c07dd16d821ede8eb}
-      \strng{fullhash}{7c09c61c48c28e8c07dd16d821ede8eb}
-      \strng{fullhashraw}{7c09c61c48c28e8c07dd16d821ede8eb}
-      \strng{bibnamehash}{7c09c61c48c28e8c07dd16d821ede8eb}
-      \strng{authorbibnamehash}{7c09c61c48c28e8c07dd16d821ede8eb}
-      \strng{authornamehash}{7c09c61c48c28e8c07dd16d821ede8eb}
-      \strng{authorfullhash}{7c09c61c48c28e8c07dd16d821ede8eb}
-      \strng{authorfullhashraw}{7c09c61c48c28e8c07dd16d821ede8eb}
-      \field{sortinit}{O}
-      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Population estimates for the UK, England, Wales, Scotland and Northern Ireland: mid-2021}
-      \field{urlday}{6}
-      \field{urlmonth}{8}
-      \field{urlyear}{2023}
-      \field{year}{2022}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2021
-      \endverb
-      \verb{url}
-      \verb https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2021
-      \endverb
-    \endentry
     \entry{palmer2023implementing}{article}{}{}
       \name{author}{2}{}{%
         {{hash=f3ed6a418446b640171553728e2e1a49}{%
@@ -202,6 +767,282 @@
       \field{year}{2023}
       \field{pages}{240\bibrangedash 256}
       \range{pages}{17}
+    \endentry
+    \entry{palmer2019ciw}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=f3ed6a418446b640171553728e2e1a49}{%
+           family={Palmer},
+           familyi={P\bibinitperiod},
+           given={Geraint\bibnamedelima I},
+           giveni={G\bibinitperiod\bibinitdelim I\bibinitperiod}}}%
+        {{hash=de7d32eb034bea475a3e29e8c4503d43}{%
+           family={Knight},
+           familyi={K\bibinitperiod},
+           given={Vincent\bibnamedelima A},
+           giveni={V\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=d73025c9657f0dcf6cf014eac3072ce3}{%
+           family={Harper},
+           familyi={H\bibinitperiod},
+           given={Paul\bibnamedelima R},
+           giveni={P\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=ba69e0d546a4b1507187f8a20274fea3}{%
+           family={Hawa},
+           familyi={H\bibinitperiod},
+           given={Asyl\bibnamedelima L},
+           giveni={A\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{1ffe989dfece6992e2b002f307aeb58f}
+      \strng{fullhash}{63aacc6a330e2718028895f389debb37}
+      \strng{fullhashraw}{63aacc6a330e2718028895f389debb37}
+      \strng{bibnamehash}{1ffe989dfece6992e2b002f307aeb58f}
+      \strng{authorbibnamehash}{1ffe989dfece6992e2b002f307aeb58f}
+      \strng{authornamehash}{1ffe989dfece6992e2b002f307aeb58f}
+      \strng{authorfullhash}{63aacc6a330e2718028895f389debb37}
+      \strng{authorfullhashraw}{63aacc6a330e2718028895f389debb37}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Simulation}
+      \field{number}{1}
+      \field{title}{Ciw: An open-source discrete event simulation library}
+      \field{volume}{13}
+      \field{year}{2019}
+      \field{pages}{68\bibrangedash 82}
+      \range{pages}{15}
+    \endentry
+    \entry{salleh2017simulation}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=a569cc9c696fdc85ef273eb576fff008}{%
+           family={Salleh},
+           familyi={S\bibinitperiod},
+           given={Syed},
+           giveni={S\bibinitperiod}}}%
+        {{hash=e3e2a7b77385a1efa37ba0f1c1e7448f}{%
+           family={Thokala},
+           familyi={T\bibinitperiod},
+           given={Praveen},
+           giveni={P\bibinitperiod}}}%
+        {{hash=fade93e5513bc061fd3b5f4196a25ac5}{%
+           family={Brennan},
+           familyi={B\bibinitperiod},
+           given={Alan},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b910d7adcdf90eb806e94fd088a0c7e2}{%
+           family={Hughes},
+           familyi={H\bibinitperiod},
+           given={Ruby},
+           giveni={R\bibinitperiod}}}%
+        {{hash=289c82ca1ae42d03e4851c148677acc4}{%
+           family={Booth},
+           familyi={B\bibinitperiod},
+           given={Andrew},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{058a3bda32700ed648a6e4963081b48b}
+      \strng{fullhash}{4f8a475f4b97514df2199fad4f381ac2}
+      \strng{fullhashraw}{4f8a475f4b97514df2199fad4f381ac2}
+      \strng{bibnamehash}{058a3bda32700ed648a6e4963081b48b}
+      \strng{authorbibnamehash}{058a3bda32700ed648a6e4963081b48b}
+      \strng{authornamehash}{058a3bda32700ed648a6e4963081b48b}
+      \strng{authorfullhash}{4f8a475f4b97514df2199fad4f381ac2}
+      \strng{authorfullhashraw}{4f8a475f4b97514df2199fad4f381ac2}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{PharmacoEconomics}
+      \field{number}{9}
+      \field{title}{Simulation modelling in healthcare: an umbrella review of systematic literature reviews}
+      \field{volume}{35}
+      \field{year}{2017}
+      \field{pages}{937\bibrangedash 949}
+      \range{pages}{13}
+    \endentry
+    \entry{virtanen2020scipy}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{10}{}{%
+        {{hash=18703a2bb6a62484483c193a212da2f8}{%
+           family={Virtanen},
+           familyi={V\bibinitperiod},
+           given={Pauli},
+           giveni={P\bibinitperiod}}}%
+        {{hash=646fbfe08374cc41c2f9bd971d8c4725}{%
+           family={Gommers},
+           familyi={G\bibinitperiod},
+           given={Ralf},
+           giveni={R\bibinitperiod}}}%
+        {{hash=d500f4849030f34359cdb3e1513acf83}{%
+           family={Oliphant},
+           familyi={O\bibinitperiod},
+           given={Travis\bibnamedelima E},
+           giveni={T\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=35bb9c71f55048509a3e9018c349ed73}{%
+           family={Haberland},
+           familyi={H\bibinitperiod},
+           given={Matt},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fbb0c40f5d70be8ce47ce9daafdf5749}{%
+           family={Reddy},
+           familyi={R\bibinitperiod},
+           given={Tyler},
+           giveni={T\bibinitperiod}}}%
+        {{hash=9fd9ed8466bbb96364ae008f2a665e6e}{%
+           family={Cournapeau},
+           familyi={C\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=09a667aa6a26526bfcccb2676a494e55}{%
+           family={Burovski},
+           familyi={B\bibinitperiod},
+           given={Evgeni},
+           giveni={E\bibinitperiod}}}%
+        {{hash=3d6efaaa3d9682e20787eb06ff70a3d7}{%
+           family={Peterson},
+           familyi={P\bibinitperiod},
+           given={Pearu},
+           giveni={P\bibinitperiod}}}%
+        {{hash=4c7e4c94b846fa41e2fc0a88e0dc656d}{%
+           family={Weckesser},
+           familyi={W\bibinitperiod},
+           given={Warren},
+           giveni={W\bibinitperiod}}}%
+        {{hash=7447cb057596bc2645d3980bb04f5c78}{%
+           family={Bright},
+           familyi={B\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Nature Publishing Group US New York}%
+      }
+      \strng{namehash}{f252038edd7f112d75da3bf0c1edecbc}
+      \strng{fullhash}{604400aff5fecde82ecde2f229090e1d}
+      \strng{fullhashraw}{604400aff5fecde82ecde2f229090e1d}
+      \strng{bibnamehash}{f252038edd7f112d75da3bf0c1edecbc}
+      \strng{authorbibnamehash}{f252038edd7f112d75da3bf0c1edecbc}
+      \strng{authornamehash}{f252038edd7f112d75da3bf0c1edecbc}
+      \strng{authorfullhash}{604400aff5fecde82ecde2f229090e1d}
+      \strng{authorfullhashraw}{604400aff5fecde82ecde2f229090e1d}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature methods}
+      \field{number}{3}
+      \field{title}{SciPy 1.0: fundamental algorithms for scientific computing in Python}
+      \field{volume}{17}
+      \field{year}{2020}
+      \field{pages}{261\bibrangedash 272}
+      \range{pages}{12}
+    \endentry
+    \entry{nhswalesworkforce}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=46addb2a9faf72c6ce7c337e83fe5d0a}{%
+           family={Welsh\bibnamedelima Government},
+           familyi={W\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \strng{namehash}{46addb2a9faf72c6ce7c337e83fe5d0a}
+      \strng{fullhash}{46addb2a9faf72c6ce7c337e83fe5d0a}
+      \strng{fullhashraw}{46addb2a9faf72c6ce7c337e83fe5d0a}
+      \strng{bibnamehash}{46addb2a9faf72c6ce7c337e83fe5d0a}
+      \strng{authorbibnamehash}{46addb2a9faf72c6ce7c337e83fe5d0a}
+      \strng{authornamehash}{46addb2a9faf72c6ce7c337e83fe5d0a}
+      \strng{authorfullhash}{46addb2a9faf72c6ce7c337e83fe5d0a}
+      \strng{authorfullhashraw}{46addb2a9faf72c6ce7c337e83fe5d0a}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Staff directly employed by the NHS: as at 31 March 2025}
+      \field{urlday}{5}
+      \field{urlmonth}{9}
+      \field{urlyear}{2025}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.gov.wales/staff-directly-employed-nhs-31-march-2025-html
+      \endverb
+      \verb{url}
+      \verb https://www.gov.wales/staff-directly-employed-nhs-31-march-2025-html
+      \endverb
+    \endentry
+    \entry{williams2020yet}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=a32d13166a25747ab1f9826064e2d1d8}{%
+           family={Williams},
+           familyi={W\bibinitperiod},
+           given={Paul},
+           giveni={P\bibinitperiod}}}%
+        {{hash=74daf33a2e6400c8d2bef8e7f907e8cc}{%
+           family={Beard},
+           familyi={B\bibinitperiod},
+           given={David\bibnamedelima J},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=a73b5ada3fa0c921b7f235298b4ccf18}{%
+           family={Verghese},
+           familyi={V\bibinitperiod},
+           given={Navin},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{89edfd8151a886c96c06574b617732c1}
+      \strng{fullhash}{89edfd8151a886c96c06574b617732c1}
+      \strng{fullhashraw}{89edfd8151a886c96c06574b617732c1}
+      \strng{bibnamehash}{89edfd8151a886c96c06574b617732c1}
+      \strng{authorbibnamehash}{89edfd8151a886c96c06574b617732c1}
+      \strng{authornamehash}{89edfd8151a886c96c06574b617732c1}
+      \strng{authorfullhash}{89edfd8151a886c96c06574b617732c1}
+      \strng{authorfullhashraw}{89edfd8151a886c96c06574b617732c1}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Transient J}
+      \field{title}{Yet another iceberg? The hidden potential harm of elective orthopaedic waiting lists}
+      \field{year}{2020}
+    \endentry
+    \entry{wu2009using}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=ec7c276fe04567e70c838bd3a90f591d}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Ching-Han},
+           giveni={C\bibinithyphendelim H\bibinitperiod}}}%
+        {{hash=4d7109f0d05970b1d09b3aece11b7d65}{%
+           family={Hwang},
+           familyi={H\bibinitperiod},
+           given={Kevin\bibnamedelima P},
+           giveni={K\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley Online Library}%
+      }
+      \strng{namehash}{babf2f82d104eb64680c27e938ea86a8}
+      \strng{fullhash}{babf2f82d104eb64680c27e938ea86a8}
+      \strng{fullhashraw}{babf2f82d104eb64680c27e938ea86a8}
+      \strng{bibnamehash}{babf2f82d104eb64680c27e938ea86a8}
+      \strng{authorbibnamehash}{babf2f82d104eb64680c27e938ea86a8}
+      \strng{authornamehash}{babf2f82d104eb64680c27e938ea86a8}
+      \strng{authorfullhash}{babf2f82d104eb64680c27e938ea86a8}
+      \strng{authorfullhashraw}{babf2f82d104eb64680c27e938ea86a8}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Academic Emergency Medicine}
+      \field{number}{12}
+      \field{title}{Using a discrete-event simulation to balance ambulance availability and demand in static deployment systems}
+      \field{volume}{16}
+      \field{year}{2009}
+      \field{pages}{1359\bibrangedash 1366}
+      \range{pages}{8}
     \endentry
   \enddatalist
 \endrefsection
