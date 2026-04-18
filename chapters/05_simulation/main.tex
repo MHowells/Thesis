@@ -88,7 +88,7 @@ The rate at which patients flow out of each stock is determined by the GP referr
 This model is implemented using the \texttt{SciPy} library within Python, which provides a suite of numerical methods for solving ordinary differential equations (ODEs) \citep{virtanen2020scipy}. The SD class is defined to encapsulate the model's structure, parameters, and methods for simulating the system's behaviour over time. It is initialised with the initial stock levels, parameters, and the time span for the simulation. The differential equations that represent the change in stock levels over time are defined within the class. Using the \texttt{odeint} function from \texttt{SciPy}, the model numerically solves these equations over the specified time span, providing insights into the dynamics of the system. It is then possible to access the results of the simulation, including the stock levels at each time step and the referrals to Secondary Care, for further analysis and visualization.
 
 
-\subsection{Initial Conditions and Parameters}
+\subsection{Model Inputs and Parameterisation}
 
 The population of this system can be described by the following parameters:
 
@@ -109,39 +109,49 @@ Let $N_{pop}(t)$ denote the total population of the Cardiff and Vale of Glamorga
 
 
 
+
 Prevalence, incidence, and recovery paramters of musculoskeletal (MSK) conditions were obtained from the Institute for Health Metrics and Evaluation's Global Burden of Disease (GBD) study. The GBD is a comprehensive global epidemiological study that quantifies the impact of diseases, injuries and risk factors on population health, using metrics such as prevalence, incidence, and Disability-Adjusted Life Years (DALYs). It provides estimates across countries, age groups and time periods. The burden of MSK conditions in the GBD study encompasses six subcategories: rheumatoid arthritis, osteoarthritis, low back pain, neck pain, gout, and a residual category of other musculoskeletal conditions.
 
 Since no equivalent GBD estimate is available directly for Cardiff and Vale, a two-stage approach is adopted. Firstly, national-level epidemiological rates for Wales are derived using GBD Wales epidemiogological counts together with the corresponding GBD Wales population denominators, in order to preserve internal consistency between the epidemiological parameters. Secondly, these national-level rates are then transferred to the Cardiff and Vale of Glamorgan area, using StatsWales local population estimates. This approach assumes that the epidemiological rates for MSK conditions are spacially uniform across Wales. It is acknowledged that this assumption may not hold in practice, as there may be regional variations in the prevalence and incidence of MSK conditions due to factors such as socioeconomic status, and access to healthcare services. However, in the absence of more granular data, this approach provides a reasonable estimate for the parameters needed to populate the model.
 
-
-Since the GBD data is reported at a national level as its most detailed level, the regional prevalence and incidence in the Cardiff and Vale of Glamorgan area were estimated by scaling the national estimates to the population size of the area. This assumes an even distribution of MSK conditions across the Welsh population, which is a necessary simplification given the lack of more granular data. Socioeconomic and demographic factors that may influence the prevalence of MSK conditions are not considered in this model.
-
-Dividing the total estimated MSK cases for Wales by the Welsh population size yields the proportion of the population that has an MSK condition, $\kappa$. For the year XXXX, this calculation provides a value of XX, indicating that approximately YY\% of the population is affected. This estimate is consistent with figures from the NHS, and Healthy Working Wales, which both estimate that almost one third of the population in the UK and Wales are living with an MSK condition. 
-
-The incidence rate of MSK conditions in the GBD study is reported as the number of new cases per 100,000 population per year. Dividing this rate by 100,000 and again by 365 gives the new cases per person per day. This value is then multiplied by the population size of the Cardiff and Vale of Glamorgan area to obtain the daily incidence of MSK conditions in the area. Within the model, this is defined as:
+Let $Prev^{\mathrm{Wales}}_t$, $Inc^{\mathrm{Wales}}_t$, and $N^{\mathrm{Wales}}_t$ denote the prevalence count, incidence count, and population respectively from the GBD estimates for Wales at year $t$. The annual national-level prevalence and incidence rates are then calculated as follows:
 
 \begin{equation}
-    I(t) = \frac{\text{GBD Incidence Rate}}{100,000} \cdot \frac{1}{365} \cdot N_{pop}
+    r^{\mathrm{Prev}}_t = \frac{Prev^{\mathrm{Wales}}_t}{N^{\mathrm{Wales}}_t}
 \end{equation}
 
-The number of monthly General Practitioner (GP) appointments for Cardiff and Vale University Health Board (CVUHB) is published by the Welsh Government. These figures are not disaggregated by condition, so there are no exact published figures for the number of GP appointments for MSK conditions. Instead, the number of GP appointments for MSK conditions is estimated according to a varity of sources, given as follows:
+\begin{equation}
+    i^{\mathrm{Inc}}_t = \frac{Inc^{\mathrm{Wales}}_t}{N^{\mathrm{Wales}}_t}
+\end{equation}
 
-\begin{itemize}
-    \item NHS England estimates that up to 30\% of GP appointments are for MSK conditions.
-    \item The British Orthopaedic Association estimates that 1 in 3 GP appointments are for MSK conditions.
-    \item The Welsh Government has cited <THESE PAPERS> that approximate that 20\% to 30\% of GP appointments are for MSK conditions.
-    \item Versus Arthritis cite <THIS PAPER> as estimating that 1 in 7 GP appointments are for MSK conditions.
-\end{itemize}
+The corresponding recovery rate is then estimated by balancing the change in prevalence with the incidence, as follows:
 
-To achieve an estimate for $C$, the rate at which a patient is cured of their clinical need, we again use data from the GBD study. Taking subtracting the sum of the prevalence number for MSK conditions in Wales in year $n -1$ and incidence number for year $n$ from the prevalence number for year $n$ gives an estimate for the number of patients that are cured of their clinical need in year $n$. Dividing this by the prevalence number for year $n - 1$ gives an estimate for the proportion of patients that are cured of their clinical need in year $n$. This is then divided by 365 to give a daily cure rate. Before calculating the daily rate, this value can be even further broken down by subtracting the number of patients that finish treatment in Secondary care from it, to give an estimate for the number of patients that are cured of their clinical need through other means, such as Primary/Community care treatment, or privitised treatment.
+\begin{equation}
+    r^{\mathrm{Rec}}_t = \frac{Prev^{\mathrm{Wales}}_{t-1} + Inc^{\mathrm{Wales}}_t - Prev^{\mathrm{Wales}}_t}{Prev^{\mathrm{Wales}}_{t-1}}
+\end{equation}
 
-Capturing the deterioration rates, $d_i$, is more challenging, given the lack of published data on this. It is accepted that MSK conditions are progressive and that patients can deteriorate over time the longer they remain untreated \citep{williams2020yet}. For example, osteoarthritis is a degenerative joint disease that worsens over time. However, there is no blanket deterioration rate that has been established for MSK conditions, with previous studies often focusing on specific conditions or surgical patient cohorts. Adding to this, these existing studies are often based over waiting times of up to one year. Given that some patients on current orthopaedic waiting lists have been waiting much longer than this since the COVID-19 pandemic, these rates may not give the necessary insights into the deterioration of patients over longer time periods \citep{williams2020yet}.
+These rates are then transferred to the Cardiff and Vale of Glamorgan area by multiplying them by the local population size, $N_{pop}(t)$, to obtain the corresponding counts for the area. 
 
-One study conducted by \citep{morris2020waiting} examined the deterioration of patients with symptomatic joint arthritis while they were left without treatment over a two-month period at the start of the COVID-19 pandemic. The study leveraged the EQ-5D-5L questionnaire, which is a standardised instrument for measuring health-related quality of life. The questionnaire covers five dimensions: mobility, self-care, usual activities, pain/discomfort, and anxiety/depression. It includes a visual analogue scale (EQ-VAS) where patients rate their overall health on a scale from 0 (worst imaginable health) to 100 (best imaginable health). Of the 111 patients that completed the study, 79\% reported a deterioration in their health status over the two-month period. Those that reported a deterioration in their condition also reported poorer health status at baseline, with a mean EQ-VAS score of 59.6, compared to 70.6 for those that did not report a deterioration.
+The incidence function $I(t)$ defines the inflow of newly arising MSK cases into the system. In annual terms, this is obtained by applying the national-level incidence rate to the Cardiff and Vale population. Where the model is implemented on a daily time scale, the annual incidence is divided by 365 in order to obtain an average daily inflow. This inflow is assumed to enter the low severity stock, $P_3$.
+
+Similarly, the recovery function $\mathscr{C}(t)$ defines the outflow of patients from the system due to recovery. This is obtained by applying the national-level recovery rate to the Cardiff and Vale population, giving the number of patients that recover from their MSK condition each year. This is then converted to a daily recovery count by dividing by 365, which is used as the outflow from the low severity stock, $P_3$, in the model.
+
+The presenting proportion, $p$, represents the proportion of individuals with an MSK clinical need who present to a GP on a given day. In practice, exact counts of MSK-related GP appointments are not available for Cardiff and Vale University Health Board, as published data on GP appointments are not disaggregated by condition. Instead, the number of MSK-related appointments must be approximated from GP activity data, which is available at a local level and published by the Welsh Government, and from published estimates of the proportion of GP appointments that are for MSK conditions. These estimates vary across sources, and include values of up to 30\% from NHS England, approximately one third from the British Orthopaedic Association, 20\% to 30\% in sources cited by the Welsh Government, and 1 in 7 as estimated by Versus Arthritis. 
+
+The referral function $\Lambda(t)$ outlines the policy that a GP follows in referring an individual to Secondary Care, and returns the number of patients referred to Secondary Care at time $t$. The function is designed to be flexible, allowing for different referral policies to be implemented and tested within the model. This enables the exploration of various scenarios regarding referral restriction, prioritisation, and responsiveness, and their impact on the downstream system's behaviour and outcomes. The referral function is further detailed in Section \ref{subsec:gatekeeping}.
+
+The deterioration function $d(t)$ governs the rate at which an individual with an MSK condition progresses to a more severe state of clinical need. Directly capturing this parameter from published evidence is challenging. It is well recognised that MSK conditions are progressive and that patients can deteriorate over time the longer they remain untreated \citep{williams2020yet}. However, there is no blanket deterioration rate that has been established for MSK conditions. Previous studies tend to be condition specific or based on surgical patient cohorts, and are often based on relatively short waiting times of up to one year. Given that some patients on current orthopaedic waiting lists have been waiting much longer than this since the COVID-19 pandemic, these rates may not give the necessary insights into the deterioration of patients over longer time periods \citep{williams2020yet}. 
+
+For example, one study conducted by \citep{morris2020waiting} examined the deterioration of patients with symptomatic joint arthritis while they were left without treatment over a two-month period at the start of the COVID-19 pandemic. The study utilised the EQ-5D-5L questionnaire, which is a standardised instrument for measuring health-related quality of life. The questionnaire covers five dimensions: mobility, self-care, usual activities, pain/discomfort, and anxiety/depression. It includes a visual analogue scale (EQ-VAS) where patients rate their overall health on a scale from 0 (worst imaginable health) to 100 (best imaginable health). Of the 111 patients that completed the study, 79\% reported a deterioration in their health status over the two-month period. Those that reported a deterioration in their condition also reported poorer health status at baseline, with a mean EQ-VAS score of 59.6, compared to 70.6 for those that did not report a deterioration.
 
 Another study conducted during the pandemic by \citep{clement2021number} examined the deterioration of patients waiting for elective primary hip and knee arthroplasty surgery. Of the 843 patients that completed the study, 80\% reported a deterioration in their condition while waiting for surgery. Analysis by the authors found that for each additional six months on the waiting list, patients may experience a clinically significant deterioration in their health-related quality of life, as measured by the EQ-5D index.
 
-Due to the lack of published deterioration rates for MSK conditions, and the heterogeneity in patient conditions and treatments, the deterioration rates in this model are set as adjustable parameters. This allows for sensitivity analysis to be conducted to understand how changes in these rates impact the model's behaviour and outcomes.
+While these findings support the inclusion of deterioration rates in the model, they do not provide a single robust rate that can be applied across all MSK conditions. For this reason, the deterioration rates in this model are set as adjustable parameters. This allows for sensitivity analysis to be conducted to understand how changes in these rates impact the model's behaviour and outcomes. 
+
+Overall, this parameterisation of the SD model enables a balance between data-driven insights and flexibility. Population size, prevalence, incidence, and recovery are informed by official demographic and epidemiological sources, while presentation to primary care is approximated using healthcare utilisation data and published evidence on MSK GP demand. By contrast, modelling deterioration remains more uncertain and is therefore treated as a scenario dependent parameter. This combination of evidence-based estimation and transparent modelling assumptions provides a coherent basis for representing the dynamics of orthopaedic clinical need within the Primary Care population.
+
+
+
 
 
 \subsection{Differential Equations}
@@ -153,7 +163,7 @@ Let $P_1$, $P_2$ and $P_3$ be the stocks representing the number of individuals 
 \begin{align*} \frac{dP_1}{dt} &= I(t, N_{current}) - (d + \mathscr{C}) P_1 - \Lambda_3(P_1, P_2, P_3, N_{current}, p, t) \\ \frac{dP_2}{dt} &= d (P_1 - P_2) - \Lambda_2(P_1, P_2, P_3, N_{current}, p, t) \\ \frac{dP_3}{dt} &= d P_2 - \Lambda_1(P_1, P_2, P_3, N_{current}, p, t) \\ \end{align*}
 
 
-\subsection{Referral Functions}
+\subsection{Referral Functions}\label{subsec:gatekeeping}
 
 Given that the quality of referrals to Secondary Care has increased since the COVID-19 pandemic, the model considers that patients are referred according to a gatekeeping rate, $g$. Here it is assumed that of the proportion of patients with orthopaedic conditions that visit their GP in the Cardiff and Vale area daily, $p$, only a factor $g$ of these patients are referred to Secondary Care, with those of the highest severity being prioritised. 
 
@@ -311,9 +321,6 @@ A second strict severity-priority policy is considered, in which the referral ca
 
 The allocation of this fixed capacity across the severity stocks follows the same sequential prioritisation as in the previous policy, with patients being referred from the highest severity stock to the lowest until the referral capacity is reached. 
 
-
-
-
 This policy differs from the proportional-cap formulation in that the referral capacity does not scale with the presenting demand. Consequently, whe presenting demand increases, the proportion of patients that can be referred decreases, and vice versa. This policy may reflect a scenario where referral capacity is constrained by fixed resources, such as a limited number of specialist appointments available per day.
 
 
@@ -339,9 +346,6 @@ To represent cyclical variation in referral access, a seasonal gatekeeping polic
 \end{equation}
 
 The $\max$ function ensures that the referral capacity is non-negative at all times. Referral allocation across the severity stocks follows the same strict severity-priority rule as in the previous policies, with patients being referred from the highest severity stock to the lowest until the referral capacity is reached.
-
-
-
 
 This policy allows the model to represent recurring fluctuations in referral access, which may be due to factors such as seasonal variations in healthcare demand, staffing levels, or other systemic factors. 
 
@@ -458,7 +462,19 @@ These policies are subject to several simplifying assumptions. Most notably, the
 %\end{align*}
 
 
-\subsection{Running the Model}
+\subsection{Model Implementation}
+
+The SD component is implemented in Python using a class-based structure. The system of ordinary differential equations that govern the model's behaviour are solved using the \texttt{odeint} function from the \texttt{scipy} library, whilst numerical computation is carried out using the \texttt{numpy} library. Additionally, the \texttt{matplotlib} library is used for visualisation of the model's stock levels and referral flows over time. The code is structured to allow for easy modification of the model's parameters and gatekeeping functions, enabling the exploration of different scenarios and policies within the same modelling framework.
+
+The primary implementation of model is the \texttt{SD} class, which encapsulates the model's structure, parameters, and methods for running simulations and analyzing results. On initialisation, the class takes as inputs a population function, an initial unwell proportion, a vector of initial severity splits, a gatekeeping function, a presenting proportion, a deterioration function, an incidence function, and a recovery function. The initial stock levels are then calculated at time $t=0$ by mutiplying the initial population size by the initial unwell proportion, and then partitioning this unwell population across the severity stocks according to the initial specified severity splits. 
+
+The evolution of the stock levels over time is governed by the \texttt{differential\_equations} method. At each time point, the severity stocks are unpacked from the input vector, and the time-dependent inputs are calculated. The gatekeeping function is used to calculate the referral flows, $\Lambda_i(t)$, from each stock, based on the current stock levels, the presenting proportion, and the time. The change in stock levels is then calculated according to the differential equations outlined in the previous subsection, and returned as a vector.
+
+The solution of the model is handled with a dedicated \texttt{solve} method. This method takes as input a time vector, and uses the \texttt{odeint} function to solve the system of differential equations over the specified time horizon. The resulting stock levels at each time point are stored as an attribute of the class for further analysis and visualisation. The gatekeeping function is also re-evaluated following integration, so that the referral flows can be recovered and analysed alongside the stock levels.
+
+
+
+\subsection{Verification and Validation}
 
 To demonstrate the behaviour of the SD model, an example simulation is shown over a 5-year time horizon, using the parameters outlined in Table \ref{parameters}. 
 
