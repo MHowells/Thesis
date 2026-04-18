@@ -472,7 +472,9 @@ The evolution of the stock levels over time is governed by the \texttt{different
 
 The solution of the model is handled with a dedicated \texttt{solve} method. This method takes as input a time vector, and uses the \texttt{odeint} function to solve the system of differential equations over the specified time horizon. The resulting stock levels at each time point are stored as an attribute of the class for further analysis and visualisation. The gatekeeping function is also re-evaluated following integration, so that the referral flows can be recovered and analysed alongside the stock levels.
 
-
+\begin{minted}{python}
+print("Hello, world")
+\end{minted}
 
 \subsection{Verification and Validation}
 

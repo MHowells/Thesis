@@ -82,6 +82,8 @@
 
 
 % Other packages
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
@@ -110,6 +112,28 @@
 \usepackage[ruled, linesnumbered]{algorithm2e}
 \usepackage{sidecap}
 \usepackage{subcaption}
+\usepackage[newfloat, lexerlinenos]{minted}
+\usepackage[nameinlink]{cleveref}
+
+\SetupFloatingEnvironment{listing}{name=Code Snippet, listname=List of Code Snippets}
+
+\crefname{listing}{Code Snippet}{Code Snippets}
+\Crefname{listing}{Code Snippet}{Code Snippets}
+
+\newcommand{\refcode}[1]{\cref{#1}}
+\newcommand{\Refcode}[1]{\Cref{#1}}
+
+\setminted{
+    linenos,
+    breaklines,
+    breakautoindent=true,
+    breakindent=2em,
+    fontsize=\footnotesize,
+    vspace=0.5\baselineskip,
+}
+
+\newenvironment{code}{\captionsetup{type=listing}}{}
+\SetupFloatingEnvironment{listing}{name=Code Snippet}
 
 \usepackage[toc,page]{appendix}
 
