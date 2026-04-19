@@ -59,7 +59,7 @@ Given that this research is based on historic observational data from the health
 A PDFA $\mathcal{A}$, can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$) where:
 \begin{itemize}
     \item $\mathcal{Q}$ is a finite set of states with state $q_i \in \mathcal{Q}, \forall i \in \mathbb{N}_{\geq0}$.
-    \item $\mathit{Z}$ is an alphabet with letters $z \in Z$ and $z =$ $\tau$ denoting the terminating letter of a sequence.
+    \item $\mathit{Z}$ is an alphabet with letters $z \in \left\{Z, \tau\right\}$, where $\tau$ denotes the terminating letter of a sequence.
     \item $\nu(q_i, z) \rightarrow  q_j$ is the injective transition function leading to state $q_j$ from state $q_i$ with letter $z$.
     \item $q_0 \in \mathcal{Q}$ is the initial state.
     \item $\pi(q_i, z) \in [0, 1]$ is a probabilistic transition function that maps transition to the probability it can be taken.

@@ -1,14 +1,5 @@
 \chapter{Data Exploration}
 
-\textcolor{blue}{Note before reading:}
-
-\begin{itemize}
-    \item \textcolor{blue}{I'd consider this chapter to be roughly complete, there are some additions I may add after hopefully reconnecting with Antonio in August, none of these would impact the current structure of the chapter.}
-    \item \textcolor{blue}{I may add some detail on the Primary Care musculoskeletal pathways once speaking with Antonio, this would go in Section 1.1.}
-    \item \textcolor{blue}{Are the plots/analyses for each pathway component sufficient? Anything needed to enhance?}
-    \item \textcolor{blue}{In Sections 1.3.1 and 1.3.2, I've used two different ways of outlining how pathways were classified. In 1.3.1 I outline the approach algorithmically in Algorithm \ref{Alg:Elem}, and in 1.3.2 I outline the approach in bullet points. Do you think one is better than the other?}
-\end{itemize}
-
 \section{Elective Orthopaedic Clinical Pathway}\label{sec:dataelec}
 
 A clinical pathway is a management plan that outlines the steps in a clinical process of care for patients with a specific medical condition or undergoing a particular medical procedure within a healthcare institution. It aims to standardise and streamline the care for a specific medical problem, thus improving patient outcomes, ensuring patient safety and reducing hospital costs \cite{rotter2019clinical}. 
@@ -86,21 +77,23 @@ The 157,740 referrals to the T\&O department can be categorised by their referra
 
 Table \ref{refstatus} highlights significant changes in the status of GP referrals following the pandemic. Prior to March 2020, 28.6\% of GP referrals were rejected, while from April 2021 onward, this figure dropped sharply to 8.6\%. It could be hypothesised that in response to the pandemic-induced pressures on the department, GPs might have been referring only the most urgent or clinically appropriate cases, resulting in a higher acceptance rate for referrals.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\begin{tabular}{p{4cm}|p{4cm}|p{4cm}}
-\hline
-\textbf{Referral Status Description} & \textbf{Pre-pandemic Proportion (\%)} & \textbf{Post-pandemic Proportion (\%)} \\ \hline
-Accepted                             & 37.4315                               & 77.7767                                 \\
-Completed                            & 28.8253                               & 7.0030                                 \\
-Rejected                             & 28.5833                               & 8.5561                                 \\
-Cancelled                            & 4.7203                                & 5.0169                                 \\
-Reopened after DNA                   & 0.2476                                & 1.5248                                 \\
-Closed due to merge                  & 0.0668                                & 0.0565                                 \\
-Requested                            & 0.0640                                & 0.0471                                 \\
-Transferred                          & 0.0612                                & 0.0188                                 \\                                
+\begin{tabular}{lcc}
+\toprule
+\textbf{Referral Status Description} & \textbf{Pre-pandemic (\%)} & \textbf{Post-pandemic (\%)} \\
+\midrule
+Accepted                   & 37.43 & 77.78 \\
+Completed                  & 28.83 & 7.00  \\
+Rejected                   & 28.58 & 8.56  \\
+Cancelled                  & 4.72  & 5.02  \\
+Reopened after DNA         & 0.25  & 1.52  \\
+Closed due to merge        & 0.07  & 0.06  \\
+Requested                  & 0.06  & 0.05  \\
+Transferred                & 0.06  & 0.02  \\
+\bottomrule
 \end{tabular}
-\caption{Proportion of patients by their GP referral status description, by both pre-pandemic (before March 2020) and post-pandemic (from April 2021) levels.}
+\caption{Proportion of patients by GP referral status description, for the pre-pandemic period (before March 2020) and the post-pandemic period (from April 2021).}
 \label{refstatus}
 \end{table}
 
@@ -155,7 +148,7 @@ By contrast, trauma inpatient admissions have shown a different pattern. While t
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=.65\textwidth]{chapters/03_cvuhb/figures/ip_trauma_decompose.pdf}
+        \includegraphics[width=.7\textwidth]{chapters/03_cvuhb/figures/ip_trauma_decompose.pdf}
     \end{center}
     \caption{Decomposition of the 7-day moving average of trauma inpatient admissions in the T\&O department.}
     \label{fig:ip_trauma}
@@ -258,53 +251,112 @@ Combining these steps, this process can be summarised algorithmically by Algorit
 
 \subsection{Pathway Subspecialty Classification}
 
-Pathways were further classified into the eight T\&O subspecialties at CVUHB. These subspecialties are: foot and ankle, hand, hip, knee, paediatrics, shoulder and elbow, and spine. Due to inconsistencies in the data, some pathways could not be classified into a subspecialty, and instead were classified as one of: knee/shoulder, hip/knee, or unknown. Separating the pathways into subspecialties allows for the analysis and comparison of pathway adherence and variations within and across subspecialties.
+Pathways were further classified into the T\&O subspecialties at CVUHB. These subspecialties are: foot and ankle, hand, hip, knee, paediatrics, shoulder and elbow, and spine. Due to inconsistencies in the data, some pathways could not be classified into a single subspecialty, and instead were classified as one of: knee/shoulder, hip/knee, or unknown. Separating the pathways into subspecialties allows for the analysis and comparison of pathway adherence and variations within and across subspecialties.
 
-The first issue was to decide on the criteria for classifying a single activity to a subspecialty. For referrals, this was straightforward, as the subspecialty of the consultant the patient was the referred to was the sole indicator. 
+The first step was to define the criteria for classifying each individual activity in a pathway to a subspecialty. For referrals, this was straightforward, as the subspecialty of the consultant the patient was the referred to was the sole indicator. 
 
-Outpatient activities followed a similar process, with the subspecialty of the consultant the patient saw, or was under, being the indicator. In the event the consultant subspecialty was unknown or mixed, the subspecialty of the clinic code was used.
+Outpatient activities followed a similar process, with the subspecialty of the consultant the patient saw, or was under, being the primary indicator. If this was unknown or mixed, the subspecialty of the clinic code was used instead.
 
-Classifying inpatient activities followed a more intricate procedure. First, the subspecialty of the procedure code was used as the identifier. If this was not available, the subspecialty of the consultant who performed the procedure was used. As before, if this was unknown or mixed, then the subspecialty of the Healthcare Resource Groups (HRG) code for the activity was used instead, if available.
+Classifying inpatient activities followed a more intricate procedure. First, the subspecialty of the procedure code was used as the identifier. If this was not available, the subspecialty of the consultant who performed the procedure was used. As before, if this was unknown or mixed, the subspecialty of the Healthcare Resource Groups (HRG) code for the activity was used instead, if available.
 
-With the individual activities classified, each individual pathway could then be classified based on a set of rules. The process for classifying a pathway to a subspecialty was as follows:
+Once individual activities had been classified, each pathway was assigned a pathway-level subspecialty according to a set of sequential rules. For clarity, these rules are presented in two parts. Algorithm~\ref{Alg:subspecialty_part1} applies the primary classification rules based on elective inpatient admissions and elective events leading up to admission. 
 
-\begin{enumerate}
-    \item If the pathway contains has an elective inpatient admission:
-    \begin{enumerate}
-        \item Ignoring activities classified as `Unknown', if all elective procedures in the pathway are of the same subspecialty, the pathway is classified as that subspecialty.
-        \item If there are two subspecialties identified in the pathway, one being a mixed subspecialty (e.g. ``Hip/Knee'') and the other being one of the subspecialties within the mixed subspecialty (e.g. ``Hip''), the pathway is classified as the subspecialty of the non-mixed activity.
-        \item Otherwise, proceed to the next step.
-    \end{enumerate}
-    \item Consider the elective events in the pathway up to the elective inpatient admission, if there is one.
-    \begin{enumerate}
-        \item Ignoring activities classified as `Unknown', if all activites in the pathway are of the same subspecialty, the pathway is classified as that subspecialty.
-        \item If there are two subspecialties identified in the pathway, one being a mixed subspecialty and the other being one of the subspecialties within the mixed subspecialty, the pathway is classified as the subspecialty of the non-mixed activity.
-        \item Otherwise, proceed to the next step.
-    \end{enumerate}
-    \item Consider the elective events in the pathway up to the elective inpatient admission, and without `Unknown' or `Trauma' activities.
-    \begin{enumerate}
-        \item If all activities in the pathway are of the same subspecialty, the pathway is classified as that subspecialty.
-        \item If there are two subspecialties identified in the pathway, one being a mixed subspecialty and the other being one of the subspecialties within the mixed subspecialty, the pathway is classified as the subspecialty of the non-mixed activity.
-        \item Otherwise, proceed to the next step.
-    \end{enumerate}
-    \item Consider the elective events in the pathway up to the elective inpatient admission, and without `Unknown' or `Trauma' activities, and with more than one mixed subspecialty.
-    \begin{enumerate}
-        \item If there is a shared subspecialty between the mixed subspecialties (e.g "Knee" from "Hip/Knee" and "Knee/Shoulder"), and that subspecialty is part of all other activities, then the pathway is classified as that subspecialty.
-        \item Otherwise, the pathway is classified as `Unknown'.
-    \end{enumerate}
-    \item If there is an elective referrals in the pathway and an elective surgery:
-    \begin{enumerate}
-        \item If the subspecialty of the referral and surgery are the same, the pathway is classified as that subspecialty.
-        \item Otherwise, set the pathway to the subspecialty of the elective surgery.
-    \end{enumerate}
-    \item For remaining pathways:
-    \begin{enumerate}
-        \item If there is an elective referral, set as the subspecialty of the first elective activity after the referral.
-        \item Otherwise, set as the subspecialty of the first elective activity in the pathway.
-    \end{enumerate}
-\end{enumerate}
+\IncMargin{1em}
+\begin{algorithm}
+    \small
+    \SetKwInOut{Input}{Input}
+    \SetKwInOut{Output}{Output}
+    \SetKw{Return}{return}
+    
+    \Input{A list of activities in a pathway}
+    \Output{A provisional subspecialty classification or Unresolved}
+    \BlankLine
+    \Begin{
+        $\mathcal{P}$ = list of activities in pathway\
+        $\mathcal{C}$ = Unresolved\
+        \BlankLine   
+        \If{$\mathcal{P}$ contains an elective inpatient admission}{
+            $\mathcal{P}_1$ = elective procedures in $\mathcal{P}$, excluding activities classified as Unknown\
+            
+            \If{$\mathcal{P}_1$ is non-empty and all activities in $\mathcal{P}_1$ are of the same subspecialty}{
+                $\mathcal{C}$ = that subspecialty\
+            }
+            \If{$\mathcal{P}_1$ contains exactly two subspecialties, one being a mixed subspecialty and the other being one of its constituent subspecialties}{
+                $\mathcal{C}$ = subspecialty of the non-mixed activity\
+            }
+        }
+        
+        $\mathcal{P}_2$ = elective events in $\mathcal{P}$ up to the elective inpatient admission, if present\
+        ignore activities in $\mathcal{P}_2$ classified as Unknown\;
+        \If{$\mathcal{P}_2$ is non-empty and all remaining activities in $\mathcal{P}_2$ are of the same subspecialty}{
+            $\mathcal{C}$ = that subspecialty\
+        }
+        \If{$\mathcal{P}_2$ contains exactly two subspecialties, one being a mixed subspecialty and the other being one of its constituent subspecialties}{
+            $\mathcal{C}$ = subspecialty of the non-mixed activity\
+        }
+    }
+    \caption{Subspecialty Classification: Part I}
+    \label{Alg:subspecialty_part1}
+\end{algorithm}
+\DecMargin{1em}
 
-Once this process was completed, one final step was taken to ensure that the subspecialty classification was accurate. For all the pathways that were not classified as `Spine', if the patient was under the age of 17 on referral or the start of their pathway, the pathway was reclassified as `Paediatrics'. 
+Pathways that remained unresolved after the first stage were then classified according to the additional rules in Algorithm~\ref{Alg:subspecialty_part2}.
+
+\IncMargin{1em}
+\begin{algorithm}
+    \small
+    \SetKwInOut{Input}{Input}
+    \SetKwInOut{Output}{Output}
+    \SetKw{Return}{return}
+    
+    \Input{An unresolved pathway from Algorithm~\ref{Alg:subspecialty_part1}}
+    \Output{A subspecialty classification}
+    \BlankLine
+    \Begin{
+        $\mathcal{P}$ = list of activities in pathway\
+        $\mathcal{C}$ = Unknown\
+        \BlankLine
+        
+        $\mathcal{P}_3$ = activities in $\mathcal{P}$ up to the elective inpatient admission, if present, excluding activities classified as Unknown or Trauma\
+
+        \If{$\mathcal{P}_3$ is non-empty and all activities in $\mathcal{P}_3$ are of the same subspecialty}{
+            $\mathcal{C}$ = that subspecialty\
+        }
+        \If{$\mathcal{P}_3$ contains exactly two subspecialties, one being a mixed subspecialty and the other being one of its constituent subspecialties}{
+            $\mathcal{C}$ = subspecialty of the non-mixed activity\
+        }
+        
+        \If{$\mathcal{P}_3$ contains more than one mixed subspecialty}{
+            \If{there exists a subspecialty shared by all mixed subspecialties in $\mathcal{P}_3$, and that subspecialty is part of all other activities in $\mathcal{P}_3$}{
+                $\mathcal{C}$ = shared subspecialty\
+            }
+            \Else{
+                $\mathcal{C}$ = Unknown\
+            }
+        }
+        
+        \If{$\mathcal{P}$ contains both an elective referral and an elective surgery}{
+            \If{the subspecialty of the referral and the subspecialty of the surgery are the same}{
+                $\mathcal{C}$ = subspecialty of the elective referral\
+            }
+            \Else{
+                $\mathcal{C}$ = subspecialty of the elective surgery\
+            }
+        }
+        
+        \If{$\mathcal{P}$ contains an elective referral}{
+            $\mathcal{C}$ = subspecialty of the first elective activity after the referral\
+        }
+        \Else{
+            $\mathcal{C}$ = subspecialty of the first elective activity in $\mathcal{P}$\
+        }
+    }
+    \caption{Subspecialty Classification: Part II}
+    \label{Alg:subspecialty_part2}
+\end{algorithm}
+\DecMargin{1em}
+
+Once this process was completed, a final adjustment was made to ensure that the subspecialty classification was accurate. For all the pathways that were not classified as `Spine', if the patient was under the age of 17 at referral or at the start of their pathway, the pathway was reclassified as `Paediatrics'. 
 
 
 \section{Clinical Pathway Analysis}
@@ -319,20 +371,20 @@ A dictionary was created to link each possible activity along an elective clinic
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{ll}
+    \begin{tabular}{lp{9cm}}
         \toprule
-        Letter & Activity \\
+        \textbf{Letter} & \textbf{Activity} \\
         \midrule
-        A & GP Referral \\
-        B & Trauma Referral \\
-        C & New Elective Outpatient Appointment \\
-        D & New Emergency Outpatient Appointment \\
-        E & Diagnostics \& Therapeutics Activity \\
-        F & New Pre-Operative Assessment Appointment \\
-        G & Elective Inpatient Admission \\
-        H & Trauma Inpatient Admission \\
-        I & Follow-Up Elective Outpatient Appointment \\
-        J & Follow-Up Emergency Outpatient Appointment \\
+        A & GP referral \\
+        B & Trauma referral \\
+        C & New elective outpatient appointment \\
+        D & New emergency outpatient appointment \\
+        E & Diagnostics \& therapeutics activity \\
+        F & New pre-operative assessment appointment \\
+        G & Elective inpatient admission \\
+        H & Trauma inpatient admission \\
+        I & Follow-up elective outpatient appointment \\
+        J & Follow-up emergency outpatient appointment \\
         \bottomrule
     \end{tabular}
     \caption{Dictionary linking activities to letters.}
@@ -343,17 +395,19 @@ A summary of the elective clinical pathways across different subspecialties at C
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{llll}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lccc}
         \toprule
-        Subspecialty & Pathways & Unique Pathways & Normalised Shannon-Entropy \\
+        \textbf{Subspecialty} & \textbf{Pathways} & \textbf{Unique Pathways} & \makecell{\textbf{Normalised}\\\textbf{Shannon-Entropy}} \\
         \midrule
-        Foot and Ankle & 11655 & 860 & 0.35 \\
-        Hand & 22845 & 1289 & 0.33 \\
-        Hip & 6446 & 1157 & 0.37 \\
-        Knee & 9045 & 770 & 0.44 \\
-        Paediatrics & 25443 & 802 & 0.27 \\
-        Shoulder and Elbow & 3437 & 532 & 0.44 \\
-        Spine & 8674 & 806 & 0.37 \\
+        Foot and Ankle      & 11655 & 860  & 0.35 \\
+        Hand                & 22845 & 1289 & 0.33 \\
+        Hip                 & 6446  & 1157 & 0.37 \\
+        Knee                & 9045  & 770  & 0.44 \\
+        Paediatrics         & 25443 & 802  & 0.27 \\
+        Shoulder and Elbow  & 3437  & 532  & 0.44 \\
+        Spine               & 8674  & 806  & 0.37 \\
         \bottomrule
     \end{tabular}
     \caption{Overview of the elective clinical pathways by subspecialty.}
