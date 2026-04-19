@@ -4,7 +4,7 @@
 \section{Elective Orthopaedic Clinical Pathway}\label{sec:dataelec}
 
 
-A clinical pathway is a management plan that outlines the steps in a clinical process of care for patients with a specific medical condition or undergoing a particular medical procedure within a healthcare institution. It aims to standardise and streamline the care for a specific medical problem, thus improving patient outcomes, ensuring patient safety and reducing hospital costs \cite{rotter2019clinical}. 
+A clinical pathway is a management plan that outlines the steps in a clinical process of care for patients with a specific medical condition or undergoing a particular medical procedure within a healthcare institution. It aims to standardise and streamline the care for a specific medical problem, thus improving patient outcomes, ensuring patient safety and reducing hospital costs~\citep{rotter2019clinical}. 
 
 Patients referred to the Trauma \& Orthopaedics unit at the University Hospital of Llandough in CVUHB are typically expected to follow the orthopaedic clinical pathway of the department. Through discussions with the department, valuable insights were gained into the key components and usual procedures involved in this pathway for patients within the service.
 
@@ -18,7 +18,7 @@ Before the patient's surgical appointment, they undergo a HSQ triage. Based on t
 
 The pathway for patients requiring minor surgery is more simplified. While not all of these patients will need a full pre-assessment, a fitness assessment is still necessary. However, after completing the fitness assessment, the patient only needs to provide consent for their surgery.
 
-When scheduling the fit patient for surgery, the weekly availability of operating theatres in considered - there has to be the same number available or more as weekly surgical cases. The relevant details for the surgery, including the date, site, assigned operating theatre, and whether it falls under the morning or afternoon list, can be viewed. Each consultant has a number of available slots. The target for inpatients is that they are seen within 26 weeks. 
+When scheduling the fit patient for surgery, the weekly availability of operating theatres in considered as there has to be at least the same number available as weekly surgical cases. The relevant details for the surgery, including the date, site, assigned operating theatre, and whether it falls under the morning or afternoon list, can be viewed. Each consultant has a number of available slots. The target for inpatients is that they are seen within 26 weeks. 
 
 On the scheduled surgical appointment date, the patient will undergo the T\&O department's pre-admission procedures. The patient will then be admitted for the surgery, where the procedure is then performed. Subsequently, the patient is moved to a ward to recover. This creates a series of admissions to wards everyday, each with its own length of stay. 
 
@@ -26,23 +26,21 @@ On the scheduled surgical appointment date, the patient will undergo the T\&O de
     \begin{center}
         \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/Picture2.png}
     \end{center}
-    \caption{Visualisation of the referral and outpatient pathways within CVUHB}
-    \label{refout}
+    \caption{Visualisation of the referral and outpatient pathways within CVUHB}\label{refout}
 \end{figure}
 
 \begin{figure}[H]
     \begin{center}
         \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/Picture3.png}
     \end{center}
-    \caption{Visualisation of the inpatient pathways within CVUHB}
-    \label{inpatient}
+    \caption{Visualisation of the inpatient pathways within CVUHB}\label{inpatient}
 \end{figure}
 
 After the recovery period, a decision will be made regarding the patient's discharge. Depending on their condition and circumstances, they may be discharged to return home or released into community or residential care. In cases where discharge is possible, the patient will be scheduled for a follow-up appointment to monitor their wound and condition over time. If the patient cannot be discharged, then they have to remain in the ward. Factors such as the occupancy status of community and residential homes can influence this decision, potentially leading to bottlenecks in the system due to increased ward occupancy.
 
 Maintaining a balance in managing the waiting list is important, by considering the number of patients treated in theatres and the rate at which new patients are added to the waiting list. Striking this balance is essential to ensure timely treatment for patients while avoiding overwhelming the wait list. Equally important is finding a balance between providing follow-up appointments for post-surgery patients and attending to new patients.
 
-A visualisation of the elective care pathways is presented in Figures \ref{refout} and \ref{inpatient}.
+A visualisation of the elective care pathways is presented in Figures~\ref{refout} and~\ref{inpatient}.
 
 
 \section{Data Introduction}
@@ -60,7 +58,7 @@ To investigate the impact of the COVID-19 pandemic, the data sets were divided i
 
 The outpatient referrals dataset contains pseudo-anonymised information on patients referred to the T\&O department for treatment. Within this dataset, 3,696 patients were found to have multiple referrals  on the same clinical pathway recorded on the same day, resulting in 4,566 duplicated referrals. These referrals were confirmed to be errors by the T\&O department, and were subsequently removed from the dataset. After this cleaning process, the dataset contained 157,740 unique referrals.
 
-The introduction of public health measures during the COVID-19 pandemic had a significant impact on referral activity, primarily due to the suspension or reduction of hospital activity and access to Primary Care services. This is evident in Figure \ref{refrolling}, which shows sharp declines in referrals that coincide with the introduction of the first public health measures in March 2020, and again during the Winter of 2020/21. 
+The introduction of public health measures during the COVID-19 pandemic had a significant impact on referral activity, primarily due to the suspension or reduction of hospital activity and access to Primary Care services. This is evident in Figure~\ref{refrolling}, which shows sharp declines in referrals that coincide with the introduction of the first public health measures in March 2020, and again during the Winter of 2020/21. 
 
 The trend component of the time series shows that referral activity was gradually increasing before the pandemic. A noticeable decline in activity is seen in early 2020, followed by a slow, partial recovery. While referral numbers have risen since the initial drop, they had not yet returned to pre-pandemic levels as of October 2022. This suggests the presence of unmet demand within the community, where individuals who would ordinarily have been referred may have experienced delayed or missed treatment.
 
@@ -68,15 +66,14 @@ The trend component of the time series shows that referral activity was graduall
     \begin{center}
         \includegraphics[width=.75\textwidth]{chapters/03_cvuhb/figures/referral_date_counts_rolling.pdf}
     \end{center}
-    \caption{Decomposition of the daily 7-day moving average of referrals to the CVUHB T\&O department.}
-    \label{refrolling}
+    \caption{Decomposition of the daily 7-day moving average of referrals to the CVUHB T\&O department.}\label{refrolling}
 \end{figure}
 
 Further to these changes, the seasonal component reveals trends in referral activity throughout the year, with peaks occurring in early Autumn, and notable declines in late December and over the Easter period. These patterns are likely influenced by the timing of public holidays, where GPs and other healthcare professionals may be less available, leading to a reduction in referrals.
 
 The 157,740 referrals to the T\&O department can be categorised by their referral source. The largest proportion originated from consultants following an A\&E attendance or emergency admission, accounting for 66,084 referrals (41.9\%). GPs were the second most common source, totalling 53,064 referrals (33.6\%), followed by hospital consultants outside of the A\&E department, who accounted for 34,286 referrals (21.7\%). The remaining 4,306 referrals (2.7\%) were submitted by other sources, including community healthcare teams, domiciliary visits, and self-referrals.
 
-Table \ref{refstatus} highlights significant changes in the status of GP referrals following the pandemic. Prior to March 2020, 28.6\% of GP referrals were rejected, while from April 2021 onward, this figure dropped sharply to 8.6\%. It could be hypothesised that in response to the pandemic-induced pressures on the department, GPs might have been referring only the most urgent or clinically appropriate cases, resulting in a higher acceptance rate for referrals.
+Table~\ref{refstatus} highlights significant changes in the status of GP referrals following the pandemic. Prior to March 2020, 28.6\% of GP referrals were rejected, while from April 2021 onward, this figure dropped sharply to 8.6\%. It could be hypothesised that in response to the pandemic-induced pressures on the department, GPs might have been referring only the most urgent or clinically appropriate cases, resulting in a higher acceptance rate for referrals.
 
 \begin{table}[htbp]
     \centering
@@ -94,8 +91,7 @@ Table \ref{refstatus} highlights significant changes in the status of GP referra
         Transferred                & 0.06  & 0.02  \\
         \bottomrule
     \end{tabular}
-    \caption{Proportion of patients by GP referral status description, for the pre-pandemic period (before March 2020) and the post-pandemic period (from April 2021).}
-    \label{refstatus}
+    \caption{Proportion of patients by GP referral status description, for the pre-pandemic period (before March 2020) and the post-pandemic period (from April 2021).}\label{refstatus}
 \end{table}
 
 
@@ -103,7 +99,7 @@ Table \ref{refstatus} highlights significant changes in the status of GP referra
 
 Outpatient activity within the T\&O department encompasses elective and trauma outpatient clinics, pre-operative assessment clinics, and diagnostic and therapeutic procedures. 
 
-As shown in Figure \ref{oprolling}, the department has consistently conducted more daily follow-up outpatient appointments than new outpatient appointments across both elective and trauma outpatient clinics. However, this pattern was significantly disrupted by the COVID-19 pandemic, causing a sharp decline in all types of outpatient appointments in March 2020.
+As shown in Figure~\ref{oprolling}, the department has consistently conducted more daily follow-up outpatient appointments than new outpatient appointments across both elective and trauma outpatient clinics. However, this pattern was significantly disrupted by the COVID-19 pandemic, causing a sharp decline in all types of outpatient appointments in March 2020.
 
 While some aspects of outpatient activity have rebounded, recovery across the service has been uneven. New elective outpatient appointments and follow-up trauma appointments returned to pre-pandemic volumes by mid-2021. In contrast, follow-up elective appointments and new trauma appointments have not demonstrated the same level of recovery, and remain below pre-pandemic baselines. The decline in follow-up appointments could be the effect of less referral and surgical activity following the pandemic, resulting in fewer patients requiring follow-up appointments. On the other hand, the increase in trauma follow-up appointments could suggest unmet needs in this area, with patients presenting to trauma clinics for follow-up care that would have otherwise been managed in elective clinics.
 
@@ -113,18 +109,16 @@ These imbalances have led to notable shifts in the ratio of follow-up to new app
     \begin{center}
         \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/op_clinics.pdf}
     \end{center}
-    \caption{7-day moving average of new and follow-up outpatient appointments in the T\&O department for elective (top) and trauma (bottom) clinics.}
-    \label{oprolling}
+    \caption{7-day moving average of new and follow-up outpatient appointments in the T\&O department for elective (top) and trauma (bottom) clinics.}\label{oprolling}
 \end{figure}
 
-The pandemic significantly reduced the number of pre-operative assessment clinics, with the reduction in inpatient activity restricting these numbers. As shown in Figure \ref{fig:preop}. acitvity in both new and follow-up pre-operative assessments declined sharply in March 2020. While the volume of new pre-operative assessments began to recover in mid-2020, follow-up assessments have remained below pre-pandemic levels.
+The pandemic significantly reduced the number of pre-operative assessment clinics, with the reduction in inpatient activity restricting these numbers. As shown in Figure~\ref{fig:preop}, activity in both new and follow-up pre-operative assessments declined sharply in March 2020. While the volume of new pre-operative assessments began to recover in mid-2020, follow-up assessments have remained below pre-pandemic levels.
 
 \begin{figure}[]
     \begin{center}
         \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/pre_op_clinics.pdf}
     \end{center}
-    \caption{7-day moving average of new and follow-up pre-operative assessment clinics in the T\&O department.}
-    \label{fig:preop}
+    \caption{7-day moving average of new and follow-up pre-operative assessment clinics in the T\&O department.}\label{fig:preop}
 \end{figure}
 
 The ratio of new to follow-up pre-operative assessments remains high however, with far more follow-up assessments being conducted than new assessments. This could be the result of a number of factors that suggest suboptimal performance within the care process. First, patients referred from Primary Care are typically not triaged for surgical fitness, meaning many reach the pre-operative assessment stage of their pathway only to be deemed unfit for surgery. This patients may then require a repeat follow-up assessment if and when they become fit for surgery.
@@ -134,27 +128,25 @@ Second, surgical bottlenecks in the inpatient pathway could lead to the expiry o
 \subsection{Inpatient Activity Analysis}
 
 The inpatient activity at CVUHB was also significantly impacted by the pandemic. 
-Elective inpatient admissions experienced the most disruption, with nearly all elective inpatient procedures cancelled during the initial phase of public health measures. Since, the number of elective inpatient admissions has increased, but operates at around half the capacity it did pre-pandemic. This is evident in Figure \ref{fig:ip_elective}. With elective outpatient referrals and appointments beginning to reach pre-pandemic levels, this highlights a potential bottleneck in the pathway. Discussions with the spinal team at the health board have further supporting this finding, confirming that inpatient services have been the most severely impacted and continue to face the greatest constraints.
+Elective inpatient admissions experienced the most disruption, with nearly all elective inpatient procedures cancelled during the initial phase of public health measures. Since, the number of elective inpatient admissions has increased, but operates at around half the capacity it did pre-pandemic. This is evident in Figure~\ref{fig:ip_elective}. With elective outpatient referrals and appointments beginning to reach pre-pandemic levels, this highlights a potential bottleneck in the pathway. Discussions with the spinal team at the health board have further supporting this finding, confirming that inpatient services have been the most severely impacted and continue to face the greatest constraints.
 
 \begin{figure}[H]
     \begin{center}
         \includegraphics[width=.7\textwidth]{chapters/03_cvuhb/figures/ip_elective_decompose.pdf}
     \end{center}
-    \caption{Decomposition of the 7-day moving average of elective inpatient admissions in the T\&O department.}
-    \label{fig:ip_elective}
+    \caption{Decomposition of the 7-day moving average of elective inpatient admissions in the T\&O department.}\label{fig:ip_elective}
 \end{figure}
 
-By contrast, trauma inpatient admissions have shown a different pattern. While they experienced a decline during the first period of public health measures, the number of admissions has since recovered to, and actually surpassed pre-pandemic levels. The increasing trend in trauma inpatient admissions is shown in Figure \ref{fig:ip_trauma}. 
+By contrast, trauma inpatient admissions have shown a different pattern. While they experienced a decline during the first period of public health measures, the number of admissions has since recovered to, and actually surpassed pre-pandemic levels. The increasing trend in trauma inpatient admissions is shown in Figure~\ref{fig:ip_trauma}. 
 
 \begin{figure}[H]
     \begin{center}
         \includegraphics[width=.7\textwidth]{chapters/03_cvuhb/figures/ip_trauma_decompose.pdf}
     \end{center}
-    \caption{Decomposition of the 7-day moving average of trauma inpatient admissions in the T\&O department.}
-    \label{fig:ip_trauma}
+    \caption{Decomposition of the 7-day moving average of trauma inpatient admissions in the T\&O department.}\label{fig:ip_trauma}
 \end{figure}
 
-The age of the patient significantly influences their admission method, as evidenced in Figure \ref{agemethodadmission}. Elective admissions show distinct patterns within two specific age cohorts. The first being patients in their teenage years, likely due to early detection and treatment of musculoskeletal conditions. The second cohort comprises patients aged over 50, who may experience increased frailty and have a greater demand for orthopaedic services.
+The age of the patient significantly influences their admission method, as evidenced in Figure~\ref{agemethodadmission}. Elective admissions show distinct patterns within two specific age cohorts. The first being patients in their teenage years, likely due to early detection and treatment of musculoskeletal conditions. The second cohort comprises patients aged over 50, who may experience increased frailty and have a greater demand for orthopaedic services.
 
 The number of patients requiring emergency admissions is largely consistent across all ages, with only a slight skew towards very elderly patients, who could suffer musculoskeletal trauma from falls. In contrast, transfer admissions are predominantly driven by very elderly patients, who require more medically complex needs.
 
@@ -162,18 +154,16 @@ The number of patients requiring emergency admissions is largely consistent acro
     \begin{center}
         \includegraphics[width=.7\textwidth]{chapters/03_cvuhb/figures/Age_on_Admission.pdf}
     \end{center}
-    \caption{Age of inpatient admission of the patient by their admission method.}
-    \label{agemethodadmission}
+    \caption{Age of inpatient admission of the patient by their admission method.}\label{agemethodadmission}
 \end{figure}
 
-The effect of the patient's age on their length of stay spell can also be seen in Figure \ref{agelos}. Generally, elderly patients tend to have longer lengths of stay compared to younger patients. This is likely due to factors such as age-related frailty and the need for a more extended recovery period after surgery.
+The effect of the patient's age on their length of stay spell can also be seen in Figure~\ref{agelos}. Generally, elderly patients tend to have longer lengths of stay compared to younger patients. This is likely due to factors such as age-related frailty and the need for a more extended recovery period after surgery.
 
 \begin{figure}[H]
     \begin{center}
         \includegraphics[width=.55\textwidth]{chapters/03_cvuhb/figures/age_group_los.pdf}
     \end{center}
-    \caption{Inpatient length of stay (90th percentile) for patients at CVUHB, by age cohort.}
-    \label{agelos}
+    \caption{Inpatient length of stay (90th percentile) for patients at CVUHB, by age cohort.}\label{agelos}
 \end{figure}
 
 
@@ -187,7 +177,7 @@ Given the complexity and heterogeneity of healthcare datasets, identifying clini
 
 Further to this, clinical datasets often include irregularities and incomplete records, adding further complexity to the pathway extraction process. To mitigate this, these datasets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with help from the health board. 
 
-All activities in each dataset with empty values for a patient's pathway identifier were removed, as these activities could not be linked to a pathway. Further, dates were standardised to the format \texttt{YYYY-MM-DD}, and were set as the ``Received date", ``Appointment Date" and ``Admission date" for the referral, outpatient and inpatient datasets respectively. 
+All activities in each dataset with empty values for a patient's pathway identifier were removed, as these activities could not be linked to a pathway. Further, dates were standardised to the format \texttt{YYYY-MM-DD}, and were set as the ``Received date'', ``Appointment Date'' and ``Admission date'' for the referral, outpatient and inpatient datasets respectively. 
 
 By combining the data sets provided by the T\&O department, activities can be sorted into temporal order and grouped by their unique pathway IDs. Then, for each pathway ID, an ordered list of the activities in that pathway is obtained and can be analysed.
 
@@ -206,7 +196,7 @@ In accordance with the T\&O department's clinical expertise, the most important 
 
 Through inspecting the remaining pathways, the remaining pathways were made up of amalgamations of elective and trauma activities. From here, it was decided that pathways that have an elective referral but the remainder of the pathway is trauma, are classified as trauma. Outside of these, any pathways containing at least one elective activity are classified as elective, since the patient was at some point added to an elective outpatient waiting list. Any remaining pathways are classified as trauma.
 
-Combining these steps, this process can be summarised algorithmically by Algorithm \ref{Alg:Elem}. Through following this process, the 131,179 complete pathways were classified into 122,100 elective pathways and 9,079 trauma pathways.
+Combining these steps, this process can be summarised algorithmically by Algorithm~\ref{Alg:Elem}. Through following this process, the 131,179 complete pathways were classified into 122,100 elective pathways and 9,079 trauma pathways.
 
 \IncMargin{1em}
 \begin{algorithm}
@@ -295,8 +285,7 @@ Once individual activities had been classified, each pathway was assigned a path
             $\mathcal{C}$ = subspecialty of the non-mixed activity\
         }
     }
-    \caption{Subspecialty Classification: Part I}
-    \label{Alg:subspecialty_part1}
+    \caption{Subspecialty Classification: Part I}\label{Alg:subspecialty_part1}
 \end{algorithm}
 \DecMargin{1em}
 
@@ -351,8 +340,7 @@ Pathways that remained unresolved after the first stage were then classified acc
             $\mathcal{C}$ = subspecialty of the first elective activity in $\mathcal{P}$\
         }
     }
-    \caption{Subspecialty Classification: Part II}
-    \label{Alg:subspecialty_part2}
+    \caption{Subspecialty Classification: Part II}\label{Alg:subspecialty_part2}
 \end{algorithm}
 \DecMargin{1em}
 
@@ -363,11 +351,11 @@ Once this process was completed, a final adjustment was made to ensure that the 
 
 The classification of pathways into elective and trauma types, and further into T\&O subspecialties, provides a comprehensive overview of patient activity within the T\&O service at CVUHB. This classification allows for a detailed analysis of patient pathways, enabling the identification of patterns, trends, and potential anomalies within the service.
 
-To aid in the analysis of the pathways, it is useful to represent the patient's journey in a more succinct and readable manner. A common approach in the literature for representing clinical pathways is to present the data as a series of strings, where each string represents the sequence of activities of a pathway \cite{aspland2021clinical, caruana2023machine}. Doing so presents the data in a compact, standardised format that can be also analysed using various string-processing and sequence-learning techniques. 
+To aid in the analysis of the pathways, it is useful to represent the patient's journey in a more succinct and readable manner. A common approach in the literature for representing clinical pathways is to present the data as a series of strings, where each string represents the sequence of activities of a pathway~\cite{aspland2021clinical, caruana2023machine}. Doing so presents the data in a compact, standardised format that can be also analysed using various string-processing and sequence-learning techniques. 
 
 In representing clinical pathways this way, activities are grouped by their unique pathway IDs and are sorted into temporal order, before being encoded as a letter. The sequence of activities is then formed as a string of letters, creating a pathway. For example, the letter `A' could be assigned to an initial outpatient appointment, `B' to diagnostics, and `C' to surgery. If a patient had their initial outpatient appointment on 1st January 2024, followed by diagnostics on 2nd January 2024 and then surgery on 3rd January 2024, the clinical pathway would be represented as the string `ABC'.
 
-A dictionary was created to link each possible activity along an elective clinical pathway to a letter. The dictionary created is shown in Table \ref{tab:alphabet}.
+A dictionary was created to link each possible activity along an elective clinical pathway to a letter. The dictionary created is shown in Table~\ref{tab:alphabet}.
 
 \begin{table}[H]
     \centering
@@ -387,11 +375,10 @@ A dictionary was created to link each possible activity along an elective clinic
         J & Follow-up emergency outpatient appointment \\
         \bottomrule
     \end{tabular}
-    \caption{Dictionary linking activities to letters.}
-    \label{tab:alphabet}
+    \caption{Dictionary linking activities to letters.}\label{tab:alphabet}
 \end{table}
 
-A summary of the elective clinical pathways across different subspecialties at CVUHB is presented in Table \ref{tab:elecpath}, revealing notable variations in pathway volume, diversity, and complexity. 
+A summary of the elective clinical pathways across different subspecialties at CVUHB is presented in Table~\ref{tab:elecpath}, revealing notable variations in pathway volume, diversity, and complexity. 
 
 \begin{table}[H]
     \centering
@@ -410,8 +397,7 @@ A summary of the elective clinical pathways across different subspecialties at C
         Spine               & 8674  & 806  & 0.37 \\
         \bottomrule
     \end{tabular}
-    \caption{Overview of the elective clinical pathways by subspecialty.}
-    \label{tab:elecpath}
+    \caption{Overview of the elective clinical pathways by subspecialty.}\label{tab:elecpath}
 \end{table}
 
 The total number of pathways varies considerably across subspecialties. The paediatric subspecialty has the highest number of recorded pathways (25,443), followed by hand (22,845), while shoulder and elbow has a comparatively lower volume (3,437).
@@ -432,7 +418,7 @@ The pathways within a subspecialty can further be visualised as a Prefix Tree Ac
 
 The breadth of the tree reflects the length of the pathways, with the root node representing the start of the pathway and the leaf nodes representing the end of the pathway. Transition probabilities can be included along the edges of the PTA to form a Probabilistic Prefix Tree Acceptor (PPTA), which can be used to model the likelihood of a sequence of activities occurring within a pathway.
 
-To visualise the diversity and complexity of the elective clinical pathways within the T\&O service at CVUHB, a PTA was constructed for each subspecialty. The PTA for the shoulder and elbow subspecialty is presented in Figure \ref{fig:shoulderpta}, illustrating the hierarchical structure of the pathways and the transitions between activities.
+To visualise the diversity and complexity of the elective clinical pathways within the T\&O service at CVUHB, a PTA was constructed for each subspecialty. The PTA for the shoulder and elbow subspecialty is presented in Figure~\ref{fig:shoulderpta}, illustrating the hierarchical structure of the pathways and the transitions between activities.
 
 \begin{figure}[]
     \begin{center}
@@ -452,7 +438,7 @@ While new elective outpatient appointments have broadly returned to pre-pandemic
 
 The reduction in the number of referrals, coupled with the reduction in the proportion of referrals being rejected since the onset of the pandemic, raises concerns about the potential of unmet demand within the community. This may indicate that only the most urgent cases are reaching the T\&O service in Secondary care, while others remaining in Primary care are left waiting or not seeking treatment.
 
-If such a large number of patients are remaining in Primary care, it has the implication that their health conditions may be deteriorating while they await a referral. This risks creating a surge in emergency admissions, as these patients may eventually require urgent care due to the progression of their conditions, and could explain some of the observed increases in emergency inpatient admissions since the pandemic, as depicted in Figure \ref{fig:ip_trauma}.
+If such a large number of patients are remaining in Primary care, it has the implication that their health conditions may be deteriorating while they await a referral. This risks creating a surge in emergency admissions, as these patients may eventually require urgent care due to the progression of their conditions, and could explain some of the observed increases in emergency inpatient admissions since the pandemic, as depicted in Figure~\ref{fig:ip_trauma}.
 
 A consequence of increasing emergency procedures is the negative impact on elective services, with a higher likelihood and frequency of elective procedures getting canceled in order to prioritise the more urgent emergency cases. 
 
