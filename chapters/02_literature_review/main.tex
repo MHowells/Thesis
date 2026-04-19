@@ -1,8 +1,10 @@
 \chapter{Literature Review}
 
+
 \section{Introduction}
 
 This chapter will encompass the findings of two literature searches. The first of which, within Section \ref{tandoreview}, presents the research paper `Fractured Systems: A Literature Review of OR/MS Methods Applied to Orthopaedic Care Settings and Treatments,' which is currently out for review in the Health Systems journal \citet{howells}. The second part of this chapter is planned to contain a review of the literature surrounding the applications of hybrid simulation methodology to healthcare services. 
+
 
 \section{OR/MS methods applied to orthopaedic care settings and treatments}\label{tandoreview}
 
@@ -17,18 +19,12 @@ Prior to this research, no literature review of OR/MS methods applied to orthopa
 This paper has been structured as follows. Section \ref{taxonomy} introduces our taxonomy for the literature, while Section \ref{SearchString} outlines the processes undertaken in identifying the papers relevant to this research. Section \ref{Results} displays the results of using our taxonomy in order to classify the identified papers. Section \ref{Discussion} provides discussion of areas of particular focus and research gaps. Section \ref{Conclusion} gives some conclusive remarks of the review as a whole. 
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
 \subsection{Taxonomy}\label{taxonomy}
 
 Originating from biological science, a taxonomy deals with the classification of a population \citep{hulshof2012taxonomic}. In the context of a literature review, a taxonomy classifies a population of included papers into a series of categories depending on the focus of the research. 
 
-
 For our taxonomy, we have classified papers according to categories in three main areas: general context (Section \ref{General}), medical context (Section \ref{Medical}), and methodological context (Section \ref{Methogological}). The categories within these areas have been chosen to present an in-depth analysis of current literature, in order to identify the key research points of focus and research gaps. The overall outline of the taxonomy can also be generalised and adapted to reviews of other surgical specialties, as well as other areas of healthcare. 
 
-% Dividing the taxonomy into these three areas
-% create figure of all three areas and each subsection within - similar to hulshof
 
 \subsubsection{General Context}\label{General}
 
@@ -43,9 +39,6 @@ The classification of papers according to their general context spans areas that
     \item Continent of application
     \item Funding status
 \end{enumerate}
-
-
-%\subsubsection{Collection Method}
 
 \paragraph*{JCR Category}
 
@@ -62,7 +55,6 @@ We focused the search on six categories in the Clarivate Journal Citation Report
 \end{itemize}
 
 Two upcoming journals that do not belong to a JCR category were also incorporated, and were  appropriately assigned to one of the six categories. These journals were: IISE Transactions on Healthcare Systems Engineering (formally known as IIE Transactions on Healthcare Systems Engineering until 2017) (assigned to IE) and the Proceedings of the Winter Simulation Conference (assigned to OR/MS). It should also be noted that some journals identified in our search may belong to more than one JCR category.
- 
 
 \paragraph*{Data Source}
 
@@ -75,7 +67,6 @@ The approach taken by researchers to collecting data for their models varies con
 \item \textbf{Expert opinion} - data where the authors were unable to obtain primary or secondary sourced data, but were able to obtain estimates on the parameters from people considered as experts within the field in study. 
 \end{itemize}
 
-
 \paragraph*{Level of Implementation}
 
 To analyse the extent to which each model has been implemented in practice, we adapted the methodology used in \citet{brailsford2009analysis}. We understand there may be various definitions for defining levels of implementation, but these are the ones we have chosen. The levels of model implementation used in this analysis are as follows:
@@ -87,18 +78,13 @@ To analyse the extent to which each model has been implemented in practice, we a
     \item \textbf{Implemented} - A model that has led to the implementation of its findings in a working environment.
 \end{itemize}
 
-
 \paragraph*{Continent of Application}
 
 A paper was classified to a continent if it specifically mentions that the analysis was taken from the perspective of a country within that continent, either from a named hospital, healthcare provider, population, or economic analysis. Failing this, the paper is classified as having no continent of application. All the continents identified within our analysis were Africa, Asia, Europe, North America, Oceania, and South America. Doing so allows us to understand the breadth of this type of research around the world. 
 
-
-
 \paragraph*{Funding Status}
 
 Papers have further been broken down according to any mention of funding for their research, to gain an insight into the extent to which previous research has received financial support. Hence, papers have been categorised by `Funded', `Not funded' or `No mention'. Research funding can come from a variety of sources, including health services, commercial firms, and research funding bodies. Due to the nuances with some funding sources from country to country, we have opted to just highlight whether funding was mentioned or not, and not the specific source of funding as in \citet{brailsford2009analysis}.
-
-
 
 \subsubsection{Medical context}\label{Medical}
 
@@ -115,16 +101,9 @@ Papers have further been broken down by their medical context. These categories 
     \item Research aims
 \end{enumerate}
 
-
-
-
 \paragraph*{Trauma \& Orthopaedics Specialty}
 
-% put example papers in here 
-
 T\&O covers a wide range of musculoskeletal conditions, affecting different areas of the body, with many surgeons specialising in particular areas of the discipline. We have taxonomised papers according to the T\&O specialties that they cover, as outlined by the British Orthopaedic Association \citep{britishoa}. The specialties considered in the papers are: knee, hip, spine, foot and ankle, fracture (any), general orthopaedics, elbow, sport, hands, paediatrics, and shoulder. General orthopaedics contains papers that model settings with no specific specialty, for example work that models a T\&O outpatient department. Papers can be classified by more than one of these specialties. 
-
-
 
 \paragraph*{Condition Area}
 
@@ -136,7 +115,6 @@ Within other healthcare literature reviews, a typical classification is the cond
     \item \textbf{Chronic} - A long-standing or developing condition, for example osteoarthritis, or a prolonged fracture event or surgical complication.
     \item \textbf{Surgical} - An acute surgical procedure for an orthopaedic condition, for example total knee arthroplasty, or spinal fusion. 
 \end{itemize}
-
 
 \paragraph*{Care Area}
 
@@ -152,8 +130,6 @@ Generally, health services are divided into several separate care areas, these t
 \end{itemize}
 
 Some papers will contain more than one care area, showcasing the transitions from one area to another. Considering the care areas studies within the identified literature reveals which areas that receive the most attention in T\&O research, and the challenges these areas encounter.
-% maybe some paper examples in here
-
 
 \paragraph*{Secondary and Tertiary Care Pathway Area}
 
@@ -170,7 +146,6 @@ Papers in the secondary and tertiary care areas were further classified accordin
     \item \textbf{Follow-up} - The surgical follow-up appointments to assess the patient's recovery.
 \end{itemize}
 
-
 \paragraph*{Modelling Scope}
 
 The scope of the model indicates the extent to which the model has captured the orthopaedic setting. It considers whether the modelled activities focus on the patient themselves, or rather, the system around the patient, similar to what has been done in \citet{aspland2021clinical}. Papers have been classified by clinical, department, or hospital scopes, as outlined below:
@@ -181,8 +156,6 @@ The scope of the model indicates the extent to which the model has captured the 
     \item \textbf{Department} - The focus falls on modelling a single department within an orthopaedic setting, for example, an outpatient T\&O department.
     \item \textbf{Hospital} - The interactions between an orthopaedics department and other departments within a hospital have been modelled as part of the patient's treatment. For example, this could involve a patient visiting the radiology department from the orthopaedic department for diagnostics.
 \end{itemize}
-
-
 
 \paragraph*{Modelling Perspective}
 
@@ -195,14 +168,9 @@ The modelling perspective is useful to help understand which viewpoints the rese
     \item \textbf{Societal} - The research is modelled from a wider societal perspective. This includes population studies, as well as indirect costs incurred as part of services and treatments. 
 \end{itemize}
 
-
-
 \paragraph*{Research Aims}
 
 Here, papers have been classified assigned to three main research aims, these being examining, forecasting, and improving, as in \citet{williams2021survey}, where papers can also be classified as any combination of the three. These three aims outline the direction of the research, and what the model strives to achieve within its functional area. By adopting this classification from \citet{williams2021survey}, we can also compare how orthopaedics compares to the findings of their review.
-
-
-% examples here from papers
 
 \begin{itemize}
     \itemsep0em
@@ -210,8 +178,6 @@ Here, papers have been classified assigned to three main research aims, these be
     \item \textbf{Forecasting} - Using OR/MS methods as a means to predict future scenarios of the current configuration.
     \item \textbf{Improving} - Using OR/MS methods to suggest or implement improvements to the current configuration of the modelled area.
 \end{itemize}
-
-
 
 \subsubsection{Methodological Context}\label{Methogological}
 
@@ -226,12 +192,9 @@ In this subsection, we outline how we have taxonomised papers according to their
     \item Planning decisions
 \end{enumerate}
 
-
 \paragraph*{Primary OR/MS Methodology}\label{PrimaryMethods}
 
 A broad range of OR/MS methods have been applied to orthopaedic settings, highlighting their usefulness in improving areas of the discipline. Considering the methods applied to these settings provides a deeper technical understanding of the research conducted in this field. It offers insights into the specific methods applied to address various problems, while also highlighting the relative prevalence or scarcity of certain methods. The methods used can be clustered into ten OR/MS areas, with each area and its contained methods given as follows:
-
-% give examples of all these
 
 \begin{itemize}
     \itemsep0em
@@ -249,11 +212,9 @@ A broad range of OR/MS methods have been applied to orthopaedic settings, highli
 
 Some papers may include multiple primary methods, in which case they have been classified into more than one of these categories.
 
-
 \paragraph*{Secondary OR/MS Methodology}
 
 The application of OR/MS methods as secondary, or subsidiary, methods was also analysed. The secondary methods were classified according to the same criteria as the primary methods in Section \ref{PrimaryMethods}, and then further broken down into the exact methods used. The methods identified include the Delphi method, simulation, and sensitivity analyses. Some papers can include multiple of these. 
-
 
 \paragraph*{Outcome}
 
@@ -267,7 +228,6 @@ The outcome, or outcomes, of interest are what drives the direction of the resea
 \end{itemize}
 
 Analysing the outcome measures of papers offers a look into what the key performance indicators are for different areas of orthopaedic care, and what OR/MS methods have been applied to measure them.
-
 
 \paragraph*{Functional Area}
 
@@ -289,18 +249,11 @@ The functional area dictates the type of analysis conducted within the research,
 \end{itemize}
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
 \subsection{Literature Search Methodology}\label{SearchString}
 
 In this section, we outline the methodology used in searching for relevant literature to this study, followed by the process used in deciding whether a publication should be included in the analysis or not. 
 
-
-
-
 \subsubsection{Data Sources and Paper Identification}\label{DataSourcesPaperIdentification}
-
 
 To identify the breadth of the current literature of operational research methods applied to orthopaedics, a structured search was performed using the Scopus electronic database. The search string features a range of OR methods, as well as orthopaedic terms, to provide a comprehensive overview of the literature. Search results will then contain relevant journal articles and conference proceedings, that feature at least one OR method, and at least one orthopaedic term in either their title, abstract, or list of keywords. No restrictions were placed on the publication date of the results, though the search has been limited to publications in the English language.
 
@@ -316,16 +269,12 @@ We focused the search on six categories in the Clarivate Journal Citation Report
 
 \subsubsection{Study Selection and Data Extraction}\label{studyselection}
 
-% INCLUDE DATE OF SCOPUS SEARCHES %
-
 An initial set of 1,936 papers was identified in our original search of the Scopus database, these papers being identified through the search string detailed previously. 
 
 
 All of these 1,936 papers underwent a screening process to identify papers for full-text analysis. A publication met the inclusion criteria for full-text analysis if it was identified, or implied, that the publication described an OR technique being applied to an orthopaedic problem, otherwise, the paper was excluded. A total of 320 papers passed this stage of the screening process. The full-text of each of these papers were then read in order to taxonomise the paper, or to exclude them from the full analysis. Publications were excluded at this stage if it became apparent that they did not contain an OR method applied to orthopaedics. 
 
-% say that it uses discrete event simulation - consequences, a lot of authors could do that but not picked up - feel like not missing out on more as most from medical/surgical simulations
-
-On completion of the screening process for the original search, a total of 288 publications, were identified and included in our full analysis. This equates to approximately 14.88\% of the initial 1,936 papers from the original Scopus search being included in the full analysis. The total of 288 does not include 8 identified literature reviews, which were not included in the full analysis, but were included in conducting the backward and forward searches. These literature reviews were of health economic approaches to evaluate orthopaedic treatments. From an OR/MS perspective, these review papers include Markov models and decision analysis models applied to a narrow scope of just one specific treatment option or area of orthopaedics. % talk more about the literature reviews here %
+On completion of the screening process for the original search, a total of 288 publications, were identified and included in our full analysis. This equates to approximately 14.88\% of the initial 1,936 papers from the original Scopus search being included in the full analysis. The total of 288 does not include 8 identified literature reviews, which were not included in the full analysis, but were included in conducting the backward and forward searches. These literature reviews were of health economic approaches to evaluate orthopaedic treatments. From an OR/MS perspective, these review papers include Markov models and decision analysis models applied to a narrow scope of just one specific treatment option or area of orthopaedics. 
 
 The next step was conducting a forward search of these 296 publications (including the review papers), which seeks to identify all publications that have cited these 296 papers within their text \citep{webster2002analyzing}. The forward search identified 6,921 papers, of which, 1,092 were recognised as duplicates from the original search. Through title, abstract and keyword screening, 168 papers were left from the forward search for full-text analysis. Following the completion of the full-text analysis, a final total of 148 papers from the forward search were included within the final analysis, which equates to approximately 2.14\% of papers from the initial 6,921 identified.
 
@@ -344,8 +293,6 @@ This leaves a final total of 492 papers included within the final analysis, span
 For all of the 492 papers included in our final set for full analysis, we taxonomised them according to the criteria outlined in the previous Section \ref{taxonomy} within a Microsoft Excel spreadsheet, and performed data analysis using Python. The analysis of the identified literature is presented in Section \ref{Results}, whilst a full breakdown of every paper identified, and how they were classified can be found within the CSV file archived on Zenodo at \url{https://doi.org/10.5281/zenodo.7995520} \citep{matthew_howells_2023_7595655}. This can be read and analysed using the corresponding Jupyter Notebook file, which allows for all figures in Section \ref{Results} to be reproduced. Furthermore, by providing access to these files online, it allows readers to conduct their own analyses on the taxonomy, to view results which we have not reported on in Section \ref{Results}.
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 \subsection{Analysis of Current Literature}\label{Results}
 
 This section reports on the key findings obtained from the classification of the included papers according to our taxonomy. We have structured this section so that the reporting of our results helps answer four research questions:
@@ -358,8 +305,6 @@ This section reports on the key findings obtained from the classification of the
 \end{itemize}
 
 \subsubsection{Who has done the modelling?}\label{whomodel}
-
-% publications by year
 
 The papers identified in this analysis range from publication between 1991-2022, with a breakdown of the frequency of papers published by year given in Figure \ref{Year}. Within our search, the earliest found publication of an OR/MS method applied to an orthopaedic treatment came in \citet{Jacobson1991}, which utilised a decision tree to perform a cost-effectiveness analysis on options for preventing late prosthetic joint infections in prosthetic limb patients undergoing dental surgery. Their decision tree further included the possible amputation of limbs. 
 
@@ -376,8 +321,6 @@ The results show a generally increasing trend in the number of operational resea
 Following 2018, the number of publications per year has not followed the increasing trend prior to this. We hypothesise two possible reasons for this. One such explanation of this drop would be the impact of the COVID-19 pandemic on research. Social distancing and other public health measures had a profound impact on clinical trials, with most non-COVID related research suspended \citep{harper2020impact}. Data collection has been reported as not being possible to carry out as planned during the pandemic, with many researchers finding difficulty in enrolling and recruiting patients to clinical trials, as well as the challenges imposed by tele-health \citep{sathian2020impact, waterhouse2020early}. The financial impact of the pandemic has affected research funding too, with less research relying on public funding \citep{webster2020biomedical}. 
 
 Another possible reason for the recent dip in published research could be associated with a publication or identification lag. Since this dip occurs in three years prior to this research, it could be that some published work was not yet identified by the search engine for the initial search, or was yet to be cited in or by another papers so did not appear in the backward or forward searches. It is unclear whether or not this is a theme in other literature reviews, as many categorise the years of publication by groups of years, rather than year-by-year. 
-
-% JCR categories
 
 Figure \ref{JCR} presents the quantity of papers assigned to each JCR category included in the search string, whilst Figure \ref{JCRvScopus} shows a cross-analysis which categorises papers according to their JCR category and the Scopus search in which they were originally found.  
 
@@ -405,11 +348,7 @@ Across all three searches, 401 of the 492 papers belong to one of the six JCR ca
     \label{JCRvScopus}
 \end{figure}
 
-
-
 Of the 91 papers that were published in a journal that had to be classified as `Other', some journals with notable contributions to this review include Osteoporosis International (8 publications), JBJS Open Access (4 publications), and PLoS ONE (4 publications).
-
-% continent of application
 
 \begin{figure}[H]
     \begin{center}
@@ -419,16 +358,9 @@ Of the 91 papers that were published in a journal that had to be classified as `
     \label{Continent}
 \end{figure}
 
-% it would be really good if you could get some info on the epidemiology of orthopaedic conditions, and relate to these results.
-
 It can be seen in Figure \ref{Continent} that 56.10\% of the papers are from applications within North America, followed by 23.37\% of papers from Europe. The continents with the lowest number of applications were South America and Africa with five and six applications respectively. The burden of musculoskeletal disorders has differed greatly between different countries over recent decades. The Global Burden of Disease (GBD) 2019 report found that there is a lower burden of these disorders in countries with higher sustainable development index (SDI) scores, than in those with lower scores \citep{liu2022global}. This perhaps could be an explanation for the increased number of publications in North America and Europe, regions of lower SDI scores, compared to other continents as the increased burden of these conditions here results in increased demand for orthopaedic services \citep{SDI}.
 
 We found 54 papers had no continent of application, this is either because the area that the work was applied to was left ambiguous within the text, or the work could be applied across many or all of the continents, such as when considering the effect a treatment has on a patient's quality of life. 
-
-
-
-% funding 
-
 
 We found that less than half of all papers (47.76\%) actually reported having received funding for their research, as evidenced in Figure \ref{Funding}. Additionally, 149 papers (30.28\%) reported not receiving any funding for their work, whilst 108 papers (21.95\%) made no reference to receiving any funding at all. This highlights quite a large percentage of papers in this literature cohort that are not disclosing research funding in their publications.
 
@@ -442,14 +374,9 @@ In terms of whether papers were funded or not, our results align similarly with 
     \label{Funding}
 \end{figure}
 
-
 With this subsection providing insight into who has done the modelling in T\&O, it is worth uncovering what the specifics of these models entailed, which will be explored in the next sub-section. 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
  
 \subsubsection{What has been modelled?}\label{Whatmodel}
-
-% T&O specialties
 
 Within the T\&O specialty category, we found that the most frequently occurring specialty were knee related conditions or surgeries, amassing 176 publications (35.77\%). This is followed closely by hip, which appears in 154 papers (31.30\%). This perhaps could be expected, as surgeries relating to knee and hip conditions are among the most common, and expensive orthopaedic procedures \citep{blom2021common, zhang2010oarsi, weiss2014characteristics}. The least common sub-specialties found were elbow (2 papers), paediatric orthopaedics (9 papers) and hands (18 papers). One explanation of this could be that in contrast to knee and hip conditions and procedures, elbow and hand conditions may be less common, or much less expensive procedures, so there is less need to optimise these procedures. A full breakdown of the number of papers containing each sub-specialty in the taxonomy is given in Figure \ref{TandOArea}.
 Generally, most papers were found to model just one of the T\&O specialties within our taxonomy, with 355 papers doing so. However, this number does include all papers classified as `general', which in itself would consider a myriad of these specialties. Furthermore, 119 papers considered two specialties, 11 considered three, and 7 considered four.
@@ -464,11 +391,6 @@ Generally, most papers were found to model just one of the T\&O specialties with
 
 We found that on the whole, papers that included a specific sub-specialty overwhelmingly favour cost or health related outcomes, most commonly as part of cost-effectiveness analyses in an effort to mitigate the costs of these expensive procedures. This is the case in \citet{gottlob1999cost}, which conducts a cost-effectiveness analysis of treatment options for anterior cruciate ligament reconstruction (knee) in young adults. Papers that were classified as general had a greater proportion of time related outcomes though. These papers were classified as general as they typically model an orthopaedic department \citep{Rohleder2011135}, or operating theatre \citep{Saadouli201572}, with the focus being on improving the patient flow through these systems, or scheduling system.
 
-
-
-
-% Care Area
-
 The results of the care areas considered within the papers are presented in Figure \ref{CareArea}. One paper has been classified as having no care area, as it presents a manufacturing supply chain problem of customised orthopaedic implants to be used in orthopaedic surgery \citep{Hauser2021500}. This paper has been included in the analysis as it presents the only paper of its nature in the search results.
 
 \begin{figure}[H]
@@ -479,13 +401,9 @@ The results of the care areas considered within the papers are presented in Figu
     \label{CareArea}
 \end{figure}
 
-
-The vast majority of papers in this analysis have considered some level of secondary care in their research, with 445 papers (90.45\%) doing so. Also under a high level consideration is the patient progression category, which features 304 papers (61.79\%). The lowest modelled care within the integrated care pathway area is primary care, featuring in just 18 papers (3.66\%). %This is likely due to orthopaedic surgeries being carried out within secondary or tertiary care settings, whilst related events such as rehabilitation or discharge into post-acute care will take place in community settings. 
+The vast majority of papers in this analysis have considered some level of secondary care in their research, with 445 papers (90.45\%) doing so. Also under a high level consideration is the patient progression category, which features 304 papers (61.79\%). The lowest modelled care within the integrated care pathway area is primary care, featuring in just 18 papers (3.66\%). 
 
 We found that 327 papers (66.46\%) feature more than one care area, modelling transitions between multiple care areas included in this analysis. The most commonly occurring combination of care areas was secondary care with patient progression, appearing in 273 papers. This is the case in \citet{Peersman2014S37}, which uses a Markov model to compare the cost-effectiveness of knee surgery. Within secondary care, it considers outpatient events, alongside the perioperative process and rehabilitation, whilst also considering the long-term effects of the treatments outside the integrated care areas overly yearly intervals. Aside from patient progression, the most frequent intersections of care areas within the integrated care system were secondary care and community care (43 publications), secondary care and tertiary care (31 publications), and primary and secondary care (16 publications).
-
-
-% Secondary and Tertiary Pathway
 
 Within secondary and tertiary care, the most modelled part of these pathways that is modelled is the surgery, which has been modelled in 421 papers (85.57\%), as evidenced in Figure \ref{CareArea}. The next most frequently modelled part is the post-surgery period, appearing in 315 papers (64.02\%). These two parts of the pathway are frequently interlinked, being combined in 305 of the papers in total, highlighting the holistic perioperative procedure as being well modelled in the literature. This is the case in \citet{Saadouli201572}, where they worked with an orthopaedic surgery department in Tunisia, using optimisation and simulation approaches to improve the scheduling of operating rooms and recovery beds. The least-modelled parts of these pathways are the patient assessment, and inpatient stays, with 18 and 22 papers respectively.
 
@@ -501,25 +419,7 @@ Figure \ref{SecondaryAreaNumber} shows the breakdown of the number of secondary/
 
 Papers most commonly model two parts of the pathway, followed by one and then three. Generally, most areas of the pathway are not modelled within a single paper, showing that the orthopaedic secondary/tertiary care pathway is generally not modelled in a holistic sense. This could be explained by healthcare teams not previously having a need, or interest to model such systems, or it could also be possibly due to historical methodological limitations making it difficult to do so. 
 
-
-% modelling scope 
-
-%\begin{figure}[H]
-%    \begin{center}
-%        \includegraphics[width=0.6\textwidth]{3. Taxonomy/3.2 Medical/3.2 Figures/Scope.pdf}
-%    \end{center}
-%    \vspace{-0.8cm}\caption{Number of papers by their modelling scope.}
-%    \label{Scope}
-%\end{figure}
-
 The scope of these papers differed greatly however, with 456 papers (92.68\%) having been identified as having a `Clinical' scope, as is the case in \citet{Barlow2017768}, which presents a Markov model outlining transitions between clinical events both in and out of hospital care. Aside from the `Clinical' papers, just 29 papers (5.89\%) are `Hospital', and 7 papers (1.42\%) are `Department'. This demonstrates that there limited instances of hospital and department modelling scopes in the literature compared to clinical scopes.
-
-%An example of a paper modelling a department is \citet{Vahdat2019162}, where simulation and optimisation is used to find a more efficient orthopaedic outpatient clinic layout.
-
-
-
-
-% modelling perspective 
 
 \begin{figure}[H]
     \begin{center}
@@ -529,15 +429,9 @@ The scope of these papers differed greatly however, with 456 papers (92.68\%) ha
     \label{Perspective}
 \end{figure}
 
-% maybe more in here about patient+provider, patient+provider+societal, why is there an overlap? is the financial analysis ambiguous in these papers? give examples
-
 Although most papers have a clinical scope, their overall perspectives and planning horizons might differ. Considering the modelling perspective, we see from Figure \ref{Perspective} that the provider perspective is most frequently occurring across the papers, with it being used in 382 papers (77.64\%). It is frequently paired with the patient perspective too, as in 99 papers considering both and 19 papers considering all perspectives, mostly for financial analyses that consider costs incurred to both the patient and the healthcare provider. Papers that left the perspective of the cost analysis ambiguous, or from the payer's perspective have been classified as both patient and provider, as the costs could be assumed to be incurred to either one.
 
 In general, there is a large quantity of papers covering each of the three perspectives, making this a fairly well represented area of the literature. 
-
-% reference perspectives and method, or perspectives and functional area later on
-
-% decision levels
 
 Figure \ref{PlanningDecision} illustrates the distribution of the planning decision levels among the 43 papers that addressed resource capacity planning within this analysis. Of these 43, eight considered more than one level, with five containing both strategic and tactical levels, one containing tactical and operational (offline) levels, one containing strategic, operational (offline) and operational (online) levels, and one containing strategic, tactical, and operational (offline) levels.
 
@@ -549,39 +443,11 @@ Figure \ref{PlanningDecision} illustrates the distribution of the planning decis
     \label{PlanningDecision}
 \end{figure}
 
-% talk about the areas within that they focus on maybe
-
-% do decision level vs JCR category and support Emma's claim
-
 \citet{aspland2021clinical} highlighted that the planning levels extend beyond the OR/MS JCR group that \citet{hulshof2012taxonomic} focused on within their review. Our results support this claim, with evidence of planning levels being found across all six of the JCR categories used within this research, as shown in Table \ref{JCRplanning}. 
-
-% \begin{table}[H]
-% \begin{center}
-% \resizebox{0.95\columnwidth}{!}{
-% \begin{tabular}{lllll}
-% \toprule
-%                         & \textbf{Strategic}     & \textbf{Tactical} & \textbf{Operational (Offline)} & \textbf{Operational (Online)}\\\vspace{-0.08in}\toprule
-% \textbf{HCSS}    & 7               & 3                & 0  & 0                   \\
-% \textbf{HPS} & 11              & 5                & 1  & 0                   \\
-% \textbf{IE}    & 1               & 2                 & 3  & 0                    \\
-% \textbf{MI} & 2              & 1                & 0    & 0                 \\
-% \textbf{OR/MS} & 11              & 8                & 5   & 2                  \\
-% \textbf{T\&O} & 1              & 1                & 1      & 0               \\\bottomrule 
-% \end{tabular}
-% }
-% \caption{Number of papers by their JCR category and planning decision level.}
-% \label{JCRplanning}
-% \end{center}
-% \end{table}
-
 
 The coming sub-section will explore why the subject of the research has been modelled, to answer some of the key motivations that have driven the research in this field thus far. 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 \subsubsection{Why has it been modelled?}\label{whymodel}
-
-% Research Aims
 
 \begin{figure}[H]
     \begin{center}
@@ -593,13 +459,9 @@ The coming sub-section will explore why the subject of the research has been mod
 
 Figure \ref{ResearchAim} presents the breakdown of papers by their research aims. 451 papers (91.67\%) aim to evaluate the orthopaedic setting or treatment in some way. Examples of evaluating aims identified include evaluating the cost-effectiveness of treatments \citep{Mather2014} and evaluating the current system set-ups of orthopaedic clinics \citep{Rau2013352}. The evaluating aim is commonly paired with the improving aim too, being combined in a total of 76 papers. An example of such is \citet{Weerawat2013}, which used simulation to evaluate the current system design of an orthopaedic department, but also ran scenarios of different designs and schedule changes in an effort to improve the service's performance.
 
-On the other hand, forecasting has been identified as a marginal area of the literature within the scope of this review, appearing in just 11 papers (2.24\%) in total, and only four as the sole research aim. Forecasting was the sole research aim of \citet{Barber2010}, where a system dynamics simulation was used to forecast the future need for medical specialists in Spain. The limited number of identified papers that focused on forecasting could potentially be due to our exclusion of machine learning techniques from the search string. One of the primary applications of these techniques is to be employed as predictive tools for future events or outcomes. %Perhaps the lack of forecasting papers could be because forecasting demand for T\&O healthcare systems is commonplace, and people have seen no need to write a publication on it.
-
-
+On the other hand, forecasting has been identified as a marginal area of the literature within the scope of this review, appearing in just 11 papers (2.24\%) in total, and only four as the sole research aim. Forecasting was the sole research aim of \citet{Barber2010}, where a system dynamics simulation was used to forecast the future need for medical specialists in Spain. The limited number of identified papers that focused on forecasting could potentially be due to our exclusion of machine learning techniques from the search string. One of the primary applications of these techniques is to be employed as predictive tools for future events or outcomes. 
 
 In terms of the outcome areas considered by each paper, the results are presented in Figure \ref{Outcome}. Health is the most frequently occurring outcome within the papers, appearing in a total of 409 papers (83.13\%). This is followed fairly closely by cost outcomes, which appear in 336 papers (68.29\%). Interestingly, the most frequently occurring combination of all outcomes is the combination of cost and health outcomes, encompassing 275 papers (55.89\%). This is due to the large quantity of papers that perform cost-effectiveness analyses or cost-utility analyses, where the papers will typically report a health reported outcome such as QALYs or Disability Affected Life Years (DALYs), alongside the cost reported outcome such as the Incremental Cost-Effectiveness Ratio (ICER). 
-
-% Outcomes
 
 \begin{figure}[H]
     \begin{center}
@@ -609,18 +471,9 @@ In terms of the outcome areas considered by each paper, the results are presente
     \label{Outcome}
 \end{figure}
 
-
 Time outcomes are considered to a far lesser extent in the literature than the other two outcomes, with just 42 papers (8.54\%) reporting such outcomes. This is perhaps surprising, considering the wide ranges of OR/MS applications to patient scheduling, and in particular operating theatre scheduling, whilst waiting times too, are frequently used as a key performance indicator within queueing and simulation models. Consequently, this too means that there are limited papers that consider either or both of cost and health outcomes combined with time outcomes. In fact, just one paper considers all three outcome areas as part of its research, this being a decision analysis model that reports on complication rate and patient satisfaction (health), patient length of stay (time) and associated costs of home-visiting nurses (cost) \citep{Ponzio201650}. 
 
-
 Relating to the outcomes is the functional areas. The majority of publications consider some form of cost analysis, with 266 papers (54.07\%) conducting a cost-effectiveness analysis of a treatment or procedure, making it the most recurrent functional area. This is followed up by papers that focus on making medical decisions, with 79 papers, 76 of which include the Delphi method as either a primary or secondary OR/MS method. Outside of cost-effectiveness, cost-utility, and cost analyses, as well as medical decision papers, all other functional areas have less than 20 instances each in the analysis, or less than 10\% of the cost-effectiveness analysis total. 
-
-%Four functional areas only have one publication each that considered them. \citet{Strozzi201925} was the only paper to consider location planning, using social network analysis to assess the determining factors of a patient's choice in healthcare provider, to help plan the locations of future services better. A medical simulation is constructed utilising Monte Carlo simulation to supplement a mathematical model of a fractured femur in \citet{Graham20081159}. \citet{LazoLangner2012} conducted a risk-benefit analysis of competing interventions for major orthopaedic surgery.
-
-
-
-
-% Implementation 
 
 \begin{figure}[H]
     \begin{center}
@@ -648,17 +501,9 @@ Figure \ref{ResearchAimImplementation} shows a cross-analysis of the number of p
 
 Interestingly, papers classified as improving have a higher proportion of also being conceptualised (80.77\%), with the rest of the papers split between being theoretical and implemented. Combining conceptualised and implemented, 91.35\% of papers classified as improving have reported some level of stakeholder interaction, being suggestive that stakeholders are more interested in improving the design and performance of healthcare systems and treatments, than evaluating or forecasting. This could however limited by the fact that the majority of papers within this analysis solely perform a cost/health evaluation of an orthopaedic treatment, which do not report on any implementation in practice.
 
-
-
 How orthopaedic care settings and treatments have been modelled will be looked at in the next sub-section, focusing on the methodologies used by authors in conducting their research. 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 \subsubsection{How has it been modelled?}\label{howmodel}
-
-% Data Source
-
-% NEED to add citations for each of the examples for data sources, e.g. survey data [cite from analysis]
 
 \begin{figure}[H]
     \begin{center}
@@ -672,32 +517,27 @@ Figure \ref{DataSource} presents the breakdown of papers by how the data used in
 
 Whilst 155 papers (31.50\%) use primary data of some type, this is considerably less than secondary data, and is usually paired with secondary data or expert opinion in some way, leaving just 24 papers (4.88\%) using primary data as their only data source. All of those 24 papers using primary data as their only source featured stakeholder involvement of some level, whether conceptualised or implemented. For the 99 papers that utilised the opinion of experts in the field, 98 of these combined it with secondary sourced data in some way, with 89 combining purely with secondary data. No papers relied solely on expert opinion for their research, suggesting that the OR/MS methods used are quantitative in nature, and reliable data sources from primary or secondary sources are vital to the work.
 
-
-
-% talk more about the 22 papers using primary data as only source? what they do? are the forecasting?
 \begin{table}[H]
-\begin{center}
-\resizebox{0.75\columnwidth}{!}{
-\begin{tabular}{llll}
-\toprule
-                        & \multicolumn{3}{c}{\textbf{Data Source}}                        \\\cline{2-4}
-                        & \textbf{Primary}     & \textbf{Secondary} & \textbf{Expert Opinion} \\\toprule
-\textbf{Theoretical}    & 0               & 324                & 87                      \\
-\textbf{Conceptualised} & 138              & 127                & 12                      \\
-\textbf{Implemented}    & 18               & 17                 & 0                       \\\bottomrule 
-\end{tabular}
-}
-\caption{Number of papers by their level of implementation and how the data was sourced.}
-\label{ImplementationSource}
-\end{center}
+    \begin{center}
+    \resizebox{0.75\columnwidth}{!}{
+        \begin{tabular}{lccc}
+            \toprule
+            & \multicolumn{3}{c}{\textbf{Data Source}} \\
+            \cmidrule(lr){2-4}
+            & \textbf{Primary} & \textbf{Secondary} & \textbf{Expert Opinion} \\
+            \midrule
+            \textbf{Theoretical}    & 0   & 324 & 87 \\
+            \textbf{Conceptualised} & 138 & 127 & 12 \\
+            \textbf{Implemented}    & 18  & 17  & 0  \\
+            \bottomrule
+        \end{tabular}
+    }
+    \caption{Number of papers by their level of implementation and how the data was sourced.}
+    \label{ImplementationSource}
+    \end{center}
 \end{table}
 
 Table \ref{ImplementationSource} outlines a cross-analysis of a paper's level of reported implementation against how the data used was sourced. It should be noted that the sum of each column within the table is not equal to the sum within Figure \ref{DataSource}, due to \citet{van2005using} having been classified as having two levels of implementation, as previously discussed in Section \ref{whymodel}. Papers that reported implementation of results were split between primary and secondary sourced data, slightly in favour of primary data. There were also no papers that used primary sourced data that were also classified as theoretical, likely due to these papers obtaining that primary sourced data from some kind of stakeholder or organisation's approval. At the same time, no implemented papers used any data from expert opinions. This may be that the estimates provided by the experts are not trustworthy or rigorous enough to be implemented, or that experts are more inclined to give their estimates for purely theoretical papers. Whilst on the other end of the spectrum, theoretically proposed papers overwhelmingly favour secondary sourced data, with 330 of the 331 theoretic papers using it in some capacity. A total of 87 theoretical papers also used expert opinion, whilst just 15 used primary sourced data, the lowest amount and percentage using primary data across the three levels of implementation.
-
-
-
-
-% Primary methods
 
 \begin{figure}[H]
     \begin{center}
@@ -709,7 +549,6 @@ Table \ref{ImplementationSource} outlines a cross-analysis of a paper's level of
 
 Figure \ref{PrimaryArea} depicts how frequently the OR/MS method areas appear in the literature that was found. The most common OR area used in modelling was Markov models, found in 222 papers (45.12\%). This is closely followed by decision analysis models, which featured in 206 papers (41.87\%). Half of the methods (graph theory, queueing theory, heuristics, MCDM, optimisation) have been utilised in less than ten papers, with graph theory and queueing theory the joint lowest, with 2 applications. Initially this number for queueing theory papers was thought surprising, but compared to the number of simulation papers, it could be that the nature of T\&O modelling is more suited to more complex models (such as discrete-event simulation) than queueing theory.
  
-
 A further breakdown of papers by the OR/MS method(s) applied in them is given in Table \ref{PrimaryORMethod}. The table presents all OR/MS areas found within the analysis, alongside the corresponding methods used within that area, as well as the total number of papers using that method (\textit{N}). For the Markov, decision analysis and soft OR papers, their categories are made up entirely or almost entirely by Markov models, decision trees and the Delphi method, respectively. An array of simulation methods have been utilised across papers, to varying degrees, with 32 of the 43 simulation papers using DES in some capacity, but just two papers each for ABM and system dynamics. 
 
 In total, 73 papers (14.84\%) made use of more than one OR/MS area within their research. Of these, 63 utilised a combination of Markov models with decision analysis models, commonly as part of a cost-effectiveness analysis or cost-utility analysis, making them by far the most combined areas.
@@ -717,46 +556,43 @@ In total, 73 papers (14.84\%) made use of more than one OR/MS area within their 
 Outside of mixed-method Markov-Decision analysis models, applications of mixed-methods are limited. Of other common mixed-method models, four papers used simulation-optimisation models, all of which combined DES with at least one optimisation method (goal programming \citep{Ltaif2022}; integer program \citep{Persson2010182}; knapsack model and mixed-integer linear program \citep{Saadouli201572}; mixed-integer linear program and particle swarm optimisation \citep{Vahdat2019162}). Three of these look at patient surgical scheduling and flow \citep{Ltaif2022, Persson2010182, Saadouli201572}, whilst the other looks at creating an efficient facility design of an outpatient department \citep{Vahdat2019162}. Additionally, there is just one use of a hybrid simulation model which uses DES and ABM to improve patient waiting times in an orthopaedic outpatient department by implementing dynamic scheduling rulings on a tactical level \citep{Kittipittayakorn2016}. 
 
 \begin{table}[H]
-\begin{center}
-\resizebox{0.75\columnwidth}{!}{
-\begin{tabular}{llll}
-\toprule
-\textbf{OR/MS Area} &  \textit{\textbf{N}}         & \textbf{Method}         & \textit{\textbf{N}} \\ 
-\toprule
-\textbf{Markov Models} & \textbf{222}       & Markov models    & 222               \\\midrule
-\textbf{Decision Analysis} &   \textbf{206} & Decision tree    & 204                 \\
-                                   &   & Break-even analysis    & 2                   \\\midrule
-\textbf{Soft OR} & \textbf{62}             & Delphi method    & 62                  \\\midrule
-\textbf{Simulation} & \textbf{43}           & Discrete-event simulation     & 32                  \\
-                                &      & Monte Carlo simulation       & 6                   \\
-                                &      & Agent-based model       & 2                   \\
-                                &      & System dynamics        & 2                   \\
-                                &      & Microsimulation     & 2                   \\
-                                &      & Mathematical model         & 1                   \\\midrule
-\textbf{Statistical Analysis} & \textbf{11} & Statistical analysis   & 11                  \\\midrule
-\textbf{Optimisation} & \textbf{10}         & Mixed-integer linear program  & 8                   \\
-                                &      & Integer program              & 2                   \\
-                                &      & Goal programming            & 1                   \\
-                                &      & Knapsack model              & 1                   \\
-                                &      & Particle swarm optimisation  & 1                  \\
-\midrule
-\textbf{MCDM} & \textbf{5}        & Analytic hierarchy process     & 5                   \\\midrule
-\textbf{Heuristics} & \textbf{3}  & Genetic Algorithm         & 1                   \\
-                                &      & Neighbourhood search        & 1                   \\
-                                &      & Scatter search               & 1                   \\
-                                &      & Tabu search                  & 1                   \\\midrule
-\textbf{Queueing Theory} & \textbf{3}   & Queueing model & 3                   \\\midrule
-\textbf{Graph Theory} & \textbf{2}      & Social Network Analysis          & 2                   \\
-\bottomrule
-\end{tabular}
-}
-\caption{Breakdown of papers by their primary OR/MS area, as well as the frequency of OR methods used within each OR/MS area. It should be noted that some papers applied more than one primary OR/MS method in their paper.}
-\label{PrimaryORMethod}
-\end{center}
+    \begin{center}
+        \resizebox{0.75\columnwidth}{!}{
+            \begin{tabular}{llll}
+            \toprule
+            \textbf{OR/MS Area} &  \textit{\textbf{N}}         & \textbf{Method}         & \textit{\textbf{N}} \\ 
+            \toprule
+            \textbf{Markov Models} & \textbf{222}       & Markov models    & 222               \\\midrule
+            \textbf{Decision Analysis} &   \textbf{206} & Decision tree    & 204                 \\
+                                            &   & Break-even analysis    & 2                   \\\midrule
+            \textbf{Soft OR} & \textbf{62}             & Delphi method    & 62                  \\\midrule
+            \textbf{Simulation} & \textbf{43}           & Discrete-event simulation     & 32                  \\
+                                            &      & Monte Carlo simulation       & 6                   \\
+                                            &      & Agent-based model       & 2                   \\
+                                            &      & System dynamics        & 2                   \\
+                                            &      & Microsimulation     & 2                   \\
+                                            &      & Mathematical model         & 1                   \\\midrule
+            \textbf{Statistical Analysis} & \textbf{11} & Statistical analysis   & 11                  \\\midrule
+            \textbf{Optimisation} & \textbf{10}         & Mixed-integer linear program  & 8                   \\
+                                            &      & Integer program              & 2                   \\
+                                            &      & Goal programming            & 1                   \\
+                                            &      & Knapsack model              & 1                   \\
+                                            &      & Particle swarm optimisation  & 1                  \\
+            \midrule
+            \textbf{MCDM} & \textbf{5}        & Analytic hierarchy process     & 5                   \\\midrule
+            \textbf{Heuristics} & \textbf{3}  & Genetic Algorithm         & 1                   \\
+                                            &      & Neighbourhood search        & 1                   \\
+                                            &      & Scatter search               & 1                   \\
+                                            &      & Tabu search                  & 1                   \\\midrule
+            \textbf{Queueing Theory} & \textbf{3}   & Queueing model & 3                   \\\midrule
+            \textbf{Graph Theory} & \textbf{2}      & Social Network Analysis          & 2                   \\
+            \bottomrule
+            \end{tabular}
+        }
+    \caption{Breakdown of papers by their primary OR/MS area, as well as the frequency of OR methods used within each OR/MS area. It should be noted that some papers applied more than one primary OR/MS method in their paper.}
+    \label{PrimaryORMethod}
+    \end{center}
 \end{table}
-
-
-
 
 For the four most common OR/MS areas in orthopaedics (Markov models, decision analysis, soft OR, simulation), we have provided a breakdown of how the frequency in published papers per year has changed through the years in Figure \ref{PrimaryYear}. Markov and decision analysis models were amongst the earliest, and most popularly used methodologies in orthopaedics, with Markov models largely following the increasing trend of all methods applied as previously shown in Figure \ref{Year}. However, the popularity of decision analysis models has plateaued since 2012, with soft OR methods quickly approaching it in terms of the number of papers published per year. Soft OR methods have experienced a publication boom since 2016, with 85.96\% of papers using this approach being published since the start of that year. Simulation methods are also gradually becoming more utilised, though the increasing trend is slower than that of Soft OR, and as previously discussed, this is largely driven by the use of discrete-event simulation. 
 
@@ -768,10 +604,7 @@ For the four most common OR/MS areas in orthopaedics (Markov models, decision an
     \label{PrimaryYear}
 \end{figure}
 
-
-%%%%%%%%%%%%%%%%%%% DEcide which on these to put in, and update.
 In terms of the level of implementation from the primary OR/MS method, we found that the two most common methodologies, Markov models and decision analysis, were very largely classified as theoretical, and neither in fact had any results reported as being implemented, as shown in Figure \ref{PrimaryImplementation}. On the other hand, certain areas saw much higher rates of stakeholder involvement and/or model implementation. All three papers that used heuristics were classified as conceptualised, with these papers working with outpatient departments \citep{Ltaif2022, Vahdat2019162}, and surgical teams \citep{Ebadi201716}. Of the ten optimisation papers, nine featured stakeholder involvement of some degree, with seven of these being conceptualised, and two implemented in practice. No Soft OR methods have been classified as theoretical. We elected to classify these as conceptualised, as they all feature panels of medical experts convening to produce medical guidelines, unless they explicitly report on practitioners using the results in practice, in which case they are classified as implemented, as two are. Further to this, ten of the eleven statistical analysis papers are classified as implemented. All ten of these feature the Delphi method as a secondary OR/MS method, and provide a statistical analysis of the results of using this soft method in the real world. The full results of the implementation and primary method cross analysis are shown in Figure \ref{PrimaryImplementation}.
-
 
 \begin{figure}[H]
     \begin{center}
@@ -793,8 +626,6 @@ Within secondary and tertiary care settings, which heavily featured throughout t
 
 Other papers modelled a much narrower scope of the secondary/tertiary care pathway. Queueing theory considered less than one pathway area on average, owing to one of the three queueing theory papers being the paper by \citet{Hauser2021500} that modelled a manufacturing process of orthopaedic implants. All other methodologies modelled between one and two areas on average. The lowest of these were; heuristics, each of which only modelling one area of the pathway; optimisation, which had either one or two areas modelled, where the three papers that considered two areas focused solely on the perioperative process; soft OR, which generally focused on one area, but also saw the most modelled areas included. The one paper that used soft OR methods to model all secondary/tertiary areas was classified as such as it considered developing best practice guidelines for practitioners to use, that would be applicable throughout the pathway \citep{Bini20162380}
 
-
-
 Figure \ref{OutcomePrimary} gives the breakdown of papers by their primary OR/MS methodology and the outcome of their research. Decision analysis and Markov models focused primarily on cost and health related outcomes, with these methods being the key drivers of cost research outcomes across all methodologies. A fair proportion of all primary methods studied health related outcomes in some way, with soft OR and graph theory exclusively considering them. Health reported outcomes may be more difficult to quantitatively measure, so the use of a qualitative approach  such as the Delphi method may be preferential. 
 
 Time related outcomes were mostly the result of research that used simulation or optimisation within papers, typically to assess or improve the timing efficiencies of a department or wider hospital in some way. A successful implementation of this can be seen in \citet{Neumann2020}, where discrete-event simulation was used to support the implementation of improved operating room set-ups for orthopaedic surgery. 
@@ -807,16 +638,11 @@ Time related outcomes were mostly the result of research that used simulation or
     \label{OutcomePrimary}
 \end{figure}
 
-
-% Secondary methods
-
 The application of OR/MS methods as secondary, or subsidiary, methods was also analysed. A total of 380 (77.23\%) of the 492 papers studied in this analysis have been classified as having a secondary OR/MS method. Within the simulation classification, one used discrete-event simulation, six used a microsimulation, 123 used Monte Carlo Simulation, and one other used an unnamed type of simulation. Probabilistic sensitivity analysis was the most-utilised secondary method, appearing in 363 papers (73.63\%). Of the 123 Monte Carlo simulation papers, 118 used Monte Carlo simulation as a method of probabilistic sensitivity analysis. All six papers that used microsimulation as a secondary method also used it as a means of performing probabilistic sensitivity analysis. 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Discussion}\label{Discussion}
 
-% crowe grieco review
 We provide an explicit, reproducible search methodology and taxonomy for healthcare professionals and OR/MS researchers to use and adapt for the identification and classification of relevant papers. As in other literature reviews, we recognise the caveats posed by this method of reviewing the literature. The list of search terms used within the search string for both OR/MS methods and orthopaedic terms was broad, but not exhaustive, so it is possible not all relevant papers were found and thus the scope of this review is limited to the search terms used. The scope of our review is also limited to the Scopus database, whereas including searches on other electronic databases such as Medline or PubMed may have enhanced the search. We also recognise that the although providing a broad cross-section of OR/MS applications, the six JCR categories we used in the original search did not provide an exhaustive list of all papers, with many applications found in papers outside of the journals in these categories. The effects of this were mitigated however through the use of the forward and backward search approaches, and we found the majority of papers were identified in our initial search, highlighting the strength of the string. 
 
 The taxonomy was designed to collate classification variables from other literature reviews of OR/MS methods applied to healthcare, with the addition or restructuring of several more to give a thorough overview of the details of each paper identified. The taxonomy is generalisable enough to be adapted to future OR/MS healthcare reviews of other areas of healthcare. 
@@ -825,13 +651,11 @@ Alongside the taxonomy, we have ensured complete transparency in the results of 
 
 In all, this review uncovered valuable findings of the current extent of OR/MS applications to orthopaedic settings and treatments. This section adds some discussion around the major points of interest resulting from our analysis, answering the subsection questions posed in Section \ref{Results}, and outlining areas of future work researchers may wish to consider. 
 
-
 \subsubsection{Who has done the modelling?}\label{discussionwho}
 
 The papers included in this review featured publication dates spanning thirty-two years, and highlights the richness of research in certain areas of orthopaedic care and methodologies, but also points to several opportunities for further development and study. In general, it was found that the trend of published papers is increasing, with valuable input from all six of the JCR Categories that we derived the papers from. 
 
 Papers generally applied their work to countries within North America and Europe, though this could be biased by the scope of this review, being limited to English language papers. We considered that this might be expected, as areas of lower SDI scores, as in North America and Europe, have a higher burden of orthopaedic disorders. It may also be the case that in general, research funding is more available in more prosperous countries, who may choose to spend the funding on themselves rather than elsewhere. However, the threat ageing populations pose on healthcare systems is a global phenomenon, and the worldwide prevalence of orthopaedic conditions is increasing, so future research in areas of higher SDI scores could well be vital. This may be particularly true for Africa and South America, which had the lowest number of publications. 
-
 
 \subsubsection{What has been modelled?}
 
@@ -843,13 +667,11 @@ Most orthopaedic specialties were well represented within the results, with knee
 
 The dimensioning and planning of system resources and capacity levels is vital to allow for the efficient operations of a healthcare service, to ensure low waiting times and higher quality of care. With the threat of increased demand in the future, as well as the current backlog many elective care systems face, resource capacity planning should be at the center of the minds of healthcare providers. Successful care planning should take into consideration the range of these planning levels, from long-term (strategic) care, to day-to-day operations and planning (operational). Our work highlighted that within the already limited subset of papers considering resource capacity planning, the majority focused on mid-to-long term planning decisions (strategic and tactical), whilst there were few applications of day-to-day planning.
 
-
 \subsubsection{Why has it been modelled?}
 
 The level of implementation of research in a real world setting was found to be low. This has been an issue previously reported in reviews of other OR/MS applications \citep{fone2003systematic, brailsford2005overcoming, brailsford2009analysis}. As in \citet{brailsford2009analysis}, we too found that a large number of papers did reach the conceptualised stage of implementation, though the number of theoretical papers still dwarfs the other categories. Whether the papers classified as theoretical were intended to be implemented is unknown, as this was largely left ambiguous. Simulation and optimisation papers had the highest proportion of implemented results, though the total count of both of these categories is fairly low, especially optimisation. Qualitative methods such as soft OR were more likely to reach the conceptualised stage of implementation than others. Reporting on the implementation, or planned implementation of future research could aid healthcare providers and stakeholders in seeing the benefits of OR/MS techniques to helping to improve services. 
 
 Among the examined methods in the scope of this review, one notable finding was the limited number of papers classified with forecasting as their research aim. Specifically, only twelve studies were identified in this category. This was particularly noticeable when compared to much greater quantities of papers that aimed to evaluate (451 papers), or improve (105) the focal point of the study. As previously discussed in Section \ref{whymodel}, this could be limited by the fact that we did not include machine learning techniques in our search string. In the event that this is an area that has received limited research, it can be said that forecasting demand could be critical in ensuring the right resource and capacity dimensioning is in place at orthopaedic departments and facilities, which could help in improving the quality of care for many. This is particularly true now due to the effects of the COVID-19 pandemic on healthcare systems, and in particular orthopaedic departments, which have faced strenuous backlogs to elective care services. Forecasting future demand, the return of previous unmet demand during periods of public health measures, or the degeneration of patients waiting on these lists could be a key tool in aiding the recovery of these systems. This review identified no papers that sought to model the ongoing effects of the pandemic on orthopaedic health systems. 
-
 
 In contrast, there was a considerably larger amount of papers that aimed to evaluate or improve a system or treatment, especially those seeking to evaluate. Evaluating the performance of something can be key to identifying it's efficiencies and whether or not there is scope to improve it further. This is particularly true when we see the number of papers that sought to both evaluate and improve something, which was by far the largest combination of research aims found. 
 
@@ -868,26 +690,3 @@ The limited number of optimisation and simulation approaches used may link with 
 There were some methodologies included in our Scopus search string that yielded no results too. Despite searching for game theoretical models, our original Scopus search returned no results of this. It could be that this methodology is not suited to the focus of orthopaedic modelling, but it may be an area of future consideration for researchers. We identified a total of 62 papers using soft OR/MS methods, however all of these papers utilised the Delphi method in their approach. This is in spite of the inclusion of other soft OR methods being included in the search string, such as drama theory and strategic choice analysis. We previously discussed in Section \ref{DataSourcesPaperIdentification}, the omission of machine learning terms from our search string, and this analysis. We would like to reiterate that there is the potential for further study of the application of these methods to orthopaedics. 
 
 The application of mixed-methodologies was found to not be particularly diverse. We found that 63 of the 73 papers using more than one OR/MS combined Markov models with decision analysis models, leaving just 10 other combinations of other methods, just four of which using simulation and optimisation approaches, and only one paper using a hybrid-simulation approach. Many healthcare systems face problems that are both diverse and complex in nature, and not ones which a single method may be able to effectively solve alone. Mixing OR/MS methods provides a useful tool in mitigating the weaknesses of single methods \citep{jackson1984towards}. Further to this, we classified the papers using mixed-methodologies according to the interactions between the methods as in \citet{brailsford2019hybrid}. However, our findings are consistent with \citet{brailsford2019hybrid}, in that it was difficult to identify the level of interactions between the methods in most papers, as they were unclear in their description of the extent of this.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

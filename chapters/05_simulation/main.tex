@@ -1,5 +1,6 @@
 \chapter{Simulation Modelling}
 
+
 Simulation is a powerful tool within operational research to model the behaviour of complex systems over time. It enables decision-makers to create virtual representations of real-world processes and systems, allowing for exploration and analysis in a risk-free environment. This makes simulation a valuable approach in tackling problems in sectors such as manufacturing, defence, and healthcare, where decisions are often made under uncertainty with limited resources.
 
 The most common simulation paradigms include discrete-event simulation (DES), system dynamics (SD) and agent-based modelling (ABM) \citep{jahangirian2010simulation}. In brief, SD focuses on the high-level behaviour of systems over time, using stocks, flows and feedback loops to represent the interactions between system components. DES models the operation of a queuing system as a sequence of discrete events that occur at specific points in time, tracking individual entities as they move through the system. ABM simulates the actions and interactions of agents within an environment, capturing the behaviours that arise from these. Each approach has its own strengths and weaknesses, and the choice of which to use depends on the specific characteristics of the system being modelled and the research questions being addressed.
@@ -24,6 +25,7 @@ This chapter outlines the simulation methodology developed for this research, wh
     \item Section 5.3 describes the discrete-event simulation component of the hybrid model, focusing on the orthopaedic outpatient pathway, including patient flow, resource allocation, and performance metrics.
 \end{itemize}
 
+
 \section{Hybrid Simulation}
 
 A hybrid simulation model combines two or more simulation paradigms to leverage the strengths of each approach and, theoretically, provide a more comprehensive representation of the system being studied. Typically, these approaches include the mixing of discrete-event simulation (DES), system dynamics (SD) and agent-based modelling (ABM) \citep{brailsford2019hybrid}.
@@ -38,7 +40,6 @@ The nature in which the simulation paradigms interact with each other has been c
     \item \textbf{Interaction} - Models where the different paradigms are executed in an order dynamically determined during the simulation run.
     \item \textbf{Integrated} - Seamless models where the different paradigms are inseparably combined.
 \end{itemize}
-
 
 As previously outlined in Section \ref{systemdynamics}, the SD model simplifies the population into stocks and flows and considers the burden of musculoskeletal conditions in the community and how they progress over time. Acting within the SD model is the DES component, which replicates the T\&O patient clinical pathway from referral through to follow-up. 
 
@@ -64,7 +65,7 @@ A more detailed overview of each component of the hybrid simulation model is pro
 
 %\begin{figure}[H]
 %    \begin{center}
-%        \includegraphics[width=0.6\textwidth]{chapters/05_simulation/hybrid_plots/Picture11.png}
+%        \includegraphics[width=0.6\textwidth]{chapters/05_simulation/hybrid_plots/hybrid_framework.png}
 %    \end{center}
 %    \caption{Illustrative overview of the proposed hybrid framework.}
 %    \label{hybridframework}
@@ -107,9 +108,6 @@ The initial conditions and parameters of the SD model define both the starting s
 
 Let $N_{pop}(t)$ denote the total population of the Cardiff and Vale of Glamorgan area at time $t$. This population is taken from mid-year population estimates for the Cardiff and Vale of Glamorgan local authorities, which are published by the UK's Office for National Statistics (ONS). Where a dynamic population is considered, changes in population size over time are modelled, otherwise, the initial population $N_{pop}(0)$ provides a static population for the model.
 
-
-
-
 Prevalence, incidence, and recovery paramters of musculoskeletal (MSK) conditions were obtained from the Institute for Health Metrics and Evaluation's Global Burden of Disease (GBD) study. The GBD is a comprehensive global epidemiological study that quantifies the impact of diseases, injuries and risk factors on population health, using metrics such as prevalence, incidence, and Disability-Adjusted Life Years (DALYs). It provides estimates across countries, age groups and time periods. The burden of MSK conditions in the GBD study encompasses six subcategories: rheumatoid arthritis, osteoarthritis, low back pain, neck pain, gout, and a residual category of other musculoskeletal conditions.
 
 Since no equivalent GBD estimate is available directly for Cardiff and Vale, a two-stage approach is adopted. Firstly, national-level epidemiological rates for Wales are derived using GBD Wales epidemiogological counts together with the corresponding GBD Wales population denominators, in order to preserve internal consistency between the epidemiological parameters. Secondly, these national-level rates are then transferred to the Cardiff and Vale of Glamorgan area, using StatsWales local population estimates. This approach assumes that the epidemiological rates for MSK conditions are spacially uniform across Wales. It is acknowledged that this assumption may not hold in practice, as there may be regional variations in the prevalence and incidence of MSK conditions due to factors such as socioeconomic status, and access to healthcare services. However, in the absence of more granular data, this approach provides a reasonable estimate for the parameters needed to populate the model.
@@ -149,9 +147,6 @@ Another study conducted during the pandemic by \citep{clement2021number} examine
 While these findings support the inclusion of deterioration rates in the model, they do not provide a single robust rate that can be applied across all MSK conditions. For this reason, the deterioration rates in this model are set as adjustable parameters. This allows for sensitivity analysis to be conducted to understand how changes in these rates impact the model's behaviour and outcomes. 
 
 Overall, this parameterisation of the SD model enables a balance between data-driven insights and flexibility. Population size, prevalence, incidence, and recovery are informed by official demographic and epidemiological sources, while presentation to primary care is approximated using healthcare utilisation data and published evidence on MSK GP demand. By contrast, modelling deterioration remains more uncertain and is therefore treated as a scenario dependent parameter. This combination of evidence-based estimation and transparent modelling assumptions provides a coherent basis for representing the dynamics of orthopaedic clinical need within the Primary Care population.
-
-
-
 
 
 \subsection{Differential Equations}
@@ -202,13 +197,13 @@ This policy considers a strict severity-priority rule with a referral capacity t
 Under this policy, patients are referred sequentially from the highest severity stock to the lowest, until the referral capacity is reached. Let $R_i(t)$ denote the residual referral capacity available when considering referrals from stock $i$. Recursively, this can be defined as
 
 \begin{equation}
-\begin{aligned}
-    R_1(t) &= C(t),\\
-    R_{i+1}(t) &= \max\{0,\, R_i(t) - \lambda_i(t)\},
-    \qquad &&\forall i \in \{1,2\},\\
-    \lambda_i(t) &= \min\{d_i(t), R_i(t)\},
-    \qquad &&\forall i \in \{1,2,3\}.
-\end{aligned}
+    \begin{aligned}
+        R_1(t) &= C(t),\\
+        R_{i+1}(t) &= \max\{0,\, R_i(t) - \lambda_i(t)\},
+        \qquad &&\forall i \in \{1,2\},\\
+        \lambda_i(t) &= \min\{d_i(t), R_i(t)\},
+        \qquad &&\forall i \in \{1,2,3\}.
+    \end{aligned}
 \end{equation}
 
 This formulation allows for a strict prioritisation of patients based on severity, with the higher severity stocks being fully referred before any referrals are made from the lower severity stocks. The referral capacity is dynamically adjusted based on the presenting demand, allowing for responsiveness to changes in the system.
@@ -323,7 +318,6 @@ The allocation of this fixed capacity across the severity stocks follows the sam
 
 This policy differs from the proportional-cap formulation in that the referral capacity does not scale with the presenting demand. Consequently, whe presenting demand increases, the proportion of patients that can be referred decreases, and vice versa. This policy may reflect a scenario where referral capacity is constrained by fixed resources, such as a limited number of specialist appointments available per day.
 
-
 \subsubsection{Fixed-capacity proportional gatekeeping}
 
 In contrast to the strict severity-priority policies, a proportional allocation rule is considered with a fixed referral capacity. Under this formulation, the available capacity $K$ is allocated across the severity stocks in proportion to their presenting demand. For $D(t) \geq 0$, the referral flow is given by
@@ -335,7 +329,6 @@ In contrast to the strict severity-priority policies, a proportional allocation 
 In the case where $D(t) = 0$, no patients are presenting to Primary Care, and hence no referrals are made. 
 
 This policy preserves a fixed referral capacity, while removing the strict competition between severity stocks. Groups with higher presenting demand receive a larger share of the referral capacity, but no group is completely excluded provided that they have some presenting demand. An interpretation of this policy is that it reflects a more uniform referral practice across patient cohorts, or demand-responsive referral practice that scales with the presenting demand from each cohort.
-
 
 \subsubsection{Seasonal strict severity-priority gatekeeping}
 
@@ -349,7 +342,6 @@ The $\max$ function ensures that the referral capacity is non-negative at all ti
 
 This policy allows the model to represent recurring fluctuations in referral access, which may be due to factors such as seasonal variations in healthcare demand, staffing levels, or other systemic factors. 
 
-
 \subsubsection{Proportional access gatekeeping}
 
 A similar proportional access policy is considered, in which the same proportion of presenting demand from each severity stock is referred to Secondary Care. Let $\theta \in [0,1]$ denote the proportion of demand from each group that is referred. Then, the referral flow from stock $i$ is given by
@@ -359,7 +351,6 @@ A similar proportional access policy is considered, in which the same proportion
 \end{equation}
 
 Under this policy, the referral rate is directly proportional to the number of patients presenting from each severity stock, with no prioritisation based on severity. This contrasts with the strict severity-priority policies, where patients from higher severity stocks dominate the referral flow. This policy may reflect a scenario where referral decisions are made based on a uniform threshold across patient cohorts, or where referral practices are not influenced by patient severity.
-
 
 \subsubsection{Severity-specific gatekeeping}
 
@@ -373,7 +364,6 @@ In the case where $\theta_i = \theta$ for all $i$, this policy reduces to the pr
 
 This policy allows for different referral rates across severity stocks, without imposing competition between stocks for referral capacity as in the strict severity-priority policies. If therefore provides a means of encoding referral preferences or clinical thesholds that vary by patient severity. For example, a higher referral proportion could be set for the high severity stock compared to the low severity stock, reflecting a clinical preference to refer patients with more severe conditions.
 
-
 \subsubsection{Partial priority gatekeeping}
 
 An intermediate policy is introduced in order to represent referral systems that are neither fully strict in their severity prioritisation nor fully proportional in their allocation. Let $\Lambda_i^{S}(t)$ denote the referral flow from stock $i$ under a strict severity-priority policy with capacity $K$, and let $\Lambda_i^{P}(t)$ denote the referral flow from stock $i$ under a fixed-capacity proportional allocation policy with the same capacity $K$. A relaxation parameter $\omega \in [0,1]$ is then introduced to blend these two policies, such that the referral flow from stock $i$ is given by
@@ -385,7 +375,6 @@ An intermediate policy is introduced in order to represent referral systems that
 In the case where $\omega = 0$, this policy reduces to the strict severity-priority policy, and in the case where $\omega = 1$, it reduces to the fixed-capacity proportional allocation policy. 
 
 This policy allows for a continuous range of referral practices between strict severity prioritisation and proportional allocation. By adjusting the relaxation parameter $\omega$, the model can represent a range of referral systems that may exist in practice, where there is some degree of prioritisation based on severity, but also some allocation of referral capacity across patient cohorts.
-
 
 \subsubsection{Severity-responsive gatekeeping}
 
@@ -413,7 +402,6 @@ The capacity is then subsequently allocated across the severity stocks according
 
 This policy allows the model to represent a referral system that adapts its capacity based on the severity composition of the presenting demand. For example, in response to increased severity pressure, the system may increase its referral capacity to accommodate more patients, or conversely, it may reduce capacity when severity pressure is low to manage resources more efficiently. This policy captures a dynamic referral practice that responds to changes in the system's state.
 
-
 \subsubsection{Time-phased gatekeeping}
 
 Finally, a time-phased policy is considered, in order to allow different referral policies to operate over different time intervals. Suppose there are $M$ policy phases, with change points at times $t_1 < t_2 < \ldots < t_{M-1}$, and corresponding referral policies $G_i^m(\cdot)$ for phase $m \in \{1,2,\ldots,M\}$. The active referral policy at time $t$ is then given by
@@ -436,7 +424,6 @@ The referral flow from stock $i$ at time $t$ can then be expressed as
 
 This policy allows the model to represent changes in referral practices over time, which may be due to factors such as policy reforms, changes in clinical guidelines, or shifts in healthcare demand. By specifying different referral policies for different time intervals, the model can capture the impact of these changes on the system's behaviour and outcomes.
 
-
 \subsubsection{Summary}
 
 The referral functions outlined above provide a range of policies that can be implemented within the SD model to represent different referral practices from Primary Care to Secondary Care. The policies are distinct not only in the referral capacity they impose, but also in the logic by which referrals are allocated across patient cohorts. Some policies impose strict prioritisation of higher severity patients, while others allow for more proportional allocation of referrals across severity stocks. Some policies are static, while others allow for dynamic adjustment of referral capacity based on changes in the system. By implementing these policies within the SD model, it is possible to analyze their impact on the dynamics of the system and the outcomes for patients with MSK conditions.
@@ -444,8 +431,6 @@ The referral functions outlined above provide a range of policies that can be im
 In terms of implementation, all the gatekeeping functions are defined using a common interface so that they can be evaluated within the same SD model structure. The time input $t$ is used explicitly only in the seasonal and time-phased policies, but it is retained as an input throughout for consistency. Similarly, the total population argument is included for compatability within the modelling framework, even though it is not directly used in the gatekeeping functions. 
 
 These policies are subject to several simplifying assumptions. Most notably, the adoption of a gatekeeping policy is assumed to be uniform across Primary Care providers, with decision-makers following the same referral logic and parameters. In practice, there may be variation in referral practices across providers. Decision-makers are also assumed to identify patient severity correctly and consistently, to always prioritise patients in the appropriate order, and to apply this decision rule consistently across time and patient cohorts. This provides an idealised representation of referral practices, which may differ from real-world practices due to factors such as clinical judgement, patient preferences, and systemic constraints. Despite these limitations, the gatekeeping functions provide a useful means of representing different referral scenarios within the SD model and analyzing their impact on the system's behaviour, and may be used as a blanket representation of referral practices in the absence of more detailed data on referral patterns and decision-making processes. 
-
-
 
 %\subsection{Balancing Birth and Death Rates}
 
@@ -472,9 +457,6 @@ The evolution of the stock levels over time is governed by the \texttt{different
 
 The solution of the model is handled with a dedicated \texttt{solve} method. This method takes as input a time vector, and uses the \texttt{odeint} function to solve the system of differential equations over the specified time horizon. The resulting stock levels at each time point are stored as an attribute of the class for further analysis and visualisation. The gatekeeping function is also re-evaluated following integration, so that the referral flows can be recovered and analysed alongside the stock levels.
 
-\begin{minted}{python}
-print("Hello, world")
-\end{minted}
 
 \subsection{Verification and Validation}
 
@@ -483,8 +465,6 @@ To demonstrate the behaviour of the SD model, an example simulation is shown ove
 % changing the r/c values
 
 %Changing the parameters of the model can have a noticeable effect on the stock levels over the duration of the simulation.
-
-
 
 
 \section{Discrete-Event Simulation Model}
@@ -537,5 +517,6 @@ In each routing class, entities are given an attribute corresponding to the PDFA
 \subsection{Running the Model}
 
 To demonstrate the behaviour of the DES model, an example simulation is shown over a 5-year time horizon, using the parameters outlined in Table \ref{parameters}. 
+
 
 \section{Hybrid Model Integration}

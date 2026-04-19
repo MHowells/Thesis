@@ -1,6 +1,8 @@
 \chapter{Data Exploration}
 
+
 \section{Elective Orthopaedic Clinical Pathway}\label{sec:dataelec}
+
 
 A clinical pathway is a management plan that outlines the steps in a clinical process of care for patients with a specific medical condition or undergoing a particular medical procedure within a healthcare institution. It aims to standardise and streamline the care for a specific medical problem, thus improving patient outcomes, ensuring patient safety and reducing hospital costs \cite{rotter2019clinical}. 
 
@@ -43,7 +45,6 @@ Maintaining a balance in managing the waiting list is important, by considering 
 A visualisation of the elective care pathways is presented in Figures \ref{refout} and \ref{inpatient}.
 
 
-
 \section{Data Introduction}
 
 This sections presents an overview of data received from the T\&O department at CVUHB, encompassing patient activity within the pathway from April 2017 to October 2022. The data comprises four data sets, containing pseudoanonymised patient information on department referrals, outpatient activity, inpatient activity, and open clock data (patients currently on a waiting list in the pathway). 
@@ -78,23 +79,23 @@ The 157,740 referrals to the T\&O department can be categorised by their referra
 Table \ref{refstatus} highlights significant changes in the status of GP referrals following the pandemic. Prior to March 2020, 28.6\% of GP referrals were rejected, while from April 2021 onward, this figure dropped sharply to 8.6\%. It could be hypothesised that in response to the pandemic-induced pressures on the department, GPs might have been referring only the most urgent or clinically appropriate cases, resulting in a higher acceptance rate for referrals.
 
 \begin{table}[htbp]
-\centering
-\begin{tabular}{lcc}
-\toprule
-\textbf{Referral Status Description} & \textbf{Pre-pandemic (\%)} & \textbf{Post-pandemic (\%)} \\
-\midrule
-Accepted                   & 37.43 & 77.78 \\
-Completed                  & 28.83 & 7.00  \\
-Rejected                   & 28.58 & 8.56  \\
-Cancelled                  & 4.72  & 5.02  \\
-Reopened after DNA         & 0.25  & 1.52  \\
-Closed due to merge        & 0.07  & 0.06  \\
-Requested                  & 0.06  & 0.05  \\
-Transferred                & 0.06  & 0.02  \\
-\bottomrule
-\end{tabular}
-\caption{Proportion of patients by GP referral status description, for the pre-pandemic period (before March 2020) and the post-pandemic period (from April 2021).}
-\label{refstatus}
+    \centering
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Referral Status Description} & \textbf{Pre-pandemic (\%)} & \textbf{Post-pandemic (\%)} \\
+        \midrule
+        Accepted                   & 37.43 & 77.78 \\
+        Completed                  & 28.83 & 7.00  \\
+        Rejected                   & 28.58 & 8.56  \\
+        Cancelled                  & 4.72  & 5.02  \\
+        Reopened after DNA         & 0.25  & 1.52  \\
+        Closed due to merge        & 0.07  & 0.06  \\
+        Requested                  & 0.06  & 0.05  \\
+        Transferred                & 0.06  & 0.02  \\
+        \bottomrule
+    \end{tabular}
+    \caption{Proportion of patients by GP referral status description, for the pre-pandemic period (before March 2020) and the post-pandemic period (from April 2021).}
+    \label{refstatus}
 \end{table}
 
 
@@ -128,7 +129,6 @@ The pandemic significantly reduced the number of pre-operative assessment clinic
 
 The ratio of new to follow-up pre-operative assessments remains high however, with far more follow-up assessments being conducted than new assessments. This could be the result of a number of factors that suggest suboptimal performance within the care process. First, patients referred from Primary Care are typically not triaged for surgical fitness, meaning many reach the pre-operative assessment stage of their pathway only to be deemed unfit for surgery. This patients may then require a repeat follow-up assessment if and when they become fit for surgery.
 Second, surgical bottlenecks in the inpatient pathway could lead to the expiry of previously completed pre-operative assessments, which are valid for six months, requiring patients to undergo a reassessment before surgery.
-
 
 
 \subsection{Inpatient Activity Analysis}
