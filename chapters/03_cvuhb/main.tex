@@ -355,7 +355,7 @@ To aid in the analysis of the pathways, it is useful to represent the patient's 
 
 In representing clinical pathways this way, activities are grouped by their unique pathway IDs and are sorted into temporal order, before being encoded as a letter. The sequence of activities is then formed as a string of letters, creating a pathway. For example, the letter `A' could be assigned to an initial outpatient appointment, `B' to diagnostics, and `C' to surgery. If a patient had their initial outpatient appointment on 1st January 2024, followed by diagnostics on 2nd January 2024 and then surgery on 3rd January 2024, the clinical pathway would be represented as the string `ABC'.
 
-A dictionary was created to link each possible activity along an elective clinical pathway to a letter. The dictionary created is shown in Table~\ref{tab:alphabet}.
+A dictionary was created to link each possible activity along an elective clinical pathway to a letter. The dictionary created is shown in Table~\ref{tab:pdfa_alphabet}.
 
 \begin{table}[H]
     \centering
@@ -375,7 +375,7 @@ A dictionary was created to link each possible activity along an elective clinic
         J & Follow-up emergency outpatient appointment \\
         \bottomrule
     \end{tabular}
-    \caption{Dictionary linking activities to letters.}\label{tab:alphabet}
+    \caption{Dictionary linking activities to letters.}\label{tab:pdfa_alphabet}
 \end{table}
 
 A summary of the elective clinical pathways across different subspecialties at CVUHB is presented in Table~\ref{tab:elecpath}, revealing notable variations in pathway volume, diversity, and complexity. 
@@ -424,8 +424,7 @@ To visualise the diversity and complexity of the elective clinical pathways with
     \begin{center}
         \includegraphics[width=.32\textwidth]{chapters/03_cvuhb/figures/shoulder_elbow_elective_pta.pdf}
     \end{center}
-    \caption{Prefix Tree Acceptor (PTA) for the shoulder and elbow subspecialty's elective pathways.}
-    \label{fig:shoulderpta}
+    \caption{Prefix Tree Acceptor (PTA) for the shoulder and elbow subspecialty's elective pathways.}\label{fig:shoulderpta}
 \end{figure}
 
 \section{Data Conclusions} 
