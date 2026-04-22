@@ -30,7 +30,7 @@
 \raggedbottom
 
 %define the default submitted text
-\newcommand{\submittedtext}{{ }}
+\newcommand{\submittedtext}{{A thesis submitted for the degree of}}
 
 %
 % DECLARATIONS
