@@ -167,9 +167,9 @@ The effect of the patient's age on their length of stay spell can also be seen i
 \end{figure}
 
 
-\section{Extraction and Classification of Pathways}
+\section{Extraction and Categorisation of Pathways}
 
-The data sets provided by the T\&O department at CVUHB contain a wealth of information on patient activity within the hospital. By combining these data sets, it is possible to extract and classify clinical pathways, which can provide valuable insights into patient journeys through the T\&O service.
+The data sets provided by the T\&O department at CVUHB contain a wealth of information on patient activity within the hospital. By combining these data sets, it is possible to extract and categorise clinical pathways, which can provide valuable insights into patient journeys through the T\&O service.
 
 Extracting clinical pathways from large datasets of patient activities is highly beneficial for healthcare providers and researchers. Doing so is essential in understanding pathway adherence and variations, enhancing operational efficiency, and improving quality of care, among other benefits.
 
@@ -181,22 +181,22 @@ All activities in each dataset with empty values for a patient's pathway identif
 
 By combining the data sets provided by the T\&O department, activities can be sorted into temporal order and grouped by their unique pathway IDs. Then, for each pathway ID, an ordered list of the activities in that pathway is obtained and can be analysed.
 
-The extracted pathways can then be classified by their T\&O subspecialty, and pathway type (elective or trauma). This process was done as part of an iterative process that closely involved the general manager of the T\&O department at CVUHB, to ensure the pathways were accurately classified according their clinical expertise. 
+The extracted pathways can then be categorised by their T\&O subspecialty, and pathway type (elective or trauma). This process was done as part of an iterative process that closely involved the general manager of the T\&O department at CVUHB, to ensure the pathways were accurately categorised according their clinical expertise. 
 
 In total, 204,119 pathways were extracted from the data sets, of which, 131,179 could be considered complete pathways. The complete pathways are the ones of interest for further analysis, as they provide a definitive patient journey through the T\&O service. The other pathways encompasss those that were active prior to the earliest date in the data set, and those that are still ongoing.
 
 
-\subsection{Pathway Type Classification}
+\subsection{Pathway Type Categorisation}
 
-The classification of pathways into elective and trauma types is crucial for understanding the patient flow through the T\&O service. Elective activities are planned in advance and involve patients on a waiting list for treatment, allowing for resources and staff to be allocated ahead of time. In contrast, trauma activities are unforseen and involve patients who require urgent care due to an injury or accident.
+The categorisation of pathways into elective and trauma types is crucial for understanding the patient flow through the T\&O service. Elective activities are planned in advance and involve patients on a waiting list for treatment, allowing for resources and staff to be allocated ahead of time. In contrast, trauma activities are unforseen and involve patients who require urgent care due to an injury or accident.
 
 Throughtout a patient's clinical pathway, they may transition between elective and trauma activities, depending on their health condition and the urgency of their treatment. Of the 131,179 complete pathways extracted, 60,933 (46.5\%) contained at least one trauma activity. As such, care must be taken when deciding if a patient is on an elective or a trauma pathway.
 
-In accordance with the T\&O department's clinical expertise, the most important characteristics of a pathway to be classified as elective are the inclusion of an pre-operative assessment or elective surgery. Additonally, any pathways outside of this that solely contain elective activities or trauma activities are classified as elective or trauma respectively.
+In accordance with the T\&O department's clinical expertise, the most important characteristics of a pathway to be categorised as elective are the inclusion of an pre-operative assessment or elective surgery. Additonally, any pathways outside of this that solely contain elective activities or trauma activities are categorised as elective or trauma respectively.
 
-Through inspecting the remaining pathways, the remaining pathways were made up of amalgamations of elective and trauma activities. From here, it was decided that pathways that have an elective referral but the remainder of the pathway is trauma, are classified as trauma. Outside of these, any pathways containing at least one elective activity are classified as elective, since the patient was at some point added to an elective outpatient waiting list. Any remaining pathways are classified as trauma.
+Through inspecting the remaining pathways, the remaining pathways were made up of amalgamations of elective and trauma activities. From here, it was decided that pathways that have an elective referral but the remainder of the pathway is trauma, are categorised as trauma. Outside of these, any pathways containing at least one elective activity are categorised as elective, since the patient was at some point added to an elective outpatient waiting list. Any remaining pathways are categorised as trauma.
 
-Combining these steps, this process can be summarised algorithmically by Algorithm~\ref{Alg:Elem}. Through following this process, the 131,179 complete pathways were classified into 122,100 elective pathways and 9,079 trauma pathways.
+Combining these steps, this process can be summarised algorithmically by Algorithm~\ref{Alg:Elem}. Through following this process, the 131,179 complete pathways were categorised into 122,100 elective pathways and 9,079 trauma pathways.
 
 \IncMargin{1em}
 \begin{algorithm}
@@ -205,7 +205,7 @@ Combining these steps, this process can be summarised algorithmically by Algorit
     \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output}
     
     \Input{A list of activities in a pathway}
-    \Output{A classification of the pathway as elective or trauma}
+    \Output{A categorisation of the pathway as elective or trauma}
     \BlankLine
     \Begin{
         $\mathcal{P}$ = list of activities in pathway\\
@@ -239,17 +239,17 @@ Combining these steps, this process can be summarised algorithmically by Algorit
 \end{algorithm}\DecMargin{1em}
 
 
-\subsection{Pathway Subspecialty Classification}
+\subsection{Pathway Subspecialty Categorisation}
 
-Pathways were further classified into the T\&O subspecialties at CVUHB. These subspecialties are: foot and ankle, hand, hip, knee, paediatrics, shoulder and elbow, and spine. Due to inconsistencies in the data, some pathways could not be classified into a single subspecialty, and instead were classified as one of: knee/shoulder, hip/knee, or unknown. Separating the pathways into subspecialties allows for the analysis and comparison of pathway adherence and variations within and across subspecialties.
+Pathways were further categorised into the T\&O subspecialties at CVUHB. These subspecialties are: foot and ankle, hand, hip, knee, paediatrics, shoulder and elbow, and spine. Due to inconsistencies in the data, some pathways could not be categorised into a single subspecialty, and instead were categorised as one of: knee/shoulder, hip/knee, or unknown. Separating the pathways into subspecialties allows for the analysis and comparison of pathway adherence and variations within and across subspecialties.
 
-The first step was to define the criteria for classifying each individual activity in a pathway to a subspecialty. For referrals, this was straightforward, as the subspecialty of the consultant the patient was the referred to was the sole indicator. 
+The first step was to define the criteria for categorising each individual activity in a pathway to a subspecialty. For referrals, this was straightforward, as the subspecialty of the consultant the patient was the referred to was the sole indicator. 
 
 Outpatient activities followed a similar process, with the subspecialty of the consultant the patient saw, or was under, being the primary indicator. If this was unknown or mixed, the subspecialty of the clinic code was used instead.
 
 Classifying inpatient activities followed a more intricate procedure. First, the subspecialty of the procedure code was used as the identifier. If this was not available, the subspecialty of the consultant who performed the procedure was used. As before, if this was unknown or mixed, the subspecialty of the Healthcare Resource Groups (HRG) code for the activity was used instead, if available.
 
-Once individual activities had been classified, each pathway was assigned a pathway-level subspecialty according to a set of sequential rules. For clarity, these rules are presented in two parts. Algorithm~\ref{Alg:subspecialty_part1} applies the primary classification rules based on elective inpatient admissions and elective events leading up to admission. 
+Once individual activities had been categorised, each pathway was assigned a pathway-level subspecialty according to a set of sequential rules. For clarity, these rules are presented in two parts. Algorithm~\ref{Alg:subspecialty_part1} applies the primary categorisation rules based on elective inpatient admissions and elective events leading up to admission. 
 
 \IncMargin{1em}
 \begin{algorithm}
@@ -259,14 +259,14 @@ Once individual activities had been classified, each pathway was assigned a path
     \SetKw{Return}{return}
     
     \Input{A list of activities in a pathway}
-    \Output{A provisional subspecialty classification or Unresolved}
+    \Output{A provisional subspecialty categorisation or Unresolved}
     \BlankLine
     \Begin{
         $\mathcal{P}$ = list of activities in pathway\
         $\mathcal{C}$ = Unresolved\
         \BlankLine   
         \If{$\mathcal{P}$ contains an elective inpatient admission}{
-            $\mathcal{P}_1$ = elective procedures in $\mathcal{P}$, excluding activities classified as Unknown\
+            $\mathcal{P}_1$ = elective procedures in $\mathcal{P}$, excluding activities categorised as Unknown\
             
             \If{$\mathcal{P}_1$ is non-empty and all activities in $\mathcal{P}_1$ are of the same subspecialty}{
                 $\mathcal{C}$ = that subspecialty\
@@ -277,7 +277,7 @@ Once individual activities had been classified, each pathway was assigned a path
         }
         
         $\mathcal{P}_2$ = elective events in $\mathcal{P}$ up to the elective inpatient admission, if present\
-        ignore activities in $\mathcal{P}_2$ classified as Unknown\;
+        ignore activities in $\mathcal{P}_2$ categorised as Unknown\;
         \If{$\mathcal{P}_2$ is non-empty and all remaining activities in $\mathcal{P}_2$ are of the same subspecialty}{
             $\mathcal{C}$ = that subspecialty\
         }
@@ -285,11 +285,11 @@ Once individual activities had been classified, each pathway was assigned a path
             $\mathcal{C}$ = subspecialty of the non-mixed activity\
         }
     }
-    \caption{Subspecialty Classification: Part I}\label{Alg:subspecialty_part1}
+    \caption{Subspecialty Categorisation: Part I}\label{Alg:subspecialty_part1}
 \end{algorithm}
 \DecMargin{1em}
 
-Pathways that remained unresolved after the first stage were then classified according to the additional rules in Algorithm~\ref{Alg:subspecialty_part2}.
+Pathways that remained unresolved after the first stage were then categorised according to the additional rules in Algorithm~\ref{Alg:subspecialty_part2}.
 
 \IncMargin{1em}
 \begin{algorithm}
@@ -299,14 +299,14 @@ Pathways that remained unresolved after the first stage were then classified acc
     \SetKw{Return}{return}
     
     \Input{An unresolved pathway from Algorithm~\ref{Alg:subspecialty_part1}}
-    \Output{A subspecialty classification}
+    \Output{A subspecialty categorisation}
     \BlankLine
     \Begin{
         $\mathcal{P}$ = list of activities in pathway\
         $\mathcal{C}$ = Unknown\
         \BlankLine
         
-        $\mathcal{P}_3$ = activities in $\mathcal{P}$ up to the elective inpatient admission, if present, excluding activities classified as Unknown or Trauma\
+        $\mathcal{P}_3$ = activities in $\mathcal{P}$ up to the elective inpatient admission, if present, excluding activities categorised as Unknown or Trauma\
 
         \If{$\mathcal{P}_3$ is non-empty and all activities in $\mathcal{P}_3$ are of the same subspecialty}{
             $\mathcal{C}$ = that subspecialty\
@@ -340,16 +340,16 @@ Pathways that remained unresolved after the first stage were then classified acc
             $\mathcal{C}$ = subspecialty of the first elective activity in $\mathcal{P}$\
         }
     }
-    \caption{Subspecialty Classification: Part II}\label{Alg:subspecialty_part2}
+    \caption{Subspecialty Categorisation: Part II}\label{Alg:subspecialty_part2}
 \end{algorithm}
 \DecMargin{1em}
 
-Once this process was completed, a final adjustment was made to ensure that the subspecialty classification was accurate. For all the pathways that were not classified as `Spine', if the patient was under the age of 17 at referral or at the start of their pathway, the pathway was reclassified as `Paediatrics'. 
+Once this process was completed, a final adjustment was made to ensure that the subspecialty categorisation was accurate. For all the pathways that were not categorised as `Spine', if the patient was under the age of 17 at referral or at the start of their pathway, the pathway was recategorised as `Paediatrics'. 
 
 
 \section{Clinical Pathway Analysis}
 
-The classification of pathways into elective and trauma types, and further into T\&O subspecialties, provides a comprehensive overview of patient activity within the T\&O service at CVUHB. This classification allows for a detailed analysis of patient pathways, enabling the identification of patterns, trends, and potential anomalies within the service.
+The categorisation of pathways into elective and trauma types, and further into T\&O subspecialties, provides a comprehensive overview of patient activity within the T\&O service at CVUHB. This categorisation allows for a detailed analysis of patient pathways, enabling the identification of patterns, trends, and potential anomalies within the service.
 
 To aid in the analysis of the pathways, it is useful to represent the patient's journey in a more succinct and readable manner. A common approach in the literature for representing clinical pathways is to present the data as a series of strings, where each string represents the sequence of activities of a pathway~\cite{aspland2021clinical, caruana2023machine}. Doing so presents the data in a compact, standardised format that can be also analysed using various string-processing and sequence-learning techniques. 
 
@@ -429,7 +429,7 @@ To visualise the diversity and complexity of the elective clinical pathways with
 
 \section{Data Conclusions} 
 
-This chapter aimed to explore and analyse the clinical pathways within the T\&O department at CVUHB, using historic patient-level data from April 2017 to October 2022. Close collaboration with the T\&O department was essential in understanding the data and the underlying clinical processes.  As a result, a structured representation of patient care was created, through detailed data cleaning, pathway extraction, and classification.
+This chapter aimed to explore and analyse the clinical pathways within the T\&O department at CVUHB, using historic patient-level data from April 2017 to October 2022. Close collaboration with the T\&O department was essential in understanding the data and the underlying clinical processes.  As a result, a structured representation of patient care was created, through detailed data cleaning, pathway extraction, and categorisation.
 
 The findings from this chapter clearly indicate the significant operational impact of the COVID-19 pandemic on the T\&O pathway at CVUHB. Referral activity dropped sharply during periods where public health measures were enforced, particularly in March 2020 and again in the Winter of 2020/2021, with only a partial recovery in the time following.
 
