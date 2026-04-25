@@ -116,6 +116,10 @@
 \usepackage[newfloat, lexerlinenos]{minted}
 \usepackage[nameinlink]{cleveref}
 
+\newenvironment{revision}
+  {\begingroup\color{blue}}
+  {\endgroup}
+
 \SetupFloatingEnvironment{listing}{name=Code Snippet, listname=List of Code Snippets}
 
 \crefname{listing}{Code Snippet}{Code Snippets}

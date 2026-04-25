@@ -20,39 +20,47 @@ Extracting clinical pathways from large datasets of patient activities is highly
 
 Given the complexity and heterogeneity of healthcare datasets, identifying clinical pathways can be challenging. Patient journeys through healthcare systems are often highly individualised, and the timing and order of activities may vary significantly depending on patient characteristics, disease progression, and the resources of the healthcare institution. Further to this, clinical datasets often include irregularities and incomplete records, adding further complexity to the pathway extraction process.
 
-Grammatical inference is a field of machine learning that focuses on the automatic construction of formal grammars or automata from data that consists of strings over a given alphabet \citep{higuera2010grammatical}. In the context of clinical pathways represented as strings, grammatical inference enables the extraction of patterns from healthcare data. This allows for the identification of common pathways that patients follow, as well as variations or anomalies in patient care. Additionally, grammatical inference facilitates the prediction of future patient pathways based on historic data, through the modeling of probabilistic transitions between activities. Doing so enables healthcare providers to make more informed decisions and imrpove planning and resource allocation. 
+Grammatical inference is a field of machine learning that focuses on the automatic construction of formal grammars or automata from data that consists of strings over a given alphabet \citep{higuera2010grammatical}. In the context of clinical pathways represented as strings, grammatical inference enables the extraction of patterns from healthcare data. This allows for the identification of common pathways that patients follow, as well as variations or anomalies in patient care. Additionally, grammatical inference facilitates the prediction of future patient pathways based on historic data, through the modeling of probabilistic transitions between activities. Doing so enables healthcare providers to make more informed decisions and improve planning and resource allocation. 
 
 Automata are a specific type of finite state machines used to recognise strings in a language. These models process strings by moving between states, with the next state determined by the current state and the input symbol. Automata can be deterministic or non-deterministic, depending on the number of possible transitions from each state \citep{higuera2010grammatical}. Deterministic automata have a single possible transition for each state and input symbol, while non-deterministic automata have multiple possible transitions.
 
-Broadly, learning finite automata models can be broadly classified into two categories: active and passive learning. Active learning involves a proces where there algorithm queries the user, or an oracle, for information about membership of a language, making it useful when interactive feedback from an expert is available. Passive learning, on the other hand, relies solely on a fixed set of observational data, as is typically the case with healthcare datasets. Passive approaches are usually based on state merging algorithms that generalise patterns from this data \citep{mao2016learning}.
+Broadly, learning finite automata models can be broadly classified into two categories: active and passive learning. Active learning involves a process where there algorithm queries the user, or an oracle, for information about membership of a language, making it useful when interactive feedback from an expert is available. Passive learning, on the other hand, relies solely on a fixed set of observational data, as is typically the case with healthcare datasets. Passive approaches are usually based on state merging algorithms that generalise patterns from this data \citep{mao2016learning}.
 
 A review into clinical pathway modelling highlighted the popularity of machine learning techniques in this area \citep{aspland2021clinical}. The review found that the most common machine learning techniques used for clinical pathway modelling were clustering, process mining, and then sequential pattern mining, with the latter being a useful result of finite automata learning. 
 
-This review was further supported by a recent systematic review of machine learning techniques used for the discovery of clinical pathways from patient data \citep{muyama2024machine}. The review also found that the unsupervised learning techniques of clustering, process mining, and sequence mining were the most commonly used, making up 26.7\%, 26.7\%, and 17.6\% of the studies reviewed, respectively. 
+This review was further supported by a recent systematic review of machine learning techniques used for the discovery of clinical pathways from patient data \citep{muyama2024machine}. Another finding was that the unsupervised learning techniques of clustering, process mining, and sequence mining were the most commonly used, making up 26.7\%, 26.7\%, and 17.6\% of the studies reviewed, respectively. 
 
 Of the six identified publications that used sequence mining, two were based on learning finite automata models \citep{gartner2015improving, arnolds2018improving}. The first, by \citet{gartner2015improving}, used a probabilistic deterministic finite automaton (PDFA) to model patient pathways as part of a mathematical model to improve patient scheduling decisions. Similarly, the second, by \citet{arnolds2018improving}, used a PDFA to identify significant pathways as part of a model to improve hospital layout planning.
 
-Learning finite automata models for clinical pathway extraction offers some advantages of other techniques such as clustering. For example, the tree-like structure of automata models provides a more interpretable model of the data, being being more intuitive for healthcare professionals. The structure provides a clear representation of each step in the pathway, highlighting common transitions and unique deviations between activities. Further, the probabilistic nature of the automaton is beneficial, as it allows for the representation of the stochastic nature of patient pathways and the inclusion of potential strings that may not have been observed in the initial dataset.
+Learning finite automata models for clinical pathway extraction offers some advantages of other techniques such as clustering. For example, the tree-like structure of automata models provides a more interpretable model of the data, thus being more intuitive for healthcare professionals. The structure provides a clear representation of each step in the pathway, highlighting common transitions and unique deviations between activities. Further, the probabilistic nature of the automaton is beneficial, as it allows for the representation of the stochastic nature of patient pathways and the inclusion of potential strings that may not have been observed in the initial dataset.
 
-The probabilistic output of the automata is also beneficial in this context, as it can be used for the parameterisation of a Discrete Event Simulation (DES) model of patient flow, creating a more detailed and accurate represenation of patient transitions within a healthcare institution. In this instance, the output can guide transitions in a DES model for the Trauma \% Orthopaedics (T\&O) department.
+The probabilistic output of the automata is also beneficial in this context, as it can be used for the parameterisation of a Discrete Event Simulation (DES) model of patient flow, creating a more detailed and accurate represenation of patient transitions within a healthcare institution. In this instance, the output can guide transitions in a DES model for the Trauma \& Orthopaedics (T\&O) department.
+
+\begin{revision}
+
+Although the use of PDFAs have previously been used in clinical pathway miining, their use in operational healthcare modelling remains limited. Existing applications have focused on identifying signicant pathways for planning problems, with less focus on reproducible implementation, the evaluation of the model's generalisation capabilities within the context, or the integration of the model with a DES. 
+
+This chapter addresses this gap by developing an array-based formulation and Python implementation of ALERGIA, verifying the implementation against previous published research, and applying the resulting PDFAs for use as generative models of patient transitions within a DES model of the T\&O department. The chapter also evaluates the generalisation capabilities of the resulting PDFAs, aiming to provide a more informed underdstanding of how the model generalises beyond the observed data, and how this can be controlled through tuning the generalisation parameter $\alpha^{aut}$.
+
+\end{revision}
 
 This chapter outlines the extraction of clinical pathways from patient data using a PDFA model. It is structured as follows:
 
 \begin{itemize}
     \item Section~\ref{sec:pdfa} provides an overview of learning a PDFA using the ALERGIA algorithm.
-    \item Section~\ref{matrixrepresentation} presents an alternative representation of the ALERGIA algorithm using arrays.
+    \item Section~\ref{matrixrepresentation} presents a reformulation of the ALERGIA algorithm using an array-based representation.
     \item Section~\ref{sec:evaluation} discusses evaluation of extracted clinical pathways.
     \item Section~\ref{sec:python} presents an implementation of the ALERGIA algorithm in Python.
     \item Section~\ref{sec:examplealergia} provides an example of the Python implementation using a toy dataset.
     \item Section~\ref{sec:verification} provides a verification of previous published research using the Python implementation.
-    \item Section~\ref{sec:application} 
-    \item Section~\ref{sec:iterative}
+    \item Section~\ref{sec:application} discusses the application of the developed PDFAs in a real-world scenario.
+    \item Section~\ref{sec:iterative} discusses the iterative refinement of the PDFAs.
 \end{itemize}
 
 
 \section{Learning a Probabilistic Deterministic Finite Automaton (PDFA)}\label{sec:pdfa}
 
-Given that this research is based on historic observational data from the health board, a passive learning approach is used to extract clinical pathways. This work focuses on learning a PDFA from a set of strings, with each string representing a clinical pathway. The deterministic nature of the finite automoaton ensures that for each state and input symbol, there is only one possible transition to the next state, so as to obtain a unique pathway. Each state has a probability distribution over the possible transitions to the next state, allowing for the representation of uncertainty in the data. 
+Given that this research is based on historic observational data from the health board, a passive learning approach is used to extract clinical pathways. This work focuses on learning a PDFA from a set of strings, with each string representing a clinical pathway. The deterministic nature of the finite automaton ensures that for each state and input symbol, there is only one possible transition to the next state, so as to obtain a unique pathway. Each state has a probability distribution over the possible transitions to the next state, allowing for the representation of uncertainty in the data. 
 
 % change q as a function, third bullet
 
@@ -136,9 +144,9 @@ It first constructs a Prefix-Tree Acceptor (PTA) from the input sequences, which
 
 The algorithm then selects states for merging in a lexicographical order, and attempts to merge those that are deemed sufficiently similar, or ``compatible'', according to a given compatibility function. The compatibility function used in ALERGIA is determined through a statistical test leveraging Hoeffding's bound \citep{hoeffding1963probability}, which provides a threshold for determining when two states have sufficiently similar outgoing transition probabilities within a given confidence interval. 
 
-This merging approach makes the model sensitive to the order in which states are merged, with different merge orders potentially resulting in different PDFAs. Since exhaustively searching for an optimal merge order is computationally expensive, the algorithm seeks an acceptable balance between generalisation and precision, to produce a model that is accurate but also computationally feasible.
+This merging approach makes the model sensitive to the order in which states are merged, with different merge orders potentially resulting in slightly different PDFAs. Since exhaustively searching for an optimal merge order is computationally expensive, the algorithm seeks an acceptable balance between generalisation and precision, to produce a model that is accurate but also computationally feasible.
 
-Notably, it was shown by \citet{carrasco1999learning} and \citet{de2000identification} that by using this compatibility function, the ALERGIA algorithm covnerges to the target PDFA with probability one. Specifically, given sufficient data for the model to learn all possible variations, the algorithm is guaranteed to learn the correct underlying structure of the PDFA, along with the transition probabilities and within polynomial time complexity.
+Notably, it was shown by \citet{carrasco1999learning} and \citet{de2000identification} that by using this compatibility function, the ALERGIA algorithm converges to the target PDFA with probability one. Specifically, given sufficient data for the model to learn all possible variations, the algorithm is guaranteed to learn the correct underlying structure of the PDFA, along with the transition probabilities and within polynomial time complexity.
 
 Given two states, $q_1$ and $q_2$, the function decides that they can be merged if and only if the condition described in Equation~\ref{hoeffding} holds true.
 
@@ -146,11 +154,23 @@ Given two states, $q_1$ and $q_2$, the function decides that they can be merged 
     \abs{\pi(q_1, z) - \pi(q_2, z)} < \sqrt{\frac{1}{2}\ln{\frac{2}{\alpha^{aut}}}} \cdot \left(\frac{1}{\sqrt{n(q_1)}} + \frac{1}{\sqrt{n(q_2)}}\right),\hspace{0.5cm} \forall z \in \mathit{Z} \cup \{\tau\}
 \end{equation}
 
-Here, $\alpha^{aut}$ is a generalisation parameter, while $n(q_1)$ and $n(q_2)$ are the number of sequences entering $q_1$ and $q_2$, respectively. This parameter controls the level of similarity required to merge states. A lower value of $\alpha^{aut}$ reduces the threshold for merging states, leading to more merges and a more generalised model. Conversely, a higher value of $\alpha^{aut}$ increases the threshold, resulting in fewer state merges and a more specific model.
+\begin{revision}
+Here, $\alpha^{aut}$ is a generalisation parameter, while $n(q_1)$ and $n(q_2)$ are the number of sequences entering $q_1$ and $q_2$, respectively. For notational convenience, the right hand side of Equation~\ref{hoeffding} can be written as $\epsilon(q_1, q_2, \alpha^{aut})$. This represents the maximum allowed difference between the outgoing transition probabilities of the two states for a merge to be accepted. 
 
-In this case, a lower value of $\alpha^{aut}$ can capture typical sequences in the data, while smoothing out rarer sequences that may not be relevant. On the other hand, a higher value of $\alpha^{aut}$ allows the model to capture more specific sequences, but may also also overfit by including noise present in the data. 
+The compatibility condition can therefore be interpreted as a test to determine if the absolute difference between the outgoing transition probabilities of the two states, for each symbol in the alphabet and the terminating symbol, is less than the threshold $\epsilon(q_1, q_2, \alpha^{aut})$.
 
-The bound is also checked for the successor states of $q_1$ and $q_2$. For a deterministic automaton to be obtained, non-deterministic pairs of offspring states have to be merged as part of a recursive process. In the event that any of these succeeding tests for Hoeffding's bound fail, the initial two states, $q_1$ and $q_2$, cannot be merged.
+This parameter $\alpha^{aut}$ controls the level of generalisation permitted during the state-merging process. A lower value of $\alpha^{aut}$ increases the value of $\epsilon(q_1, q_2, \alpha^{aut})$, producing a wider confidence interval, which in turn allows states with less similar transition probabilities to be merged. Thus, a lower value of $\alpha^{aut}$ results in a greater number of state merges, leading to a more generalised model.
+
+Conversely, a higher value of $\alpha^{aut}$ decreases the confidence interval, requiring states to have more similar transition probabilities to be merged. This results in fewer state merges and produces a more specific model that more closely reflects the structure of the training data.
+
+The effect of this condition also depends on the number of observations associated with each state. States corresponding to frequently observed prefixes have large values of $n(q)$, which makes the terms $1/\sqrt{n(q)}$ small. Consequently, the bound $\epsilon(q_1,q_2,\alpha^{aut})$ becomes tighter, and so even relatively small differences between outgoing transition probabilities may be sufficient to prevent a merge. In this sense, frequently observed states are supported by more reliable empirical estimates and are therefore resistant to merging. Their distinct transition structures, and the probability mass associated with the paths passing through them, are more likely to be preserved.
+
+In contrast, states corresponding to infrequently observed prefixes have small values of $n(q)$, resulting in wider Hoeffding bounds. The outgoing transition probabilities from such states are estimated with greater uncertainty, and differences between them are more likely to be treated as sampling variation rather than evidence of genuinely different behaviour. These states are therefore more likely to be merged with other compatible states. As a result, ALERGIA does not smooth the empirical distribution uniformly across the automaton. Instead, probability mass is preferentially redistributed in regions of the prefix tree where the observed evidence is sparse.
+
+This behaviour provides a useful interpretation of how ALERGIA works in learning a PDFA from pathway data. A lower value of $\alpha^{aut}$ allows the algorithm to smooth over rare prefixes in the data, allowing the capture of more general patterns in the data. However, excessive generalisation may obscure important details in the data, such as specific sequences that are clinically relevant but infrequent. Conversely, a higher value of $\alpha^{aut}$ preserves more of the specific structure of the training data, but may aso result in a model that overfits by capturing noisey sequences in the data.
+\end{revision}
+
+Hoeffding's bound is also checked for the successor states of $q_1$ and $q_2$. For a deterministic automaton to be obtained, non-deterministic pairs of offspring states have to be merged as part of a recursive process. In the event that any of these succeeding tests for Hoeffding's bound fail, the initial two states, $q_1$ and $q_2$, cannot be merged.
 
 \IncMargin{1em}
 \begin{algorithm}[H]
@@ -170,13 +190,17 @@ The bound is also checked for the successor states of $q_1$ and $q_2$. For a det
     \caption{Hoeffding}\label{Alg:Hoeffding}
 \end{algorithm}\DecMargin{1em}
 
-If desired, new transition probabilities of the resulting automaton can be calculated at any step of the merging process. Let $\mathcal{A}' = (\mathcal{Q}'$, $\mathit{Z}$, $\nu'(q'_i, z)$, ${q'}_0$, $\pi'(q'_i, z)$, $\pi'_\tau(q'_i)$) be the resulting PDFA obtained follwing the merging of states in the PDFA $\mathcal{A} = (\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$). Suppose that state $q' \in Q'$ is the result of the merge of the set of states $\{q_i, q_j \in Q\}$, then the new probabilities can be calculated as shown:
+If desired, new transition probabilities of the resulting automaton can be calculated at any step of the merging process. Let $\mathcal{A}' = (\mathcal{Q}'$, $\mathit{Z}$, $\nu'(q'_i, z)$, ${q'}_0$, $\pi'(q'_i, z)$, $\pi'_\tau(q'_i)$) be the resulting PDFA obtained following the merging of states in the PDFA $\mathcal{A} = (\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$). Suppose that state $q' \in Q'$ is the result of the merge of the set of states $\{q_i, q_j \in Q\}$, then the new probabilities can be calculated as shown:
 
 \begin{equation}
     \pi(q', z) = \frac{n(q_i, z)+n(q_j, z)}{\Sigma_{z' \in Z \cup \{\tau\}}n(q_i, z')+\Sigma_{z' \in Z \cup \{\tau\}}n(q_j, z')},\hspace{0.5cm} \forall z \in \mathit{Z} \cup \{\tau\}, \forall q' = \{q_i, q_j \in Q\}
 \end{equation}
 
-Here, $n(q_i, z)$ is the number of sequences outgoing from state $q_i$ and following the transition labelled by the symbol $z$. 
+Here, $n(q_i, z)$ is the number of sequences outgoing from state $q_i$ via the transition labelled by the symbol $z$. When $z = \tau$, it represents the number of sequences terminating at state $q_i$. 
+
+\textcolor{blue}{This process can result in the generation of unseen strings, that arise through the recombination of prefixes and suffixes that were observed in the original data, but were not observed together as part of the same string. The extent to which this occurs is controlled by the generalisation parameter $\alpha^{aut}$, as outlined above.} 
+
+\textcolor{blue}{In the context of this research, the generation of unseen strings is desirable. The objective is not to merely capture the observed pathway distribution exactly, but to also generate plausible pathway sequences that reflect the underlying structure of the data, and reasonable variations beyond the observed data. The probability mass assigned to these unseen strings therefore provides a useful measure of the novelty of the generated pathways, and the extent to which the model is generalising beyond the observed data.}
 
 \IncMargin{1em}
 \begin{algorithm}
@@ -279,7 +303,7 @@ ALERGIA terminates when there are no more possible merges according to the compa
     \label{pdfa}
 \end{figure}
 
-The flow of the algorithm was adapted by \citet{higuera2010grammatical}, to incorporate the red-blue based framework of \citet{lang1998results}. This approach focuses on selectively merging adjacent states in the tree, rather than exhaustively comparing all state pairs. This reduces the number of comparisons needed, and thus lowers the computational complexity of the algorithm. The modified algorithm, with the red-blue framework, is outlined in Algorithm~\ref{Alg:Alergia2}.
+The flow of the algorithm was adapted by \citet{higuera2010grammatical}, to incorporate the red-blue based framework of \citet{lang1998results}. This approach focuses on selectively merging adjacent states in the tree, rather than exhaustively comparing all state pairs. This reduces the number of comparisons needed, and thus significantly lowers the computational complexity of the algorithm. The modified algorithm, with the red-blue framework, is outlined in Algorithm~\ref{Alg:Alergia2}.
 
 \IncMargin{1em}
 \begin{algorithm}
@@ -320,9 +344,13 @@ In this version, the algorithm maintains two sets of states, RED and BLUE. The R
 The algorithm proceeds by iterating through the BLUE set in lexicographical order, starting with the minimal state. For each BLUE state, the algorithm then attempts to merge it with a state in the RED set. If that merge is successful, the BLUE set is updated to include the immediate successors the newly merged state. If there are no viable merges for a BLUE state, it is then `promoted' to the RED set, and the BLUE set is updated to include its immediate successors. This process repeats until the BLUE set is depleted, at which point the final PDFA is returned.
 
 
-\section{Alternative Representation of ALERGIA}\label{matrixrepresentation}
+\section{Array-based Representation of ALERGIA}\label{matrixrepresentation}
 
-The initial PTA, the PDFA and algorithmic steps of ALERGIA in can be alternatively expressed using an alternative representation. The PTA can be represented as a 3-dimensional array $M$ of size $|\mathit{Z}| \times |\mathcal{Q}| \times |\mathcal{Q}|$. Recall that $\mathit{Z}$ represents the alphabet and $\mathcal{Q}$ is the set of states. 
+\begin{revision}
+The purpose of this section is to translate the state-merging process of the ALERGIA algorithm into an array-based representation that can be implemented in a programming language such as Python. This representation allows for efficient storage and manipulation of the transition probabilities and state information during the merging process, facilitating the implementation of the algorithm in a computationally efficient manner.
+\end{revision}
+
+The initial PTA, the PDFA and algorithmic steps of ALERGIA can be equivalently formulated using an array-based representation. The PTA can be represented as a 3-dimensional array $M$ of size $|\mathit{Z}| \times |\mathcal{Q}| \times |\mathcal{Q}|$. Recall that $\mathit{Z}$ represents the alphabet and $\mathcal{Q}$ is the set of states. 
 
 An entry of the array, $m_{z, i, j}$, corresponds to the probability of transitioning from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via letter $z \in \mathit{Z}$. This array can then be manipulated following the steps of the ALERGIA algorithm, to ultimately obtain the final PDFA.
 
@@ -356,7 +384,7 @@ Now the probabilities of transitioning between states (Equation~\ref{Eq:probtran
 
 Should the compatibility function hold for a pair of states, $q_i$ and $q_j$, the algorithm proceeds to explore whether the two can be merged. To perform the merge, the probabilities of transitioning to the two states from all other states are summed, as are the probabilities of transitioning from the two states to all other states. 
 
-The addition performed to create the new index of the second dimension representing the transitions to the new state is desrcibed by Equation~\ref{newstaterow}. Here, the new state is indexed by $\min(i,j)$, as it takes the place of the lowest indexed state.
+The addition performed to create the new index of the second dimension representing the transitions to the new state is described by Equation~\ref{newstaterow}. Here, the new state is indexed by $\min(i,j)$, as it takes the place of the lowest indexed state.
 
 % update set Q. Give new column index, add that new index to set Q and remove things from set Q.
 % making new column is i+1
@@ -389,7 +417,7 @@ Once all pairs of states have been checked for compatibility and merged, the pro
 
 \subsection{Example of ALERGIA in Matrix Form}
 
-To demonstrate the ALERGIA algorithm in this alternative representation, the example followed in Section~\ref{subsec:alergia} will be repeated. This time, the example set of strings of strings in Table~\ref{tab:toy_model} can be represented by the array $T$, with entries $t_{z, i, j}$ where $z \in \mathit{Z}$, $i, j \in \mathcal{Q}$. This array is as follows:
+To demonstrate the ALERGIA algorithm in the array-based representation, the example followed in Section~\ref{subsec:alergia} will be repeated. This time, the example set of strings of strings in Table~\ref{tab:toy_model} can be represented by the array $T$, with entries $t_{z, i, j}$ where $z \in \mathit{Z}$, $i, j \in \mathcal{Q}$. This array is as follows:
 
 \begin{equation*}
     \centering
@@ -438,7 +466,7 @@ As before, the value of $\alpha^{aut}$ is set to 0.2. Recall that the first pair
         \abs{\pi(0, A) - \pi(1, A)} &= \abs[\bigg]{\frac{\sum_{j \in \mathcal{Q}}t_{A, 1, j}}{n(q_0)} - \frac{\sum_{j \in \mathcal{Q}}t_{A, 2, j}}{n(q_1)}} = 0.5 \label{eq:sub5} \\
         \abs{\pi(0, B) - \pi(1, B)} &= \abs[\bigg]{\frac{\sum_{j \in \mathcal{Q}}t_{B, 1, j}}{n(q_0)} - \frac{\sum_{j \in \mathcal{Q}}t_{B, 2, j}}{n(q_1)}} = 0.03 \label{eq:sub6} \\
         \abs{\pi(0, C) - \pi(1, C)} &= \abs[\bigg]{\frac{\sum_{j \in \mathcal{Q}}t_{C, 1, j}}{n(q_0)} - \frac{\sum_{j \in \mathcal{Q}}t_{C, 2, j}}{n(q_1)}} = 0 \label{eq:sub7} \\
-        \abs{\pi(0, \tau) - \pi(1, \tau)} &= \abs[\bigg]{\sum_{z \in \mathit{Z}}\pi(q_0, z) + \sum_{z \in \mathit{Z}}\pi(q_1, z)} = 0.53 \label{eq:sub8} 
+        \abs{\pi(0, \tau) - \pi(1, \tau)} &= \abs[\bigg]{\sum_{z \in \mathit{Z}}\pi(q_1, z) + \sum_{z \in \mathit{Z}}\pi(q_0, z)} = 0.53 \label{eq:sub8} 
     \end{align}
 \end{subequations}
 
@@ -697,6 +725,25 @@ As an a more robust alternative, the Jensen-Shannon divergence can be used. It i
 
 where $M = \frac{1}{2}(P + \hat{P})$ is the average distribution of $P$ and $\hat{P}$. The Jensen-Shannon divergence is bounded between 0 and 1, with the similarity of the two distributions increasing as the divergence approaches 0.
 
+
+\subsection{Probability Mass of Unseen Strings}\label{subsec:unseen}
+
+\begin{revision}
+As discussed in Section~\ref{subsec:alergia}, the PDFA learned from the ALERGIA algorithm is a generalisation of the training data, and so it may assign non-zero probabilities to sequences that were not present in the training data. This becomes more likely particularly as the generalisation paramater $\alpha^{aut}$ is lowered. In evaluating the probability mass of unseen strings, it is possible to assess the extent to which the learned PDFA generalises to sequences that were not present in the training data.
+
+Let $S_{train}$ denote the set of distinct sequences in the training data. Since the presence of cycles in the learned PDFA allows for the potential generation of an infinite number of sequences, the probability mass of unseen strings can be calculated as the complement of the probability mass of the sequences in the training data, as shown below:
+
+\begin{equation}
+    P_{unseen} = 1 - \sum_{\omega \in S_{train}}p(\omega)
+\end{equation}
+
+A lower value of $P_{unseen}$ suggests that the learned PDFA is more closely aligned with the training data, while a higher value of $P_{unseen}$ suggests that the learned PDFA is more generalised and may be able to capture a wider range of sequences. However, it is important to note that a high value of $P_{unseen}$ does not necessarily indicate a better model, as it may also suggest that the model is overgeneralising and assigning non-zero probabilities to sequences that are unlikely to occur in practice.
+
+In the context of using a PDFA as a generative model for clinical pathways, the introduction of this metric is particularly relevant. In this setting, the aim is not only to capture the observed pathways in the training data, but also to generate plausible future pathways that may vary from those previously observed. A model with very low $P_{unseen}$ may be too closely aligned with the training data, limiting its ability to generate novel pathways. Conversely, a model with very high $P_{unseen}$ may be too generalised, and generate pathways that are not plausible or relevant to the clinical context.
+
+In reality, the heterogeneity of clinical pathways means that patients may follow pathways that differ from those observed in previous years, or in this case, from those present in the training data. The probability mass of unseen strings can therefore provide insight into the extent to which the PDFA is able to balance the need to capture the observed pathways in the training data, while also being able to generate novel pathways that may be relevant to future patients.
+\end{revision}
+
 \subsection{Significant Sequences}\label{subsec:significant}
 
 %\begin{itemize}
@@ -729,12 +776,16 @@ If the probability of a pattern or sequence is larger than the threshold $k$, th
 
 Possible sequences can then be specified having lengths $1, 2, \ldots, l$, where $l$ is a given maximum length of these sequences \citep{arnolds2018improving}. For example, given an alphabet $\mathit{Z} = \{A, B, C\}$ and a maximum length of 5, the sequences $A, AA, AAA, \ldots, CCCCB, CCCCC$ can be enumerated. Equation~\ref{eq:significant} can then be used to determine which, if any, of these sequences are significant.
 
-\citet{jacquemont2009mining} further present another method to identify significant sequences, the dependence constraint. The constraint makes use of Fisher's exact test to assess if the majority of sequences containing $w'=<x_1\cdots x_{l-1}>$ also contain $w=w'\cdot<x_l>$. In their description, the components of the contingency table are defined to be expected numbers of sequences, resulting in them likely being non-integer values. This is problematic, as Fisher's exact test requires integer values, and the authors have no description as to how they circumvented this issue. Since it has been proven that Hoeffding's bound alone is sufficient in converging the automaton to the target PDFA \citep{carrasco1999learning,de2000identification}, and further research has ommitted the use of Fisher's exact test \citep{arnolds2018improving}, this method will not be implemented in this work.
+\citet{jacquemont2009mining} further present another method to identify significant sequences, the dependence constraint. The constraint makes use of Fisher's exact test to assess if the majority of sequences containing $w'=<x_1\cdots x_{l-1}>$ also contain $w=w'\cdot<x_l>$. In their description, the components of the contingency table are defined to be expected numbers of sequences, resulting in them likely being non-integer values. This is problematic, as Fisher's exact test requires integer values, and the authors have no description as to how they circumvented this issue. Since it has been proven that Hoeffding's bound alone is sufficient in converging the automaton to the target PDFA \citep{carrasco1999learning,de2000identification}, and further research has omitted the use of Fisher's exact test \citep{arnolds2018improving}, this method will not be implemented in this work.
 
 
 \section{Python Implementation of ALERGIA}\label{sec:python}
 
 The Alergia algorithm, as well as the pathway evaluation methods for the corresponding PDFA, have been implemented in Python. The code makes use of the \texttt{numpy} library~\cite{harris2020array}, a versatile and efficient tool for operations on large, multi-dimensional arrays and matrices. In doing so, the arrays that represent the PDFA can be manipulated through operations (e.g. matrix multiplication, addition, etc.) and array manipulations (e.g. reshaping, etc.) that are provided by the library. This approach allows for the implementation of the ALERGIA algorithm in a computationally efficient manner, using the array representation introduced in Section~\ref{matrixrepresentation}.
+
+\begin{revision}
+The implementation is included not only to demonstrate that the ALERGIA algorithm can be executed in Python, but also provides a transparent computational framework for the algorithm, through which generated PDFAs can be learned, evaluated, verified, and further adapted for use in simulation modelling. 
+\end{revision}
 
 The code implements both versions of the ALERGIA algorithm, the original version as described in \citet{carrasco1994learning} and the alternative version using the red-blue framework as described in \citet{de2000identification}. The user has the option to choose which version of the algorithm they would like to use. 
 
@@ -994,7 +1045,7 @@ To illustrate the Python implementation of the ALERGIA algorithm, the code was a
 \caption{Running the necessary functions to set up the example model.}\label{lst:toysetup}
 \end{code}
 
-With all necessary  The \texttt{alergia} function can then be run on this data, with the generalisation parameter $\alpha$ set to 0.2. 
+With all necessary prerequisites set up, the \texttt{alergia} function can then be run on this data, with the generalisation parameter $\alpha$ set to 0.2. 
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
@@ -1027,11 +1078,11 @@ With all necessary  The \texttt{alergia} function can then be run on this data, 
 As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the PDFA. It also matches the PDFA shown in Figure~\ref{fig:toy_model_pdfa}.
 
 
-\section{Verification of Previous Publications}\label{sec:verification}
+\section{Verification of ALERGIA Implementation}\label{sec:verification}
 
 Reproducibility serves as an important part of scientific integrity, ensuring that the results of a study can be independently verified and recomputed. It guarantees a level of transparency and reliability, allowing errors to be identified and corrected, while providing a solid foundation for future research. This ensures that the credibility of the research is maintained, which helps to maintain the trust of the scientific community and the public in the research process~\cite{peng2015reproducibility}.
 
-This section looks at verifying the results reported in previous publications that have used the ALERGIA algorithm. This serves to demonstrate the robustness and reliability of this research, while also ensuring the reproducibility and validity of the findings of prior studies.
+This section verifies the implementation by reproducing published ALERGIA examples and, where exact reproduction is not possible, by identifying the discrepancies. This serves to demonstrate the robustness and reliability of this research, while also ensuring the reproducibility and validity of the findings of prior studies.
 
 
 \subsection{\citet{carrasco1994learning}}
@@ -1263,11 +1314,11 @@ Hoeffding's bound is satisfied for each letter in the alphabet and the terminati
 
 \subsection{\citet{jacquemont2009mining}}
 
-Whilst the results of \citet{carrasco1994learning} and~\cite{higuera2010grammatical} provide transparancy in their algorithmic approach and ordering of state merges, other publications do not provide the same level of detail. 
+Whilst the results of \citet{carrasco1994learning} and~\cite{higuera2010grammatical} provide transparency in their algorithmic approach and ordering of state merges, other publications do not provide the same level of detail. 
 
-\citet{jacquemont2009mining} do not provide the necessary detail in the computations of their worked example. After each merge, the authors update the numbering of the states, but provide no information on how this is done. As a result, the final PDFAs constructed by the authors are unverifiale, and the results cannot be reproduced. 
+\citet{jacquemont2009mining} do not provide the necessary detail in the computations of their worked example. After each merge, the authors update the numbering of the states, but provide no information on how this is done. As a result, the final PDFAs constructed by the authors are unverifiable, and the results cannot be reproduced. 
 
-Adding to this is what was previously mentiond in Section~\ref{subsec:significant}, where the authors gave no explanation as to how they dealt with the problem of non-integer values in Fisher's exact test. Due to this oversight, their extension of the ALERGIA algorithm is not reproducible.
+Adding to this is what was previously mentioned in Section~\ref{subsec:significant}, where the authors gave no explanation as to how they dealt with the problem of non-integer values in Fisher's exact test. Due to this oversight, their extension of the ALERGIA algorithm is not reproducible.
 
 
 \section{Application to Health Board Data}\label{sec:application}
