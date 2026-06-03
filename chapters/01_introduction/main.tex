@@ -1,69 +1,111 @@
 \chapter{Introduction}
 
 
-This research has been completed in collaboration with Cardiff and Vale University Health Board (CVUHB) within NHS Wales, UK, having received joint funding from an Engineering and Physical Sciences Research Council (EPSRC) Industrial Cooperative Awards in Science \& Technology alongside CVUHB. 
+This research has been completed in collaboration with Cardiff and Vale University Health Board (CVUHB) within NHS Wales, United Kingdom (UK). The project has received joint funding from an Engineering and Physical Sciences Research Council (EPSRC) Industrial Cooperative Awards in Science \& Technology and Cardiff and Vale University Health Board. 
 
-NHS Wales is the branch of the UK's publically funded National Health Service (NHS) that provides healthcare to the Welsh population. The system is divided into seven Health Boards, three NHS Trusts, and two Special Health Authorities, each responsible for delivering healthcare services to specific regions and populations. 
+NHS Wales is the publically funded healthcare system responsible for delivering healthcare services to the Welsh population. The system is orgnaised into seven Health Boards, three NHS Trusts, and two Special Health Authorities, each responsible for specific healthcare services, regions and populations. CVUHB is responsible for the planning and delivery of these services to the population of over half a million people in the Cardiff and Vale of Glamorgan areas. It also provides specialist services to patients from wider South and Mid Wales.
 
-CVUHB is responsible for the planning and delivery of these services to the population of over half a million people in the Cardiff and Vale of Glamorgan areas, as well as treating patients from the wider South and Mid Wales regions. Operating within the health board is the University Hospital of Wlaes (UHW), which is the largest hospital in Wales, and the third largest university hospital in the UK. With approximately 17,000 staff employed across all settings, and an annual spend of approximately £1.4 billion, CVUHB is one of the largest NHS organisations in Europe \citep{cavstructure}.
+Operating within the health board, the University Hospital of Wales (UHW) is the largest hospital in Wales, and the third largest university hospital in the UK. The health board employs approximately 17,000 staff across all settings, and has an annual spend of approximately £1.4 billion. It is therefore one of the largest NHS organisations in the country and plays a major role in the delivery of healthcare across Wales \citep{cavstructure}.
 
-As part of its \textit{Shaping Our Future Wellbeing (SOFW) Strategy}, the health board outlines it's long-term vision for improving population health and wellbeing, addresing health inequalities, and delivering high quality, sustainable healthcare services \citep{shapingourfuturewellbeing}. The strategy is centered around four strategic aims: putting people first, providing outstanding quality, delivering in the right places, and acting for the future.
+As part of its \textit{Shaping Our Future Wellbeing Strategy}, the health board outlines it's long-term vision for improving population health, addresing health inequalities, and delivering high quality, sustainable healthcare services \citep{shapingourfuturewellbeing}. The strategy is centered around four strategic aims: putting people first, providing outstanding quality, delivering in the right places, and acting for the future. These aims place emphasis on prevention and early intervention, personalised care, integrated services, better use of data and technology, and the need to predict changing demand and plan services accordingly.
 
-In doing so, the Health Board has placed an emphasis on prevention and early intervention, personalised care, integrated services, better use of data and technology, and the need to predict changing demand and plan services accordingly. 
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=0.7\textwidth]{chapters/01_introduction/figures/cav.png}
+    \end{center}
+    \caption{Cardiff and Vale University Health Board area in South Wales, UK (Map data from OpenStreetMap \citep{OpenStreetMap})}\label{cavmap}
+\end{figure}
 
-This thesis is aligned with the Health Board's strategic direction, and supports it in working to have the SOFW strategy implemented by 2035. By working closely with its Trauma \& Orthopaedics (T\&O) department, this research helps to understand musculoskeletal demand, model T\&O clinical pathways and care processes, and support evidence-based decision making to improve the planning and delivery of orthopaedic care. 
+This thesis is aligned with that strategic direction. It focuses on the planning and delivery of Trauma and Orthopaedic services, with particular emphasis on understanding musculoskeletal burden, modelling patient pathways and supporting evidence-based decision-making. The research develops a hybrid simulation framework that links population-level musculoskeletal demand with patient-level orthopaedic care pathways. In doing so, it aims to provide a modelling approach that can help healthcare decision-makers explore future demand, identify pathway pressures and evaluate potential interventions.
 
 
-\section{Trauma \& Orthopaedics}
+\section{Musculoskeletal Burden and Orthopaedic Services}
 
-Musculoskeletal (MSK) conditions are a substantial and growing burden on healthcare systems globally. These conditions affect the bones, joints, muscles, and connective tissues, and include over 150 different disorders including osteoarthritis, osteoporosis, fractures and back pain. The Global Burden of Disease (GBD) Study 2019 reported that approximately 1.71 billion people living with such conditions, making them the leading cause of disability worldwide \citep{cieza2020global}. 
+Musculoskeletal (MSK) conditions are a substantial and growing burden on healthcare systems globally. These conditions affect the bones, joints, muscles, and connective tissues, and include over 150 different disorders including osteoarthritis, osteoporosis, fractures and back pain. 
 
-The increasing burden of MSK conditions is closely linked to global demographic change. The World Health Organisation (WHO) has projected that by 2030, one in six of the world's population will be aged 60 years or older \citep{whoageing}. An ageing population means greater numbers of people are likely to experience frailty, poorer bone density, multiple comorbidities and functional decline. These characteristics place older populations at an increased risk and complexity of orthopaedic injury and trauma, such as fractures \citep{johnell2005predictive, cummings2002epidemiology}. Consequently, this will increase the demand for social and health services \citep{lunenfeld2013clinical}.
+The Global Burden of Disease (GBD) Study 2019 reported that approximately 1.71 billion people were living with such conditions, making them the leading cause of disability worldwide \citep{cieza2020global}. This is an increase of nearly 100\% since 1990, with the prevalence of MSK conditions rising steadily over the past three decades, as shown in Figure \ref{gbd_prevalence}. By 2035, the number of people living with MSK conditions is projected to increase to 2.16 billion \citep{liu2025global}.
 
-These demographic changes will have particular implications for Trauma \& Orthopaedics (T\&O) services. T\&O services are responsible for the diagnosis and treatment of conditions that relate to the body's musculoskeletal system, ranging fracture management to elective joint replacement surgery. As the prevalence of MSK conditions increases, the demand for both emergency and elective orthopaedic care is likely to rise. This increased pressure will impact these services holistically, from the demand for hospital beds and operating theatres, to outpatient care and rehabilitation services.
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=0.7\textwidth]{chapters/01_introduction/figures/gbd_prevalence_over_time.pdf}
+    \end{center}
+    \caption{Global prevalence of musculoskeletal disorders between 1990 and 2023, based on Global Burden of Disease estimates \citep{gbdresults}.}\label{gbd_prevalence}
+\end{figure}
 
-Alongisde these longer-term implications, T\&O services have also faced substantial short and medium-term disruptions following the COVID-19 pandemic. These departments were amongst the most severly impacted, with many elective surgical cases cancelled, inpatient stays reduced, outpatient services reconfigured, and orthopaedic staff reassigned to other hospital departments \citep{graichen2020role}. As a result, these changes contributed to significant backlogs in planned orthopaedic care.
 
-The consequences of delayed orthopaedic care can be severe, with patients experiencing increased pain, reduced mobility, and a decline in their overall quality of life \citep{jenkins2020early}. For patients awaiting major joint replacement surgery, these delays may result in particularly incapacitating conditions. Already in the UK, delays as a result of the pandemic have resulted in nearly twice the number of patients waiting for total hip or knee arthroplasty experiencing a state of life which can be considered as “worse than death” \citep{clement2021number}. The resulting worsening patient conditions may also have wider implications for health services, with patients requiring additional primary care consultations, pain management, or more complex and costly secondary care interventions. 
+The increasing burden of MSK conditions is closely linked to global demographic change. The World Health Organisation (WHO) has projected that by 2030, one in six of the world's population will be aged 60 years or older \citep{whoageing}. An ageing population means greater numbers of people are likely to experience frailty, poorer bone density, multiple comorbidities and functional decline. These factors increase both the likelihood and complexity of orthopaedic conditions and injuries, including fractures and degenerative joint disease \citep{johnell2005predictive, cummings2002epidemiology}. Consequently, healthcare systems are likely to experience increasing demand for musculoskeletal, orthopaedic, rehabilitation and social care services \citep{lunenfeld2013clinical}.
+
+These demographic changes will have particular implications for Trauma \& Orthopaedics (T\&O) services. T\&O services are responsible for the diagnosis and treatment of conditions that relate to the body's musculoskeletal system. These services cover a wide range of activity, from fracture management and emergency trauma care to outpatient assessment, elective surgery, joint replacement and follow-up care. As the prevalence and complexity of musculoskeletal conditions increase, demand for orthopaedic services is also expected to rise. This pressure will impact these services holistically, from primary care presentation, referral into secondary care, outpatient clinics, inpatient care, surgical waiting lists and rehabilitation services.
+
+Alongisde these longer-term implications, T\&O services have also faced substantial disruptions following the COVID-19 pandemic. T\&O departments were amongst the most severly impacted by the suspension and reconfiguration of elective care. Many elective procedures were cancelled or delayed, outpatient services were redesigned, inpatient capacity was reduced, and staff were redeployed to other parts of the hospital \citep{graichen2020role}. As a result, these changes contributed to significant backlogs in planned orthopaedic care.
+
+The consequences of delayed orthopaedic care can be severe, with patients experiencing increased pain, reduced mobility, and a decline in their overall quality of life \citep{jenkins2020early}. For patients awaiting major joint replacement surgery, these delays may result in particularly incapacitating conditions. Evidence from the pandemic in the UK suggests that delays to hip and knee arthroplasty procedures resulted in nearly twice the number of patients experiencing a state of life which can be considered as “worse than death” \citep{clement2021number}. Deterioration while waiting may also increase the complexity of subsequent treatment and lead to greater demand for primary care consultations, pain management, emergency care or more intensive secondary care interventions.
 
 There is also the possibility that the observed demand for T\&O services may not fully reflcet the underlying needs of the population. During periods of public health measures and restricted healthcare access, some patients may have delayed seeking care or avoided presenting altogether. As public behaviours and healthcare access normalises following the pandemic, there are concerns that previously unmet demand may return to the system, further exacerbating the pressures on T\&O services \citep{hsu2022global}. Again, the risk of this is particularly concerning for patients with conditions that may have worsened during the pandemic, as they may now require a more complex treatment plan.
 
-In all, these factors suggest that T\&O services face a combination of immediate system pressures, as well as longer-term issues relating to demographic change and demand growth. Improving the planning and delivery of orthopaedic care is therefore crucial to ensure that patients receive timely and effective treatment, and that health services can manage the increasing demand in a sustainable way. Managing these conditions also has a wider social and economic impact, as MSK conditions are associated with increased sick absence from work, and reduced productivity. In the UK, it is estimated that MSK problems cost the NHS £5 billion annually, and result in over 30 million lost working days every year \citep{govmsk, nhsenglandmskhealth}. 
+In all, these factors suggest that orthopaedic services face both immediate and long-term system pressures. Immediate pressures include tackling the post-pandemic waitlist backlogs and reducing unprecidented waiting times. On a longer-term basis, ageing populations, increasing MSK burden and changing patterns of comorbidities only threaten to exacerbate the pressures on these services. Improving the planning and delivery of orthopaedic care is therefore crucial to ensure that patients receive timely and effective treatment, while also ensuring the sustainability of healthcare systems in the face of these challenges.
 
-Given these challenges, there is a clear need for innovative appraoches that can support better understanding of 
+MSK conditions also have wider social and economic consequences, being associated with increased sick absence from work, and reduced productivity. In the UK, it is estimated that MSK problems cost the NHS £5 billion annually, and result in over 30 million lost working days every year \citep{govmsk, nhsenglandmskhealth}. The effective management of these conditions is therefore not only a clinical and operational challenge, but also of public health and economic importance.
 
-Operational Research and Management Sciences (OR/MS) methods have a rich  history of utilisation in healthcare applications stemming back to the 1950s \citep{Royston2009}, spanning a myriad of problems including: healthcare planning; management and logistics; healthcare practice and specialised and preventative healthcare, with the aim of optimising treatment plans and system performance \citep{rais2011operations}. As a surgical specialty that deals with the diagnosis and treatment of conditions that relate to the body's musculoskeletal system, many of these problems extend to T\&O treatments and settings. These encompass aspects such as resource optimisation for the allocation of hospital beds, operating theatres and equipment, process improvement to identify bottlenecks and patient throughput, and decision-making tools to evaluate the impact of different treatment options.
+\section{Methodological Framework}
 
-\section{Hybrid Modelling Framework Overview}
+The challenges facing orthopaedic services are complex because they arise from interactions between population health, patient behaviour, referral practices, clinical pathways and service capacity. Changes in musculoskeletal burden affect the number and severity of patients who may require care. Referral behaviour determines how many of these patients enter secondary care. Once referred, patients move through pathways that differ by condition, subspecialty, urgency, severity and treatment plan. At each stage, capacity constraints can generate queues, delays and further deterioration.
+
+Given these challenges, there is a clear need for modelling approaches that can link strategic and operational perspectives. In the context of orthopaedic services, a valuable modelling framework should be able to represent the population-level dynamics of musculoskeletal burden, how patients present and are referred into secondary care, how they progress through clinical pathways, and how capacity constraints impact waiting times. Such a framework would allow healthcare decision-makers to explore alternative scenarios, such as changes in referral behaviour, public health interventions to reduce MSK burden, or changes in service capacity.
+
+Operational Research and Management Sciences (OR/MS) methods are well suited to this type of problem, having a rich history of utilisation in healthcare applications stemming back to the 1950s \citep{Royston2009}. Such applications have have spanned healthcare planning, management and logistics, healthcare practice and specialised and preventative healthcare, with the aim of optimising treatment plans and system performance \citep{rais2011operations}. For T\&O services, such methods can be used to examine patient flows, waiting times, clinic capacities, referral management, and the interactions between primary and secondary care. 
+
+However, no single modelling method is likely to be sufficient to capture the full complexity of the problem. For example, system dynamics (SD) models are well suited to representing population-level dynamics and changes over time. Discrete event simulation (DES) models on the other hand, are better suited to representing individual patient-level processes, and capturing stochastic pathway behaviours. Data-driven pathway modelling can also be used to help learn the clinical pathways from patient-level data, and capture the complexity and variability of real-world clinical pathways. Therefore, a hybrid modelling approach that combines these methods may be necessary to capture the full range of dynamics at play.
+
+This thesis develops a hybrid simulation framework that combines SD, DES and grammatical inference. Doing so, the framework is designed to model the interactions between community-level MSK demand, referral demand and secondary care orthopaedic system performance. A conceptual overview of the framework is shown in Figure~\ref{fig:hybrid-framework-overview}.
+
+\input{chapters/01_introduction/bin/framework}
+
+At a population level, the SD component of the framework models the MSK burden in the community. The population with these conditions is divided into different severity states, providing an abstract representation of condition severity, and likely care requirements. The model captures the incidence of new cases, the progression of patients through different severity states, and the rates at which patients present to primary care and are referred into secondary care. The referral flows generated by this component are then used to inform the patient-level DES component.
+
+This structure allows the model to explore how changes in incidence, recovery, deterioration, presentation and referral behaviour affect future demand for orthopaedic care. It also allows demand to vary by severity, rather than treating all referrals as equivalent, which is important for understanding the implications of different patient cohorts on the secondary care system. 
+
+At a patient level, the DES component represents the clinical activities and care processes within the secondary care T\&O services at CVUHB. Patients of varying severity enter the model as referrals from primary care or other sources, and are assigned to different care pathways based on their condition and assigned subspecialty. They then move through their assigned pathway, which may include outpatient appointments, pre-operative assessments, inpatient care including surgery, and follow-up appointments. The model captures the capacity constraints at each stage of the pathway, and the resulting queues and waiting times. This allows the model to explore how changes in referral demand, patient severity, and service capacity impact the performance of the secondary care system,
+
+A distinctive feature of the framework is that the routing of patients through the DES model is informed by a machine learning grammatical inference component. Rather than defining every pathway manually, probabilistic deterministic finite automata are learned from historical patient-level pathway data. These automata represent the observed structure and variability of real patient routes through the service. This allows the model to capture the heteogeneity of patient pathways across subspecialties and severity levels, while also providing a data driven approach to pathway definition. 
+
+The hybrid structure therefore links the three outlined modelling layers. The SD component represents the development of MSK burden and referral pressure in the community. The DES represents the operational behaviour of the orthopaedic pathway. The grammatical inference component provides data driven pathway routing within the simulation. Together, these components provide a decision support framework for evaluating how changes in population demand, patient severity, referral behaviour and service capacity may affect orthopaedic waiting lists and patient flow.
+
+
 
 \section{Research Questions}
 
-In order to address the challenges the health board faces, whilst also making novel contributions to the operational research community, this thesis aims to answer a number of methodological research questions and practical implementation questions.
+The overall aim of this thesis is to develop and apply a hybrid simulation framework for modelling MSK burden and orthopaedic care pathways, in order to support strategic and operational planning for T\&O services. This research is based around the central research question of:
+
+\begin{center}
+    \textit{How can a hybrid simulation framework combining system dynamics, discrete-event simulation and data driven pathway mining support planning for orthopaedic services under varying musculoskeletal burden, referral demand and capacity constraints?}
+\end{center}
+
+This central question is supported by a number of sub-questions, which can be broadly categorised into methodological questions about the use of hybrid simulation, and practical implementation questions about the application of the framework to the T\&O services at CVUHB. These questions are outlined below:
 
 \begin{itemize}
     \item Methodological questions:
     \begin{enumerate}
-        \item What is the rationale behind using hybrid simulation methodology?
-        \item How is it possible to use hybrid simulation?
-        \item What challenges does the user face when using hybrid simulation?
+        \item How can population-level musculoskeletal burden, severity progression and referral behaviour be represented in a system dynamics model suitable for generating time-varying demand into secondary orthopaedic care?
+        \item How can patient-level orthopaedic care pathways be represented in a discrete-event simulation when routing behaviour varies by subspecialty and severity?
+        \item How can probabilistic deterministic finite automata learned from historical patient pathway data be incorporated into a discrete-event simulation to represent realistic and heterogeneous clinical pathway routing?
+        \item What are the benefits, limitations and validation challenges of using a hybrid modelling framework that combines system dynamics, discrete-event simulation and data driven pathway mining in the context of modelling orthopaedic services?
     \end{enumerate}
-    \item Practical implementation questions:
+    \item Applied questions:
     \begin{enumerate}
-        \item What is the optimal capacity needed to reduce the T\&O wait list sizes to meet the targets of the health board?
-        \item What impact could public health measures have on reducing the rate at which people develop orthopaedic conditions?
-        \item What impact does the increased wait list sizes and waiting times have on patient outcomes, and admission methods?
+        \item How do changes in community musculoskeletal burden, deterioration, recovery, presentation and referral behaviour affect future demand for orthopaedic services?
+        \item Which parts of the orthopaedic pathway create the greatest constraints on waiting times, backlog size and patient throughput under alternative demand scenarios?
+        \item What capacity changes, referral management policies or public health interventions are most likely to reduce waiting lists and improve timely access to orthopaedic care?
     \end{enumerate}
 \end{itemize}
-
-The methodological and practical implementation questions link together to ask separate questions to be considered to. For example, how useful is hybrid simulation methodology in creating a suitable tool to model the burden of orthopaedic disease and the Secondary care pathway? Can it provide a robust enough model to provide the health board with sufficient answers to how to reduce the patient backlog?
 
 \section{Thesis Structure}
 
 This thesis encompasses seven chapters, that address the previously outlined research questions. It is structured as follows:
 
 \begin{itemize}
-    \item Chapter 1 has provided an introduction to the research, outlining the context of the health board, the challenges facing T\&O services, and the research questions that this thesis aims to answer.
-    \item Chapter 2 
-    \item Chapter 3 explores the T\&O clinical pathway and care processes of CVUHB in detail, discusses the patient-level data that was used to inform the research, and identifies the key challenges and opportunities for improvement within the pathway.
-    \item Chapter 4 considers the approach in which to model the clinical pathways and care processes of the T\&O department. 
+    \item Chapter 1 has provided the context of the research, the challenges facing orthopaedics services, the rationale for a hybrid modelling framework, and the research questions that guide the thesis.
+    \item Chapter 2 reviews the relevant literature on orthopaedic care settings and treatments.
+    \item Chapter 3 describes the CVUHB T\&O care pathway, and the data used from the department used in this research. It outlines the service structure, relevant patient cohorts, preprocessing steps and patterns that motivate the modelling approach.
+    \item Chapter 4 presents the grammatical inference component used to learn patient pathways from historical data. It explains the use of probabilistic deterministic finite automata, the learning algorithm, and introduces a new array-based formulation of the algorithm and implementation in Python.
 \end{itemize}

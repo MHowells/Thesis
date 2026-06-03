@@ -91,7 +91,16 @@
 \usepackage{amsfonts}
 \usepackage{float}
 \usepackage{tikz}
-\usetikzlibrary{calc, automata, chains, arrows.meta, math}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{
+    calc, 
+    positioning,
+    automata, 
+    chains, 
+    arrows.meta, 
+    math
+}
 \usepackage{listings}
 \usepackage{multicol}
 \usepackage{cancel}
@@ -115,6 +124,139 @@
 \usepackage{subcaption}
 \usepackage[newfloat, lexerlinenos]{minted}
 \usepackage[nameinlink]{cleveref}
+
+% Hybrid framework figure colours
+\definecolor{hybridLow}{RGB}{220,50,100}
+\definecolor{hybridMedium}{RGB}{60,130,230}
+\definecolor{hybridHigh}{RGB}{240,180,30}
+
+\definecolor{hybridStateOutline}{RGB}{80,80,80}
+\definecolor{hybridQueueGrey}{RGB}{180,180,180}
+
+% Hybrid framework TikZ styles
+\tikzset{
+    hybridPanel/.style={
+        draw=black,
+        line width=1.0pt,
+        fill=white
+    },
+    hybridPanelTitle/.style={
+        font=\bfseries\normalsize
+    },
+    pdfaState/.style={
+        circle,
+        draw=hybridStateOutline,
+        thick,
+        minimum size=6.4mm,
+        inner sep=0pt,
+        fill=white,
+        font=\scriptsize
+    },
+    pdfaFinal/.style={
+        circle,
+        draw=hybridStateOutline,
+        thick,
+        minimum size=7.8mm,
+        inner sep=0pt
+    },
+    pdfaTransition/.style={
+        -Latex,
+        thin
+    },
+    pdfaLoop/.style={
+        -Latex,
+        thin,
+        looseness=8
+    },
+    desFlowHigh/.style={
+        -{Latex[length=1.8mm,width=1.2mm]},
+        line width=1.0pt,
+        draw=hybridHigh
+    },
+    desFlowMedium/.style={
+        -{Latex[length=1.8mm,width=1.2mm]},
+        line width=1.0pt,
+        draw=hybridMedium
+    },
+    desFlowLow/.style={
+        -{Latex[length=1.8mm,width=1.2mm]},
+        line width=1.0pt,
+        draw=hybridLow
+    },
+    lambdaLabel/.style={
+        font=\small
+    },
+    hybridSDStock/.style={
+        draw=hybridStateOutline,
+        minimum width=1.35cm,
+        minimum height=0.85cm,
+        fill=white,
+        font=\small
+    },
+    hybridConnectorLine/.style={
+        draw=black!70,
+        line width=0.8pt
+    },
+    hybridConnectorArrow/.style={
+        -Latex,
+        line width=0.9pt,
+        draw=black!70
+    },
+    hybridConnectorLabel/.style={
+        font=\small,
+        align=center
+    },
+}
+
+% DES queue-server block
+\newcommand{\drawDESQueueServer}[5]{%
+    % #1 = queue-server name prefix
+    % #2 = x-coordinate of queue left edge
+    % #3 = y-coordinate of queue centre
+    % #4 = colour
+    % #5 = service label
+
+    % Queue dimensions
+    \def\queueWidth{1.45}
+    \def\queueHeight{0.55}
+    \def\serverRadius{0.28}
+
+    % Coordinates
+    \coordinate (#1-q-west) at (#2,#3);
+    \coordinate (#1-q-east) at ($(#1-q-west)+(\queueWidth,0)$);
+    \coordinate (#1-s-centre) at ($(#1-q-east)+(\serverRadius,0)$);
+
+    % Queue rectangle
+    \draw[draw=#4, line width=0.7pt, fill=white]
+        ($(#1-q-west)+(0,0.5*\queueHeight)$)
+        rectangle
+        ($(#1-q-west)+(\queueWidth,-0.5*\queueHeight)$);
+
+    % Queue compartment lines
+    \foreach \i in {1,...,5}{%
+        \draw[draw=#4!60, line width=0.5pt]
+            ($(#1-q-west)+(\queueWidth-\i*0.22,0.5*\queueHeight)$)
+            --
+            ($(#1-q-west)+(\queueWidth-\i*0.22,-0.5*\queueHeight)$);
+    }
+
+    % Service circle, touching the queue
+    \draw[draw=#4, line width=0.7pt, fill=white]
+        (#1-s-centre) circle [radius=\serverRadius]
+        node[font=\scriptsize] {#5};
+
+    % Useful named coordinates for later routing
+    \coordinate (#1-in) at (#1-q-west);
+    \coordinate (#1-out) at ($(#1-s-centre)+(\serverRadius,0)$);
+    \coordinate (#1-service-north) at ($(#1-s-centre)+(0,\serverRadius)$);
+    \coordinate (#1-service-south) at ($(#1-s-centre)+(0,-\serverRadius)$);
+}
+
+\newcommand{\drawHybridQueueCells}[1]{%
+    \foreach \x in {-0.42,-0.21,0,0.21,0.42}{%
+        \draw[black] ($(#1.center)+(\x,-0.22)$) -- ($(#1.center)+(\x,0.22)$);%
+    }%
+}
 
 \newenvironment{revision}
   {\begingroup\color{blue}}

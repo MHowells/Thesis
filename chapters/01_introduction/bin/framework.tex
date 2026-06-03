@@ -1,0 +1,313 @@
+\begin{figure}[htbp]
+\centering
+
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm, >=Latex]
+
+% PANELS
+\draw[hybridPanel] (0.00,3.90) rectangle (6.40,8.60);
+\draw[hybridPanel] (6.80,3.90) rectangle (13.20,8.60);
+
+\node[hybridPanelTitle] at (3.20,8.10) {Pathway Learning};
+\node[hybridPanelTitle] at (10.00,8.10) {System Dynamics Model};
+
+
+% TOP LEFT PANEL: PATHWAY LEARNING
+
+\begin{scope}
+
+% Low-severity illustrative path
+\node[pdfaState, draw=hybridLow] (pl0) at (2.10,7.30) {*};
+\node[pdfaState, draw=hybridLow] (pl1) at (3.25,7.30) {0};
+\node[pdfaState, draw=hybridLow] (pl2) at (4.40,7.30) {1};
+\node[pdfaFinal, draw=hybridLow] (pl2f) at (pl2) {};
+
+\draw[pdfaTransition] (pl0) -- node[above, font=\scriptsize] {1.0} (pl1);
+\draw[pdfaTransition] (pl1) -- node[above, font=\scriptsize] {$A$} (pl2);
+\draw[pdfaLoop, draw=black] (pl2f) to[out=15,in=-15]
+    node[right, font=\scriptsize] {$C$} (pl2f);
+
+\end{scope}
+
+\begin{scope}[xshift=0.50cm, yshift=0.2cm]
+
+% Medium-severity illustrative path
+\node[pdfaState, draw=hybridMedium] (pm0) at (0.95,6.10) {*};
+\node[pdfaState, draw=hybridMedium] (pm1) at (2.10,6.10) {0};
+\node[pdfaState, draw=hybridMedium] (pm2) at (3.25,6.10) {1};
+\node[pdfaFinal, draw=hybridMedium] (pm2f) at (pm2) {};
+\node[pdfaState, draw=hybridMedium] (pm3) at (4.40,6.10) {2};
+\node[pdfaFinal, draw=hybridMedium] (pm3f) at (pm3) {};
+
+\draw[pdfaTransition] (pm0) -- node[above, font=\scriptsize] {1.0} (pm1);
+\draw[pdfaTransition]
+    (pm1) to[out=-35,in=-145,looseness=1.0]
+    node[below, font=\scriptsize] {$D$} (pm3f);
+\draw[pdfaTransition] (pm1) -- node[above, font=\scriptsize] {$A$} (pm2f);
+\draw[pdfaTransition] (pm2f) -- node[above, font=\scriptsize] {$C$} (pm3f);
+
+\end{scope}
+
+\begin{scope}[yshift=-0.10cm]
+
+% High-severity illustrative path
+\node[pdfaState, draw=hybridHigh] (ph0) at (0.95,5.00) {*};
+\node[pdfaState, draw=hybridHigh] (ph1) at (2.10,5.00) {0};
+\node[pdfaState, draw=hybridHigh] (ph2) at (3.25,5.00) {1};
+\node[pdfaState, draw=hybridHigh] (ph3) at (4.40,5.00) {3};
+\node[pdfaState, draw=hybridHigh] (ph4) at (5.55,5.00) {6};
+\node[pdfaFinal, draw=hybridHigh] (ph4f) at (ph4) {};
+
+\draw[pdfaTransition] (ph0) -- node[above, font=\scriptsize] {1.0} (ph1);
+\draw[pdfaTransition] (ph1) -- node[above, font=\scriptsize] {$A$} (ph2);
+\draw[pdfaTransition] (ph2) -- node[above, font=\scriptsize] {$E$} (ph3);
+\draw[pdfaLoop, draw=black]
+    (ph2) to[out=-70,in=-110,looseness=4]
+    node[below, font=\scriptsize] {$B$} (ph2);
+\draw[pdfaTransition]
+    (ph2) to[out=-35,in=-145,looseness=1.0]
+    node[below, font=\scriptsize] {$D$} (ph3);
+\draw[pdfaTransition] (ph3) -- node[above, font=\scriptsize] {$E$} (ph4f);
+\draw[pdfaTransition]
+    (ph3) to[out=-35,in=-145,looseness=1.0]
+    node[below, font=\scriptsize] {$D$} (ph4f);
+
+\end{scope}
+
+
+% TOP RIGHT PANEL: SYSTEM DYNAMICS MODEL
+
+\begin{scope}[xshift=0.05cm, yshift=-0.30cm]
+
+% Stocks
+\node[hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (sdLow)
+    at (7.65,6.65) {Low};
+
+\node[hybridSDStock, minimum width=1.70cm, minimum height=0.85cm] (sdMedium)
+    at (10.00,6.65) {Medium};
+
+\node[hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (sdHigh)
+    at (12.25,6.65) {High};
+
+% Geometry parameters
+\def\pipeHalfHeight{0.09}
+\def\arrowLength{0.18}
+\def\arrowHalfHeight{0.15}
+
+% Pipe: Low -> Medium
+\coordinate (lmPipeEnd) at ($(sdMedium.west)+(-\arrowLength,0)$);
+
+% Pipe outline
+\draw[draw=black!70, line width=0.7pt]
+    ($(sdLow.east)+(0,\pipeHalfHeight)$) -- ($(lmPipeEnd)+(0.07,\pipeHalfHeight)$);
+\draw[draw=black!70, line width=0.7pt]
+    ($(sdLow.east)+(0,-\pipeHalfHeight)$) -- ($(lmPipeEnd)+(0.07,-\pipeHalfHeight)$);
+\draw[draw=black!70, line width=0.7pt]
+    ($(sdLow.east)+(0,-\pipeHalfHeight)$) -- ($(sdLow.east)+(0,\pipeHalfHeight)$);
+
+% Valve
+\coordinate (valveLM) at ($(sdLow.east)!0.6!(lmPipeEnd)$);
+\draw[draw=black!70, line width=0.7pt, fill=white]
+    (valveLM) circle [radius=\pipeHalfHeight];
+
+% Open arrowhead
+\draw[draw=black!70, line width=0.7pt]
+    ($(lmPipeEnd)+(0,\arrowHalfHeight)$) -- (sdMedium.west);
+\draw[draw=black!70, line width=0.7pt]
+    ($(lmPipeEnd)+(0,-\arrowHalfHeight)$) -- (sdMedium.west);
+
+
+% Pipe: Medium -> High
+\coordinate (mhPipeEnd) at ($(sdHigh.west)+(-\arrowLength,0)$);
+
+% Pipe outline
+\draw[draw=black!70, line width=0.7pt]
+    ($(sdMedium.east)+(0,\pipeHalfHeight)$) -- ($(mhPipeEnd)+(0.07,\pipeHalfHeight)$);
+\draw[draw=black!70, line width=0.7pt]
+    ($(sdMedium.east)+(0,-\pipeHalfHeight)$) -- ($(mhPipeEnd)+(0.07,-\pipeHalfHeight)$);
+\draw[draw=black!70, line width=0.7pt]
+    ($(sdMedium.east)+(0,-\pipeHalfHeight)$) -- ($(sdMedium.east)+(0,\pipeHalfHeight)$);
+
+% Valve
+\coordinate (valveMH) at ($(sdMedium.east)!0.6!(mhPipeEnd)$);
+\draw[draw=black!70, line width=0.7pt, fill=white]
+    (valveMH) circle [radius=\pipeHalfHeight];
+
+% Open arrowhead
+\draw[draw=black!70, line width=0.7pt]
+    ($(mhPipeEnd)+(0,\arrowHalfHeight)$) -- (sdHigh.west);
+\draw[draw=black!70, line width=0.7pt]
+    ($(mhPipeEnd)+(0,-\arrowHalfHeight)$) -- (sdHigh.west);
+
+% Deterioration labels
+\node[font=\scriptsize] at ($(valveLM)+(0,0.84)$) {deterioration};
+\draw[-{Latex[length=1.4mm,width=1.0mm]}, draw=black!70, line width=0.6pt]
+    ($(valveLM)+(0,0.68)$) -- ($(valveLM)+(0,\pipeHalfHeight)$);
+
+\node[font=\scriptsize] at ($(valveMH)+(0,0.84)$) {deterioration};
+\draw[-{Latex[length=1.4mm,width=1.0mm]}, draw=black!70, line width=0.6pt]
+    ($(valveMH)+(0,0.68)$) -- ($(valveMH)+(0,\pipeHalfHeight)$);
+
+% Referral outputs from each stock
+\draw[desFlowLow]    (sdLow.south) -- ++(0,-0.65);
+\draw[desFlowMedium] (sdMedium.south) -- ++(0,-0.65);
+\draw[desFlowHigh]   (sdHigh.south) -- ++(0,-0.65);
+
+\node[lambdaLabel, text=hybridLow, font=\small]
+    at ($(sdLow.south)+(0,-0.90)$) {$\Lambda_1(t)$};
+\node[lambdaLabel, text=hybridMedium, font=\small]
+    at ($(sdMedium.south)+(0,-0.90)$) {$\Lambda_2(t)$};
+\node[lambdaLabel, text=hybridHigh, font=\small]
+    at ($(sdHigh.south)+(0,-0.90)$) {$\Lambda_3(t)$};
+
+\end{scope}
+
+
+% LOWER PART OF FRAMEWORK
+
+\begin{scope}[yshift=-0.80cm]
+
+% Bottom DES panel
+\draw[hybridPanel] (0.00,0.15) rectangle (13.20,3.95);
+\node[hybridPanelTitle] at (6.60,3.55) {Discrete-Event Simulation};
+
+% MIDDLE CONNECTOR
+\coordinate (pathwayConnectorStart) at (3.20,4.70);
+\coordinate (referralConnectorStart) at (10.00,4.70);
+
+% Top edge of the DES panel
+\coordinate (desConnectorEnd) at (6.60,3.95);
+
+% Join point just above the DES panel
+\coordinate (connectorJoin) at (6.60,4.25);
+
+% Pathway sequences connector
+\draw[hybridConnectorLine]
+    (pathwayConnectorStart) -- (3.20,4.55) -- (connectorJoin);
+
+%\node[hybridConnectorLabel, anchor=south]
+%    at (3.20,4.55) {Pathway sequences};
+
+% Referral rates connector
+\draw[hybridConnectorLine]
+    (referralConnectorStart) -- (10.00,4.55) -- (connectorJoin);
+
+%\node[hybridConnectorLabel, anchor=south]
+%    at (10.00,4.55) {Referral rates};
+
+% Central arrow into the DES panel
+\draw[hybridConnectorArrow]
+    (connectorJoin) -- (desConnectorEnd);
+
+% BOTTOM PANEL: DISCRETE-EVENT SIMULATION
+
+\begin{scope}[xshift=0.35cm, yshift=-0.35cm]
+
+% Incoming arrival rates
+\node[lambdaLabel, text=hybridLow, anchor=east, font=\scriptsize] 
+    at (1.95,2.58) {$\Lambda_1(t)$};
+\node[lambdaLabel, text=hybridMedium, anchor=east, font=\scriptsize] 
+    at (1.95,2.25) {$\Lambda_2(t)$};
+\node[lambdaLabel, text=hybridHigh, anchor=east, font=\scriptsize] 
+    at (1.95,1.92) {$\Lambda_3(t)$};
+
+\draw[desFlowLow]   (2.05,2.58) -- (3.10,2.58);
+\draw[desFlowMedium] (2.05,2.25) -- (3.10,2.25);
+\draw[desFlowHigh]    (2.05,1.92) -- (3.10,1.92);
+
+% Initial queue and server block
+\drawDESQueueServer{q0}{3.25}{2.25}{black}{}
+
+% Upper branch
+\drawDESQueueServer{q1}{6.25}{2.95}{black}{}
+\drawDESQueueServer{q2}{8.70}{2.95}{black}{}
+
+% Lower branch
+\drawDESQueueServer{q3}{6.25}{1.25}{black}{}
+\drawDESQueueServer{q4}{8.70}{1.25}{black}{}
+
+
+% Branching from initial queue-server
+
+% Branching starts: points offset from initial queue-server output
+\coordinate (branchLowStart)    at ($(q0-out)+(0.25, 0.25)$);
+\coordinate (branchMediumStart) at ($(q0-out)+(0.35, 0.12)$);
+\coordinate (branchMediumStart2) at ($(q0-out)+(0.35, -0.12)$);
+\coordinate (branchHighStart)   at ($(q0-out)+(0.25,-0.25)$);
+\coordinate (branchHighStart2)   at ($(q0-out)+(0.45,-0.00)$);
+
+% Branching ends: points offset from destination queue-server inputs
+\coordinate (branchLowEnd)    at ($(q1-in)+(0.00, 0.20)$);
+\coordinate (branchMediumEnd) at ($(q1-in)+(0.00, 0.00)$); 
+\coordinate (branchHighEnd2) at ($(q1-in)+(0.00, -0.20)$); 
+\coordinate (branchHighEnd)    at ($(q3-in)+(0.00, -0.10)$);
+\coordinate (branchMediumEnd2) at ($(q3-in)+(0.00, 0.10)$); 
+
+% Points level with destination queues
+\coordinate (branchLowTop)     at ($(branchLowStart |- branchLowEnd)$);
+\coordinate (branchMediumTop)  at ($(branchMediumStart |- branchMediumEnd)$);
+\coordinate (branchMediumTop2) at ($(branchMediumStart2 |- branchMediumEnd2)$);
+\coordinate (branchHighBottom) at ($(branchHighStart |- branchHighEnd)$);
+\coordinate (branchHighBottom2) at ($(branchHighStart2 |- branchHighEnd2)$);
+
+% Low-severity route: steps upward, then right into upper queue 
+\draw[desFlowLow]
+    ($(q0-out)+(0,0.25)$)
+    -- (branchLowStart)
+    -- (branchLowTop)
+    -- (branchLowEnd);
+
+% Medium-severity route: steps upward, then right into upper/right queue
+\draw[desFlowMedium]
+    ($(q0-out)+(0,0.12)$)
+    -- (branchMediumStart)
+    -- (branchMediumTop)
+    -- (branchMediumEnd);
+ 
+% Medium-severity route: steps downward, then right into lower queue
+\draw[desFlowMedium]
+    ($(q0-out)+(0,-0.12)$) 
+    -- (branchMediumStart2)
+    -- (branchMediumTop2)
+    -- (branchMediumEnd2);
+
+% High-severity route: steps downward, then right into lower queue
+\draw[desFlowHigh]
+    ($(q0-out)+(0,-0.25)$)
+    -- (branchHighStart)
+    -- (branchHighBottom)
+    -- (branchHighEnd);
+
+% High-severity route: steps downward, then right into lower queue 
+\draw[desFlowHigh]
+    ($(q0-out)+(0,0)$)
+    -- (branchHighStart2)
+    -- (branchHighBottom2)
+    -- (branchHighEnd2);
+
+% Downstream routing
+\draw[desFlowLow]   ($(q1-out)+(0,0.20)$) -- ($(q2-in)+(0,0.20)$);
+\draw[desFlowMedium] (q1-out) -- ++(0,0) |- (q2-in);
+\draw[desFlowHigh] ($(q1-out)+(0,-0.20)$) -- ++(0.20,0) |- ($(q4-in)+(0,0.20)$);
+\draw[desFlowMedium] (q3-out) -- ++(0,0) |- (q4-in);
+\draw[desFlowHigh]    ($(q3-out)+(0,-0.20)$) -- ($(q4-in)+(0,-0.20)$);
+
+% Exits
+\draw[desFlowLow]   (q1-service-north) -- ++(0,0.35);
+\draw[desFlowMedium] ($(q2-service-north)+(0.08,0)$) -- ++(0,0.35);
+\draw[desFlowLow]   ($(q2-service-north)+(-0.08,0)$) -- ++(0,0.35);
+\draw[desFlowMedium] ($(q3-service-south)+(-0.08,0)$) -- ++(0,-0.35);
+\draw[desFlowHigh]   ($(q3-service-south)+(0.08,0)$) -- ++(0,-0.35);
+\draw[desFlowMedium] ($(q4-service-south)+(-0.08,0)$) -- ++(0,-0.35);
+\draw[desFlowHigh]   ($(q4-service-south)+(0.08,0)$) -- ++(0,-0.35);
+
+\end{scope}
+
+\end{scope}
+
+\end{tikzpicture}%
+}
+
+\caption{Conceptual overview of the hybrid modelling framework.}
+\label{fig:hybrid-framework-overview}
+\end{figure}
