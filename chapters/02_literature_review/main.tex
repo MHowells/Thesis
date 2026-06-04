@@ -1,10 +1,14 @@
-\chapter{Literature Review}
+\chapter{Literature Review}\label{chap:literature}
 
 \section{Introduction}\label{tandoreview}
+
+\begin{revision}
 
 This chapter encompasses much of the research paper \textit{`Fractured Systems: A Literature Review of OR\slash MS Methods Applied to Orthopaedic Care Settings and Treatments'}, which was published in the Health Systems journal \citep{howells}. The paper presents an overview of the literature of OR/MS methods applied to orthopaedic settings and treatments, with the aim of identifying key areas of focus and research gaps. The review is structured around a taxonomy that classifies papers according to their general context, medical context, and methodological context.
 
 The review features publications over the period of 1991-2022, with the majority of papers published in the last decade. The search has not been updated since the publication of the paper, as the findings of the review are representative of the literature up to the end of 2022, and were influential in guiding the direction of the research in this thesis. 
+
+\end{revision}
 
 Previous OR/MS literature reviews have looked at applications of such methods to various healthcare departments, sectors, and planning decisions each highlighting the key trends and breadth of OR/MS applications within their respective area. Reviews that have considered particular planning decisions within healthcare typically look across how this problem has been been considered across departments or specialties. For example, \citet{hulshof2012taxonomic} produced a taxonomy of OR/MS methods for identifying and classifying planning and control decisions in resource capacity planning and control. Papers were categorised across four decisions levels, as well as a spectrum of six services in healthcare delivery. \citet{aspland2021clinical} present a classification of problems related to clinical pathway modelling, including the scope and extent to which they have been modelled. Further to these, \citet{volland2017material} present an approach to classify literature pertaining to material logistics management within hospitals, separating literature into four mean streams to analyse. 
 
@@ -674,13 +678,25 @@ The aim of this review was to quantify and taxonomise the current breadth of OR/
 The findings of this review highlight certain areas of advised focus that future research may consider, as discussed in Section \ref{Discussion}. The key considerations for the directions of future research are summarised as follows:
 
 \begin{itemize}
-    \item The modelling of multiple care areas, and in particular the holistic pathway within secondary/tertiary care, could be considered, to allow healthcare providers to ascertain a more complete picture of the patient's journey, and the effect of patient flow through the system. 
-`   \item Increased focus on resource capacity planning, in particular day-to-day operations, may be considered to help ensure systems operate as efficiently as possible and alleviate any bottlenecks in the system. The most noteworthy gap found in this context was for time-related outcomes. 
+    \item The modelling of multiple care areas, and in particular the holistic pathway within secondary and tertiary care, could be considered, to allow healthcare providers to ascertain a more complete picture of the patient's journey, and the effect of patient flow through the system. 
+    \item Increased focus on resource capacity planning, in particular day-to-day operations, may be considered to help ensure systems operate as efficiently as possible and alleviate any bottlenecks in the system. The most noteworthy gap found in this context was for time-related outcomes. 
     \item Increased attention to applying optimisation, simulation and queueing theory methodologies that can be used to tackle problems relating to appointment scheduling and waiting list management, where time-related outcomes are key performance indicators.
     \item There is space in the literature for increased applications of mixed-methodologies, to provide more powerful tools for optimising the performance of orthopaedic systems and treatments. 
     \item The reporting of model implementation is low and may be improved where possible to highlight the success of OR/MS model applications in the real world.
     \item Given the global phenomenon of an ageing population, the increased applications of OR/MS methods in orthopaedics, particularly in countries where such applications have been limited thus far, could yield significant benefits.
 \end{itemize}
+
+\begin{revision}
+
+These findings have helped directly inform several of the modelling decisions and approaches taken in this thesis. First, the observed lack of holistic pathway modelling motivates the development of a model that considers the full patient pathway, from referral to follow-up, rather than focusing on a single isolated part of the pathway. Through working with the orthopaedic department at Cardiff and Vale University Health Board, valuable insights into the full pathway and the interactions between it's activities were gained, which has helped to inform the development of our model. A more detailed understanding of the orthopaedic pathway is outlined in Chapter~\ref{chap:data}.
+
+Second, the identified gap in time-related outcomes supports the development of a model that considers outcome measures such as waiting times, queue lengths and throughput, which are key performance indicators for the efficient operation of a healthcare system. These outcomes have been central to the development of the model, and are used to assess various scenarios and interventions, as outlined in Chapter~\ref{chap:experiments}.
+
+Third, in terms of methodology, simulation helps to address the above gaps by not only providing a powerful tool for modelling complex systems like holistic care pathways, but also by being a useful method for the modelling of time-related outcomes. A discrete-event simulation model was initially identified as the most appropriate method for modelling the orthopaedic pathway, given its ability to represent complex systems and capture time-related outcomes. At this point in the development of the model, the potential use of mixed-methodologies, which were found to be underutilised in the literature, was kept in mind going forward. The benefits of this approach became more apparent as the model was developed, as outlined in subsequent chapters.
+
+Finally, the limited reporting of model implementation in the literatre has influenced the emphasis placed on transparency, reproducibility and reporting of the implementation process throughout this thesis. The results of this review have been made fully transparent and reproducible as discussed in Section~\ref{studyselection}, while more detailed reporting of the implementation of the models are provided in Chapter~\ref{chap:pathway_mining} and Chapter~\ref{chap:simulation}.
+
+\end{revision}
 
 To conclude, orthopaedic health systems and treatments are vital to patients suffering with musculoskeletal conditions by aiding their recovery and offering an improved quality of life. With the current stresses these systems are under, as well as the impending threat of increased demand, these systems face being stretched to the limit. 
 
