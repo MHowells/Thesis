@@ -74,6 +74,13 @@ A PDFA $\mathcal{A}$, can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $\
     \item $\pi_\tau(q_i)$ is a function that assigns each state a probability to be final.
 \end{itemize}
 
+Additionally, when considering the non-probabilistic case, a deterministic finite automaton (DFA), the following notation can also be defined:
+\begin{itemize}
+    \item $N$ is the total number of sequences in the dataset.
+    \item $n(q_i, z)$ is the number of sequences outgoing from state $q_i$ via the transition labelled by the symbol $z$.
+    \item $n_\tau(q_i)$ is the number of sequences terminating at state $q_i$.
+\end{itemize}
+
 A PDFA can be used to generate a set of strings using the transition probabilities. This set is referred to as the language of the PDFA, and is denoted as $L(\mathcal{A})$. It contains all possible strings that can be generated with a probability greater than zero, with the sum of these probabilities being equal to 1, giving a probability distribution. The language of the PDFA is defined as,
 
 \begin{equation}
@@ -128,18 +135,27 @@ It first constructs a Prefix-Tree Acceptor (PTA) from the input sequences, which
 
 \begin{figure}[H]
     \centering
+
     \begin{subfigure}{1.0\linewidth}
         \centering
-        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_model_ppta.pdf}
+        \includegraphics[
+            width=0.8\textwidth
+        ]{chapters/04_pathway_mining/figures/toy_pta.pdf}
         \caption{An example of a Prefix Tree Acceptor (PTA).}
     \end{subfigure}
-    \hfill
+
+    \vspace{1em}
+
     \begin{subfigure}{0.8\linewidth}
-        \centering 
-        \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/example_tree.gv.pdf}
-        \caption{Key for the PTA. Double circle nodes are final states.}
-    \end{subfigure} 
-    \caption{A Prefix Tree Acceptor (PTA) with key, built from the example set of strings in Table~\ref{tab:toy_model}.}\label{ppta}
+        \centering
+        \input{chapters/04_pathway_mining/bin/pta_key.tex}
+        \caption{Schematic key to the state and transition notation for a PTA. Double circled nodes are nodes where some sequences terminate.}
+    \end{subfigure}
+
+    \caption{
+        A Prefix Tree Acceptor (PTA) constructed from the example set of strings in Table~\ref{tab:toy_model}, together with a schematic key to the notation.
+    }
+    \label{ppta}
 \end{figure}
 
 The algorithm then selects states for merging in a lexicographical order, and attempts to merge those that are deemed sufficiently similar, or ``compatible'', according to a given compatibility function. The compatibility function used in ALERGIA is determined through a statistical test leveraging Hoeffding's bound \citep{hoeffding1963probability}, which provides a threshold for determining when two states have sufficiently similar outgoing transition probabilities within a given confidence interval. 
@@ -236,7 +252,7 @@ To determine compatibility, Hoeffding's bound (Equation~\ref{hoeffding}) must ho
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/test_first_merge.gv.pdf}
+        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_pta_check_first_merge.pdf}
     \end{center}
     \vspace{-0.8cm}\caption{The first pair of states checked for this tree are states 0 and 1.}
     \label{ppta_merge_one}
@@ -266,7 +282,7 @@ The algorithm then considers the next possible merge for state $q_0$, which is w
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/test_second_merge.gv.pdf}
+        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_pta_first_merge.pdf}
     \end{center}
     \vspace{-0.8cm}\caption{The non-deterministic tree produced by merging states 0 and 2.}
     \label{ppta_merge_two}
@@ -278,7 +294,7 @@ Since all successor states of state $q_0$ have been evaluated, the algorithm mov
 
 \begin{figure}[H]
     \begin{center}
-        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/test_third_merge.gv.pdf}
+        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_pta_recursive_merge.pdf}
     \end{center}
     \vspace{-0.8cm}\caption{The deterministic tree produced by merging states 1 and 2.}
     \label{ppta_merge_three}
@@ -290,16 +306,16 @@ ALERGIA terminates when there are no more possible merges according to the compa
     \centering
     \begin{subfigure}{1.0\linewidth}
         \centering
-        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_model_pdfa.pdf}
+        \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/toy_pdfa.pdf}
         \caption{An example of a Probabilistic Deterministic Finite Automaton (PDFA), the generalised version of the PPTA in Figure~\ref{ppta}.}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{1.0\linewidth}
-        \centering 
-        \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/example_pdfa.gv.pdf}
-        \caption{Key for the PDFA. Double circle nodes are final states.}
-    \end{subfigure} 
-    \caption{A Probabilistic Deterministic Finite Automaton (PDFA) with key, generalised from the PTA in Figure~\ref{ppta}.}
+    \begin{subfigure}{0.8\linewidth}
+        \centering
+        \input{chapters/04_pathway_mining/bin/pdfa_key.tex}
+        \caption{Schematic key to the state and transition notation for a PDFA. Double circled nodes are nodes where some sequences terminate.}
+    \end{subfigure}
+    \caption{A Probabilistic Deterministic Finite Automaton (PDFA) generalised from the PTA in Figure~\ref{ppta}, together with a schematic key to the notation.}
     \label{pdfa}
 \end{figure}
 
@@ -354,7 +370,7 @@ The initial PTA, the PDFA and algorithmic steps of ALERGIA can be equivalently f
 
 An entry of the array, $m_{z, i, j}$, corresponds to the probability of transitioning from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via letter $z \in \mathit{Z}$. This array can then be manipulated following the steps of the ALERGIA algorithm, to ultimately obtain the final PDFA.
 
-Note that the initial set of states also includes an additional state, the ``starting state'', $*$. It is assumed that the probability of transitioning from $*$ to $q_0$ is 1 via the first symbol $z$. While this assumption does not reflect the actual dataset, it has no effect on the results of the algorithm. Instead, it acts as a necessary inclusion for the matrix-based representation, so it is possible to track how many sequences enter and terminate at the true intial state, $q_0$.
+Note that the initial set of states also includes an additional state, the starting state, denoted by $*$. The probability of transitioning from $*$ to $q_0$ is 1 and is stored via the first alphabet layer of the array. While this assumption does not reflect the actual dataset, it has no effect on the results of the algorithm. Instead, it acts as a necessary inclusion for the matrix-based representation, so it is possible to track how many sequences enter and terminate at the true intial state, $q_0$.
 
 As a starting point, obtaining the number of sequences entering a given state $n(q_i)$, can be obtained by summing the probabilities of all transitions leading to $q_i$ from all other states. This can be expressed as:
 

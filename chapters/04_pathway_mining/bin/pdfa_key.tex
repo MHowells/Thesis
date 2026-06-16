@@ -1,0 +1,60 @@
+\begin{tikzpicture}[font=\small]
+
+    \tikzset{
+        state/.style={
+            circle,
+            draw,
+            line width=1.0pt,
+            minimum size=20mm,
+            inner sep=0pt
+        },
+        terminal/.style={
+            state,
+            double,
+            double distance=3pt,
+            minimum size=20mm,
+            font=\footnotesize
+        },
+        transition/.style={
+            -{Stealth[length=1.8mm,width=1.3mm]},
+            line width=1.0pt
+        }
+    }
+
+    \node[state] (start) at (0,0) {$\ast$};
+    \node[state] (q0) at (4.1,0) {$q_0$};
+
+    \node[terminal] (q1) at (9.2,1.25)
+        {$q_1\!:\,n_{\tau}(q_1)$};
+
+    \node[terminal] (q2) at (9.2,-1.25)
+        {$q_2\!:\,n_{\tau}(q_2)$};
+
+    \draw[transition]
+        (start) -- node[above] {$N$} (q0);
+
+    \draw[transition]
+        (q0) --
+        node[
+            pos=0.50,
+            above,
+            yshift=2.5mm,
+            inner sep=1pt,
+            font=\footnotesize
+        ]
+        {$z_0 : n(q_1,z_0)$}
+        (q1);
+
+    \draw[transition]
+        (q0) --
+        node[
+            pos=0.50,
+            below,
+            yshift=6.5mm,
+            inner sep=1pt,
+            font=\footnotesize
+        ]
+        {$z_1 : n(q_2,z_1)$}
+        (q2);
+
+\end{tikzpicture}

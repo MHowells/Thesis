@@ -2,3 +2,5 @@ PWD C:\Users\c1611232\OneDrive - Cardiff University\Desktop\Thesis\64c7c5f0995f6
 INPUT C:\Users\c1611232\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
 INPUT c:\Users\c1611232\OneDrive - Cardiff University\Desktop\Thesis\64c7c5f0995f670ead290cc7\chapters\01_introduction\bin\framework.tex
 OUTPUT framework.log
+OUTPUT framework.pdf
+INPUT C:\Users\c1611232\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
