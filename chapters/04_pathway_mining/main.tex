@@ -316,7 +316,7 @@ ALERGIA terminates when there are no more possible merges according to the compa
         \caption{Schematic key to the state and transition notation for a PDFA. Double circled nodes are nodes where some sequences terminate.}
     \end{subfigure}
     \caption{A Probabilistic Deterministic Finite Automaton (PDFA) generalised from the PTA in Figure~\ref{ppta}, together with a schematic key to the notation.}
-    \label{pdfa}
+    \label{fig:pdfa}
 \end{figure}
 
 The flow of the algorithm was adapted by \citet{higuera2010grammatical}, to incorporate the red-blue based framework of \citet{lang1998results}. This approach focuses on selectively merging adjacent states in the tree, rather than exhaustively comparing all state pairs. This reduces the number of comparisons needed, and thus significantly lowers the computational complexity of the algorithm. The modified algorithm, with the red-blue framework, is outlined in Algorithm~\ref{Alg:Alergia2}.
@@ -1205,9 +1205,14 @@ To illustrate the Python implementation of the ALERGIA algorithm, the code was a
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
->>> sequences = ["A", "A", "A", "A", "A", "A", "A", "A", "AB", "AB",
-...     "AB", "AB", "AB", "AB", "AB", "BA", "BA", "BA", "BA", "BA",
-...     "BB", "BB", "BB", "BB", "BB", "BC", "BC", "B", "B", "B"]
+>>> sequences = [
+...     "A", "A", "A", "A", "A", "A", "A", "A", 
+...     "AB", "AB", "AB", "AB", "AB", "AB", "AB", 
+...     "BA", "BA", "BA", "BA", "BA",
+...     "BB", "BB", "BB", "BB", "BB", 
+...     "BC", "BC", 
+...     "B", "B", "B"
+... ]
 >>> alphabet = get_alphabet(sequences)
 >>> t_matrix = get_transition_matrix(sequences, alphabet)
 >>> states = get_initial_states(sequences)
@@ -1215,7 +1220,7 @@ To illustrate the Python implementation of the ALERGIA algorithm, the code was a
 \caption{Running the necessary functions to set up the example model.}\label{lst:toysetup}
 \end{code}
 
-With all necessary prerequisites set up, the \texttt{alergia} function can then be run on this data, with the generalisation parameter $\alpha$ set to 0.2. 
+With all necessary prerequisites set up, the \texttt{alergia} function can then be run on this data, with the generalisation parameter $\alpha$ arbitrarily set to 0.2. 
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
@@ -1245,7 +1250,7 @@ With all necessary prerequisites set up, the \texttt{alergia} function can then 
 \caption{Running the ALERGIA algorithm on the example model.}\label{lst:toyalergia}
 \end{code}
 
-As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the PDFA. It also matches the PDFA shown in Figure~\ref{fig:toy_model_pdfa}.
+As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the PDFA. It also matches the PDFA shown in Figure~\ref{fig:pdfa}.
 
 
 \section{Verification of ALERGIA Implementation}\label{sec:verification}
@@ -1320,7 +1325,7 @@ The worked example in the paper runs the algorithm with a generalisation paramet
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/arnolds.gv.pdf}
+    \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/arnolds_pta.pdf}
     \caption{Initial PTA constructed by \citet{arnolds2018improving}.}\label{arnoldspta}
 \end{figure}
 
@@ -1355,7 +1360,7 @@ Using the code in \refcode{lst:arnolds}, the final transition matrix produced by
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.4\textwidth]{chapters/04_pathway_mining/figures/arnolds_02.gv.pdf}
+    \includegraphics[width=0.4\textwidth]{chapters/04_pathway_mining/figures/arnolds_02_pdfa.pdf}
     \caption{Final PDFA constructed by \citet{arnolds2018improving} and the Python implementation, using $\alpha = 0.2$.}\label{arnoldsdfa}
 \end{figure}
 
