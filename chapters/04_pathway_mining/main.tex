@@ -1325,11 +1325,17 @@ Adding to this is what was previously mentioned in Section~\ref{subsec:significa
 
 The Python implementation of the ALERGIA algorithm was applied to a large dataset of patient pathways from the Trauma \& Orthopaedics department in Cardiff and Vale University Health Board. 
 
-Initially, the data consisted of four separate datasets: referral data, outpatient activity, inpatient data, and open clock data (currently active pathways). These datasets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with help from the health board. 
+Initially, the data consisted of four separate datasets: referral data, outpatient activity, inpatient data, and open clock data (currently active pathways). These datasets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with help from the orthopaedic team at the health board. The pathway extraction and classification process is outlined in detail in Chapter~\ref{sec:pathway_extraction}.
 
-All activities in each dataset with empty values for a patient's pathway identifier were removed, as these activities could not be linked to a pathway. Further, dates were standardised to the format \texttt{YYYY-MM-DD}, and were set as the ``Received date'', ``Appointment Date'' and ``Admission date'' for the referral, outpatient and inpatient datasets respectively. 
+In brief, a total of 204,119 pathways were extracted from the data, with 131,179 of these pathways being considered complete, in that they were included in the referrals dataset, but not in the open clock dataset. Pathways were then classified into the eight subspecialties of the department, and further disaggregated into whether they were an elective or emergency pathway. The distribution of pathways across subspecialties and pathway types is given in Chapter~\ref{sec:pathway_analysis}.
 
-Many patients had duplicate referrals on the same date, so it was agreed these would be removed. Rejected referrals and non-attenders were also removed, as these patients did not have a pathway.
+Given the focus of this research is on the elective orthopaedic pathway, the subset of completed elective pathways was then selected for the application of the ALERGIA algorithm. A total of <NUMBER> completed elective pathways were included in the analysis. 
+
+As previously outlined in Chapter~\ref{sec:pathway_analysis}, the pathways themsevles were represented as sequences of activities, with each activity being represented encoded as a letter. This additionally proves to be beneficial to the ALERGIA algorithm, which requires an alphabet of symbols to represent the transitions between states.
+
+Prior to the learning process, the pathways underwent a further restructuring process to ensure that the sequences of activities were in the correct format for the discrete-event simulation that they would be used to inform. First, the referral activity was removed from the sequences, as this is not a clinical activity that occurs within the hospital, and instead the patient's referral can be viewed as the entity's arrival into the system.
+
+Additionally, the number of pre-operative assessment appointments within the pathways underwent a cleaning process. In practice, a patient's pre-operative assessment appointment is subject to a 6 month time limit, and so should a patient not have received their elective admission within this period, their assessment expires and they must undergo a new one. As a result, patients who received multiple pre-operative assessment appointments prior to their admission, where the time between these appointments was greater than 6 months, subsequently had all pre-operative assessment appointments between the first one and their elective admission removed from their pathway. Since these are time-dependent activities, leaving them in the sequences would result in an inaccurate representation of these activities within the simulation, potentially leading to an overestimation of the number of pre-operative assessment appointments that occur within the system.
 
 A dictionary was created to link each activity to a letter, which would later serve as the eight letter alphabet for the automaton. The dictionary created is shown in Table~\ref{tab:alphabet}.
 
@@ -1352,9 +1358,6 @@ A dictionary was created to link each activity to a letter, which would later se
     \caption{Dictionary linking activities to letters.}\label{tab:alphabet}
 \end{table}
 
-At this point, the referrals dataset, outpatient dataset and inpatient dataset were concatenated into a single dataset, and activities were ordered by patient and date. This dataset was further reduced to the pathway identifiers that were included in the referrals dataset, but not in the open clock dataset. This was done to ensure that the pathways were complete, and that the automaton would not be biased by the current state of the pathway.
-
-Activity letters were then grouped by pathway identifier, constructing a list of sequences for each pathway. Each pathway was then assigned a subspecialty, first by the procedure code, and then by the consultant's subspecialty if the procedure code was not available.
 
 
 \section{Iterative process (discussions with HB)}\label{sec:iterative}
