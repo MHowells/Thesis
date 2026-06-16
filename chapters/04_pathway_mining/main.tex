@@ -794,20 +794,64 @@ Possible sequences can then be specified having lengths $1, 2, \ldots, l$, where
 
 \citet{jacquemont2009mining} further present another method to identify significant sequences, the dependence constraint. The constraint makes use of Fisher's exact test to assess if the majority of sequences containing $w'=<x_1\cdots x_{l-1}>$ also contain $w=w'\cdot<x_l>$. In their description, the components of the contingency table are defined to be expected numbers of sequences, resulting in them likely being non-integer values. This is problematic, as Fisher's exact test requires integer values, and the authors have no description as to how they circumvented this issue. Since it has been proven that Hoeffding's bound alone is sufficient in converging the automaton to the target PDFA \citep{carrasco1999learning,de2000identification}, and further research has omitted the use of Fisher's exact test \citep{arnolds2018improving}, this method will not be implemented in this work.
 
-
+\begin{revision}
 \section{Python Implementation of ALERGIA}\label{sec:python}
 
-The Alergia algorithm, as well as the pathway evaluation methods for the corresponding PDFA, have been implemented in Python. The code makes use of the \texttt{numpy} library~\cite{harris2020array}, a versatile and efficient tool for operations on large, multi-dimensional arrays and matrices. In doing so, the arrays that represent the PDFA can be manipulated through operations (e.g. matrix multiplication, addition, etc.) and array manipulations (e.g. reshaping, etc.) that are provided by the library. This approach allows for the implementation of the ALERGIA algorithm in a computationally efficient manner, using the array representation introduced in Section~\ref{matrixrepresentation}.
+The ALERGIA algorithm procedures, as well as the PDFA evaluation methods described in the preceding sections have been implemented in Python as a reusable software package. The implementation makes use of the \texttt{numpy} library~\cite{harris2020array}, a versatile and efficient tool for operations on large, multi-dimensional arrays and matrices. In doing so, the arrays that represent the PDFA can be manipulated through operations (e.g. matrix multiplication, addition, etc.) and array manipulations (e.g. reshaping, etc.) that are provided by the library. This approach allows for the implementation of the ALERGIA algorithm in a computationally efficient manner, using the array representation introduced in Section~\ref{matrixrepresentation}.
 
-\begin{revision}
-The implementation is included not only to demonstrate that the ALERGIA algorithm can be executed in Python, but also provides a transparent computational framework for the algorithm, through which generated PDFAs can be learned, evaluated, verified, and further adapted for use in simulation modelling. 
+The purpose is not only to demonstrate that the ALERGIA algorithm can be executed in Python. It also provides a transparent and reproducible framework through which PDFAs can be constructed, evaluated, visualised and subsequently used to parameterise simulation models.
+
+The implementation covers both the original version of ALERGIA as described in \citet{carrasco1994learning}, and the red-blue framework version as described in \citet{de2000identification}. The desired procedure can be selected when the main learning function is called.
+
+The software developed for this research is maintained as an open-source project on GitHub [REFERENCE HERE]. The repository contains the importable Python package \texttt{pdfa\_learning}, together with worked examples, documentation, and a set of unit tests to ensure the correctness of the implementation. The package is further divided up into modules corresponding to the different stages of the ALERGIA algorithm, as well as the PDFA evaluation methods. Table~\ref{tab:pdfa_package_structure} provides an overview of the modules and their corresponding functionality.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{p{0.27\textwidth} p{0.63\textwidth}}
+        \toprule
+        \textbf{Module} & \textbf{Principal responsibility} \\
+        \midrule
+
+        \texttt{\_validation.py}
+        & Validation of sequences, alphabets, transition matrices, states and algorithm parameters. \\
+
+        \texttt{ppta.py}
+        & Construction of the alphabet, prefix states and transition-count matrix representing the initial PTA/PPTA. \\
+
+        \texttt{state\_statistics.py}
+        & Calculation of state entry counts, termination counts, transition probabilities and termination probabilities. \\
+
+        \texttt{state\_merging.py}
+        & Hoeffding bound calculation, identification of non-deterministic state pairs and recursive state merging. \\
+
+        \texttt{alergia.py}
+        & Implementation of the ALERGIA procedures. \\
+
+        \texttt{probabilities.py}
+        & Calculation of the probabilities of individual strings and sequence patterns. \\
+
+        \texttt{evaluation.py}
+        & Construction of sequence probability tables and calculation of PDFA evaluation measures. \\
+
+        \texttt{visualisation.py}
+        & Graphical representation of the PPTA and learned PDFAs. \\
+        
+        \bottomrule
+    \end{tabular}
+    \caption{Modules of the \texttt{pdfa\_learning} package.}
+    \label{tab:pdfa_package_structure}
+\end{table}
+
+The complete source code is maintained in the repository and is therefore not reproduced in full in this thesis. Instead, selected extracts are presented to demonstrate how the principal mathematical operations developed in Section~\ref{matrixrepresentation} are implemented. Routine validation, output formatting and complete function docstrings are omitted from these extracts where they do not contribute directly to the methodological explanation.
 \end{revision}
 
-The code implements both versions of the ALERGIA algorithm, the original version as described in \citet{carrasco1994learning} and the alternative version using the red-blue framework as described in \citet{de2000identification}. The user has the option to choose which version of the algorithm they would like to use. 
+\subsection{Initial PTA Construction}
 
 As a starting point, the code requires a set of strings $S$ to construct the initial PTA. From this set, the alphabet $\mathit{Z}$ and the transition matrix that represents the tree structure of the PTA can be derived. The transition matrix is implemented as a 3-dimensional array, where each entry $m_{z, i, j}$ represents the probability of transitioning from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via the symbol $z \in \mathit{Z}$.
 
 The \texttt{numpy} library is then used to efficiently calculate the number of sequences entering each state, $n(q_i)$, the number of sequences that terminate at each state, $n_\tau(q_i)$, the probabilities of transitioning between states, $\pi(q_i, z)$, and the probability of a state being final, $\pi_\tau(q_i)$. These calculations are performed using matrix operations on the array, corresponding to Equations~\ref{Eq:entering},~\ref{Eq:terminating},~\ref{Eq:probtransition} and~\ref{Eq:probfinal}, respectively.
+
+\subsection{Hoeffding Bound Calculation}
 
 To determine if two states can be merged, the \texttt{hoeffding\_bound} function (\refcode{lst:hoeffding_bound}) is called to check for compatibility. The function takes any two states, $q_1$ and $q_2$, the generalisation parameter $\alpha$, the pathway matrix, the alphabet, and the ordered set of states as inputs. 
 
@@ -817,10 +861,10 @@ The function proceeds to calculate the right-hand side of Hoeffding's bound for 
 \begin{minted}[firstnumber=1]{python3}
 >>> def hoeffding_bound(q1, q2, alpha, transition_matrix, alphabet, states):
 ...     """
-...     Determine whether two states satisfy the Hoeffding compatibility bound.
+...     Determine whether two states satisfy the Hoeffding compatibility 
+...     bound.
 ... 
-...     The transition probabilities associated with every symbol, together
-...     with the terminating probabilities, are compared for the two states.
+...     The full function docstring is omitted here for conciseness.
 ...     """
 ...     alpha_constant = (np.log(2 / alpha) / 2) ** 0.5
 ... 
@@ -848,18 +892,28 @@ The function proceeds to calculate the right-hand side of Hoeffding's bound for 
 ... 
 ...     return True
 \end{minted}
-\caption{Python implementation of the Hoeffding bound. The full function docstring is omitted here for conciseness.}\label{lst:hoeffding_bound}
+\caption{Python implementation of the Hoeffding bound.}\label{lst:hoeffding_bound}
 \end{code}
 
-If the two states, $q_1$ and $q_2$, can be merged, the \texttt{\_merge\_two\_states} function (Source Code~\ref{mnt:merge_two_states}) is used to do so. This function takes the two states, the pathway matrix, and the ordered set of states as inputs, and the list of RED states. It returns the updated pathway matrix and updated set of states. 
+ \begin{revision}
+\subsection{State Merging}
 
-The function first determines which of the two states has the lowest number, designating it as the state that will remain after the merge. The higher-numbered state is removed later. The merging process is then carried out the operations described in Equations~\ref{newstaterow} and~\ref{newstatecol}. The new state takes the place of the lower-numbered state in both the pathway matrix and the set of states, whilst the higher-numbered state is removed from both.  Additionally, if running the red-blue version of the algorithm, the function also updates the list of RED states if a RED state is merged with a lower-numbered state, which is possible in the recursive merge process.
+If the two states, $q_1$ and $q_2$, can be merged, the \texttt{\_merge\_two\_states} function (Source Code~\ref{mnt:merge_two_states}) is used to do so. This is the internalised version of the function that contains the merging operations, that is called by the public facing function \texttt{merge\_two\_states} which adds additional checks for validity that are not needed in the internal version.
+
+This function takes the two states, the pathway matrix, and the ordered set of states as inputs, and the list of RED states. It returns the updated pathway matrix and updated set of states. 
+
+The function identifies the positions of the two states within the ordered state set. The lower-indexed state is retained and the higher-indexed state is removed later. The merging process is then carried out by the operations described in Equations~\ref{newstaterow} and~\ref{newstatecol}. 
+
+The row and column associated with the removed state are then deleted. Additionally, if the red-blue procedure is being used, the RED state set is also updated so that references to a removed state are replaced by the surviving state.
+ \end{revision}
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
 >>> def _merge_two_states(q1, q2, transition_matrix, states, red_states=None):
 ...     """
 ...     Internal function that merges two states in a transition-count matrix.
+...
+...     The full function docstring is omitted here for conciseness.
 ...     """
 ...     i1 = states.index(q1)
 ...     i2 = states.index(q2)
@@ -884,7 +938,8 @@ The function first determines which of the two states has the lowest number, des
 ...     )
 ... 
 ...     transition_matrix_copy[:, which_min, :] = (
-...         transition_matrix_copy[:, i1, :] + transition_matrix_copy[:, i2, :]
+...         transition_matrix_copy[:, i1, :] 
+...         + transition_matrix_copy[:, i2, :]
 ...     )
 ... 
 ...     transition_matrix_copy = np.delete(
@@ -911,18 +966,21 @@ The function first determines which of the two states has the lowest number, des
 ... 
 ...     return transition_matrix_copy, states_copy
 \end{minted}
-\caption{Python implementation of merging two states. The full docstring is omitted for conciseness.}\label{mnt:merge_two_states}
+\caption{Python implementation of merging two states.}\label{mnt:merge_two_states}
 \end{code}
 
 After each merge, the transition matrix must be checked for non-deterministic pairs of offspring states. This is done using the \texttt{check\_non\_deterministic} function (Source Code~\ref{lst:check_non_deterministic}). Non-deterministic pairs are identified by checking if any rows sum to more than one, and appending these pairs to a list.
 
-If any non-deterministic pairs are found, Hoeffding's bound is checked for each pair. Compatible pairs are merged as part of a recursive process in a separate function, that calls both \texttt{hoeffding\_bound} and \texttt{merge\_two\_states}. This process is repeated until the array is fully deterministic.
+\begin{revision}
+If any non-deterministic pairs are found, Hoeffding's bound is checked for each pair. Compatible pairs are merged as part of a recursive process in a separate function, that calls both \texttt{hoeffding\_bound} and \texttt{\_merge\_two\_states}. This process is repeated until the array is fully deterministic.
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
 >>> def check_is_deterministic(transition_matrix, states, alphabet):
 ...     """
 ...     Identify nondeterministic state pairs in a transition matrix.
+... 
+...     The full function docstring is omitted here for conciseness.
 ...     """
 ...     nondeterministic_pairs = []
 ... 
@@ -944,267 +1002,52 @@ If any non-deterministic pairs are found, Hoeffding's bound is checked for each 
 ... 
 ...     return nondeterministic_pairs
 \end{minted}
-\caption{Python implementation of checking for non-deterministic pairs. The full docstring is omitted for conciseness.}\label{lst:check_non_deterministic}
+\caption{Python implementation of checking for non-deterministic pairs.}\label{lst:check_non_deterministic}
 \end{code}
 
-These individual functions are combined to create the \texttt{alergia} function (\refcode{lst:alergia}), which implements the ALERGIA algorithm. The function takes the initial transition matrix, the initial set of states, the alphabet, the generalisation parameter $\alpha$, an optional argument specifying the output type, as well as an optional argument specifying the method to use. 
+\subsection{ALERGIA}
 
-If following the methodology in \citet{carrasco1994learning}, the function then obtains the pairs of states to check, via the \texttt{get\_pairs\_to\_check} function. Alternatively, if following the methodology in \citet{de2000identification}, the function obtains the blue states, via the \texttt{get\_blue\_states} function, and initialises the red states as a list containing only the initial state.
+These individual functions are combined to create the \texttt{alergia} function. The function accepts the initial transition count matrix, the initial set of states, alphabet, and the generalisation parameter $\alpha$. It also accepts an optional argument specifying the output type, as well as an optional argument specifying the method to use. 
 
-Regardless of approach, the function then performs the iterative merging process, checking for compatibility and merging states where possible. 
+If following the methodology in \citet{carrasco1994learning}, the function then obtains the pairs of states to check, via the \texttt{get\_pairs\_to\_check} function. Alternatively, if following the methodology in \citet{de2000identification}, the function obtains the blue states, via the \texttt{get\_blue\_states} function, and initialises the red states as a list containing only the initial state. Regardless of approach, the function then performs the iterative merging process, checking for compatibility and merging states where possible. 
+
+An example usage of the \texttt{alergia} function is shown below in \refcode{lst:alergia}. The complete implementation is available in the accompanying repository and is not reproduced as a single listing because it also contains validation, output formatting, tracking and method-specific control logic.
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
->>> def alergia(
-...     transition_matrix,
-...     states,
-...     alphabet,
-...     alpha,
-...     output_level="Suppressed",
-...     method="carrasco",
-... ):
-...     """
-...     Learn a probabilistic deterministic finite automaton using ALERGIA.
-... 
-...     The function repeatedly identifies statistically compatible states and
-...     attempts to merge them using either the carrasco all-pairs procedure or
-...     the de_la_higuera red-blue procedure.
-...     """
-...     valid_outputs = {"Suppressed", "Truncated", "Full"}
-... 
-...     if output_level not in valid_outputs:
-...         raise ValueError("output_level must be 'Suppressed', 'Truncated', or 'Full'.")
-... 
-...     valid_methods = {"carrasco", "de_la_higuera"}
-... 
-...     if method not in valid_methods:
-...         raise ValueError("method must be either 'carrasco' or 'de_la_higuera'.")
-... 
-...     _validate_alpha(alpha)
-... 
-...     alphabet = _validate_alphabet(alphabet)
-... 
-...     _validate_transition_matrix(transition_matrix, alphabet, states)
-... 
-...     if method == "carrasco":
-...         current_matrix = transition_matrix
-...         current_states = states
-... 
-...         initial_state_count = len(current_states)
-... 
-...         to_check = get_pairs_to_check(states)
-... 
-...         merge_counter = 0
-...         iter_counter = 0
-...         attempted_merge_counter = 0
-...         recursive_attempt_counter = 0
-...         recursive_failure_counter = 0
-... 
-...         while to_check:
-...             pair = to_check[0]
-... 
-...             if output_level in ("Full", "Truncated"):
-...                 print(
-...                     "The next pair of states to check is:",
-...                     pair,
-...                 )
-... 
-...             if output_level == "Full":
-...                 iter_counter += 1
-...                 print("Iteration", iter_counter)
-... 
-...             attempted_merge_counter += 1
-... 
-...             if hoeffding_bound(
-...                 pair[0],
-...                 pair[1],
-...                 alpha,
-...                 current_matrix,
-...                 alphabet,
-...                 current_states,
-...             ):
-...                 if output_level in ("Full", "Truncated"):
-...                     print(
-...                         "Hoeffding Bound satisfied for",
-...                         pair,
-...                     )
-... 
-...                 recursive_attempt_counter += 1
-... 
-...                 (
-...                     current_matrix,
-...                     current_states,
-...                     recursive_merge,
-...                 ) = _recursive_merge_two_states(
-...                     pair[0],
-...                     pair[1],
-...                     current_matrix,
-...                     current_states,
-...                     alpha,
-...                     alphabet,
-...                     output_level=output_level,
-...                     method="carrasco",
-...                 )
-... 
-...                 if recursive_merge:
-...                     merge_counter += 1
-... 
-...                     if output_level in ("Full", "Truncated"):
-...                         print(
-...                             "Recursively merged states. Successfully merged",
-...                             pair,
-...                         )
-... 
-...                     to_check = get_pairs_to_check(current_states)
-... 
-...                 else:
-...                     recursive_failure_counter += 1
-... 
-...                     if output_level in ("Full", "Truncated"):
-...                         print(
-...                             "Recursive merge process failed. Cannot merge",
-...                             pair,
-...                         )
-... 
-...                     to_check.pop(0)
-... 
-...             else:
-...                 if output_level in ("Full", "Truncated"):
-...                     print(
-...                         "Hoeffding Bound not satisfied for",
-...                         pair,
-...                     )
-... 
-...                 to_check.pop(0)
-... 
-...         tracking = {
-...             "initial_states": initial_state_count,
-...             "final_states": len(current_states),
-...             "attempted_merges": attempted_merge_counter,
-...             "successful_merges": merge_counter,
-...             "recursive_merge_attempts": recursive_attempt_counter,
-...             "recursive_merge_failures": recursive_failure_counter,
-...         }
-... 
-...         return current_matrix, current_states, tracking
-... 
-...     # de_la_higuera method using red and blue states
-...     current_matrix = transition_matrix
-...     current_states = states
-... 
-...     initial_state_count = len(current_states)
-... 
-...     red_states = [0]
-...     blue_states = get_blue_states(
-...         current_matrix,
-...         red_states,
-...         current_states,
-...     )
-... 
-...     merge_counter = 0
-...     iter_counter = 0
-...     attempted_merge_counter = 0
-...     recursive_attempt_counter = 0
-...     recursive_failure_counter = 0
-... 
-...     while len(blue_states) > 0:
-...         if output_level == "Full":
-...             iter_counter += 1
-...             print("Iteration", iter_counter)
-... 
-...         q2 = blue_states[0]
-...         merged = False
-... 
-...         for q1 in red_states:
-...             attempted_merge_counter += 1
-... 
-...             if hoeffding_bound(
-...                 q1,
-...                 q2,
-...                 alpha,
-...                 current_matrix,
-...                 alphabet,
-...                 current_states,
-...             ):
-...                 if output_level in ("Full", "Truncated"):
-...                     print(
-...                         "Hoeffding Bound satisfied for",
-...                         (q1, q2),
-...                     )
-... 
-...                 recursive_attempt_counter += 1
-... 
-...                 (
-...                     current_matrix,
-...                     current_states,
-...                     recursive_merge,
-...                     red_states,
-...                 ) = _recursive_merge_two_states(
-...                     q1,
-...                     q2,
-...                     current_matrix,
-...                     current_states,
-...                     alpha,
-...                     alphabet,
-...                     red_states,
-...                     output_level=output_level,
-...                     method="de_la_higuera",
-...                 )
-... 
-...                 if recursive_merge:
-...                     merge_counter += 1
-... 
-...                     if output_level in ("Full", "Truncated"):
-...                         print(
-...                             "Recursively merged states. Successfully merged",
-...                             (q1, q2),
-...                         )
-... 
-...                     merged = True
-...                     break
-... 
-...                 recursive_failure_counter += 1
-... 
-...         if merged == False:
-...             red_states.append(q2)
-...             red_states = sorted(red_states)
-... 
-...             if output_level in ("Full", "Truncated"):
-...                 print(
-...                     "Could not merge blue state",
-...                     q2,
-...                     "with any red state.",
-...                 )
-... 
-...         blue_states = get_blue_states(
-...             current_matrix,
-...             red_states,
-...             current_states,
-...         )
-... 
-...     tracking = {
-...         "initial_states": initial_state_count,
-...         "final_states": len(current_states),
-...         "attempted_merges": attempted_merge_counter,
-...         "successful_merges": merge_counter,
-...         "recursive_merge_attempts": recursive_attempt_counter,
-...         "recursive_merge_failures": recursive_failure_counter,
-...     }
-... 
-...     return current_matrix, current_states, tracking
+>>> final_matrix, final_states, tracking = pm.alergia(
+... transition_matrix=transition_matrix,
+... states=states,
+... alphabet=alphabet,
+... alpha=alpha,
+... output_level="Suppressed",
+... method="carrasco",
+... )
 \end{minted}
-\caption{Python function that runs the Alergia algorithm. The full docstring is omitted for conciseness.}\label{lst:alergia}
+\caption{Example usage of the \texttt{alergia} function.}\label{lst:alergia}
 \end{code}
 
-The output of the \texttt{alergia} function includes the final transition matrix, the final set of states, and the number of merges that were carried out (excluding iterative merges). The final transition matrix can then be transformed into a probability transition matrix, representing the resulting PDFA.
+The function returns three objects:
+
+\begin{enumerate}
+\item the final transition count matrix representing the learned DFA;
+\item the ordered state set of the learned DFA; and
+\item a dictionary containing information about the learning process.
+\end{enumerate}
+
+The tracking dictionary records the initial and final numbers of states, the number of candidate merges assessed, the number of successful merges initiated by the main learning procedure, and the numbers of recursive merge attempts and failures. Returning this information supports diagnostic analysis without changing the learned automaton.
+
+The final transition matrix can then be transformed into a probability transition matrix, representing the resulting PDFA.
 
 
-\section{Example Application to Synthetic Data}\label{sec:examplealergia}
+\section{Example Application Using Synthetic Data}\label{sec:examplealergia}
 
-To illustrate the Python implementation of the ALERGIA algorithm, the code was applied to the example set of sequences in Table~\ref{tab:toy_model}. The sequences are first input as a list of strings, from which the tranisition matrix, alphabet and initial set of states are all obtained. This is shown below in \refcode{lst:toysetup}.
+To illustrate the Python implementation of the ALERGIA algorithm, the code was applied to the example set of sequences in Table~\ref{tab:toy_model}. The package is first imported and the sequences are represented as a list of strings. The alphabet, initial state set and transition-count matrix are then constructed from these sequences, as shown in \refcode{lst:toysetup}.
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
+>>> import pdfa_learning as pl
+
 >>> sequences = [
 ...     "A", "A", "A", "A", "A", "A", "A", "A", 
 ...     "AB", "AB", "AB", "AB", "AB", "AB", "AB", 
@@ -1213,11 +1056,11 @@ To illustrate the Python implementation of the ALERGIA algorithm, the code was a
 ...     "BC", "BC", 
 ...     "B", "B", "B"
 ... ]
->>> alphabet = get_alphabet(sequences)
->>> t_matrix = get_transition_matrix(sequences, alphabet)
->>> states = get_initial_states(sequences)
+>>> alphabet = pl.get_alphabet(sequences)
+>>> t_matrix = pl.get_transition_matrix(sequences, alphabet)
+>>> states = pl.get_initial_states(sequences)
 \end{minted}
-\caption{Running the necessary functions to set up the example model.}\label{lst:toysetup}
+\caption{Constructing the alphabet, state set and transition matrix for the example model.}\label{lst:toysetup}
 \end{code}
 
 With all necessary prerequisites set up, the \texttt{alergia} function can then be run on this data, with the generalisation parameter $\alpha$ arbitrarily set to 0.2. 
@@ -1245,51 +1088,83 @@ With all necessary prerequisites set up, the \texttt{alergia} function can then 
          [ 0,  0,  2,  0],
          [ 0,  0,  0,  0]]]),
  ['*', 0, 1, 3],
- 3)
+ {'initial_states': 8,
+  'final_states': 4,
+  'attempted_merges': 16,
+  'successful_merges': 3,
+  'recursive_merge_attempts': 5,
+  'recursive_merge_failures': 2})
 \end{minted}
-\caption{Running the ALERGIA algorithm on the example model.}\label{lst:toyalergia}
+\caption{Running the ALERGIA algorithm using the example model.}\label{lst:toyalergia}
 \end{code}
 
-As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the PDFA. It also matches the PDFA shown in Figure~\ref{fig:pdfa}.
+As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the PDFA. It also matches the PDFA shown in Figure~\ref{fig:pdfa}. This agreement demonstrates that the Python implementation reproduces the state merging calculations earlier in this chapter.
 
 
 \section{Verification of ALERGIA Implementation}\label{sec:verification}
 
 Reproducibility serves as an important part of scientific integrity, ensuring that the results of a study can be independently verified and recomputed. It guarantees a level of transparency and reliability, allowing errors to be identified and corrected, while providing a solid foundation for future research. This ensures that the credibility of the research is maintained, which helps to maintain the trust of the scientific community and the public in the research process~\cite{peng2015reproducibility}.
 
-This section verifies the implementation by reproducing published ALERGIA examples and, where exact reproduction is not possible, by identifying the discrepancies. This serves to demonstrate the robustness and reliability of this research, while also ensuring the reproducibility and validity of the findings of prior studies.
+Verification of the Python implementation was undertaken in two complementary ways. First, a test suite was developed using the \texttt{pytest} framework to examine the individual functions within the implementation and their interaction as part of the complete PDFA-learning procedure. Second, the implementation was compared with worked examples previously reported in the ALERGIA literature. This provides an additional form of external verification, by assessing whether independently reported automata can be reconstructed using the implementation.
+
+The test suite is initiated manually from the terminal. Once the appropriate command has been entered, \texttt{pytest} identifies the tests within the repository, executes them and reports whether the calculated outputs agree with the expected results. The presence of the test suite therefore provides a repeatable means of checking the implementation following changes to the codebase.
+
+\subsection{Test Suite}\label{subsec:automated_test_suite} 
+
+The \texttt{pdfa-learning} repository contains a test suite implemented using \texttt{pytest}. The tests are separated into modules that broadly correspond to the principal components of the implementation. A supporting \texttt{conftest.py} module contains three examples that are reused throughout the suite: a small synthetic PPTA, the example attributed to \citet{arnolds2018improving}, and the probabilistic measure examples attributed to \citep{jacquemont2009mining}.
+
+The tests generally follow one of two approaches. Some tests supply a function with an example for which the expected result is known and compare the calculated and expected outputs. Other tests deliberately supply unsuitable inputs and check that the function rejects them with an appropriate error. This allows the suite to consider both the mathematical calculations performed by the implementation and its response to incorrectly specified inputs.
+
+Tests of the individual functions allow errors to be located within particular parts of the implementation. These are supported by two complete procedure tests, which assess whether the separate stages can be used together to produce a deterministic PDFA. This is important because functions that return the expected results in isolation may still interact incorrectly when combined as part of the complete learning procedure.
+
+The state-merging tests form a particularly substantial part of the suite. In addition to checking the direct merging of two states, they assess whether non-deterministic transitions are correctly identified and resolved through further merges. The tests also consider unsuccessful recursive merges, where the transition matrix and state set should be returned to their original forms, and the maintenance of the red state set used by the de la Higuera procedure.
+
+The complete test suite can be executed from the root directory of the repository using the command presented in \refcode{lst:pytest_command}.  
+
+\begin{code} 
+    \begin{minted}[firstnumber=1]{text} 
+        python -m pytest 
+    \end{minted} 
+    \caption{Command used to execute the automated test suite.} 
+    \label{lst:pytest_command} 
+\end{code} 
+
+The successful completion of these tests provides evidence that the implementation reproduces the predetermined results for the cases included within the suite and rejects the unsuitable inputs considered. However, no finite collection of tests can consider every possible input or establish the absence of all software errors. The more detailed reconstruction of worked examples from the ALERGIA literature therefore provides an additional form of verification, which is considered in the following subsection.
 
 
-\subsection{\citet{carrasco1994learning}}
+\subsection{Carrasco and Oncina (1994)}
 
-\citet{carrasco1994learning} introduced the ALERGIA algorithm, demonstrating its ability to learn a PDFA from data. Their publication includes a worked example of the algorithm in the Appendix. Their example dataset of sequences is given as: 
+\citet{carrasco1994learning} introduced the ALERGIA algorithm and included a worked example in the appendix of their publication. The example sequence sample is:
 
 \begin{equation*}
     S = \{110, \lambda, \lambda, \lambda, 0, \lambda, 00, 00, \lambda, \lambda, \lambda, 10110, \lambda, \lambda, 100\}
 \end{equation*}
 
-where $\lambda$ denotes the empty string. The alphabet is defined as $\mathit{Z} = \{0, 1\}$, and the authors arbitrarily set the generalisation parameter to $\alpha = 0.8$. Using this work's Python implementation, the initial PTA constructed from this dataset is shown in Figure~\ref{carrascopta}, which matches the PTA constructed by the authors.
+where $\lambda$ denotes the empty string. The alphabet is defined as $\mathit{Z} = \{0, 1\}$, and the generalisation parameter is set to $\alpha = 0.8$. 
+
+Using the Python implementation developed in this research, the initial PTA reconstructed from the sequence sample is shown in Figure~\ref{carrascopta}. Its structure and transition counts agree with the initial automaton reported by \citet{carrasco1994learning}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/carrasco_pta.gv.pdf}
-    \caption{Initial PTA constructed by \citet{carrasco1994learning}.}\label{carrascopta}
+    \caption{Reconstruction of the initial PTA reported by \citet{carrasco1994learning}.}\label{carrascopta}
 \end{figure}
 
-The algorithm is then applied to this dataset, as shown below \refcode{lst:carrasco}. The ALERGIA method in the code is left at its default setting, \texttt{``Carrasco''}, to align with the approach used in the original paper. The final transition matrix returned by the algorithm is visualised in Figure~\ref{carrascopdfa}, and it matches the PDFA constructed by the authors.
+The algorithm is then applied to this dataset, using \texttt{method="carrasco"}, as shown in Source Code~\ref{lst:carrasco}. Although this is the default method in the current implementation, it is specified explicitly here to identify the procedure used in the comparison.
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
 >>> carraco_sequences = ['110', '', '', '', '0', '', '00', '00', '', '', '', 
     '10110', '', '', '100']
->>> carrasco_alphabet = get_alphabet(carraco_sequences)
->>> carrasco_states = get_initial_states(carraco_sequences)
->>> carrasco_matrix = get_transition_matrix(carraco_sequences, carrasco_alphabet)
->>> alergia(
+>>> carrasco_alphabet = pl.get_alphabet(carraco_sequences)
+>>> carrasco_states = pl.get_initial_states(carraco_sequences)
+>>> carrasco_matrix = pl.get_transition_matrix(carraco_sequences, carrasco_alphabet)
+>>> pl.alergia(
 ...     transition_matrix=carrasco_matrix, 
 ...     states=carrasco_states, 
 ...     alphabet=carrasco_alphabet, 
 ...     alpha=0.8
+...     method="carrasco"
 ... )
 (array([[[ 0, 15,  0],
          [ 0,  6,  0],
@@ -1299,21 +1174,32 @@ The algorithm is then applied to this dataset, as shown below \refcode{lst:carra
          [ 0,  0,  4],
          [ 0,  0,  2]]]),
  ['*', 0, 2],
- 3)
+ {'initial_states': 12,
+  'final_states': 3,
+  'attempted_merges': 7,
+  'successful_merges': 3,
+  'recursive_merge_attempts': 3,
+  'recursive_merge_failures': 0})
 \end{minted}
 \caption{Running the ALERGIA algorithm on the data from \citet{carrasco1994learning}.}\label{lst:carrasco}
 \end{code}
 
+The resulting transition-count matrix was converted into the graphical representation shown in Figure~\ref{carrascopdfa}. The structure and transition counts agree with the final automaton reported by \citet{carrasco1994learning}. This provides external verification of the implementation developed in this research for the reported example.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{chapters/04_pathway_mining/figures/carrasco_pdfa.gv.pdf}
-    \caption{Final PDFA constructed by \citet{carrasco1994learning} and the Python implementation.}\label{carrascopdfa}
+    \caption{Reconstruction of the final PDFA reported by \citet{carrasco1994learning} and the Python implementation.}\label{carrascopdfa}
 \end{figure}
 
 
-\subsection{\citet{arnolds2018improving}}
+\subsection{Arnolds and Gartner (2018)}
 
-\citet{arnolds2018improving} implemented the ALERGIA algorithm to extract clinical pathways from patient data. The paper includes a worked example of the algorithm, as well as a final PDFA of another, both constructed from an example dataset of sequences. Although not specified within the paper, the authors used the red-blue framework for the ALERGIA algorithm, so this approach is used in the Python implementation.
+\citet{arnolds2018improving} applied the ALERGIA algorithm to extract
+clinical pathways from patient data. Their publication includes a worked
+example of the learning procedure and reports final PDFAs obtained from
+the same synthetic sequence sample using two values of the generalisation
+parameter. Although not specified within the paper, the authors used the red-blue framework for the ALERGIA algorithm, so this approach is used in the Python implementation.
 
 The example set of ten training sequences from the paper is as follows:
 
@@ -1326,23 +1212,24 @@ The worked example in the paper runs the algorithm with a generalisation paramet
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/arnolds_pta.pdf}
-    \caption{Initial PTA constructed by \citet{arnolds2018improving}.}\label{arnoldspta}
+    \caption{Reconstruction of the initial PTA reported by \citet{arnolds2018improving}.}\label{arnoldspta}
 \end{figure}
 
-Using the code in \refcode{lst:arnolds}, the final transition matrix produced by the algorithm is visualised in Figure~\ref{arnoldsdfa}. The resulting array matches the PDFA constructed by the authors, validating the implementation and the reproducibility of the results. 
+Using the code in \refcode{lst:arnolds}, the final transition count matrix produced by the algorithm is calculated. The red-blue procedure is selected explicitly using
+\texttt{method="de\_la\_higuera"}.
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
 >>> arnolds_sequences = ["AB", "ABA", "ABB", "ABCA", "AC", "ACC", "BA", "BAA", "BC", "BCA"]
->>> arnolds_alphabet = get_alphabet(arnolds_sequences)
->>> arnolds_states = get_initial_states(arnolds_sequences)
->>> arnolds_matrix = get_transition_matrix(arnolds_sequences, arnolds_alphabet)
->>> alergia(
+>>> arnolds_alphabet = pl.get_alphabet(arnolds_sequences)
+>>> arnolds_states = pl.get_initial_states(arnolds_sequences)
+>>> arnolds_matrix = pl.get_transition_matrix(arnolds_sequences, arnolds_alphabet)
+>>> pl.alergia(
 ...     transition_matrix=arnolds_matrix, 
 ...     states=arnolds_states, 
 ...     alphabet=arnolds_alphabet, 
 ...     alpha=0.2, 
-...     output="Suppressed"
+...     method="de_la_higuera",
 ... )
 (array([[[ 0, 10],
          [ 0, 12]],
@@ -1353,29 +1240,38 @@ Using the code in \refcode{lst:arnolds}, the final transition matrix produced by
         [[ 0,  0],
          [ 0,  6]]]),
  ['*', 0],
- 3)
+ {'initial_states': 15,
+  'final_states': 2,
+  'attempted_merges': 3,
+  'successful_merges': 3,
+  'recursive_merge_attempts': 3,
+  'recursive_merge_failures': 0})
 \end{minted}
 \caption{Running the ALERGIA algorithm on the data from \citet{arnolds2018improving}.}\label{lst:arnolds}
 \end{code}
 
+The structure and transition counts of the resulting PDFA agree with the
+automaton reported by \citet{arnolds2018improving}, which is reconstructed in Figure~\ref{arnoldsdfa}. This provides external verification of the red-blue implementation for the example using $\alpha^{\mathrm{aut}}=0.2$.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.4\textwidth]{chapters/04_pathway_mining/figures/arnolds_02_pdfa.pdf}
-    \caption{Final PDFA constructed by \citet{arnolds2018improving} and the Python implementation, using $\alpha = 0.2$.}\label{arnoldsdfa}
+    \caption{Reconstruction of the final PDFA reported by \citet{arnolds2018improving} and the Python implementation, using $\alpha = 0.2$.}\label{arnoldsdfa}
 \end{figure}
 
-Further to this example, the authors also applied the ALERGIA algorithm to this dataset with a generalisation parameter of $\alpha = 0.8$. The Python implementation of the algorithm was run with the same dataset and generalisation parameter, and the resulting PDFA is shown in Figure~\ref{arnoldsdfa2}. This again matches the PDFA constructed by the authors, further validating the implementation.
+Further to this example, the authors also applied the ALERGIA algorithm to this dataset with a generalisation parameter of $\alpha = 0.8$. Repeating the procedure with this value produces the automaton shown in Figure~\ref{arnoldsdfa2}. This automaton also agrees
+with the published result, providing further evidence that the implementation reproduces the reported procedure.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/arnolds_08.pdf}
-    \caption{Final PDFA constructed by \citet{arnolds2018improving} and the Python implementation, using $\alpha = 0.8$.}\label{arnoldsdfa2}
+    \caption{Reconstruction of the final PDFA reported by \citet{arnolds2018improving} and the Python implementation, using $\alpha = 0.8$.}\label{arnoldsdfa2}
 \end{figure}
 
 
-\subsection{\citet{higuera2010grammatical}}
+\subsection{De la Higuera (2010)}
 
-\citet{higuera2010grammatical} applied the ALERGIA algorithm to a sample of 1000 strings, given in Table~\ref{tab:higuera}. The author used a generalisation parameter $\alpha = 0.05$ to construct the PDFA. The initial PTA constructed from this data is shown in Figure~\ref{higuerapta}, matching the PTA constructed by the authors.
+\citet{higuera2010grammatical} presented an application of the ALERGIA algorithm to a sample of 1000 strings. The sequence sample and corresponding frequencies are reproduced in Table~\ref{tab}. The alphabet is defined as $\mathit{Z}={a,b}$ and the generalisation parameter is set to $\alpha^{\mathrm{aut}}=0.05$.
 
 \begin{table}[H]
     \centering
@@ -1389,46 +1285,40 @@ Further to this example, the authors also applied the ALERGIA algorithm to this 
         $ba$ & 38 & & $aaaa$ & 2 & & $baba$ & 1 & & $aabba$ & 1 \\
         $bb$ & 14 & & $aaab$ & 2 & & $babb$ & 1 & & $abbaa$ & 1 \\
         $aaa$ & 8 & & $aaba$ & 3 & & $bbaa$ & 1 & & $abbab$ & 1 \\
-        $aab$ & 10 & & $aaba$ & 2 & & $bbab$ & 1 & & & \\
+        $aab$ & 10 & & $aabb$ & 2 & & $bbab$ & 1 & & & \\
         $aba$ & 10 & & $abaa$ & 2 & & $bbba$ & 1 & & & \\ 
         \bottomrule
     \end{tabular}
     \caption{Example set of sequences from \citet{higuera2010grammatical}.}\label{tab:higuera}
 \end{table}
 
+The initial PTA reconstructed from these data using the Python implementation is shown in Figure~\ref{higuerapta}. Its structure and transition counts agree with the initial automaton reported by \citet{higuera2010grammatical}.
+
 \begin{figure}[]
     \centering
         \includegraphics[width=1.1\textwidth]{chapters/04_pathway_mining/figures/higuera_ppta.gv.pdf}
-    \caption{Initial PTA constructed by \citet{higuera2010grammatical} and the Python implementation.}\label{higuerapta}
+    \caption{Reconstruction of the initial PTA reported by \citet{higuera2010grammatical} and the Python implementation.}\label{higuerapta}
 \end{figure}
 
-\refcode{lst:higuera} demonstrates the application of the ALERGIA algorithm to this data.
-However, the final PDFA constructed by the algorithm does not match the PDFA constructed by \citet{higuera2010grammatical}, as further evidenced by Figure~\ref{fig:higuera}. A more forensic analysis of the merging process uncovers what lead to this discrepancy.
+The red-blue procedure is applied to the sequence sample using \texttt {method="de\_la\_higuera"}, as shown in Source Code~\ref{lst:higuera}. The truncated output level is selected so that the principal compatibility decisions can be examined without displaying the complete internal operation of the algorithm.
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
->>> alergia(
+>>> pl.alergia(
 ...     transition_matrix=higuera_matrix, 
 ...     states=higuera_states, 
 ...     alphabet=higuera_alphabet, 
 ...     alpha=0.05, 
-...     output="Truncated"
+...     output_level="Truncated",
+...     method="de_la_higuera",
 ... )
-The next pair of states to check is: (1, 0)
-Hoeffding Bound satisfied for (1, 0)
-Recursively merged states. Successfully merged (1, 0)
-The next pair of states to check is: (2, 0)
-Hoeffding Bound not satisfied for (2, 0)
-The next pair of states to check is: (11, 0)
-Hoeffding Bound satisfied for (11, 0)
-Recursively merged states. Successfully merged (11, 0)
-The next pair of states to check is: (2, 0)
-Hoeffding Bound not satisfied for (2, 0)
-The next pair of states to check is: (13, 0)
-Hoeffding Bound satisfied for (13, 0)
-Recursively merged states. Successfully merged (13, 0)
-The next pair of states to check is: (2, 0)
-Hoeffding Bound not satisfied for (2, 0)
+Hoeffding Bound satisfied for (0, 1)
+Recursively merged states. Successfully merged (0, 1)
+Could not merge blue state 2 with any red state.
+Hoeffding Bound satisfied for (0, 11)
+Recursively merged states. Successfully merged (0, 11)
+Hoeffding Bound satisfied for (0, 13)
+Recursively merged states. Successfully merged (0, 13)
 (array([[[   0, 1000,    0],
          [   0,  371,    0],
          [   0,   79,    0]],
@@ -1437,17 +1327,24 @@ Hoeffding Bound not satisfied for (2, 0)
          [   0,    0,  361],
          [   0,   39,    0]]]),
  ['*', 0, 2],
- 3)
+ {'initial_states': 39,
+  'final_states': 3,
+  'attempted_merges': 4,
+  'successful_merges': 3,
+  'recursive_merge_attempts': 3,
+  'recursive_merge_failures': 0})
 \end{minted}
 \caption{Running the ALERGIA algorithm on the data from \citet{higuera2010grammatical}.}\label{lst:higuera}
 \end{code}
+
+The final PDFA produced by the Python implementation does not agree with the final automaton reported by \citet{higuera2010grammatical}. The two automata are compared in Figure~\ref{fig:higuera}. A detailed examination of the individual compatibility decisions identifies the point at which the two results diverge.
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}{.49\linewidth}
         \centering
         \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/higuera_paper_final.gv.pdf}
-        \caption{}
+        \caption{}\label{fig:higuera_paper}
     \end{subfigure}
     \hfill
     \begin{subfigure}{.49\linewidth}
@@ -1458,7 +1355,7 @@ Hoeffding Bound not satisfied for (2, 0)
     \caption{Final PDFA obtained from the data in Table~\ref{tab:higuera}. (a) Constructed by \citet{higuera2010grammatical}. (b) Constructed by the Python implementation.}\label{fig:higuera}
 \end{figure}
 
-Running the algorithm by checking each pair of states to merge at a time, the code successfully merges states 0 and 1 in its first instance, matching that of the paper and yielding the tree shown in Figure~\ref{fig:higuera_first_merge}. 
+The first candidate comparison is between states 0 and 1. The Hoeffding compatibility condition is satisfied and the states are merged. This agrees with the published example and produces the automaton shown in Figure~\ref{fig:higuera_first_merge}.
 
 \begin{figure}[H]
     \centering
@@ -1466,7 +1363,11 @@ Running the algorithm by checking each pair of states to merge at a time, the co
     \caption{The tree produced after merging states 0 and 1 by \citet{higuera2010grammatical} and the Python implementation.}\label{fig:higuera_first_merge}
 \end{figure}
 
-The next pair to check is states 0 and 2, for which, both the paper and the Python implementation find the Hoeffding bound to be unsatisfied. The algorithm next attempts to merge states 0 and 11, these being analogous to states $q_{\texttt{ba}}$ and $q_{\lambda}$ in the paper. However, the paper incorrectly rejects the merge of these states, citing that Hoeffding's bound does not hold. To demonstrate, the right hand side of Hoeffding's bound is calculated here to be:
+The algorithm next considers states 0 and 2. Both the published example and the Python implementation reject this merge because the Hoeffding compatibility condition is not satisfied.
+
+The following candidate comparison is between states 0 and 11, corresponding respectively to states $q_{\lambda}$ and $q_{\texttt{ba}}$ in the notation used by \citet{higuera2010grammatical}. The published example rejects this merge on the basis that the Hoeffding compatibility condition is not satisfied. However, this decision appears inconsistent with the condition stated in the publication.
+
+To demonstrate, the right-hand side of the Hoeffding compatibility condition is calculated as
 
 \begin{equation*}\label{eq:higuera_hoeffding}
     \sqrt{\frac{1}{2}\ln{\frac{2}{0.05}}} \cdot \left(\frac{1}{\sqrt{n(0)}} + \frac{1}{\sqrt{n(11)}}\right) \approx 0.1919
@@ -1484,17 +1385,36 @@ $ \displaystyle
 $
 \par}
 
-Hoeffding's bound is satisfied for each letter in the alphabet and the terminating probability, and so states 0 and 11 can be merged and assessed for non-determinism. Proceeding with the rest of the algorithm from here, the final PDFA is constructed, and is shown in Figure~\ref{fig:higuera_python}.
+Each of the absolute probability differences is less than the Hoeffding threshold of approximately $0.1919$. States 0 and 11 therefore satisfy the stated compatibility condition, and the Python implementation accepts the proposed merge.
+
+The different decisions taken at this stage lead to different subsequent state comparisons and, ultimately, to the different final PDFAs shown in Figure~\ref{fig:higuera}. Continuing the Python implementation from the accepted merge of states 0 and 11 produces the reconstructed PDFA shown in Figure~\ref{fig:higuera_python}.
+
+The disagreement can therefore be traced to a specific compatibility decision rather than to a difference in the sequence sample, the construction of the initial PPTA or the value of the generalisation parameter. This example also demonstrates the value of recording intermediate compatibility and merging decisions, since doing so makes it possible to identify the precise point at which independently produced automata begin to differ.
 
 
-\subsection{\citet{jacquemont2009mining}}
+\subsection{Jacquemont, Jacquenet, and Sebban (2009)}
 
-Whilst the results of \citet{carrasco1994learning} and~\cite{higuera2010grammatical} provide transparency in their algorithmic approach and ordering of state merges, other publications do not provide the same level of detail. 
+The examples reported by \citet{carrasco1994learning} and \citet{higuera2010grammatical} provide sufficient information to reconstruct the initial automata and examine the ordering of the state-merging decisions. The worked example presented by \citet{jacquemont2009mining} does not provide the same level of implementation detail.
 
-\citet{jacquemont2009mining} do not provide the necessary detail in the computations of their worked example. After each merge, the authors update the numbering of the states, but provide no information on how this is done. As a result, the final PDFAs constructed by the authors are unverifiable, and the results cannot be reproduced. 
+Following each merge, the states are renumbered without specifying the rule used to perform this renumbering. It is therefore not possible to determine unambiguously which states are compared during the subsequent iterations. Consequently, the final PDFAs could not be independently reconstructed from the published description alone.
 
-Adding to this is what was previously mentioned in Section~\ref{subsec:significant}, where the authors gave no explanation as to how they dealt with the problem of non-integer values in Fisher's exact test. Due to this oversight, their extension of the ALERGIA algorithm is not reproducible.
+As discussed in Section~\ref{subsec:significant}, the publication also does
+not specify how non-integer values were treated when applying Fisher's exact
+test. The reported extension of ALERGIA could therefore not be reproduced
+exactly without making additional assumptions about the numerical procedure.
 
+These limitations do not establish that the reported automata are incorrect.
+Rather, the methodological information provided is insufficient for the
+results to be independently reproduced. This example highlights the importance
+of reporting state-ordering conventions, numerical assumptions and source
+code when the output of an algorithm depends upon implementation-specific
+decisions.
+
+\subsection{Summary of Verification}
+
+Taken together, these comparisons provide external evidence concerning the behaviour of the Python implementation. Exact agreement is obtained for the examples reported by \citet{carrasco1994learning} and \citet{arnolds2018improving}. The disagreement with \citet{higuera2010grammatical} can be traced to a specific published compatibility decision, while the example from \citet{jacquemont2009mining} cannot be reconstructed fully from the methodological information reported. Together with the automated test suite, these comparisons provide complementary evidence that the implementation performs the learning procedures specified in this chapter.
+
+\end{revision}
 
 \section{Application to Health Board Data}\label{sec:application}
 
