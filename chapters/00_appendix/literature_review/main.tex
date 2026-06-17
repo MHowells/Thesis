@@ -1,10 +1,10 @@
-\newpage
-\appendix
+\chapter{Literature Review}\label{appendix:literature}
+\section{Search Terms}\label{appendix:search}
 
-\chapter{Search Terms}\label{appendix:search}
-
-\begin{table*}[th!b]
+\begin{table}[H]
 \centering
+\small
+\renewcommand{\arraystretch}{0.9}
 \begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X@{}}
 \toprule
 \multicolumn{2}{@{}l}{\textbf{OR/MS Methods}}\\
@@ -37,7 +37,7 @@ Tabu Search & \\
 \bottomrule
 \end{tabularx}
 \caption{List of OR/MS methods used in the search.}\label{ormsterms}
-\end{table*}
+\end{table}
 
 
 \begin{table*}[tb!p]
@@ -78,7 +78,7 @@ Walkers & \\
 \end{table*}
 
 \newpage
-\chapter{Search String}\label{appendix:string}
+\section{Search String}\label{appendix:string}
 
 The complete search string used for the Scopus search is listed below. It includes all OR/MS terms, orthopaedic terms, journal ISSN or EISSN codes from the relevant JCR categories, and the restriction to the English language, as outlined in Section~\ref{SearchString}.
 
@@ -200,7 +200,7 @@ LIMIT-TO(LANGUAGE, "English")
 )
 \end{lstlisting}
 
-\chapter{Relevant Papers Identified in the Searches}\label{appendix:allpapers}
+\section{Relevant Papers Identified in the Searches}\label{appendix:allpapers}
 
 All 492 papers used as part of the analysis, as well as the 8 existing literature reviews on health economic approaches found in the original search are included here. 
 
@@ -208,7 +208,7 @@ All 492 papers used as part of the analysis, as well as the 8 existing literatur
 
 \begingroup
 \hbadness=10000
-\begin{thebibliography}{100}
+\begin{appendixbibliography}
 
 \bibitem{Aae20181044}
 T.F. Aae, P.-H. Randsborg, H.~Lurås, A.~Årøen, and Ø.B. Lian.
@@ -3823,5 +3823,4 @@ C.K. Zogg, J.R. Falvey, J.B. Dimick, A.H. Haider, K.A. Davis, and J.N. Grauer.
   bundled payments, should they be implemented on a nationwide scale?
 \newblock{} {\em Journal of Arthroplasty}, 34(6):1058--1065.e4, 2019.
 
-\end{thebibliography}
-\endgroup
+\end{appendixbibliography}

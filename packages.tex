@@ -140,6 +140,31 @@ frame=none,
 numbers=none
 }
 
+\makeatletter
+\newenvironment{appendixbibliography}
+{%
+\begingroup
+\list{}{%
+\usecounter{enumiv}%
+\let\p@enumiv\@empty%
+\renewcommand{\theenumiv}{\arabic{enumiv}}%
+\setlength{\labelwidth}{0pt}%
+\setlength{\labelsep}{0pt}%
+\setlength{\leftmargin}{0pt}%
+\setlength{\itemindent}{0pt}%
+}%
+\sloppy
+\clubpenalty4000
+\@clubpenalty\clubpenalty%
+\widowpenalty4000
+\sfcode`\.\@m%
+}
+{%
+\endlist%
+\endgroup
+}
+\makeatother
+
 % Hybrid framework figure colours
 \definecolor{hybridLow}{RGB}{220,50,100}
 \definecolor{hybridMedium}{RGB}{60,130,230}
