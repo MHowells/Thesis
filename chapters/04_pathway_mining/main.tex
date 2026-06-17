@@ -126,7 +126,7 @@ The ALERGIA algorithm (Algorithm~\ref{Alg:Alergia}), developed by \citet{carrasc
 
 It first constructs a Prefix-Tree Acceptor (PTA) from the input sequences, which is an exhaustive tree representation of the input data. In this structure, each path from the root node, $q_0$, to a terminating leaf node corresponds to a distinct sequence from the data. Each node in the tree represents a state, which indicates a position within the string, while the edges between nodes denote transitions labelled by possible symbols from the alphabet. These transitions can also include associated transition probabilities, when the PTA is extended to it's probabilistic form, a Probabilistic Prefix-Tree Acceptor (PPTA). Nodes are arranged lexicographically, first ordered by sequence length and then alphabetically within sequences of the same length. Figure~\ref{ppta} illustrates this conept, showing a PTA built from the example dataset of 30 strings given in Table~\ref{tab:toy_model}.
 
-\begin{table}[]
+\begin{table}[tbp]
     \centering
     \begin{tabular}{ccccccccccc}
         \toprule
@@ -213,7 +213,24 @@ Hoeffding's bound is also checked for the successor states of $q_1$ and $q_2$. F
 If desired, new transition probabilities of the resulting automaton can be calculated at any step of the merging process. Let $\mathcal{A}' = (\mathcal{Q}'$, $\mathit{Z}$, $\nu'(q'_i, z)$, ${q'}_0$, $\pi'(q'_i, z)$, $\pi'_\tau(q'_i)$) be the resulting PDFA obtained following the merging of states in the PDFA $\mathcal{A} = (\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$). Suppose that state $q' \in Q'$ is the result of the merge of the set of states $\{q_i, q_j \in Q\}$, then the new probabilities can be calculated as shown:
 
 \begin{equation}
-    \pi(q', z) = \frac{n(q_i, z)+n(q_j, z)}{\Sigma_{z' \in Z \cup \{\tau\}}n(q_i, z')+\Sigma_{z' \in Z \cup \{\tau\}}n(q_j, z')},\hspace{0.5cm} \forall z \in \mathit{Z} \cup \{\tau\}, \forall q' = \{q_i, q_j \in Q\}
+    \begin{aligned}
+        \pi(q', z)
+        &=
+        \frac{
+            n(q_i, z) + n(q_j, z)
+        }{
+            \displaystyle
+            \sum_{z' \in \mathit{Z} \cup \{\tau\}} n(q_i, z')
+            +
+            \sum_{z' \in \mathit{Z} \cup \{\tau\}} n(q_j, z')
+        }, \\
+        &\qquad
+        z \in \mathit{Z} \cup \{\tau\},
+        \quad
+        q' = \{q_i, q_j\},
+        \quad
+        q_i, q_j \in Q.
+    \end{aligned}
 \end{equation}
 
 Here, $n(q_i, z)$ is the number of sequences outgoing from state $q_i$ via the transition labelled by the symbol $z$. When $z = \tau$, it represents the number of sequences terminating at state $q_i$. 
@@ -806,22 +823,27 @@ The software developed for this research is maintained as an open-source project
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{p{0.27\textwidth} p{0.63\textwidth}}
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{\RaggedRight\arraybackslash}p{0.30\textwidth}
+        >{\RaggedRight\arraybackslash}X
+        @{}
+    }
         \toprule
         \textbf{Module} & \textbf{Principal responsibility} \\
         \midrule
 
         \texttt{\_validation.py}
-        & Validation of sequences, alphabets, transition matrices, states and algorithm parameters. \\
+        & Validation of sequences, alphabets, transition matrices, states, and algorithm parameters. \\
 
         \texttt{ppta.py}
-        & Construction of the alphabet, prefix states and transition-count matrix representing the initial PTA/PPTA\@. \\
+        & Construction of the alphabet, prefix states, and transition-count matrix representing the initial PTA/PPTA\@. \\
 
         \texttt{state\_statistics.py}
-        & Calculation of state entry counts, termination counts, transition probabilities and termination probabilities. \\
+        & Calculation of state entry counts, termination counts, transition probabilities, and termination probabilities. \\
 
         \texttt{state\_merging.py}
-        & Hoeffding bound calculation, identification of non-deterministic state pairs and recursive state merging. \\
+        & Hoeffding bound calculation, identification of non-deterministic state pairs, and recursive state merging. \\
 
         \texttt{alergia.py}
         & Implementation of the ALERGIA procedures. \\
@@ -834,9 +856,9 @@ The software developed for this research is maintained as an open-source project
 
         \texttt{visualisation.py}
         & Graphical representation of the PPTA and learned PDFAs. \\
-        
+
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Modules of the \texttt{pdfa\_learning} package.}\label{tab:pdfa_package_structure}
 \end{table}
 
@@ -967,7 +989,7 @@ The row and column associated with the removed state are then deleted. Additiona
 \caption{Python implementation of merging two states.}\label{mnt:merge_two_states}
 \end{code}
 
-After each merge, the transition count matrix must be checked for non-deterministic pairs of offspring states. This is done using the \texttt{check\_non\_deterministic} function (Source Code~\ref{lst:check_non_deterministic}). Non-deterministic pairs are identified by checking if any rows sum to more than one, and appending these pairs to a list.
+After each merge, the \mbox{\texttt{check\_non\_deterministic}} function is used to check the transition count matrix for non-deterministic pairs of offspring states (Source Code~\ref{lst:check_non_deterministic}). Non-deterministic pairs are identified by checking whether any rows sum to more than one and appending these pairs to a list.
 
 \begin{revision}
 If any non-deterministic pairs are found, Hoeffding's bound is checked for each pair. Compatible pairs are merged as part of a recursive process in a separate function, that calls both \texttt{hoeffding\_bound} and \texttt{\_merge\_two\_states}. This process is repeated until the array is fully deterministic.
@@ -1291,13 +1313,13 @@ with the published result, providing further evidence that the implementation re
 
 The initial PTA reconstructed from these data using the Python implementation is shown in Figure~\ref{higuerapta}. Its structure and transition counts agree with the initial automaton reported by \citet{higuera2010grammatical}.
 
-\begin{figure}[]
+\begin{figure}[tbp]
     \centering
         \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/higuera_ppta.gv.pdf}
     \caption{Reconstruction of the initial PTA reported by \citet{higuera2010grammatical} and the Python implementation.}\label{higuerapta}
 \end{figure}
 
-The red-blue procedure is applied to the sequence sample using \texttt {method=``de\_la\_higuera''}, as shown in Source Code~\ref{lst:higuera}. The truncated output level is selected so that the principal compatibility decisions can be examined without displaying the complete internal operation of the algorithm.
+Using \texttt {method=``de\_la\_higuera''}, the red-blue procedure is applied to the sequence sample, as shown in Source Code~\ref{lst:higuera}. The truncated output level is selected so that the principal compatibility decisions can be examined without displaying the complete internal operation of the algorithm.
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.18)  16 JUN 2026 12:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.18)  17 JUN 2026 09:26
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -44,8 +44,8 @@ Overfull \hbox (20.0pt too wide) in paragraph at lines 1--3
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:4: Undefined control sequence.
-l.4     \resizebox
-                  {0.95\textwidth}{!}{%
+l.4 \resizebox
+              {0.95\textwidth}{!}{%
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -59,8 +59,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.4     \resizebox{0
-                    .95\textwidth}{!}{%
+l.4 \resizebox{0
+                .95\textwidth}{!}{%
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -71,8 +71,8 @@ Missing character: There is no 5 in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:4: Missing number, treated as zero.
 <to be read again> 
                    }
-l.4     \resizebox{0.95\textwidth}
-                                  {!}{%
+l.4 \resizebox{0.95\textwidth}
+                              {!}{%
 A number should have been here; I inserted `0'.
 (If you can't figure out why I needed to see a number,
 look up `weird error' in the index to The TeXbook.)
@@ -80,8 +80,8 @@ look up `weird error' in the index to The TeXbook.)
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:4: Illegal unit of measure (pt inserted).
 <to be read again> 
                    }
-l.4     \resizebox{0.95\textwidth}
-                                  {!}{%
+l.4 \resizebox{0.95\textwidth}
+                              {!}{%
 Dimensions can be in units of em, ex, in, pt, pc,
 cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
 I'll assume that you meant to say pt, for printer's points.
@@ -97,8 +97,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.5     \begin{tikzpicture}
-                           [x=1cm,y=1cm, >=Latex]
+l.5 \begin{tikzpicture}
+                       [x=1cm,y=1cm, >=Latex]
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -125,8 +125,8 @@ Missing character: There is no e in font nullfont!
 Missing character: There is no x in font nullfont!
 Missing character: There is no ] in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:8: Undefined control sequence.
-l.8     \draw
-             [hybridPanel] (0.00,3.90) rectangle (6.40,8.60);
+l.8 \draw
+         [hybridPanel] (0.00,3.90) rectangle (6.40,8.60);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -140,8 +140,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.8     \draw[
-              hybridPanel] (0.00,3.90) rectangle (6.40,8.60);
+l.8 \draw[
+          hybridPanel] (0.00,3.90) rectangle (6.40,8.60);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -191,8 +191,8 @@ Missing character: There is no 0 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:9: Undefined control sequence.
-l.9     \draw
-             [hybridPanel] (6.80,3.90) rectangle (13.20,8.60);
+l.9 \draw
+         [hybridPanel] (6.80,3.90) rectangle (13.20,8.60);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -246,8 +246,8 @@ Missing character: There is no 0 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:11: Undefined control sequence.
-l.11     \node
-              [hybridPanelTitle] at (3.20,8.10) {Pathway Learning};
+l.11 \node
+          [hybridPanelTitle] at (3.20,8.10) {Pathway Learning};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -261,8 +261,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.11     \node[
-               hybridPanelTitle] at (3.20,8.10) {Pathway Learning};
+l.11 \node[
+           hybridPanelTitle] at (3.20,8.10) {Pathway Learning};
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -314,8 +314,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no g in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:12: Undefined control sequence.
-l.12     \node
-              [hybridPanelTitle] at (10.00,8.10) {System Dynamics Model};
+l.12 \node
+          [hybridPanelTitle] at (10.00,8.10) {System Dynamics Model};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -381,15 +381,15 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.17     \begin{scope}
-                      
+l.17 \begin{scope}
+                  
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:20: Undefined control sequence.
-l.20     \node
-              [pdfaState, draw=hybridLow] (pl0) at (2.10,7.30) {*};
+l.20 \node
+          [pdfaState, draw=hybridLow] (pl0) at (2.10,7.30) {*};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -403,8 +403,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.20     \node[
-               pdfaState, draw=hybridLow] (pl0) at (2.10,7.30) {*};
+l.20 \node[
+           pdfaState, draw=hybridLow] (pl0) at (2.10,7.30) {*};
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -455,8 +455,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no * in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:21: Undefined control sequence.
-l.21     \node
-              [pdfaState, draw=hybridLow] (pl1) at (3.25,7.30) {0};
+l.21 \node
+          [pdfaState, draw=hybridLow] (pl1) at (3.25,7.30) {0};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -510,8 +510,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no 0 in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:22: Undefined control sequence.
-l.22     \node
-              [pdfaState, draw=hybridLow] (pl2) at (4.40,7.30) {1};
+l.22 \node
+          [pdfaState, draw=hybridLow] (pl2) at (4.40,7.30) {1};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -565,8 +565,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no 1 in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:23: Undefined control sequence.
-l.23     \node
-              [pdfaFinal, draw=hybridLow] (pl2f) at (pl2) {};
+l.23 \node
+          [pdfaFinal, draw=hybridLow] (pl2f) at (pl2) {};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -614,8 +614,8 @@ Missing character: There is no 2 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:25: Undefined control sequence.
-l.25     \draw
-              [pdfaTransition] (pl0) -- node[above, font=\scriptsize] {1.0} ...
+l.25 \draw
+          [pdfaTransition] (pl0) -- node[above, font=\scriptsize] {1.0} (pl1);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -629,8 +629,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.25     \draw[
-               pdfaTransition] (pl0) -- node[above, font=\scriptsize] {1.0} ...
+l.25 \draw[
+           pdfaTransition] (pl0) -- node[above, font=\scriptsize] {1.0} (pl1);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -693,8 +693,8 @@ Missing character: There is no 1 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:26: Undefined control sequence.
-l.26     \draw
-              [pdfaTransition] (pl1) -- node[above, font=\scriptsize] {$A$} ...
+l.26 \draw
+          [pdfaTransition] (pl1) -- node[above, font=\scriptsize] {$A$} (pl2);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -761,8 +761,8 @@ Missing character: There is no 2 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:27: Undefined control sequence.
-l.27     \draw
-              [pdfaLoop, draw=black] (pl2f) to[out=15,in=-15]
+l.27 \draw
+          [pdfaLoop, draw=black] (pl2f) to[out=15,in=-15]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -830,8 +830,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no = in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:28: Undefined control sequence.
-l.28         node[right, font=\scriptsize
-                                         ] {$C$} (pl2f);
+l.28     node[right, font=\scriptsize
+                                     ] {$C$} (pl2f);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -863,8 +863,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.30     \end{scope}
-                    
+l.30 \end{scope}
+                
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -876,8 +876,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.32     \begin{scope}
-                      [xshift=0.50cm, yshift=0.2cm]
+l.32 \begin{scope}
+                  [xshift=0.50cm, yshift=0.2cm]
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -889,8 +889,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.32     \begin{scope}[
-                       xshift=0.50cm, yshift=0.2cm]
+l.32 \begin{scope}[
+                   xshift=0.50cm, yshift=0.2cm]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -923,8 +923,8 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no m in font nullfont!
 Missing character: There is no ] in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:35: Undefined control sequence.
-l.35     \node
-              [pdfaState, draw=hybridMedium] (pm0) at (0.95,6.10) {*};
+l.35 \node
+          [pdfaState, draw=hybridMedium] (pm0) at (0.95,6.10) {*};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -938,8 +938,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.35     \node[
-               pdfaState, draw=hybridMedium] (pm0) at (0.95,6.10) {*};
+l.35 \node[
+           pdfaState, draw=hybridMedium] (pm0) at (0.95,6.10) {*};
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -993,8 +993,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no * in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:36: Undefined control sequence.
-l.36     \node
-              [pdfaState, draw=hybridMedium] (pm1) at (2.10,6.10) {0};
+l.36 \node
+          [pdfaState, draw=hybridMedium] (pm1) at (2.10,6.10) {0};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1051,8 +1051,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no 0 in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:37: Undefined control sequence.
-l.37     \node
-              [pdfaState, draw=hybridMedium] (pm2) at (3.25,6.10) {1};
+l.37 \node
+          [pdfaState, draw=hybridMedium] (pm2) at (3.25,6.10) {1};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1109,8 +1109,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no 1 in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:38: Undefined control sequence.
-l.38     \node
-              [pdfaFinal, draw=hybridMedium] (pm2f) at (pm2) {};
+l.38 \node
+          [pdfaFinal, draw=hybridMedium] (pm2f) at (pm2) {};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1161,8 +1161,8 @@ Missing character: There is no 2 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:39: Undefined control sequence.
-l.39     \node
-              [pdfaState, draw=hybridMedium] (pm3) at (4.40,6.10) {2};
+l.39 \node
+          [pdfaState, draw=hybridMedium] (pm3) at (4.40,6.10) {2};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1219,8 +1219,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no 2 in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:40: Undefined control sequence.
-l.40     \node
-              [pdfaFinal, draw=hybridMedium] (pm3f) at (pm3) {};
+l.40 \node
+          [pdfaFinal, draw=hybridMedium] (pm3f) at (pm3) {};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1271,8 +1271,8 @@ Missing character: There is no 3 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:42: Undefined control sequence.
-l.42     \draw
-              [pdfaTransition] (pm0) -- node[above, font=\scriptsize] {1.0} ...
+l.42 \draw
+          [pdfaTransition] (pm0) -- node[above, font=\scriptsize] {1.0} (pm1);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1286,8 +1286,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.42     \draw[
-               pdfaTransition] (pm0) -- node[above, font=\scriptsize] {1.0} ...
+l.42 \draw[
+           pdfaTransition] (pm0) -- node[above, font=\scriptsize] {1.0} (pm1);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -1350,8 +1350,8 @@ Missing character: There is no 1 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:43: Undefined control sequence.
-l.43     \draw
-              [pdfaTransition]
+l.43 \draw
+          [pdfaTransition]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1429,8 +1429,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no = in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:45: Undefined control sequence.
-l.45         node[below, font=\scriptsize
-                                         ] {$D$} (pm3f);
+l.45     node[below, font=\scriptsize
+                                     ] {$D$} (pm3f);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1446,8 +1446,8 @@ Missing character: There is no f in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:46: Undefined control sequence.
-l.46     \draw
-              [pdfaTransition] (pm1) -- node[above, font=\scriptsize] {$A$} ...
+l.46 \draw
+          [pdfaTransition] (pm1) -- node[above, font=\scriptsize] {$A$} (pm2f);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1511,8 +1511,8 @@ Missing character: There is no f in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:47: Undefined control sequence.
-l.47     \draw
-              [pdfaTransition] (pm2f) -- node[above, font=\scriptsize] {$C$}...
+l.47 \draw
+          [pdfaTransition] (pm2f) -- node[above, font=\scriptsize] {$C$} (pm...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1598,8 +1598,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.49     \end{scope}
-                    
+l.49 \end{scope}
+                
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -1611,8 +1611,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.51     \begin{scope}
-                      [yshift=-0.10cm]
+l.51 \begin{scope}
+                  [yshift=-0.10cm]
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -1624,8 +1624,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.51     \begin{scope}[
-                       yshift=-0.10cm]
+l.51 \begin{scope}[
+                   yshift=-0.10cm]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -1646,8 +1646,8 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no m in font nullfont!
 Missing character: There is no ] in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:54: Undefined control sequence.
-l.54     \node
-              [pdfaState, draw=hybridHigh] (ph0) at (0.95,5.00) {*};
+l.54 \node
+          [pdfaState, draw=hybridHigh] (ph0) at (0.95,5.00) {*};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1661,8 +1661,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.54     \node[
-               pdfaState, draw=hybridHigh] (ph0) at (0.95,5.00) {*};
+l.54 \node[
+           pdfaState, draw=hybridHigh] (ph0) at (0.95,5.00) {*};
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -1714,8 +1714,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no * in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:55: Undefined control sequence.
-l.55     \node
-              [pdfaState, draw=hybridHigh] (ph1) at (2.10,5.00) {0};
+l.55 \node
+          [pdfaState, draw=hybridHigh] (ph1) at (2.10,5.00) {0};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1770,8 +1770,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no 0 in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:56: Undefined control sequence.
-l.56     \node
-              [pdfaState, draw=hybridHigh] (ph2) at (3.25,5.00) {1};
+l.56 \node
+          [pdfaState, draw=hybridHigh] (ph2) at (3.25,5.00) {1};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1826,8 +1826,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no 1 in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:57: Undefined control sequence.
-l.57     \node
-              [pdfaState, draw=hybridHigh] (ph3) at (4.40,5.00) {3};
+l.57 \node
+          [pdfaState, draw=hybridHigh] (ph3) at (4.40,5.00) {3};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1882,8 +1882,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no 3 in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:58: Undefined control sequence.
-l.58     \node
-              [pdfaState, draw=hybridHigh] (ph4) at (5.55,5.00) {6};
+l.58 \node
+          [pdfaState, draw=hybridHigh] (ph4) at (5.55,5.00) {6};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1938,8 +1938,8 @@ Missing character: There is no ) in font nullfont!
 Missing character: There is no 6 in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:59: Undefined control sequence.
-l.59     \node
-              [pdfaFinal, draw=hybridHigh] (ph4f) at (ph4) {};
+l.59 \node
+          [pdfaFinal, draw=hybridHigh] (ph4f) at (ph4) {};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1988,8 +1988,8 @@ Missing character: There is no 4 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:61: Undefined control sequence.
-l.61     \draw
-              [pdfaTransition] (ph0) -- node[above, font=\scriptsize] {1.0} ...
+l.61 \draw
+          [pdfaTransition] (ph0) -- node[above, font=\scriptsize] {1.0} (ph1);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2003,8 +2003,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.61     \draw[
-               pdfaTransition] (ph0) -- node[above, font=\scriptsize] {1.0} ...
+l.61 \draw[
+           pdfaTransition] (ph0) -- node[above, font=\scriptsize] {1.0} (ph1);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -2067,8 +2067,8 @@ Missing character: There is no 1 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:62: Undefined control sequence.
-l.62     \draw
-              [pdfaTransition] (ph1) -- node[above, font=\scriptsize] {$A$} ...
+l.62 \draw
+          [pdfaTransition] (ph1) -- node[above, font=\scriptsize] {$A$} (ph2);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2131,8 +2131,8 @@ Missing character: There is no 2 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:63: Undefined control sequence.
-l.63     \draw
-              [pdfaTransition] (ph2) -- node[above, font=\scriptsize] {$E$} ...
+l.63 \draw
+          [pdfaTransition] (ph2) -- node[above, font=\scriptsize] {$E$} (ph3);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2195,8 +2195,8 @@ Missing character: There is no 3 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:64: Undefined control sequence.
-l.64     \draw
-              [pdfaLoop, draw=black]
+l.64 \draw
+          [pdfaLoop, draw=black]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2277,8 +2277,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no = in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:66: Undefined control sequence.
-l.66         node[below, font=\scriptsize
-                                         ] {$B$} (ph2);
+l.66     node[below, font=\scriptsize
+                                     ] {$B$} (ph2);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2293,8 +2293,8 @@ Missing character: There is no 2 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:67: Undefined control sequence.
-l.67     \draw
-              [pdfaTransition]
+l.67 \draw
+          [pdfaTransition]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2372,8 +2372,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no = in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:69: Undefined control sequence.
-l.69         node[below, font=\scriptsize
-                                         ] {$D$} (ph3);
+l.69     node[below, font=\scriptsize
+                                     ] {$D$} (ph3);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2388,8 +2388,8 @@ Missing character: There is no 3 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:70: Undefined control sequence.
-l.70     \draw
-              [pdfaTransition] (ph3) -- node[above, font=\scriptsize] {$E$} ...
+l.70 \draw
+          [pdfaTransition] (ph3) -- node[above, font=\scriptsize] {$E$} (ph4f);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2453,8 +2453,8 @@ Missing character: There is no f in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:71: Undefined control sequence.
-l.71     \draw
-              [pdfaTransition]
+l.71 \draw
+          [pdfaTransition]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2532,8 +2532,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no = in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:73: Undefined control sequence.
-l.73         node[below, font=\scriptsize
-                                         ] {$D$} (ph4f);
+l.73     node[below, font=\scriptsize
+                                     ] {$D$} (ph4f);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2585,8 +2585,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.75     \end{scope}
-                    
+l.75 \end{scope}
+                
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -2598,8 +2598,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.80     \begin{scope}
-                      [xshift=0.05cm, yshift=-0.30cm]
+l.80 \begin{scope}
+                  [xshift=0.05cm, yshift=-0.30cm]
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -2611,8 +2611,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.80     \begin{scope}[
-                       xshift=0.05cm, yshift=-0.30cm]
+l.80 \begin{scope}[
+                   xshift=0.05cm, yshift=-0.30cm]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -2647,8 +2647,8 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no m in font nullfont!
 Missing character: There is no ] in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:83: Undefined control sequence.
-l.83     \node
-              [hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (...
+l.83 \node
+          [hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (sdLow)
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2662,8 +2662,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.83     \node[
-               hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (...
+l.83 \node[
+           hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (sdLow)
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -2748,8 +2748,8 @@ Missing character: There is no o in font nullfont!
 Missing character: There is no w in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:86: Undefined control sequence.
-l.86     \node
-              [hybridSDStock, minimum width=1.70cm, minimum height=0.85cm] (...
+l.86 \node
+          [hybridSDStock, minimum width=1.70cm, minimum height=0.85cm] (sdMe...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2763,8 +2763,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.86     \node[
-               hybridSDStock, minimum width=1.70cm, minimum height=0.85cm] (...
+l.86 \node[
+           hybridSDStock, minimum width=1.70cm, minimum height=0.85cm] (sdMe...
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -2856,8 +2856,8 @@ Missing character: There is no u in font nullfont!
 Missing character: There is no m in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:89: Undefined control sequence.
-l.89     \node
-              [hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (...
+l.89 \node
+          [hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (sdHigh)
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2871,8 +2871,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.89     \node[
-               hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (...
+l.89 \node[
+           hybridSDStock, minimum width=1.45cm, minimum height=0.85cm] (sdHigh)
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -2960,8 +2960,8 @@ Missing character: There is no g in font nullfont!
 Missing character: There is no h in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:98: Undefined control sequence.
-l.98     \coordinate
-                     (lmPipeEnd) at ($(sdMedium.west)+(-\arrowLength,0)$);
+l.98 \coordinate
+                 (lmPipeEnd) at ($(sdMedium.west)+(-\arrowLength,0)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -2975,8 +2975,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.98     \coordinate (
-                      lmPipeEnd) at ($(sdMedium.west)+(-\arrowLength,0)$);
+l.98 \coordinate (
+                  lmPipeEnd) at ($(sdMedium.west)+(-\arrowLength,0)$);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -3007,8 +3007,8 @@ Overfull \hbox (42.77786pt too wide) in paragraph at lines 98--99
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:101: Undefined control sequence.
-l.101     \draw
-               [draw=black!70, line width=0.7pt]
+l.101 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3022,8 +3022,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.101     \draw[
-                draw=black!70, line width=0.7pt]
+l.101 \draw[
+            draw=black!70, line width=0.7pt]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -3066,8 +3066,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:103: Undefined control sequence.
-l.103     \draw
-               [draw=black!70, line width=0.7pt]
+l.103 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3113,8 +3113,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:105: Undefined control sequence.
-l.105     \draw
-               [draw=black!70, line width=0.7pt]
+l.105 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3220,8 +3220,8 @@ Overfull \hbox (35.00006pt too wide) in paragraph at lines 101--107
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:109: Undefined control sequence.
-l.109     \coordinate
-                      (valveLM) at ($(sdLow.east)!0.6!(lmPipeEnd)$);
+l.109 \coordinate
+                  (valveLM) at ($(sdLow.east)!0.6!(lmPipeEnd)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3235,8 +3235,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.109     \coordinate (
-                       valveLM) at ($(sdLow.east)!0.6!(lmPipeEnd)$);
+l.109 \coordinate (
+                   valveLM) at ($(sdLow.east)!0.6!(lmPipeEnd)$);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -3255,8 +3255,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:110: Undefined control sequence.
-l.110     \draw
-               [draw=black!70, line width=0.7pt, fill=white]
+l.110 \draw
+           [draw=black!70, line width=0.7pt, fill=white]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3340,8 +3340,8 @@ Overfull \hbox (135.94888pt too wide) in paragraph at lines 109--112
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:114: Undefined control sequence.
-l.114     \draw
-               [draw=black!70, line width=0.7pt]
+l.114 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3355,8 +3355,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.114     \draw[
-                draw=black!70, line width=0.7pt]
+l.114 \draw[
+            draw=black!70, line width=0.7pt]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -3412,8 +3412,8 @@ Missing character: There is no t in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:116: Undefined control sequence.
-l.116     \draw
-               [draw=black!70, line width=0.7pt]
+l.116 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3492,8 +3492,8 @@ Overfull \hbox (42.77786pt too wide) in paragraph at lines 114--118
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:121: Undefined control sequence.
-l.121     \coordinate
-                      (mhPipeEnd) at ($(sdHigh.west)+(-\arrowLength,0)$);
+l.121 \coordinate
+                  (mhPipeEnd) at ($(sdHigh.west)+(-\arrowLength,0)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3507,8 +3507,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.121     \coordinate (
-                       mhPipeEnd) at ($(sdHigh.west)+(-\arrowLength,0)$);
+l.121 \coordinate (
+                   mhPipeEnd) at ($(sdHigh.west)+(-\arrowLength,0)$);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -3539,8 +3539,8 @@ Overfull \hbox (42.77786pt too wide) in paragraph at lines 121--122
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:124: Undefined control sequence.
-l.124     \draw
-               [draw=black!70, line width=0.7pt]
+l.124 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3554,8 +3554,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.124     \draw[
-                draw=black!70, line width=0.7pt]
+l.124 \draw[
+            draw=black!70, line width=0.7pt]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -3598,8 +3598,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:126: Undefined control sequence.
-l.126     \draw
-               [draw=black!70, line width=0.7pt]
+l.126 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3645,8 +3645,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:128: Undefined control sequence.
-l.128     \draw
-               [draw=black!70, line width=0.7pt]
+l.128 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3752,8 +3752,8 @@ Overfull \hbox (35.00006pt too wide) in paragraph at lines 124--130
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:132: Undefined control sequence.
-l.132     \coordinate
-                      (valveMH) at ($(sdMedium.east)!0.6!(mhPipeEnd)$);
+l.132 \coordinate
+                  (valveMH) at ($(sdMedium.east)!0.6!(mhPipeEnd)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3767,8 +3767,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.132     \coordinate (
-                       valveMH) at ($(sdMedium.east)!0.6!(mhPipeEnd)$);
+l.132 \coordinate (
+                   valveMH) at ($(sdMedium.east)!0.6!(mhPipeEnd)$);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -3787,8 +3787,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:133: Undefined control sequence.
-l.133     \draw
-               [draw=black!70, line width=0.7pt, fill=white]
+l.133 \draw
+           [draw=black!70, line width=0.7pt, fill=white]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3872,8 +3872,8 @@ Overfull \hbox (158.05147pt too wide) in paragraph at lines 132--135
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:137: Undefined control sequence.
-l.137     \draw
-               [draw=black!70, line width=0.7pt]
+l.137 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -3887,8 +3887,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.137     \draw[
-                draw=black!70, line width=0.7pt]
+l.137 \draw[
+            draw=black!70, line width=0.7pt]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -3942,8 +3942,8 @@ Missing character: There is no t in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:139: Undefined control sequence.
-l.139     \draw
-               [draw=black!70, line width=0.7pt]
+l.139 \draw
+           [draw=black!70, line width=0.7pt]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4020,8 +4020,8 @@ Overfull \hbox (42.77786pt too wide) in paragraph at lines 137--141
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:143: Undefined control sequence.
-l.143     \node
-               [font=\scriptsize] at ($(valveLM)+(0,0.84)$) {deterioration};
+l.143 \node
+           [font=\scriptsize] at ($(valveLM)+(0,0.84)$) {deterioration};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4035,8 +4035,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.143     \node[
-                font=\scriptsize] at ($(valveLM)+(0,0.84)$) {deterioration};
+l.143 \node[
+            font=\scriptsize] at ($(valveLM)+(0,0.84)$) {deterioration};
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -4047,8 +4047,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no = in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:143: Undefined control sequence.
-l.143     \node[font=\scriptsize
-                                ] at ($(valveLM)+(0,0.84)$) {deterioration};
+l.143 \node[font=\scriptsize
+                            ] at ($(valveLM)+(0,0.84)$) {deterioration};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4075,8 +4075,8 @@ Missing character: There is no o in font nullfont!
 Missing character: There is no n in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:144: Undefined control sequence.
-l.144     \draw
-               [-{Latex[length=1.4mm,width=1.0mm]}, draw=black!70, line widt...
+l.144 \draw
+           [-{Latex[length=1.4mm,width=1.0mm]}, draw=black!70, line width=0....
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4185,8 +4185,8 @@ Overfull \hbox (35.00006pt too wide) in paragraph at lines 143--146
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:147: Undefined control sequence.
-l.147     \node
-               [font=\scriptsize] at ($(valveMH)+(0,0.84)$) {deterioration};
+l.147 \node
+           [font=\scriptsize] at ($(valveMH)+(0,0.84)$) {deterioration};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4200,8 +4200,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.147     \node[
-                font=\scriptsize] at ($(valveMH)+(0,0.84)$) {deterioration};
+l.147 \node[
+            font=\scriptsize] at ($(valveMH)+(0,0.84)$) {deterioration};
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -4212,8 +4212,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no t in font nullfont!
 Missing character: There is no = in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:147: Undefined control sequence.
-l.147     \node[font=\scriptsize
-                                ] at ($(valveMH)+(0,0.84)$) {deterioration};
+l.147 \node[font=\scriptsize
+                            ] at ($(valveMH)+(0,0.84)$) {deterioration};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4240,8 +4240,8 @@ Missing character: There is no o in font nullfont!
 Missing character: There is no n in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:148: Undefined control sequence.
-l.148     \draw
-               [-{Latex[length=1.4mm,width=1.0mm]}, draw=black!70, line widt...
+l.148 \draw
+           [-{Latex[length=1.4mm,width=1.0mm]}, draw=black!70, line width=0....
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4350,8 +4350,8 @@ Overfull \hbox (35.00006pt too wide) in paragraph at lines 147--150
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:152: Undefined control sequence.
-l.152     \draw
-               [desFlowLow]    (sdLow.south) -- ++(0,-0.65);
+l.152 \draw
+           [desFlowLow]    (sdLow.south) -- ++(0,-0.65);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4365,8 +4365,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.152     \draw[
-                desFlowLow]    (sdLow.south) -- ++(0,-0.65);
+l.152 \draw[
+            desFlowLow]    (sdLow.south) -- ++(0,-0.65);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -4410,8 +4410,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:153: Undefined control sequence.
-l.153     \draw
-               [desFlowMedium] (sdMedium.south) -- ++(0,-0.65);
+l.153 \draw
+           [desFlowMedium] (sdMedium.south) -- ++(0,-0.65);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4464,8 +4464,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:154: Undefined control sequence.
-l.154     \draw
-               [desFlowHigh]   (sdHigh.south) -- ++(0,-0.65);
+l.154 \draw
+           [desFlowHigh]   (sdHigh.south) -- ++(0,-0.65);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4514,8 +4514,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:156: Undefined control sequence.
-l.156     \node
-               [lambdaLabel, text=hybridLow, font=\small]
+l.156 \node
+           [lambdaLabel, text=hybridLow, font=\small]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4529,8 +4529,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.156     \node[
-                lambdaLabel, text=hybridLow, font=\small]
+l.156 \node[
+            lambdaLabel, text=hybridLow, font=\small]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -4583,8 +4583,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:158: Undefined control sequence.
-l.158     \node
-               [lambdaLabel, text=hybridMedium, font=\small]
+l.158 \node
+           [lambdaLabel, text=hybridMedium, font=\small]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4643,8 +4643,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:160: Undefined control sequence.
-l.160     \node
-               [lambdaLabel, text=hybridHigh, font=\small]
+l.160 \node
+           [lambdaLabel, text=hybridHigh, font=\small]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4752,8 +4752,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.163     \end{scope}
-                     
+l.163 \end{scope}
+                 
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -4765,8 +4765,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.168     \begin{scope}
-                       [yshift=-0.80cm]
+l.168 \begin{scope}
+                   [yshift=-0.80cm]
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -4778,8 +4778,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.168     \begin{scope}[
-                        yshift=-0.80cm]
+l.168 \begin{scope}[
+                    yshift=-0.80cm]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -4800,8 +4800,8 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no m in font nullfont!
 Missing character: There is no ] in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:171: Undefined control sequence.
-l.171     \draw
-               [hybridPanel] (0.00,0.15) rectangle (13.20,3.95);
+l.171 \draw
+           [hybridPanel] (0.00,0.15) rectangle (13.20,3.95);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4815,8 +4815,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.171     \draw[
-                hybridPanel] (0.00,0.15) rectangle (13.20,3.95);
+l.171 \draw[
+            hybridPanel] (0.00,0.15) rectangle (13.20,3.95);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -4867,8 +4867,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:172: Undefined control sequence.
-l.172     \node
-               [hybridPanelTitle] at (6.60,3.55) {Discrete-Event Simulation};
+l.172 \node
+           [hybridPanelTitle] at (6.60,3.55) {Discrete-Event Simulation};
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4932,8 +4932,8 @@ Missing character: There is no o in font nullfont!
 Missing character: There is no n in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:175: Undefined control sequence.
-l.175     \coordinate
-                      (pathwayConnectorStart) at (3.20,4.70);
+l.175 \coordinate
+                  (pathwayConnectorStart) at (3.20,4.70);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -4947,8 +4947,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.175     \coordinate (
-                       pathwayConnectorStart) at (3.20,4.70);
+l.175 \coordinate (
+                   pathwayConnectorStart) at (3.20,4.70);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -4990,8 +4990,8 @@ Missing character: There is no 0 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:176: Undefined control sequence.
-l.176     \coordinate
-                      (referralConnectorStart) at (10.00,4.70);
+l.176 \coordinate
+                  (referralConnectorStart) at (10.00,4.70);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5038,8 +5038,8 @@ Missing character: There is no 0 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:179: Undefined control sequence.
-l.179     \coordinate
-                      (desConnectorEnd) at (6.60,3.95);
+l.179 \coordinate
+                  (desConnectorEnd) at (6.60,3.95);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5053,8 +5053,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.179     \coordinate (
-                       desConnectorEnd) at (6.60,3.95);
+l.179 \coordinate (
+                   desConnectorEnd) at (6.60,3.95);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5090,8 +5090,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:182: Undefined control sequence.
-l.182     \coordinate
-                      (connectorJoin) at (6.60,4.25);
+l.182 \coordinate
+                  (connectorJoin) at (6.60,4.25);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5105,8 +5105,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.182     \coordinate (
-                       connectorJoin) at (6.60,4.25);
+l.182 \coordinate (
+                   connectorJoin) at (6.60,4.25);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5140,8 +5140,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:185: Undefined control sequence.
-l.185     \draw
-               [hybridConnectorLine]
+l.185 \draw
+           [hybridConnectorLine]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5155,8 +5155,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.185     \draw[
-                hybridConnectorLine]
+l.185 \draw[
+            hybridConnectorLine]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5236,8 +5236,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:192: Undefined control sequence.
-l.192     \draw
-               [hybridConnectorLine]
+l.192 \draw
+           [hybridConnectorLine]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5251,8 +5251,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.192     \draw[
-                hybridConnectorLine]
+l.192 \draw[
+            hybridConnectorLine]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5334,8 +5334,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:199: Undefined control sequence.
-l.199     \draw
-               [hybridConnectorArrow]
+l.199 \draw
+           [hybridConnectorArrow]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5349,8 +5349,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.199     \draw[
-                hybridConnectorArrow]
+l.199 \draw[
+            hybridConnectorArrow]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5418,8 +5418,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.204     \begin{scope}
-                       [xshift=0.35cm, yshift=-0.35cm]
+l.204 \begin{scope}
+                   [xshift=0.35cm, yshift=-0.35cm]
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -5431,8 +5431,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.204     \begin{scope}[
-                        xshift=0.35cm, yshift=-0.35cm]
+l.204 \begin{scope}[
+                    xshift=0.35cm, yshift=-0.35cm]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5467,8 +5467,8 @@ Missing character: There is no c in font nullfont!
 Missing character: There is no m in font nullfont!
 Missing character: There is no ] in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:207: Undefined control sequence.
-l.207     \node
-               [lambdaLabel, text=hybridLow, anchor=east, font=\scriptsize]
+l.207 \node
+           [lambdaLabel, text=hybridLow, anchor=east, font=\scriptsize]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5482,8 +5482,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.207     \node[
-                lambdaLabel, text=hybridLow, anchor=east, font=\scriptsize]
+l.207 \node[
+            lambdaLabel, text=hybridLow, anchor=east, font=\scriptsize]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5557,8 +5557,8 @@ Missing character: There is no 8 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:209: Undefined control sequence.
-l.209     \node
-               [lambdaLabel, text=hybridMedium, anchor=east, font=\scriptsize]
+l.209 \node
+           [lambdaLabel, text=hybridMedium, anchor=east, font=\scriptsize]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5638,8 +5638,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:211: Undefined control sequence.
-l.211     \node
-               [lambdaLabel, text=hybridHigh, anchor=east, font=\scriptsize]
+l.211 \node
+           [lambdaLabel, text=hybridHigh, anchor=east, font=\scriptsize]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5732,8 +5732,8 @@ Overfull \hbox (22.81949pt too wide) in paragraph at lines 207--213
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:214: Undefined control sequence.
-l.214     \draw
-               [desFlowLow]   (2.05,2.58) -- (3.10,2.58);
+l.214 \draw
+           [desFlowLow]   (2.05,2.58) -- (3.10,2.58);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5747,8 +5747,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.214     \draw[
-                desFlowLow]   (2.05,2.58) -- (3.10,2.58);
+l.214 \draw[
+            desFlowLow]   (2.05,2.58) -- (3.10,2.58);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5790,8 +5790,8 @@ Missing character: There is no 8 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:215: Undefined control sequence.
-l.215     \draw
-               [desFlowMedium] (2.05,2.25) -- (3.10,2.25);
+l.215 \draw
+           [desFlowMedium] (2.05,2.25) -- (3.10,2.25);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5839,8 +5839,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:216: Undefined control sequence.
-l.216     \draw
-               [desFlowHigh]    (2.05,1.92) -- (3.10,1.92);
+l.216 \draw
+           [desFlowHigh]    (2.05,1.92) -- (3.10,1.92);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5886,8 +5886,8 @@ Missing character: There is no 2 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:219: Undefined control sequence.
-l.219     \drawDESQueueServer
-                             {q0}{3.25}{2.25}{black}{}
+l.219 \drawDESQueueServer
+                         {q0}{3.25}{2.25}{black}{}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5901,8 +5901,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.219     \drawDESQueueServer{q
-                               0}{3.25}{2.25}{black}{}
+l.219 \drawDESQueueServer{q
+                           0}{3.25}{2.25}{black}{}
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5922,8 +5922,8 @@ Missing character: There is no a in font nullfont!
 Missing character: There is no c in font nullfont!
 Missing character: There is no k in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:222: Undefined control sequence.
-l.222     \drawDESQueueServer
-                             {q1}{6.25}{2.95}{black}{}
+l.222 \drawDESQueueServer
+                         {q1}{6.25}{2.95}{black}{}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5937,8 +5937,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.222     \drawDESQueueServer{q
-                               1}{6.25}{2.95}{black}{}
+l.222 \drawDESQueueServer{q
+                           1}{6.25}{2.95}{black}{}
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -5958,8 +5958,8 @@ Missing character: There is no a in font nullfont!
 Missing character: There is no c in font nullfont!
 Missing character: There is no k in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:223: Undefined control sequence.
-l.223     \drawDESQueueServer
-                             {q2}{8.70}{2.95}{black}{}
+l.223 \drawDESQueueServer
+                         {q2}{8.70}{2.95}{black}{}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5982,8 +5982,8 @@ Missing character: There is no a in font nullfont!
 Missing character: There is no c in font nullfont!
 Missing character: There is no k in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:226: Undefined control sequence.
-l.226     \drawDESQueueServer
-                             {q3}{6.25}{1.25}{black}{}
+l.226 \drawDESQueueServer
+                         {q3}{6.25}{1.25}{black}{}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -5997,8 +5997,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.226     \drawDESQueueServer{q
-                               3}{6.25}{1.25}{black}{}
+l.226 \drawDESQueueServer{q
+                           3}{6.25}{1.25}{black}{}
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -6018,8 +6018,8 @@ Missing character: There is no a in font nullfont!
 Missing character: There is no c in font nullfont!
 Missing character: There is no k in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:227: Undefined control sequence.
-l.227     \drawDESQueueServer
-                             {q4}{8.70}{1.25}{black}{}
+l.227 \drawDESQueueServer
+                         {q4}{8.70}{1.25}{black}{}
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6042,8 +6042,8 @@ Missing character: There is no a in font nullfont!
 Missing character: There is no c in font nullfont!
 Missing character: There is no k in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:233: Undefined control sequence.
-l.233     \coordinate
-                      (branchLowStart)    at ($(q0-out)+(0.25, 0.25)$);
+l.233 \coordinate
+                  (branchLowStart)    at ($(q0-out)+(0.25, 0.25)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6057,8 +6057,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.233     \coordinate (
-                       branchLowStart)    at ($(q0-out)+(0.25, 0.25)$);
+l.233 \coordinate (
+                   branchLowStart)    at ($(q0-out)+(0.25, 0.25)$);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -6084,8 +6084,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:234: Undefined control sequence.
-l.234     \coordinate
-                      (branchMediumStart) at ($(q0-out)+(0.35, 0.12)$);
+l.234 \coordinate
+                  (branchMediumStart) at ($(q0-out)+(0.35, 0.12)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6117,8 +6117,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:235: Undefined control sequence.
-l.235     \coordinate
-                      (branchMediumStart2) at ($(q0-out)+(0.35, -0.12)$);
+l.235 \coordinate
+                  (branchMediumStart2) at ($(q0-out)+(0.35, -0.12)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6151,8 +6151,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:236: Undefined control sequence.
-l.236     \coordinate
-                      (branchHighStart)   at ($(q0-out)+(0.25,-0.25)$);
+l.236 \coordinate
+                  (branchHighStart)   at ($(q0-out)+(0.25,-0.25)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6182,8 +6182,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:237: Undefined control sequence.
-l.237     \coordinate
-                      (branchHighStart2)   at ($(q0-out)+(0.45,-0.00)$);
+l.237 \coordinate
+                  (branchHighStart2)   at ($(q0-out)+(0.45,-0.00)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6289,8 +6289,8 @@ Overfull \hbox (55.55568pt too wide) in paragraph at lines 233--238
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:240: Undefined control sequence.
-l.240     \coordinate
-                      (branchLowEnd)    at ($(q1-in)+(0.00, 0.20)$);
+l.240 \coordinate
+                  (branchLowEnd)    at ($(q1-in)+(0.00, 0.20)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6304,8 +6304,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.240     \coordinate (
-                       branchLowEnd)    at ($(q1-in)+(0.00, 0.20)$);
+l.240 \coordinate (
+                   branchLowEnd)    at ($(q1-in)+(0.00, 0.20)$);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -6329,8 +6329,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:241: Undefined control sequence.
-l.241     \coordinate
-                      (branchMediumEnd) at ($(q1-in)+(0.00, 0.00)$);
+l.241 \coordinate
+                  (branchMediumEnd) at ($(q1-in)+(0.00, 0.00)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6360,8 +6360,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:242: Undefined control sequence.
-l.242     \coordinate
-                      (branchHighEnd2) at ($(q1-in)+(0.00, -0.20)$);
+l.242 \coordinate
+                  (branchHighEnd2) at ($(q1-in)+(0.00, -0.20)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6390,8 +6390,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:243: Undefined control sequence.
-l.243     \coordinate
-                      (branchHighEnd)    at ($(q3-in)+(0.00, -0.10)$);
+l.243 \coordinate
+                  (branchHighEnd)    at ($(q3-in)+(0.00, -0.10)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6419,8 +6419,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:244: Undefined control sequence.
-l.244     \coordinate
-                      (branchMediumEnd2) at ($(q3-in)+(0.00, 0.10)$);
+l.244 \coordinate
+                  (branchMediumEnd2) at ($(q3-in)+(0.00, 0.10)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6526,8 +6526,8 @@ Overfull \hbox (47.77788pt too wide) in paragraph at lines 240--245
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:247: Undefined control sequence.
-l.247     \coordinate
-                      (branchLowTop)     at ($(branchLowStart |- branchLowEn...
+l.247 \coordinate
+                  (branchLowTop)     at ($(branchLowStart |- branchLowEnd)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6542,8 +6542,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.247     \coordinate (
-                       branchLowTop)     at ($(branchLowStart |- branchLowEn...
+l.247 \coordinate (
+                   branchLowTop)     at ($(branchLowStart |- branchLowEnd)$);
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -6556,8 +6556,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.247     \coordinate (
-                       branchLowTop)     at ($(branchLowStart |- branchLowEn...
+l.247 \coordinate (
+                   branchLowTop)     at ($(branchLowStart |- branchLowEnd)$);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -6581,8 +6581,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:248: Undefined control sequence.
-l.248     \coordinate
-                      (branchMediumTop)  at ($(branchMediumStart |- branchMe...
+l.248 \coordinate
+                  (branchMediumTop)  at ($(branchMediumStart |- branchMedium...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6612,8 +6612,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:249: Undefined control sequence.
-l.249     \coordinate
-                      (branchMediumTop2) at ($(branchMediumStart2 |- branchM...
+l.249 \coordinate
+                  (branchMediumTop2) at ($(branchMediumStart2 |- branchMediu...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6644,8 +6644,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:250: Undefined control sequence.
-l.250     \coordinate
-                      (branchHighBottom) at ($(branchHighStart |- branchHigh...
+l.250 \coordinate
+                  (branchHighBottom) at ($(branchHighStart |- branchHighEnd)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6676,8 +6676,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:251: Undefined control sequence.
-l.251     \coordinate
-                      (branchHighBottom2) at ($(branchHighStart2 |- branchHi...
+l.251 \coordinate
+                  (branchHighBottom2) at ($(branchHighStart2 |- branchHighEn...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6759,8 +6759,8 @@ Overfull \hbox (81.97299pt too wide) in paragraph at lines 247--252
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:254: Undefined control sequence.
-l.254     \draw
-               [desFlowLow]
+l.254 \draw
+           [desFlowLow]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6774,8 +6774,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.254     \draw[
-                desFlowLow]
+l.254 \draw[
+            desFlowLow]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -6860,8 +6860,8 @@ Overfull \hbox (35.00006pt too wide) in paragraph at lines 254--259
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:261: Undefined control sequence.
-l.261     \draw
-               [desFlowMedium]
+l.261 \draw
+           [desFlowMedium]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6875,8 +6875,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.261     \draw[
-                desFlowMedium]
+l.261 \draw[
+            desFlowMedium]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -6973,8 +6973,8 @@ Overfull \hbox (35.00006pt too wide) in paragraph at lines 261--266
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:268: Undefined control sequence.
-l.268     \draw
-               [desFlowMedium]
+l.268 \draw
+           [desFlowMedium]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -6988,8 +6988,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.268     \draw[
-                desFlowMedium]
+l.268 \draw[
+            desFlowMedium]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -7089,8 +7089,8 @@ Overfull \hbox (42.77786pt too wide) in paragraph at lines 268--273
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:275: Undefined control sequence.
-l.275     \draw
-               [desFlowHigh]
+l.275 \draw
+           [desFlowHigh]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7104,8 +7104,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.275     \draw[
-                desFlowHigh]
+l.275 \draw[
+            desFlowHigh]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -7197,8 +7197,8 @@ Overfull \hbox (42.77786pt too wide) in paragraph at lines 275--280
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:282: Undefined control sequence.
-l.282     \draw
-               [desFlowHigh]
+l.282 \draw
+           [desFlowHigh]
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7212,8 +7212,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.282     \draw[
-                desFlowHigh]
+l.282 \draw[
+            desFlowHigh]
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -7308,8 +7308,8 @@ Overfull \hbox (22.22224pt too wide) in paragraph at lines 282--287
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:289: Undefined control sequence.
-l.289     \draw
-               [desFlowLow]   ($(q1-out)+(0,0.20)$) -- ($(q2-in)+(0,0.20)$);
+l.289 \draw
+           [desFlowLow]   ($(q1-out)+(0,0.20)$) -- ($(q2-in)+(0,0.20)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7323,8 +7323,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.289     \draw[
-                desFlowLow]   ($(q1-out)+(0,0.20)$) -- ($(q2-in)+(0,0.20)$);
+l.289 \draw[
+            desFlowLow]   ($(q1-out)+(0,0.20)$) -- ($(q2-in)+(0,0.20)$);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -7348,8 +7348,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:290: Undefined control sequence.
-l.290     \draw
-               [desFlowMedium] (q1-out) -- ++(0,0) |- (q2-in);
+l.290 \draw
+           [desFlowMedium] (q1-out) -- ++(0,0) |- (q2-in);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7399,8 +7399,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:291: Undefined control sequence.
-l.291     \draw
-               [desFlowHigh] ($(q1-out)+(0,-0.20)$) -- ++(0.20,0) |- ($(q4-i...
+l.291 \draw
+           [desFlowHigh] ($(q1-out)+(0,-0.20)$) -- ++(0.20,0) |- ($(q4-in)+(...
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7440,8 +7440,8 @@ Missing character: There is no ( in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:292: Undefined control sequence.
-l.292     \draw
-               [desFlowMedium] (q3-out) -- ++(0,0) |- (q4-in);
+l.292 \draw
+           [desFlowMedium] (q3-out) -- ++(0,0) |- (q4-in);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7491,8 +7491,8 @@ Missing character: There is no n in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:293: Undefined control sequence.
-l.293     \draw
-               [desFlowHigh]    ($(q3-out)+(0,-0.20)$) -- ($(q4-in)+(0,-0.20...
+l.293 \draw
+           [desFlowHigh]    ($(q3-out)+(0,-0.20)$) -- ($(q4-in)+(0,-0.20)$);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7610,8 +7610,8 @@ Overfull \hbox (42.77786pt too wide) in paragraph at lines 289--294
  []
 
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:296: Undefined control sequence.
-l.296     \draw
-               [desFlowLow]   (q1-service-north) -- ++(0,0.35);
+l.296 \draw
+           [desFlowLow]   (q1-service-north) -- ++(0,0.35);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7625,8 +7625,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.296     \draw[
-                desFlowLow]   (q1-service-north) -- ++(0,0.35);
+l.296 \draw[
+            desFlowLow]   (q1-service-north) -- ++(0,0.35);
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -7674,8 +7674,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:297: Undefined control sequence.
-l.297     \draw
-               [desFlowMedium] ($(q2-service-north)+(0.08,0)$) -- ++(0,0.35);
+l.297 \draw
+           [desFlowMedium] ($(q2-service-north)+(0.08,0)$) -- ++(0,0.35);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7713,8 +7713,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:298: Undefined control sequence.
-l.298     \draw
-               [desFlowLow]   ($(q2-service-north)+(-0.08,0)$) -- ++(0,0.35);
+l.298 \draw
+           [desFlowLow]   ($(q2-service-north)+(-0.08,0)$) -- ++(0,0.35);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7749,8 +7749,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:299: Undefined control sequence.
-l.299     \draw
-               [desFlowMedium] ($(q3-service-south)+(-0.08,0)$) -- ++(0,-0.35);
+l.299 \draw
+           [desFlowMedium] ($(q3-service-south)+(-0.08,0)$) -- ++(0,-0.35);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7789,8 +7789,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:300: Undefined control sequence.
-l.300     \draw
-               [desFlowHigh]   ($(q3-service-south)+(0.08,0)$) -- ++(0,-0.35);
+l.300 \draw
+           [desFlowHigh]   ($(q3-service-south)+(0.08,0)$) -- ++(0,-0.35);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7827,8 +7827,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:301: Undefined control sequence.
-l.301     \draw
-               [desFlowMedium] ($(q4-service-south)+(-0.08,0)$) -- ++(0,-0.35);
+l.301 \draw
+           [desFlowMedium] ($(q4-service-south)+(-0.08,0)$) -- ++(0,-0.35);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -7867,8 +7867,8 @@ Missing character: There is no 5 in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ; in font nullfont!
 c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:302: Undefined control sequence.
-l.302     \draw
-               [desFlowHigh]   ($(q4-service-south)+(0.08,0)$) -- ++(0,-0.35);
+l.302 \draw
+           [desFlowHigh]   ($(q4-service-south)+(0.08,0)$) -- ++(0,-0.35);
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -8031,8 +8031,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.304     \end{scope}
-                     
+l.304 \end{scope}
+                 
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -8044,8 +8044,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.306     \end{scope}
-                     
+l.306 \end{scope}
+                 
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -8057,8 +8057,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.308     \end{tikzpicture}
-                           %
+l.308 \end{tikzpicture}
+                       %
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
@@ -8070,8 +8070,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.311     \caption
-                  {Conceptual overview of the hybrid modelling framework.}
+l.311 \caption
+              {Conceptual overview of the hybrid modelling framework.}\label...
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -8082,8 +8082,8 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.311     \caption{C
-                    onceptual overview of the hybrid modelling framework.}
+l.311 \caption{C
+                onceptual overview of the hybrid modelling framework.}\label...
 You're in trouble here.  Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -8136,13 +8136,13 @@ Missing character: There is no r in font nullfont!
 Missing character: There is no k in font nullfont!
 Missing character: There is no . in font nullfont!
 
-c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:313: LaTeX Error: \begin{document} ended by \end{figure}.
+c:/Users/c1611232/OneDrive - Cardiff University/Desktop/Thesis/64c7c5f0995f670ead290cc7/chapters/01_introduction/bin/framework.tex:312: LaTeX Error: \begin{document} ended by \end{figure}.
 
 See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.313 \end{figure}
+l.312 \end{figure}
                   
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
@@ -8162,5 +8162,5 @@ Here is how much of TeX's memory you used:
  29193 multiletter control sequences out of 15000+600000
  627721 words of font info for 40 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 23i,6n,22p,273b,157s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 23i,6n,22p,269b,157s stack positions out of 10000i,1000n,20000p,200000b,200000s
 !  ==> Fatal error occurred, no output PDF file produced!

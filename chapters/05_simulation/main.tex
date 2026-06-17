@@ -61,7 +61,7 @@ Supplementing the DES component is are the Probabilistic Deterministic Finite Au
 
 % Work towards this model is presented at \url{github.com/MHowells/HybridSimModel}. An illustrative overview of the proposed hybrid framework for this research is shown in Figure \ref{hybridframework}.
 
-A more detailed overview of each component of the hybrid simulation model is provided in the following sections, along with the rationale for their selection and the connectivity between them. An illustrative overview of the proposed hybrid framework for this research is shown in Figure~\ref{hybridframework}.
+A more detailed overview of each component of the hybrid simulation model is provided in the following sections, along with the rationale for their selection and the connectivity between them. An illustrative overview of the proposed hybrid framework for this research is shown in Figure~\ref{fig:hybrid-framework-overview}.
 
 %\begin{figure}[H]
 %    \begin{center}
@@ -508,7 +508,7 @@ The primary implementation of model is the \texttt{SD} class, which encapsulates
 \end{minted}
 \end{code}
 
-The evolution of the stock levels over time is governed by the \texttt{differential\_equations} method. At each time point, the severity stocks are unpacked from the input vector, and the time-dependent inputs are calculated. The gatekeeping function is used to calculate the referral flows, $\Lambda_i(t)$, from each stock, based on the current stock levels, the presenting proportion, and the time. The change in stock levels is then calculated according to the differential equations outlined in the previous subsection, and returned as a vector.
+The \texttt{differential\_equations} method governs the evolution of the stock levels over time. At each time point, the severity stocks are unpacked from the input vector, and the time-dependent inputs are calculated. The gatekeeping function is used to calculate the referral flows, $\Lambda_i(t)$, from each stock, based on the current stock levels, the presenting proportion, and the time. The change in stock levels is then calculated according to the differential equations outlined in the previous subsection, and returned as a vector.
 
 \begin{code}
 \begin{minted}[firstnumber=last]{Python3}
@@ -779,33 +779,52 @@ A central feature of the DES model is the integration of patient pathway sequenc
 
 \subsection{Model Inputs and Patient Initialisation}
 
-\begin{longtable}{p{4.6cm}p{10.4cm}}
-\toprule
-\textbf{Input or parameter} & \textbf{Description} \\
-\midrule
-\endhead
-GP referral arrival rates &
-Arrival rates for referrals originating from primary care for low, medium, and high severity cohorts. In the hybrid model, these are supplied by the SD component through the referral outputs $\Lambda_i(t)$. \\
-Other referral arrival rates &
-Arrival rates for referrals entering the department through non-GP routes, specified separately by severity cohort where required. \\
-Subspecialty allocation probabilities &
-Severity specific probabilities used at the dummy entry nodes to assign arriving entities to subspecialty classes.. \\
-PDFA models &
-Cohort specific PDFA alphabets and transition matrices used to govern routing through the department after subspecialty assignment. A separate PDFA is used for each subspecialty's severity cohort. \\
-Service time distributions &
-Time distributions for each subspecialty pathway. \\
-Server capacities &
-Number of servers available at each activity node. \\
-Emergency activity set &
-Set of activities designated as emergency nodes, which are assigned infinite server capacity. \\
-Pre-operative expiry rule &
-Reneging distribution applied following pre-operative assessment. If elective surgery has not occurred within 182 days of the most recent pre-operative assessment, the pre-operative assessment is treated as expired. \\
-Pre-operative and elective surgery activity labels &
-Activity labels used to identify pre-operative assessment and elective surgery events within the routing logic. \\
-\caption{Inputs and parameters of the DES component}\label{tab:des_parameters}\\
+\begin{longtable}{
+    @{}
+    >{\RaggedRight\arraybackslash}p{4.6cm}
+    >{\RaggedRight\arraybackslash}p{
+        \dimexpr\textwidth-4.6cm-2\tabcolsep\relax
+    }
+    @{}
+}
+    \toprule
+    \textbf{Input or parameter} & \textbf{Description} \\
+    \midrule
+    \endhead{}
+    GP referral arrival rates
+    &
+    Arrival rates for referrals originating from primary care for low-, medium-, and high-severity cohorts. In the hybrid model, these are supplied by the SD component through the referral outputs $\Lambda_i(t)$. \\
+    Other referral arrival rates
+    &
+    Arrival rates for referrals entering the department through non-GP routes, specified separately by severity cohort where required. \\
+    Subspecialty allocation probabilities
+    &
+    Severity-specific probabilities used at the dummy entry nodes to assign arriving entities to subspecialty classes. \\
+    PDFA models
+    &
+    Cohort-specific PDFA alphabets and transition matrices used to govern routing through the department after subspecialty assignment. A separate PDFA is used for each subspecialty and severity cohort. \\
+    Service time distributions
+    &
+    Time distributions for each subspecialty pathway. \\
+    Server capacities
+    &
+    Number of servers available at each activity node. \\
+    Emergency activity set
+    &
+    Set of activities designated as emergency nodes, which are assigned infinite server capacity. \\
+    Pre-operative expiry rule
+    &
+    Reneging distribution applied following pre-operative assessment. If elective surgery has not occurred within 182 days of the most recent pre-operative assessment, the pre-operative assessment is treated as expired. \\
+
+    Pre-operative and elective surgery activity labels
+    &
+    Activity labels used to identify pre-operative assessment and elective surgery events within the routing logic. \\
+
+    \bottomrule
+    \caption{Inputs and parameters of the DES component.}\label{tab:des_parameters}
 \end{longtable}
 
-Table \ref{tab:des_parameters} summarises the principal inputs and parameters of the DES component. The main time-varying input to the model is the arrival of referrals to secondary care. In the hybrid model, referrals from Primary Care are derived from the output of the SD component. These arrivals are split by severity level, with separate arrival rates for low, medium and high severity cohorts. The referral flow from each severity stock is denoted by $\Lambda_i(t)$, where $i \in \{1,2,3\}$ corresponds to the low, medium and high severity stocks respectively.
+Table~\ref{tab:des_parameters} summarises the principal inputs and parameters of the DES component. The main time-varying input to the model is the arrival of referrals to secondary care. In the hybrid model, referrals from Primary Care are derived from the output of the SD component. These arrivals are split by severity level, with separate arrival rates for low, medium and high severity cohorts. The referral flow from each severity stock is denoted by $\Lambda_i(t)$, where $i \in \{1,2,3\}$ corresponds to the low, medium and high severity stocks respectively.
 
 Additional referral routes can also be included in the model. These represent patients who enter the orthopaedic pathway through non-GP sources, such as A\&E referrals, internal hospital referrals, or direct access from community services. These arrivals are also split by severity level where possible, and are specified separately from the GP referral arrivals. This allows for the representation of the full range of referral sources that contribute to demand within the department.
 

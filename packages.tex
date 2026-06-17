@@ -17,7 +17,7 @@
 
 % Array geometries for binding adjustments
 \usepackage[left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm, twoside, bindingoffset=1.5cm]{geometry}
-\tolerance = 1000
+\tolerance=1000
 
 % Packages for correct thesis structure
 \usepackage[toc,page]{appendix}
@@ -47,7 +47,7 @@
 % 'normal' for most pages
 \fancypagestyle{normal}{
     \fancyhf{}
-    \fancyhead[L]{\small{\slshape \leftmark}} %chapter
+    \fancyhead[L]{\small\slshape\leftmark\/} % chapter
     \fancyhead[R]{\thepage} %footer
     \renewcommand{\headrulewidth}{1pt}
 }
@@ -125,7 +125,20 @@
 \usepackage{subcaption}
 \usepackage[newfloat, lexerlinenos]{minted}
 \usepackage[nameinlink]{cleveref}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ragged2e}
 
+\lstdefinestyle{searchstring}{
+basicstyle=\ttfamily\scriptsize,
+breaklines=true,
+breakatwhitespace=false,
+columns=fullflexible,
+keepspaces=true,
+showstringspaces=false,
+frame=none,
+numbers=none
+}
 
 % Hybrid framework figure colours
 \definecolor{hybridLow}{RGB}{220,50,100}
@@ -226,9 +239,9 @@
     \def\serverRadius{0.28}
 
     % Coordinates
-    \coordinate (#1-q-west) at (#2,#3);
-    \coordinate (#1-q-east) at ($(#1-q-west)+(\queueWidth,0)$);
-    \coordinate (#1-s-centre) at ($(#1-q-east)+(\serverRadius,0)$);
+    \coordinate(#1-q-west) at (#2,#3);
+    \coordinate(#1-q-east) at ($(#1-q-west)+(\queueWidth,0)$);
+    \coordinate(#1-s-centre) at ($(#1-q-east)+(\serverRadius,0)$);
 
     % Queue rectangle
     \draw[draw=#4, line width=0.7pt, fill=white]
@@ -237,10 +250,10 @@
         ($(#1-q-west)+(\queueWidth,-0.5*\queueHeight)$);
 
     % Queue compartment lines
-    \foreach \i in {1,...,5}{%
+    \foreach\i in {1,...,5}{%% chktex 11
         \draw[draw=#4!60, line width=0.5pt]
             ($(#1-q-west)+(\queueWidth-\i*0.22,0.5*\queueHeight)$)
-            --
+            --% chktex 8
             ($(#1-q-west)+(\queueWidth-\i*0.22,-0.5*\queueHeight)$);
     }
 
@@ -250,15 +263,15 @@
         node[font=\scriptsize] {#5};
 
     % Useful named coordinates for later routing
-    \coordinate (#1-in) at (#1-q-west);
-    \coordinate (#1-out) at ($(#1-s-centre)+(\serverRadius,0)$);
-    \coordinate (#1-service-north) at ($(#1-s-centre)+(0,\serverRadius)$);
-    \coordinate (#1-service-south) at ($(#1-s-centre)+(0,-\serverRadius)$);
+    \coordinate(#1-in) at (#1-q-west);
+    \coordinate(#1-out) at ($(#1-s-centre)+(\serverRadius,0)$);
+    \coordinate(#1-service-north) at ($(#1-s-centre)+(0,\serverRadius)$);
+    \coordinate(#1-service-south) at ($(#1-s-centre)+(0,-\serverRadius)$);
 }
 
 \newcommand{\drawHybridQueueCells}[1]{%
-    \foreach \x in {-0.42,-0.21,0,0.21,0.42}{%
-        \draw[black] ($(#1.center)+(\x,-0.22)$) -- ($(#1.center)+(\x,0.22)$);%
+    \foreach\x in {-0.42,-0.21,0,0.21,0.42}{%
+        \draw[black] ($(#1.center)+(\x,-0.22)$) -- ($(#1.center)+(\x,0.22)$);%% chktex 8
     }%
 }
 
@@ -285,7 +298,7 @@
 
 \def\ContinueLineNumber{\lstset{firstnumber=last}}
 \def\StartLineAt#1{\lstset{firstnumber=#1}}
-\let\numberLineAt\StartLineAt
+\let\numberLineAt\StartLineAt%
 
 
 % Specifications for minted package
