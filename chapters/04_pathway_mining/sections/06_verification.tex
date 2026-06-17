@@ -1,0 +1,314 @@
+\begin{revision}
+\section{Verification of ALERGIA Implementation}\label{sec:verification}
+
+Reproducibility serves as an important part of scientific integrity, ensuring that the results of a study can be independently verified and recomputed. It guarantees a level of transparency and reliability, allowing errors to be identified and corrected, while providing a solid foundation for future research. This ensures that the credibility of the research is maintained, which helps to maintain the trust of the scientific community and the public in the research process~\cite{peng2015reproducibility}.
+
+Verification of the Python implementation was undertaken in two complementary ways. First, a test suite was developed using the \texttt{pytest} framework to examine the individual functions within the implementation and their interaction as part of the complete PDFA-learning procedure. Second, the implementation was compared with worked examples previously reported in the ALERGIA literature. This provides an additional form of external verification, by assessing whether independently reported automata can be reconstructed using the implementation.
+
+The test suite is initiated manually from the terminal. Once the appropriate command has been entered, \texttt{pytest} identifies the tests within the repository, executes them and reports whether the calculated outputs agree with the expected results. The presence of the test suite therefore provides a repeatable means of checking the implementation following changes to the codebase.
+
+\subsection{Test Suite}\label{subsec:automated_test_suite} 
+
+The \texttt{pdfa-learning} repository contains a test suite implemented using \texttt{pytest}. The tests are separated into modules that broadly correspond to the principal components of the implementation. A supporting \texttt{conftest.py} module contains three examples that are reused throughout the suite: a small synthetic PPTA, the example attributed to \citet{arnolds2018improving}, and the probabilistic measure examples attributed to \citep{jacquemont2009mining}.
+
+The tests generally follow one of two approaches. Some tests supply a function with an example for which the expected result is known and compare the calculated and expected outputs. Other tests deliberately supply unsuitable inputs and check that the function rejects them with an appropriate error. This allows the suite to consider both the mathematical calculations performed by the implementation and its response to incorrectly specified inputs.
+
+Tests of the individual functions allow errors to be located within particular parts of the implementation. These are supported by two complete procedure tests, which assess whether the separate stages can be used together to produce a deterministic PDFA\@. This is important because functions that return the expected results in isolation may still interact incorrectly when combined as part of the complete learning procedure.
+
+The state-merging tests form a particularly substantial part of the suite. In addition to checking the direct merging of two states, they assess whether non-deterministic transitions are correctly identified and resolved through further merges. The tests also consider unsuccessful recursive merges, where the transition count matrix and state set should be returned to their original forms, and the maintenance of the red state set used by the de la Higuera procedure.
+
+The complete test suite can be executed from the root directory of the repository using the command presented in \refcode{lst:pytest_command}.  
+
+\begin{code} 
+    \begin{minted}[firstnumber=1]{text} 
+        python -m pytest 
+    \end{minted} 
+    \caption{Command used to execute the automated test suite.}\label{lst:pytest_command} 
+\end{code} 
+
+The successful completion of these tests provides evidence that the implementation reproduces the predetermined results for the cases included within the suite and rejects the unsuitable inputs considered. However, no finite collection of tests can consider every possible input or establish the absence of all software errors. The more detailed reconstruction of worked examples from the ALERGIA literature therefore provides an additional form of verification, which is considered in the following subsection.
+
+
+\subsection{Carrasco and Oncina (1994)}
+
+\citet{carrasco1994learning} introduced the ALERGIA algorithm and included a worked example in the appendix of their publication. The example sequence sample is:
+
+\begin{equation*}
+    S = \{110, \lambda, \lambda, \lambda, 0, \lambda, 00, 00, \lambda, \lambda, \lambda, 10110, \lambda, \lambda, 100\}
+\end{equation*}
+
+where $\lambda$ denotes the empty string. The alphabet is defined as $\mathit{Z} = \{0, 1\}$, and the generalisation parameter is set to $\alpha = 0.8$. 
+
+Using the Python implementation developed in this research, the initial PTA reconstructed from the sequence sample is shown in Figure~\ref{carrascopta}. Its structure and transition counts agree with the initial automaton reported by \citet{carrasco1994learning}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/carrasco_pta.gv.pdf}
+    \caption{Reconstruction of the initial PTA reported by \citet{carrasco1994learning}.}\label{carrascopta}
+\end{figure}
+
+The algorithm is then applied to this dataset, using \texttt{method=``carrasco''}, as shown in Source Code~\ref{lst:carrasco}. Although this is the default method in the current implementation, it is specified explicitly here to identify the procedure used in the comparison.
+
+\begin{code}
+\begin{minted}[firstnumber=last]{python3}
+>>> carraco_sequences = ['110', '', '', '', '0', '', '00', '00', '', '', '', 
+    '10110', '', '', '100']
+>>> carrasco_alphabet = pl.get_alphabet(carraco_sequences)
+>>> carrasco_states = pl.get_initial_states(carraco_sequences)
+>>> carrasco_matrix = pl.get_transition_matrix(carraco_sequences, carrasco_alphabet)
+>>> pl.alergia(
+...     transition_matrix=carrasco_matrix, 
+...     states=carrasco_states, 
+...     alphabet=carrasco_alphabet, 
+...     alpha=0.8
+...     method="carrasco"
+... )
+(array([[[ 0, 15,  0],
+         [ 0,  6,  0],
+         [ 0,  4,  0]],
+ 
+        [[ 0,  0,  0],
+         [ 0,  0,  4],
+         [ 0,  0,  2]]]),
+ ['*', 0, 2],
+ {'initial_states': 12,
+  'final_states': 3,
+  'attempted_merges': 7,
+  'successful_merges': 3,
+  'recursive_merge_attempts': 3,
+  'recursive_merge_failures': 0})
+\end{minted}
+\caption{Running the ALERGIA algorithm on the data from \citet{carrasco1994learning}.}\label{lst:carrasco}
+\end{code}
+
+The resulting transition-count matrix was converted into the graphical representation shown in Figure~\ref{carrascopdfa}. The structure and transition counts agree with the final automaton reported by \citet{carrasco1994learning}. This provides external verification of the implementation developed in this research for the reported example.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{chapters/04_pathway_mining/figures/carrasco_pdfa.gv.pdf}
+    \caption{Reconstruction of the final PDFA reported by \citet{carrasco1994learning} and the Python implementation.}\label{carrascopdfa}
+\end{figure}
+
+
+\subsection{Arnolds and Gartner (2018)}
+
+\citet{arnolds2018improving} applied the ALERGIA algorithm to extract
+clinical pathways from patient data. Their publication includes a worked
+example of the learning procedure and reports final PDFAs obtained from
+the same synthetic sequence sample using two values of the generalisation
+parameter. Although not specified within the paper, the authors used the red-blue framework for the ALERGIA algorithm, so this approach is used in the Python implementation.
+
+The example set of ten training sequences from the paper is as follows:
+
+\begin{equation*}
+    S = \{\textit{AB}, \textit{ABA}, \textit{ABB}, \textit{ABCA}, \textit{AC}, \textit{ACC}, \textit{BA}, \textit{BAA}, \textit{BC}, \textit{BCA}\}
+\end{equation*}
+
+The worked example in the paper runs the algorithm with a generalisation parameter of $\alpha = 0.2$. The initial PTA constructed from this dataset when run in Python is shown in Figure~\ref{arnoldspta}, matching the PTA constructed by the authors.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/arnolds_pta.pdf}
+    \caption{Reconstruction of the initial PTA reported by \citet{arnolds2018improving}.}\label{arnoldspta}
+\end{figure}
+
+Using the code in \refcode{lst:arnolds}, the final transition count matrix produced by the algorithm is calculated. The red-blue procedure is selected explicitly using
+\texttt{method=``de\_la\_higuera''}.
+
+\begin{code}
+\begin{minted}[firstnumber=last]{python3}
+>>> arnolds_sequences = ["AB", "ABA", "ABB", "ABCA", "AC", "ACC", "BA", "BAA", "BC", "BCA"]
+>>> arnolds_alphabet = pl.get_alphabet(arnolds_sequences)
+>>> arnolds_states = pl.get_initial_states(arnolds_sequences)
+>>> arnolds_matrix = pl.get_transition_matrix(arnolds_sequences, arnolds_alphabet)
+>>> pl.alergia(
+...     transition_matrix=arnolds_matrix, 
+...     states=arnolds_states, 
+...     alphabet=arnolds_alphabet, 
+...     alpha=0.2, 
+...     method="de_la_higuera",
+... )
+(array([[[ 0, 10],
+         [ 0, 12]],
+ 
+        [[ 0,  0],
+         [ 0,  9]],
+ 
+        [[ 0,  0],
+         [ 0,  6]]]),
+ ['*', 0],
+ {'initial_states': 15,
+  'final_states': 2,
+  'attempted_merges': 3,
+  'successful_merges': 3,
+  'recursive_merge_attempts': 3,
+  'recursive_merge_failures': 0})
+\end{minted}
+\caption{Running the ALERGIA algorithm on the data from \citet{arnolds2018improving}.}\label{lst:arnolds}
+\end{code}
+
+The structure and transition counts of the resulting PDFA agree with the
+automaton reported by \citet{arnolds2018improving}, which is reconstructed in Figure~\ref{arnoldsdfa}. This provides external verification of the red-blue implementation for the example using $\alpha^{\mathrm{aut}}=0.2$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{chapters/04_pathway_mining/figures/arnolds_02_pdfa.pdf}
+    \caption{Reconstruction of the final PDFA reported by \citet{arnolds2018improving} and the Python implementation, using $\alpha = 0.2$.}\label{arnoldsdfa}
+\end{figure}
+
+Further to this example, the authors also applied the ALERGIA algorithm to this dataset with a generalisation parameter of $\alpha = 0.8$. Repeating the procedure with this value produces the automaton shown in Figure~\ref{arnoldsdfa2}. This automaton also agrees
+with the published result, providing further evidence that the implementation reproduces the reported procedure.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/arnolds_08.pdf}
+    \caption{Reconstruction of the final PDFA reported by \citet{arnolds2018improving} and the Python implementation, using $\alpha = 0.8$.}\label{arnoldsdfa2}
+\end{figure}
+
+
+\subsection{De la Higuera (2010)}
+
+\citet{higuera2010grammatical} presented an application of the ALERGIA algorithm to a sample of 1000 strings. The sequence sample and corresponding frequencies are reproduced in Table~\ref{tab:higuera}. The alphabet is defined as $\mathit{Z}={a,b}$ and the generalisation parameter is set to $\alpha^{\mathrm{aut}}=0.05$.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lrclrclrclr}
+        \toprule
+        $\lambda$ & 490 & & $abb$ & 4 & & $abab$ & 2 & & $aaaaa$ & 1 \\
+        $a$ & 128 & & $baa$ & 9 & & $abba$ & 2 & & $aaaab$ & 1 \\
+        $b$ & 170 & & $bab$ & 4 & & $abbb$ & 1 & & $aaaba$ & 1 \\
+        $aa$ & 31 & & $bba$ & 3 & & $baaa$ & 2 & & $aabaa$ & 1 \\
+        $ab$ & 42 & & $bbb$ & 6 & & $baab$ & 2 & & $aabab$ & 1 \\
+        $ba$ & 38 & & $aaaa$ & 2 & & $baba$ & 1 & & $aabba$ & 1 \\
+        $bb$ & 14 & & $aaab$ & 2 & & $babb$ & 1 & & $abbaa$ & 1 \\
+        $aaa$ & 8 & & $aaba$ & 3 & & $bbaa$ & 1 & & $abbab$ & 1 \\
+        $aab$ & 10 & & $aabb$ & 2 & & $bbab$ & 1 & & & \\
+        $aba$ & 10 & & $abaa$ & 2 & & $bbba$ & 1 & & & \\ 
+        \bottomrule
+    \end{tabular}
+    \caption{Example set of sequences from \citet{higuera2010grammatical}.}\label{tab:higuera}
+\end{table}
+
+The initial PTA reconstructed from these data using the Python implementation is shown in Figure~\ref{higuerapta}. Its structure and transition counts agree with the initial automaton reported by \citet{higuera2010grammatical}.
+
+\begin{figure}[tbp]
+    \centering
+        \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/higuera_ppta.gv.pdf}
+    \caption{Reconstruction of the initial PTA reported by \citet{higuera2010grammatical} and the Python implementation.}\label{higuerapta}
+\end{figure}
+
+Using \texttt {method=``de\_la\_higuera''}, the red-blue procedure is applied to the sequence sample, as shown in Source Code~\ref{lst:higuera}. The truncated output level is selected so that the principal compatibility decisions can be examined without displaying the complete internal operation of the algorithm.
+
+\begin{code}
+\begin{minted}[firstnumber=last]{python3}
+>>> pl.alergia(
+...     transition_matrix=higuera_matrix, 
+...     states=higuera_states, 
+...     alphabet=higuera_alphabet, 
+...     alpha=0.05, 
+...     output_level="Truncated",
+...     method="de_la_higuera",
+... )
+Hoeffding Bound satisfied for (0, 1)
+Recursively merged states. Successfully merged (0, 1)
+Could not merge blue state 2 with any red state.
+Hoeffding Bound satisfied for (0, 11)
+Recursively merged states. Successfully merged (0, 11)
+Hoeffding Bound satisfied for (0, 13)
+Recursively merged states. Successfully merged (0, 13)
+(array([[[   0, 1000,    0],
+         [   0,  371,    0],
+         [   0,   79,    0]],
+ 
+        [[   0,    0,    0],
+         [   0,    0,  361],
+         [   0,   39,    0]]]),
+ ['*', 0, 2],
+ {'initial_states': 39,
+  'final_states': 3,
+  'attempted_merges': 4,
+  'successful_merges': 3,
+  'recursive_merge_attempts': 3,
+  'recursive_merge_failures': 0})
+\end{minted}
+\caption{Running the ALERGIA algorithm on the data from \citet{higuera2010grammatical}.}\label{lst:higuera}
+\end{code}
+
+The final PDFA produced by the Python implementation does not agree with the final automaton reported by \citet{higuera2010grammatical}. The two automata are compared in Figure~\ref{fig:higuera}. A detailed examination of the individual compatibility decisions identifies the point at which the two results diverge.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{.49\linewidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/higuera_paper_final.gv.pdf}
+        \caption{}\label{fig:higuera_paper}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{.49\linewidth}
+        \centering 
+        \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/higuera_pdfa.gv.pdf}
+        \caption{}\label{fig:higuera_python}
+    \end{subfigure} 
+    \caption{Final PDFA obtained from the data in Table~\ref{tab:higuera}.\ (a) Constructed by \citet{higuera2010grammatical}.\ (b) Constructed by the Python implementation.}\label{fig:higuera}
+\end{figure}
+
+The first candidate comparison is between states 0 and 1. The Hoeffding compatibility condition is satisfied and the states are merged. This agrees with the published example and produces the automaton shown in Figure~\ref{fig:higuera_first_merge}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/higuera_first_merge.gv.pdf}
+    \caption{The tree produced after merging states 0 and 1 by \citet{higuera2010grammatical} and the Python implementation.}\label{fig:higuera_first_merge}
+\end{figure}
+
+The algorithm next considers states 0 and 2. Both the published example and the Python implementation reject this merge because the Hoeffding compatibility condition is not satisfied.
+
+The following candidate comparison is between states 0 and 11, corresponding respectively to states $q_{\lambda}$ and $q_{\texttt{ba}}$ in the notation used by \citet{higuera2010grammatical}. The published example rejects this merge on the basis that the Hoeffding compatibility condition is not satisfied. However, this decision appears inconsistent with the condition stated in the publication.
+
+To demonstrate, the right-hand side of the Hoeffding compatibility condition is calculated as
+
+\begin{equation*}\label{eq:higuera_hoeffding}
+    \sqrt{\frac{1}{2}\ln{\frac{2}{0.05}}} \cdot \left(\frac{1}{\sqrt{n(0)}} + \frac{1}{\sqrt{n(11)}}\right) \approx 0.1919
+\end{equation*}
+
+Whilst the left hand side of Hoeffding's bound for each letter in the alphabet and terminating probability is calculated to be:
+
+{\centering
+$ \displaystyle
+\begin{aligned}
+    \abs{\pi(0, a) - \pi(11, a)} &= \abs{\frac{341}{1341} - \frac{16}{77}} &\approx 0.0465 \\
+    \abs{\pi(0, b) - \pi(11, b)} &= \abs{\frac{340}{1341} - \frac{9}{77}} &\approx 0.1367 \\
+    \abs{\pi(0, \tau) - \pi(11, \tau)} &= \abs{\frac{660}{1341} - \frac{52}{77}} &\approx 0.1832
+\end{aligned}
+$
+\par}
+
+Each of the absolute probability differences is less than the Hoeffding threshold of approximately $0.1919$. States 0 and 11 therefore satisfy the stated compatibility condition, and the Python implementation accepts the proposed merge.
+
+The different decisions taken at this stage lead to different subsequent state comparisons and, ultimately, to the different final PDFAs shown in Figure~\ref{fig:higuera}. Continuing the Python implementation from the accepted merge of states 0 and 11 produces the reconstructed PDFA shown in Figure~\ref{fig:higuera_python}.
+
+The disagreement can therefore be traced to a specific compatibility decision rather than to a difference in the sequence sample, the construction of the initial PPTA or the value of the generalisation parameter. This example also demonstrates the value of recording intermediate compatibility and merging decisions, since doing so makes it possible to identify the precise point at which independently produced automata begin to differ.
+
+
+\subsection{Jacquemont, Jacquenet, and Sebban (2009)}
+
+The examples reported by \citet{carrasco1994learning} and \citet{higuera2010grammatical} provide sufficient information to reconstruct the initial automata and examine the ordering of the state-merging decisions. The worked example presented by \citet{jacquemont2009mining} does not provide the same level of implementation detail.
+
+Following each merge, the states are renumbered without specifying the rule used to perform this renumbering. It is therefore not possible to determine unambiguously which states are compared during the subsequent iterations. Consequently, the final PDFAs could not be independently reconstructed from the published description alone.
+
+As discussed in Section~\ref{subsec:significant}, the publication also does
+not specify how non-integer values were treated when applying Fisher's exact
+test. The reported extension of ALERGIA could therefore not be reproduced
+exactly without making additional assumptions about the numerical procedure.
+
+These limitations do not establish that the reported automata are incorrect.
+Rather, the methodological information provided is insufficient for the
+results to be independently reproduced. This example highlights the importance
+of reporting state-ordering conventions, numerical assumptions and source
+code when the output of an algorithm depends upon implementation-specific
+decisions.
+
+\subsection{Summary of Verification}
+
+Taken together, these comparisons provide external evidence concerning the behaviour of the Python implementation. Exact agreement is obtained for the examples reported by \citet{carrasco1994learning} and \citet{arnolds2018improving}. The disagreement with \citet{higuera2010grammatical} can be traced to a specific published compatibility decision, while the example from \citet{jacquemont2009mining} cannot be reconstructed fully from the methodological information reported. Together with the automated test suite, these comparisons provide complementary evidence that the implementation performs the learning procedures specified in this chapter.
+
+\end{revision}

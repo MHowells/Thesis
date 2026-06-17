@@ -1,0 +1,46 @@
+\section{Introduction}
+
+As previously outlined in Section~\ref{sec:dataelec}, a clinical pathway maps the sequence of healthcare interventions that a patient undergoes in a healthcare institution for the treatment of a specific condition. Clinical pathways help to standardise and streamline patient care, and help improve patient outcomes, reduce costs, and enhance patient satisfaction \citep{rotter2019clinical}.
+
+Extracting clinical pathways from large datasets of patient activities is highly beneficial for healthcare providers and researchers. Doing so is essential in understanding pathway adherence and variations, enhancing operational efficiency, and improving quality of care, among other benefits.
+
+% maybe put in a picture of a pathway. chapters generally written independently 
+
+Given the complexity and heterogeneity of healthcare datasets, identifying clinical pathways can be challenging. Patient journeys through healthcare systems are often highly individualised, and the timing and order of activities may vary significantly depending on patient characteristics, disease progression, and the resources of the healthcare institution. Further to this, clinical datasets often include irregularities and incomplete records, adding further complexity to the pathway extraction process.
+
+Grammatical inference is a field of machine learning that focuses on the automatic construction of formal grammars or automata from data that consists of strings over a given alphabet \citep{higuera2010grammatical}. In the context of clinical pathways represented as strings, grammatical inference enables the extraction of patterns from healthcare data. This allows for the identification of common pathways that patients follow, as well as variations or anomalies in patient care. Additionally, grammatical inference facilitates the prediction of future patient pathways based on historic data, through the modeling of probabilistic transitions between activities. Doing so enables healthcare providers to make more informed decisions and improve planning and resource allocation. 
+
+Automata are a specific type of finite state machines used to recognise strings in a language. These models process strings by moving between states, with the next state determined by the current state and the input symbol. Automata can be deterministic or non-deterministic, depending on the number of possible transitions from each state \citep{higuera2010grammatical}. Deterministic automata have a single possible transition for each state and input symbol, while non-deterministic automata have multiple possible transitions.
+
+Broadly, learning finite automata models can be broadly classified into two categories: active and passive learning. Active learning involves a process where there algorithm queries the user, or an oracle, for information about membership of a language, making it useful when interactive feedback from an expert is available. Passive learning, on the other hand, relies solely on a fixed set of observational data, as is typically the case with healthcare datasets. Passive approaches are usually based on state merging algorithms that generalise patterns from this data \citep{mao2016learning}.
+
+A review into clinical pathway modelling highlighted the popularity of machine learning techniques in this area \citep{aspland2021clinical}. The review found that the most common machine learning techniques used for clinical pathway modelling were clustering, process mining, and then sequential pattern mining, with the latter being a useful result of finite automata learning. 
+
+This review was further supported by a recent systematic review of machine learning techniques used for the discovery of clinical pathways from patient data \citep{muyama2024machine}. Another finding was that the unsupervised learning techniques of clustering, process mining, and sequence mining were the most commonly used, making up 26.7\%, 26.7\%, and 17.6\% of the studies reviewed, respectively. 
+
+Of the six identified publications that used sequence mining, two were based on learning finite automata models \citep{gartner2015improving, arnolds2018improving}. The first, by \citet{gartner2015improving}, used a probabilistic deterministic finite automaton (PDFA) to model patient pathways as part of a mathematical model to improve patient scheduling decisions. Similarly, the second, by \citet{arnolds2018improving}, used a PDFA to identify significant pathways as part of a model to improve hospital layout planning.
+
+Learning finite automata models for clinical pathway extraction offers some advantages of other techniques such as clustering. For example, the tree-like structure of automata models provides a more interpretable model of the data, thus being more intuitive for healthcare professionals. The structure provides a clear representation of each step in the pathway, highlighting common transitions and unique deviations between activities. Further, the probabilistic nature of the automaton is beneficial, as it allows for the representation of the stochastic nature of patient pathways and the inclusion of potential strings that may not have been observed in the initial dataset.
+
+The probabilistic output of the automata is also beneficial in this context, as it can be used for the parameterisation of a Discrete Event Simulation (DES) model of patient flow, creating a more detailed and accurate represenation of patient transitions within a healthcare institution. In this instance, the output can guide transitions in a DES model for the Trauma \& Orthopaedics (T\&O) department.
+
+\begin{revision}
+
+Although the use of PDFAs have previously been used in clinical pathway mining, their use in operational healthcare modelling remains limited. Existing applications have focused on identifying significant pathways for planning problems, with less focus on reproducible implementation, the evaluation of the model's generalisation capabilities within the context, or the integration of the model with a DES\@. 
+
+This chapter addresses this gap by developing an array-based formulation and Python implementation of ALERGIA, verifying the implementation against previous published research, and applying the resulting PDFAs for use as generative models of patient transitions within a DES model of the T\&O department. The chapter also evaluates the generalisation capabilities of the resulting PDFAs, aiming to provide a more informed underdstanding of how the model generalises beyond the observed data, and how this can be controlled through tuning the generalisation parameter $\alpha$.
+
+\end{revision}
+
+This chapter outlines the extraction of clinical pathways from patient data using a PDFA model. It is structured as follows:
+
+\begin{itemize}
+    \item Section~\ref{sec:pdfa} provides an overview of learning a PDFA using the ALERGIA algorithm.
+    \item Section~\ref{matrixrepresentation} presents a reformulation of the ALERGIA algorithm using an array-based representation.
+    \item Section~\ref{sec:evaluation} discusses evaluation of extracted clinical pathways.
+    \item Section~\ref{sec:python} presents an implementation of the ALERGIA algorithm in Python.
+    \item Section~\ref{sec:examplealergia} provides an example of the Python implementation using a toy dataset.
+    \item Section~\ref{sec:verification} provides a verification of previous published research using the Python implementation.
+    \item Section~\ref{sec:application} discusses the application of the developed PDFAs in a real-world scenario.
+    \item Section~\ref{sec:iterative} discusses the iterative refinement of the PDFAs.
+\end{itemize}
