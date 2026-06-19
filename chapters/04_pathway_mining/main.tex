@@ -1,15 +1,5 @@
 \chapter{Clinical Pathway Mining}\label{chap:pathway_mining}
 
-%\begin{itemize}
-%    \item What information do we want to extract from pathway data? Why do we want to do this?
-%    \item How a clinical pathway can be represented as a series of strings (Emma's paper).
-%    \item Preamble on grammatical inference.
-%    \item Active and passive learning. Sequential and non-sequential pattern mining.
-%    \item Model formulation and Python code.
-%    \item Evaluation metrics, comparison of different evaluation metrics. 
-%    \item Outline how this will be used to parameterise the DES.
-%\end{itemize}
-
 \input{chapters/04_pathway_mining/sections/01_introduction.tex}
 
 \input{chapters/04_pathway_mining/sections/02_learning_a_pdfa.tex}
@@ -25,41 +15,198 @@
 
 \section{Application to Health Board Data}\label{sec:application}
 
-The Python implementation of the ALERGIA algorithm was applied to a large dataset of patient pathways from the Trauma \& Orthopaedics department in Cardiff and Vale University Health Board. 
+\subsection{Data Preparation and Representation}\label{sec:pdfa_data_prep}
 
-Initially, the data consisted of four separate datasets: referral data, outpatient activity, inpatient data, and open clock data (currently active pathways). These datasets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with help from the orthopaedic team at the health board. The pathway extraction and classification process is outlined in detail in Chapter~\ref{sec:pathway_extraction}.
+The Python implementation of the ALERGIA algorithm was applied to a large dataset of patient pathways obtained from the Trauma \& Orthopaedics (T\&O) department in Cardiff and Vale University Health Board (CVUHB). 
 
-In brief, a total of 204,119 pathways were extracted from the data, with 131,179 of these pathways being considered complete, in that they were included in the referrals dataset, but not in the open clock dataset. Pathways were then classified into the eight subspecialties of the department, and further disaggregated into whether they were an elective or emergency pathway. The distribution of pathways across subspecialties and pathway types is given in Chapter~\ref{sec:pathway_analysis}.
+Initially, the data consisted of four separate datasets: referral data, outpatient activity, inpatient data, and open clock data relating to pathways that were active at the time of data collection. These datasets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with input from the orthopaedic team at the health board. The pathway extraction and classification process is outlined in detail in Chapter~\ref{sec:pathway_extraction}.
 
-Given the focus of this research is on the elective orthopaedic pathway, the subset of completed elective pathways was then selected for the application of the ALERGIA algorithm. A total of <NUMBER> completed elective pathways were included in the analysis. 
+In brief, a total of 204,119 pathways were extracted from the data. Of these, 131,179 were considered complete, as they were included within the referral dataset but were not present within the open-clock dataset. Pathways were subsequently categorised into the eight subspecialties of the department, and further disaggregated into whether they were an elective or emergency pathway. The distribution of pathways across subspecialties and pathway types is given in Chapter~\ref{sec:pathway_analysis}.
 
-As previously outlined in Chapter~\ref{sec:pathway_analysis}, the pathways themsevles were represented as sequences of activities, with each activity being represented encoded as a letter. This additionally proves to be beneficial to the ALERGIA algorithm, which requires an alphabet of symbols to represent the transitions between states.
+Given the focus of this research is the elective orthopaedic pathway, the subset of completed elective pathways was then selected for further analysis here. This resulted in a dataset of 104,242 completed elective pathways. 
 
-Prior to the learning process, the pathways underwent a further restructuring process to ensure that the sequences of activities were in the correct format for the discrete-event simulation that they would be used to inform. First, the referral activity was removed from the sequences, as this is not a clinical activity that occurs within the hospital, and instead the patient's referral can be viewed as the entity's arrival into the system.
+As previously outlined in Chapter~\ref{sec:pathway_analysis}, the pathways themsevles were represented as sequences of activities, with each activity encoded as a letter. This representation was also suitable for the application of the ALERGIA algorithm, which requires an alphabet of symbols to represent the transitions between states.
+
+Prior to the learning process, the pathways underwent further restructuring to ensure that the resulting activity sequences were suitable for informing the discrete-event simulation. First, the referral activity was removed from each sequence. A referral does not represent a clinical activity undertaken within the hospital and can instead be considered to represent the arrival of the patient into the system.
 
 Additionally, the number of pre-operative assessment appointments within the pathways underwent a cleaning process. In practice, a patient's pre-operative assessment appointment is subject to a 6 month time limit, and so should a patient not have received their elective admission within this period, their assessment expires and they must undergo a new one. As a result, patients who received multiple pre-operative assessment appointments prior to their admission, where the time between these appointments was greater than 6 months, subsequently had all pre-operative assessment appointments between the first one and their elective admission removed from their pathway. Since these are time-dependent activities, leaving them in the sequences would result in an inaccurate representation of these activities within the simulation, potentially leading to an overestimation of the number of pre-operative assessment appointments that occur within the system.
 
-A dictionary was created to link each activity to a letter, which would later serve as the eight letter alphabet for the automaton. The dictionary created is shown in Table~\ref{tab:alphabet}.
+A dictionary was created to link each activity to a letter, with the resulting seven symbols forming the alphabet used to construct the automata. The dictionary created is shown in Table~\ref{tab:alphabet}.
 
-\begin{table}[t]
+\begin{table}[h!]
     \centering
     \begin{tabular}{ll}
         \toprule
-        Letter & Activity \\
+        \textbf{Letter} & \textbf{Activity} \\
         \midrule
-        A & Referral \\
-        B & New Elective Outpatient Appointment \\
-        C & New Emergency Outpatient Appointment \\
-        D & Pre-Operative Assessment Appointment \\
-        E & Elective Admission \\
-        F & Emergency Admission \\
-        G & Follow-Up Elective Outpatient Appointment \\
-        H & Follow-Up Emergency Outpatient Appointment \\
+        A & New Elective Outpatient Appointment \\
+        B & New Emergency Outpatient Appointment \\
+        C & Pre-Operative Assessment Appointment \\
+        D & Elective Admission \\
+        E & Emergency Admission \\
+        F & Follow-Up Elective Outpatient Appointment \\
+        G & Follow-Up Emergency Outpatient Appointment \\
         \bottomrule
     \end{tabular}
-    \caption{Dictionary linking activities to letters.}\label{tab:alphabet}
+    \caption{Dictionary linking pathway activities to their corresponding letters.}\label{tab:alphabet}
 \end{table}
 
+The resulting activity sequences formed the input to the cohort-construction and subsequent automata-learning processes. Following the additional restructuring steps, 88,372 completed elective pathways were retained for analysis, of which 3,380 were unique. The construction of these cohorts and the selection of the ALERGIA parameters are described in the following subsections, while the resulting automata are evaluated later in the section.
 
 
-\section{Iterative process (discussions with HB)}\label{sec:iterative}
+\subsection{Construction of Patient Cohorts}\label{sec:cohort_construction}
+
+In light of the findings presented in Chapter~\ref{chap:data}, which identified changes in referral patterns from primary care following the COVID-19 pandemic and indicated the presence of a potential backlog of patients awaiting referral, it was considered important to account for possible differences in patients' health status at the point of referral. In doing so, it could be possible to identify how these differences have an influence on the subsequent pathway, as well as the potential impact on the overall patient flow through the system.
+
+The difficulty from this perspective is that the data available does not contain any information on the health status of patients at the point of referral. As a result, it was necessary to identify a proxy for this information, which could be used to construct patient cohorts.
+
+The closest available information to the health status of patients at the point of referral was the `Referral Priority' field within the referral dataset. This field is used to indicate the urgency of the referral, with a higher priority indicating a more urgent referral. A higher priority referral is likely to indicate a more serious condition, which may have an influence on the subsequent pathway. 
+
+% These values are taken from the CAV_Referral_Priority_Prediction.ipynb file
+
+On inspecting this field, it was found that there were four possible values: `Routine', `Urgent', `Not Known', and `Not Prioritised'. Before the additional pathway restructuring described in Section~\ref{sec:pdfa_data_prep}, the referral-priority analysis included 104,242 completed elective pathways. Of these, 70,248 (67.4\%) were associated with a `Routine' referral, 7,398 (7.1\%) with an `Urgent' referral, and 124 (0.1\%) with a `Not Prioritised' referral. The remaining 26,472 (25.4\%) pathways were associated with a `Not Known' referral, which was considered to be a missing value.
+
+The large proportion of missing values in the `Referral Priority' field made it difficult to use this information to construct patient cohorts. To address this, it was decided to attempt to infer the missing values using available pathway characteristics. Predictive models fitted to pathways with known priorities were unable to distinguish reliably between routine and urgent referrals, with the best-performing models obtaining an urgent-class F1-score of approximately 0.39. Moreover, several of the available predictors related to activities occurring after referral and therefore did not represent information available when the priority was assigned. It was consequently considered inappropriate to impute priorities for the `Not Known' pathways or to use referral priority as a marker of patient severity.
+
+Alternative approaches were therefore considered based on the composition of the pathways themselves. There is evidence that as patients deteriorate while awaiting orthopaedic treatment, they tend to ultimately present with worse symptoms and function, and in several settings, this is associated with additional pathology that can lead to more complex interventions or worse outcomes \citep{williams2020yet, price2020use, karayiannis2023painful}. 
+
+It was therefore decided to use the number of activities within each pathway as a proxy for patient severity, on the basis that pathways containing a greater number of hospital activities may reflect greater treatment complexity. This measure does not provide a direct assessment of the patient's clinical condition at the point of referral. The resulting groups should therefore be interpreted as pathway-based severity cohorts, rather than as clinically validated classifications of patient health status. It is acknowledged that this is a simplification, and that there are likely to be other factors that influence the complexity of a patient's pathway including the type of condition, comorbidities, and events that occur during the patient's time in the system. However, given the available data, this was considered to be a reasonable approach. How this assumption is mitigated is discussed in detail in Section~\ref{sec:limitations}.
+
+Upon exploring the distribution of the number of activities within the pathways, it was found that lengths were strongly concentrated among shorter pathways, with one activity pathways forming the largest individual group and progressively fewer observed as length increased. Three candidate cohort constructions were considered, each using different pathway-length thresholds to distinguish between the Low-, Medium-, and High-severity groups. These candidate groupings and their resulting cohort distributions are presented in Table~\ref{tab:cohort_distribution}.
+
+% These values are taken from the CAV_Explore_Splits_Length.ipynb file
+
+The first of these groupings was selected, defining Low severity as one activity, Medium severity as two to three activities, and High severity as four or more activities. This division produced comparatively balanced cohort sizes, with 47.6\% of pathways classified as Low, 32.7\% as Medium, and 19.7\% as High. In contrast, the alternative groupings reduced the High-severity cohort to 13.1\% and 8.9\% of pathways, respectively, which would have resulted in smaller samples for learning the corresponding automata.
+
+\begin{table}[H] 
+    \centering 
+    \begin{tabular}{lrrr} 
+        \toprule 
+        \textbf{Candidate grouping} 
+        & \multicolumn{3}{c}{\textbf{Severity group}} \\ 
+        \cmidrule(lr){2-4} 
+        & \textbf{Low (\%)} 
+        & \textbf{Medium (\%)} 
+        & \textbf{High (\%)} \\ 
+        \midrule 
+        1 / 2--3 / 4+ & 47.6 & 32.7 & 19.7 \\ 
+        1 / 2--4 / 5+ & 47.6 & 39.3 & 13.1 \\ 
+        1--2 / 3--5 / 6+ & 68.5 & 22.6 & 8.9 \\ 
+        \bottomrule 
+    \end{tabular}% 
+    \caption{Proportion of pathways assigned to each severity group under the candidate pathway-length groupings.}\label{tab:cohort_distribution} 
+\end{table}
+
+At a subspecialty level, the distribution of pathways across the three cohorts was broadly similar, with the exception of the `Paediatric Orthopaedics' which had a comparatively larger proportion of Low severity pathways. This difference was considered clinically plausible by the orthopaedic team, who suggested that the larger Low severity cohort was likely to reflect activity associated with the Baby Hip Clinic.
+
+The selected grouping was further supported by differences in the composition of activities across the three cohorts. Low-severity pathways were predominantly characterised by a single new outpatient appointment, while follow-up activities became increasingly prominent within the Medium-severity cohort. Pre-operative assessment and admission activities occurred more frequently within the High-severity cohort. The cohorts therefore differed not only in pathway length, but also in the types of hospital activity represented within them, as shown in Figure~\ref{fig:activity_composition}. 
+
+Pathways limited to a single outpatient appointment may reflect conditions that can be assessed and managed through a comparatively limited episode of secondary care. In contrast, pathways containing repeated outpatient contact, pre-operative assessment, or admission are likely to represent greater treatment complexity. Although these differences do not provide a direct measure of patients' health status at referral, they provide further face validity for the use of pathway length as a proxy for severity.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/elective_activity_presence_by_pathway_length.pdf}
+    \caption{Probability of pathways containing at least one of each elective activity type, by pathway length. Pathway lengths with less than 50 samples are excluded.}\label{fig:activity_composition}
+\end{figure}
+
+Taken together, the compartively balanced cohort sizes, the broadly similar distributions across subspecialties, and the differences in activity composition, supported the use of the selected grouping to construct the three patient cohorts. The final cohorts were therefore defined as Low severity for pathways containing one activity, Medium severity for pathways containing two to three activities, and High severity for pathways containing four or more activities. These classifications are used throughout the remainder of this chapter as pathway-based proxies for severity and should not be interpreted as direct clinical assessments of patients' health status at referral. Separate automata were subsequently learned for each subspecialty and severity cohort, with the selection of the $\alpha$ parameter described in the following subsection.
+
+
+\subsection{Pathway Novelty and the \texorpdfstring{$\alpha$}{alpha} Parameter}\label{sec:alpha_selection}
+
+As outlined in Section~\ref{subsec:alergia}, the $\alpha$ parameter is important in determining the structure of the learned automata, with lower values resulting in simpler, more generalised models, and higher values resulting in more complex models that are more closely aligned to the training data. The selection of an appropriate $\alpha$ value is therefore important in ensuring that the PDFAs are suitable for use in the simulation.
+
+Prior to tuning the $\alpha$ parameter, a preliminary analysis was conducted to examine how frequently new pathway sequences were observed over time within the dataset. This was necessary to determine whether the PDFAs were required only to reproduce pathways observed within the training data, or whether their ability to assign probability to previously unseen pathways should form an important part of the evaluation.
+
+The analysis was conducted separately for each subspecialty and severity cohort using the cleaned pathway sequences described previously. Pathways beginning during the final 12-month period of the dataset, from April 2021 to March 2022, were compared with pathways observed during the preceding one, two, three and four years. A pathway was classified as previously observed where its complete sequence of activities had appeared at least once within the corresponding historical period. Conversely, an unseen pathway was defined as a sequence occurring during the final year that had not been recorded within the selected look-back period.
+
+The classification of pathways as observed or unseen was based on unique activity sequences. However, the resulting proportions were calculated across all pathway instances within the final year. The measure therefore represented the proportion of the empirical pathway probability mass associated with sequences that had not been observed previously, rather than the proportion of unique pathway types that were new.
+
+Increasing the length of the historical period generally reduced the proportion of pathways classified as unseen. The effect differed considerably between the severity cohorts. When the final year was compared with all four preceding years, the proportion of unseen pathway instances ranged from 0.0\% to 0.8\% across the Low-severity cohorts and from 0.2\% to 5.3\% across the Medium-severity cohorts. In contrast, between 12.5\% and 45.6\% of pathway instances within the High-severity cohorts were represented by sequences that had not appeared during the preceding four years. When only the immediately preceding year was considered, the proportion of unseen pathways within the High-severity cohorts ranged from 17.6\% to 65.0\%.
+
+These findings indicate that the historical data captured the majority of shorter and less complex pathways, while new combinations of activities continued to emerge among longer pathways. This may reflect the greater heterogeneity of care represented within the High-severity cohorts, although it is noted that changes in clinical practice and data recording may also have contributed to the appearance of new sequences. The identification of a pathway as unseen should therefore be interpreted as novelty within the recorded activity sequences, rather than necessarily representing an entirely new form of clinical care.
+
+The continued presence of unseen pathways, particularly within the High-severity cohorts, demonstrated that reproducing the pathways contained within the training data was not sufficient on its own. Consequently, the ability of a PDFA to assign a non-zero probability to unseen validation pathways was adopted as the principal indicator when selecting the ALERGIA parameter. 
+
+Measures of agreement between the empirical and learned pathway distributions, together with the complexity of the resulting automata, were considered alongside this measure to ensure that improved generalisation was not achieved at the expense of an excessive loss of fidelity.
+
+
+\subsection{Experimental Design}\label{sec:experimental_design}
+
+Initially it was decided to explore the effect of the $\alpha$ parameter on the learned PDFAs for each subspecialty-severity cohort. For this, the following values of $\alpha$ were considered: 0.001, 0.005, 0.01, 0.05, 0.1, 0.2, 0.3, 0.4, and 0.5. This range was selected to cover values that were associated with both high and low generalisation, while also including intermediate values to allow for a more granular exploration of the effect of $\alpha$ on the learned PDFAs.
+
+Each cohort was randomly split into training and validation sets, with 80\% of the pathways assigned to the training set and 20\% to the validation set. A total of 30 random splits were generated for each cohort, with the ALERGIA algorithm applied to each training set to learn a PDFA for each value of $\alpha$. The use of multiple random splits was intended to reduce the influence of any particular training-validation split on the results, and to provide a more robust assessment of the effect of $\alpha$ on the learned PDFAs. The resulting PDFAs were then evaluated against the corresponding validation sets.
+
+Several complementary measures were used to evaluate the PDFAs learned under each value of $\alpha$. No single measure was considered sufficient, as the intended models were required both to reproduce the empirical distribution of observed pathways and to generalise beyond the sequences included within the training data. The measures therefore considered the agreement between empirical and learned pathway probabilities, the extent to which held-out pathways were represented by the automaton, and the proportion of the learned probability distribution allocated beyond the pathways observed during training.
+
+For each learned PDFA, the empirical probability of each unique pathway in the validation data was calculated from its relative frequency. This was compared with the probability assigned to the same complete sequence by the learned automaton. Two measures were used to assess the agreement between these distributions: the mean absolute distance and Jensen-Shannon divergence. These measures are described in detail in Section~\ref{sec:pdfa_evaluation}.
+
+Two coverage measures were also considered. Sequence coverage represented the proportion of unique pathways in the validation data to which the learned PDFA assigned a non-zero probability. This treated each unique pathway equally, irrespective of how frequently it occurred. Probability-mass coverage instead represented the proportion of the empirical test probability mass associated with pathways assigned a non-zero probability. This measure therefore gave greater weight to pathways followed by a larger number of patients. Considered together, the measures distinguished between an automaton that represented many rare pathways and one that represented the pathways accounting for the majority of observed patients.
+
+The final two measures examined how the learned probability distribution was allocated in relation to the training data. Training-sequence PDFA mass was calculated as the sum of the probabilities assigned to the unique pathways observed during training. The remaining probability mass, obtained by subtracting this value from one, represented the probability assigned outside the set of observed training pathways. This was referred to within the experimental results as the completely new mass. A larger value indicated that the automaton had retained a greater capacity to generate sequences that were not present within the training data.
+
+Given the continued appearance of previously unseen pathways identified in Section~\ref{sec:cohort_construction}, particular attention was given to coverage and to the probability mass allocated outside the training sequences. However, these measures were considered alongside the measures of distributional agreement. This was necessary because a model could allocate a large proportion of its probability mass beyond the training data while providing a poor representation of the pathway probabilities observed empirically.
+
+In addition to these evaluation measures, the number of states before and after the application of ALERGIA, the number of attempted and successful merges, and the algorithm runtime were recorded. These were not treated as direct measures of predictive performance, but provided information on the structural complexity and computational requirements of the learned automata. The following subsection first considers the extent to which these results varied across the repeated training-validation splits.
+
+
+\subsection{Variability Across Random Splits}\label{sec:split_variability}
+
+Before considering the effect of the $\alpha$ parameter directly, the variation introduced by the random training-validation split was examined. This was necessary to ensure that the results were not overly sensitive to the particular split used, and to provide a more robust assessment of the effect of $\alpha$ on the learned PDFAs.
+
+Given the number of subspecialty-severity cohorts considered, presenting the full set of seed-sensitivity results would make the results difficult to interpret. The following analysis therefore focuses on the `Hip' subspecialty as a representative example, with the results for the other subspecialties presented in Appendix~\ref{appendix:split_variability}. This subspecialty was selected as it contained a comparatively large number of pathways, while also exhibiting a range of pathway lengths and activity compositions. The results for the other subspecialties were broadly similar, and so the findings presented here are considered to be representative of the overall trends observed across all cohorts.
+
+The results for the Hip subspecilaty indicate that the evaluation measures were generally stable across the repeated training-validation splits. The 95\% confidence intervals were narrow for both the mean absolute distance and Jensen-Shannon divergence, suggesting that the observed trends were not driven by a small number of favourable or unfavourable random splits. In particular, the mean absolute distance decreased gradually as $\alpha$ increased, while the Jensen-Shannon divergence decreased until approximately $\alpha$ = 0.3, after which little further improvement was observed. This suggests that the relationship between $\alpha$ and distributional agreement was systematic across the repeated splits, as shown in Figure~\ref{fig:hip_distributional_agreement}.
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{.92\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/04_pathway_mining/figures/hip_mean_absolute_distance_by_severity.pdf}
+        \caption{Mean absolute distance.}
+        \label{fig:hip_mean_absolute_distance}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{.92\linewidth}
+        \centering 
+        \includegraphics[width=\textwidth]{chapters/04_pathway_mining/figures/hip_jensen_shannon_divergence_by_severity.pdf}
+        \caption{Jensen--Shannon divergence.}
+        \label{fig:hip_jensen_shannon_divergence}
+    \end{subfigure} 
+
+    \caption{Distributional agreement between empirical and learned pathway probabilities for the Hip subspecialty, by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:hip_distributional_agreement}
+\end{figure}
+
+The probability-mass measures also showed a consistent pattern. The validation coverage mass remained high across all values of $\alpha$, indicating that the learned automata assigned non-zero probability to pathways accounting for the majority of the empirical validation probability mass. However, the balance between probability assigned to pathways observed in the training data and probability assigned outside the training set changed as $\alpha$ increased. The training-sequence PDFA mass increased, while the new-pathway probability mass decreased. This indicated that higher values of $\alpha$ produced automata that allocated a greater proportion of their probability distribution to sequences already observed during training, with a corresponding reduction in the probability mass available for pathways outside the training data. Figure~\ref{fig:hip_coverage_and_probability_mass} shows the probability-mass measures for the Hip subspecialty, split by severity group and candidate value of $\alpha$. 
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/hip_probability_mass_by_complexity_vs_alpha.pdf}
+    \caption{Probability-mass measures for the Hip subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:hip_coverage_and_probability_mass}
+\end{figure}
+
+Further, the structural measures showed a clearer change with $\alpha$ than with the random training-validation split. The number of final states increased as $\alpha$ increased, with a particularly marked rise at the largest values considered, as shown in Figure~\ref{fig:hip_final_states}. As expected, larger values of $\alpha$ resulted in less state merging, producing more complex automata with a greater number of retained states. This demonstrates the expected trade-off between generalisation and structural complexity.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/hip_final_states_by_severity.pdf}
+    \caption{Number of final states for the Hip subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:hip_final_states}
+\end{figure}
+
+The narrow confidence intervals across the majority of measures indicate that there was limited variation between the repeated training-validation splits. While some variation was expected, particularly for cohorts containing a larger proportion of rare pathways, the choice of random seed did not materially alter the overall pattern of results. This suggests that the observed differences between candidate values of $\alpha$ were driven primarily by the learning parameter itself, rather than by the particular random partition of the data.
+
+Overall, the narrow confidence intervals across the majority of measures indicate that there was limited variation between the repeated training-validation splits. Some variation was expected, particularly for cohorts containing a larger proportion of rare pathways, but the choice of random seed did not materially alter the overall pattern of results. The same analysis was repeated for the remaining subspecialties, with the corresponding figures provided in Appendix~\ref{appendix:split_variability}. Although the absolute values of the evaluation measures differed between subspecialty-severity cohorts, the broad interpretation was consistent: variation across random splits was small relative to the systematic effect of $\alpha$. 
+
+These findings led to the decision to tune the $\alpha$ parameter using a single random split for each subspecialty-severity cohort, with the results presented in the following subsection. 
+
+
+\subsection{Selection of the Final \texorpdfstring{$\alpha$}{alpha} Values}\label{sec:final_alpha_selection}
+
+
+
+
+
+%\section{Iterative process (discussions with HB)}\label{sec:iterative}
