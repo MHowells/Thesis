@@ -1,3 +1,212 @@
-\chapter{Literature Review}\label{appendix:pathway_mining}
+\chapter{Pathway Mining}\label{appendix:pathway_mining}
 
-\section{Search Terms}\label{appendix:split_variability}
+\section{Variability Across Random Splits}\label{appendix:split_variability}
+
+\subsection{Foot and Ankle}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{.92\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/foot_ankle_mean_absolute_distance_by_severity.pdf}
+        \caption{Mean absolute distance.}\label{fig:foot_ankle_mean_absolute_distance}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{.92\linewidth}
+        \centering 
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/foot_ankle_jensen_shannon_divergence_by_severity.pdf}
+        \caption{Jensen-Shannon divergence.}\label{fig:foot_ankle_jensen_shannon_divergence}
+    \end{subfigure} 
+
+    \caption{Distributional agreement between empirical and learned pathway probabilities for the Foot and Ankle subspecialty, by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:foot_ankle_distributional_agreement}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/foot_ankle_probability_mass_by_complexity_vs_alpha.pdf}
+    \caption{Probability-mass measures for the Foot and Ankle subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:foot_ankle_coverage_and_probability_mass}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/foot_ankle_final_states_by_severity.pdf}
+    \caption{Number of final states for the Foot and Ankle subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:foot_ankle_final_states}
+\end{figure}
+
+
+\subsection{Hand}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{.92\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/hand_mean_absolute_distance_by_severity.pdf}
+        \caption{Mean absolute distance.}\label{fig:hand_mean_absolute_distance}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{.92\linewidth}
+        \centering 
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/hand_jensen_shannon_divergence_by_severity.pdf}
+        \caption{Jensen-Shannon divergence.}\label{fig:hand_jensen_shannon_divergence}
+    \end{subfigure} 
+
+    \caption{Distributional agreement between empirical and learned pathway probabilities for the Hand subspecialty, by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:hand_distributional_agreement}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/hand_probability_mass_by_complexity_vs_alpha.pdf}
+    \caption{Probability-mass measures for the Hand subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:hand_coverage_and_probability_mass}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/hand_final_states_by_severity.pdf}
+    \caption{Number of final states for the Hand subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:hand_final_states}
+\end{figure}
+
+
+\subsection{Knee}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{.92\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/knee_mean_absolute_distance_by_severity.pdf}
+        \caption{Mean absolute distance.}\label{fig:knee_mean_absolute_distance}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{.92\linewidth}
+        \centering 
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/knee_jensen_shannon_divergence_by_severity.pdf}
+        \caption{Jensen-Shannon divergence.}\label{fig:knee_jensen_shannon_divergence}
+    \end{subfigure} 
+
+    \caption{Distributional agreement between empirical and learned pathway probabilities for the Knee subspecialty, by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:knee_distributional_agreement}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/knee_probability_mass_by_complexity_vs_alpha.pdf}
+    \caption{Probability-mass measures for the Knee subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:knee_coverage_and_probability_mass}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/knee_final_states_by_severity.pdf}
+    \caption{Number of final states for the Knee subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:knee_final_states}
+\end{figure}
+
+
+\subsection{Paediatric Orthopaedics}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{.92\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/paeds_mean_absolute_distance_by_severity.pdf}
+        \caption{Mean absolute distance.}\label{fig:paeds_mean_absolute_distance}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{.92\linewidth}
+        \centering 
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/paeds_jensen_shannon_divergence_by_severity.pdf}
+        \caption{Jensen-Shannon divergence.}\label{fig:paeds_jensen_shannon_divergence}
+    \end{subfigure} 
+
+    \caption{Distributional agreement between empirical and learned pathway probabilities for the Paediatric Orthopaedics subspecialty, by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:paeds_distributional_agreement}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/paeds_probability_mass_by_complexity_vs_alpha.pdf}
+    \caption{Probability-mass measures for the Paediatric Orthopaedics subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:paeds_coverage_and_probability_mass}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/paeds_final_states_by_severity.pdf}
+    \caption{Number of final states for the Paediatric Orthopaedics subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:paeds_final_states}
+\end{figure}
+
+
+\subsection{Shoulder and Elbow}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{.92\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/shoulder_elbow_mean_absolute_distance_by_severity.pdf}
+        \caption{Mean absolute distance.}\label{fig:shoulder_elbow_mean_absolute_distance}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{.92\linewidth}
+        \centering 
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/shoulder_elbow_jensen_shannon_divergence_by_severity.pdf}
+        \caption{Jensen-Shannon divergence.}\label{fig:shoulder_elbow_jensen_shannon_divergence}
+    \end{subfigure} 
+
+    \caption{Distributional agreement between empirical and learned pathway probabilities for the Shoulder and Elbow subspecialty, by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:shoulder_elbow_distributional_agreement}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/shoulder_elbow_probability_mass_by_complexity_vs_alpha.pdf}
+    \caption{Probability-mass measures for the Shoulder and Elbow subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:shoulder_elbow_coverage_and_probability_mass}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/shoulder_elbow_final_states_by_severity.pdf}
+    \caption{Number of final states for the Shoulder and Elbow subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:shoulder_elbow_final_states}
+\end{figure}
+
+
+\subsection{Spine}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{.92\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/spine_mean_absolute_distance_by_severity.pdf}
+        \caption{Mean absolute distance.}\label{fig:spine_mean_absolute_distance}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{.92\linewidth}
+        \centering 
+        \includegraphics[width=\textwidth]{chapters/00_appendix/pathway_mining/figures/spine_jensen_shannon_divergence_by_severity.pdf}
+        \caption{Jensen-Shannon divergence.}\label{fig:spine_jensen_shannon_divergence}
+    \end{subfigure} 
+
+    \caption{Distributional agreement between empirical and learned pathway probabilities for the Spine subspecialty, by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:spine_distributional_agreement}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/spine_probability_mass_by_complexity_vs_alpha.pdf}
+    \caption{Probability-mass measures for the Spine subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:spine_coverage_and_probability_mass}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/00_appendix/pathway_mining/figures/spine_final_states_by_severity.pdf}
+    \caption{Number of final states for the Spine subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:spine_final_states}
+\end{figure}
