@@ -203,7 +203,13 @@ These findings led to the decision to tune the $\alpha$ parameter using a single
 
 \subsection{Selection of the Final \texorpdfstring{$\alpha$}{alpha} Values}\label{sec:final_alpha_selection}
 
+The analysis of pathway novelty in Section~\ref{sec:alpha_selection} showed that, within each subspecialty-severity cohort, a proportion of pathways observed during the final year of the dataset had not been seen in the preceding four years. This proportion was interpreted as a measure of the novelty of pathways within the dataset, and was used to inform the selection of the $\alpha$ parameter for each cohort. A PDFA that allocated no probability to sequences outside the training data would be unable to represent this observed year-on-year novelty, whereas a PDFA that allocated an excessively large proportion of its probability mass outside the training data would provide a poor representation of the empirical pathway distribution. The $\alpha$ parameter was therefore tuned to balance these competing objectives.
 
+Having established in the previous subsection that the evaluation measures were generally stable across repeated training-validation splits, a single random split was used to tune the $\alpha$ parameter for each subspecialty-severity cohort. For each cohort, PDFAs were learned across the range of candidate $\alpha$ values in Section~\ref{sec:split_variability}, with additional values between 0.5 and 1.9 at 0.1 increments to explore the effect of larger $\alpha$ values. The evaluation measures were calculated for each learned PDFA, with particular attention given to the amount of new probability mass allocated outside the training data.
+
+Since the automata were learned over the full five years of data, the selected value for $\alpha$ for each cohort was approximated conservatively as the value that produced a new-pathway probability mass that was at most equal to the proportion of unseen pathways observed during the final year of the dataset. This ensured that the learned PDFAs retained sufficient capacity to represent previously unseen pathways, while also providing a reasonable representation of the empirical pathway distribution.
+
+The value of $\alpha$ 
 
 
 
