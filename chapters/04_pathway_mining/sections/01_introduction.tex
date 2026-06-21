@@ -24,13 +24,9 @@ Learning finite automata models for clinical pathway extraction offers some adva
 
 The probabilistic output of the automata is also beneficial in this context, as it can be used for the parameterisation of a Discrete Event Simulation (DES) model of patient flow, creating a more detailed and accurate represenation of patient transitions within a healthcare institution. In this instance, the output can guide transitions in a DES model for the Trauma \& Orthopaedics (T\&O) department.
 
-\begin{revision}
-
 Although the use of PDFAs have previously been used in clinical pathway mining, their use in operational healthcare modelling remains limited. Existing applications have focused on identifying significant pathways for planning problems, with less focus on reproducible implementation, the evaluation of the model's generalisation capabilities within the context, or the integration of the model with a DES\@. 
 
 This chapter addresses this gap by developing an array-based formulation and Python implementation of ALERGIA, verifying the implementation against previous published research, and applying the resulting PDFAs for use as generative models of patient transitions within a DES model of the T\&O department. The chapter also evaluates the generalisation capabilities of the resulting PDFAs, aiming to provide a more informed underdstanding of how the model generalises beyond the observed data, and how this can be controlled through tuning the generalisation parameter $\alpha$.
-
-\end{revision}
 
 This chapter outlines the extraction of clinical pathways from patient data using a PDFA model. It is structured as follows:
 

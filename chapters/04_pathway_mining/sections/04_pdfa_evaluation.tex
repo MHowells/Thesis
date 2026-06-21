@@ -148,7 +148,6 @@ where $M = \frac{1}{2}(P + \hat{P})$ is the average distribution of $P$ and $\ha
 
 \subsection{Probability Mass of Unseen Strings}\label{subsec:unseen}
 
-\begin{revision}
 As discussed in Section~\ref{subsec:alergia}, the PDFA learned from the ALERGIA algorithm is a generalisation of the training data, and so it may assign non-zero probabilities to sequences that were not present in the training data. This becomes more likely particularly as the generalisation paramater $\alpha$ is lowered. In evaluating the probability mass of unseen strings, it is possible to assess the extent to which the learned PDFA generalises to sequences that were not present in the training data.
 
 Let $S_{train}$ denote the set of distinct sequences in the training data. Since the presence of cycles in the learned PDFA allows for the potential generation of an infinite number of sequences, the probability mass of unseen strings can be calculated as the complement of the probability mass of the sequences in the training data, as shown below:
@@ -162,7 +161,6 @@ A lower value of $P_{unseen}$ suggests that the learned PDFA is more closely ali
 In the context of using a PDFA as a generative model for clinical pathways, the introduction of this metric is particularly relevant. In this setting, the aim is not only to capture the observed pathways in the training data, but also to generate plausible future pathways that may vary from those previously observed. A model with very low $P_{unseen}$ may be too closely aligned with the training data, limiting its ability to generate novel pathways. Conversely, a model with very high $P_{unseen}$ may be too generalised, and generate pathways that are not plausible or relevant to the clinical context.
 
 In reality, the heterogeneity of clinical pathways means that patients may follow pathways that differ from those observed in previous years, or in this case, from those present in the training data. The probability mass of unseen strings can therefore provide insight into the extent to which the PDFA is able to balance the need to capture the observed pathways in the training data, while also being able to generate novel pathways that may be relevant to future patients.
-\end{revision}
 
 \subsection{Significant Sequences}\label{subsec:significant}
 

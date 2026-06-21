@@ -1,0 +1,422 @@
+\section{Application to Health Board Data}\label{sec:application}
+
+\subsection{Data Preparation and Representation}\label{sec:pdfa_data_prep}
+
+The Python implementation of the ALERGIA algorithm was applied to a large dataset of patient pathways obtained from the Trauma \& Orthopaedics (T\&O) department in Cardiff and Vale University Health Board (CVUHB). 
+
+Initially, the data consisted of four separate datasets: referral data, outpatient activity, inpatient data, and open clock data relating to pathways that were active at the time of data collection. These datasets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with input from the orthopaedic team at the health board. The pathway extraction and classification process is outlined in detail in Chapter~\ref{sec:pathway_extraction}.
+
+In brief, a total of 204,119 pathways were extracted from the data. Of these, 131,179 were considered complete, as they were included within the referral dataset but were not present within the open-clock dataset. Pathways were subsequently categorised into the seven subspecialties of the department, and further disaggregated into whether they were an elective or emergency pathway. The distribution of pathways across subspecialties and pathway types is given in Chapter~\ref{sec:pathway_analysis}.
+
+Given the focus of this research is the elective orthopaedic pathway, the subset of completed elective pathways was then selected for further analysis here. This resulted in a dataset of 104,242 completed elective pathways. 
+
+As previously outlined in Chapter~\ref{sec:pathway_analysis}, the pathways themselves were represented as sequences of activities, with each activity encoded as a letter. This representation was also suitable for the application of the ALERGIA algorithm, which requires an alphabet of symbols to represent the transitions between states.
+
+Prior to the learning process, the pathways underwent further restructuring to ensure that the resulting activity sequences were suitable for informing the discrete-event simulation. First, the referral activity was removed from each sequence. A referral does not represent a clinical activity undertaken within the hospital and can instead be considered to represent the arrival of the patient into the system.
+
+Additionally, the number of pre-operative assessment appointments within the pathways underwent a cleaning process. In practice, a patient's pre-operative assessment appointment is subject to a 6-month time limit, and so should a patient not have received their elective admission within this period, their assessment expires and they must undergo a new one. As a result, patients who received multiple pre-operative assessment appointments prior to their admission, where the time between these appointments was greater than 6 months, subsequently had all pre-operative assessment appointments between the first one and their elective admission removed from their pathway. Since these are time-dependent activities, leaving them in the sequences would result in an inaccurate representation of these activities within the simulation, potentially leading to an overestimation of the number of pre-operative assessment appointments that occur within the system.
+
+A dictionary was created to link each activity to a letter, with the resulting seven symbols forming the alphabet used to construct the automata. The dictionary created is shown in Table~\ref{tab:alphabet}.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Letter} & \textbf{Activity} \\
+        \midrule
+        A & New Elective Outpatient Appointment \\
+        B & New Emergency Outpatient Appointment \\
+        C & Pre-Operative Assessment Appointment \\
+        D & Elective Admission \\
+        E & Emergency Admission \\
+        F & Follow-Up Elective Outpatient Appointment \\
+        G & Follow-Up Emergency Outpatient Appointment \\
+        \bottomrule
+    \end{tabular}
+    \caption{Dictionary linking pathway activities to their corresponding letters.}\label{tab:alphabet}
+\end{table}
+
+The resulting activity sequences formed the input to the cohort-construction and subsequent automata-learning processes. Following the additional restructuring steps outlined above, pathways that were left with empty strings were removed, leaving 88,372 completed elective pathways that were retained for analysis, of which 3,380 were unique. The construction of these cohorts and the selection of the ALERGIA parameters are described in the following subsections, while the resulting automata are evaluated later in the section.
+
+
+\subsection{Construction of Patient Cohorts}\label{sec:cohort_construction}
+
+In light of the findings presented in Chapter~\ref{chap:data}, which identified changes in referral patterns from primary care following the COVID-19 pandemic and indicated the presence of a potential backlog of patients awaiting referral, it was considered important to account for possible differences in patients' health status at the point of referral. In doing so, it could be possible to identify how these differences have an influence on the subsequent pathway, as well as the potential impact on the overall patient flow through the system.
+
+The difficulty from this perspective is that the data available does not contain any information on the health status of patients at the point of referral. As a result, it was necessary to identify a proxy for this information, which could be used to construct patient cohorts.
+
+The closest available information to the health status of patients at the point of referral was the `Referral Priority' field within the referral dataset. This field is used to indicate the urgency of the referral, with a higher priority indicating a more urgent referral. A higher priority referral is likely to indicate a more serious condition, which may have an influence on the subsequent pathway. 
+
+% These values are taken from the CAV_Referral_Priority_Prediction.ipynb file
+
+On inspecting this field, it was found that there were four possible values: `Routine', `Urgent', `Not Known', and `Not Prioritised'. Before the additional pathway restructuring described in Section~\ref{sec:pdfa_data_prep}, the referral-priority analysis included 104,242 completed elective pathways. Of these, 70,248 (67.4\%) were associated with a `Routine' referral, 7,398 (7.1\%) with an `Urgent' referral, and 124 (0.1\%) with a `Not Prioritised' referral. The remaining 26,472 (25.4\%) pathways were associated with a `Not Known' referral, which was considered to be a missing value.
+
+The large proportion of missing values in the `Referral Priority' field made it difficult to use this information to construct patient cohorts. To address this, it was decided to attempt to infer the missing values using available pathway characteristics. Predictive models fitted to pathways with known priorities were unable to distinguish reliably between routine and urgent referrals, with the best-performing models obtaining an urgent-class F1-score of approximately 0.39. Moreover, several of the available predictors related to activities occurring after referral and therefore did not represent information available when the priority was assigned. It was consequently considered inappropriate to impute priorities for the `Not Known' pathways or to use referral priority as a marker of patient severity.
+
+Alternative approaches were therefore considered based on the composition of the pathways themselves. There is evidence that as patients deteriorate while awaiting orthopaedic treatment, they tend to ultimately present with worse symptoms and function, and in several settings, this is associated with additional pathology that can lead to more complex interventions or worse outcomes \citep{williams2020yet, price2020use, karayiannis2023painful}. 
+
+It was therefore decided to use the number of activities within each pathway as a proxy for patient severity, on the basis that pathways containing a greater number of hospital activities may reflect greater treatment complexity. This measure does not provide a direct assessment of the patient's clinical condition at the point of referral. The resulting groups should therefore be interpreted as pathway-based severity cohorts, rather than as clinically validated classifications of patient health status. It is acknowledged that this is a simplification, and that there are likely to be other factors that influence the complexity of a patient's pathway including the type of condition, comorbidities, and events that occur during the patient's time in the system. However, given the available data, this was considered to be a reasonable approach. How this assumption is mitigated is discussed in detail in Section~\ref{sec:limitations}.
+
+Upon exploring the distribution of the number of activities within the pathways, it was found that lengths were strongly concentrated among shorter pathways, with one activity pathways forming the largest individual group and progressively fewer observed as length increased. Three candidate cohort constructions were considered, each using different pathway-length thresholds to distinguish between the Low-, Medium-, and High-severity groups. These candidate groupings and their resulting cohort distributions are presented in Table~\ref{tab:cohort_distribution}.
+
+% These values are taken from the CAV_Explore_Splits_Length.ipynb file
+
+The first of these groupings was selected, defining Low severity as one activity, Medium severity as two to three activities, and High severity as four or more activities. This division produced comparatively balanced cohort sizes, with 47.6\% of pathways classified as Low, 32.7\% as Medium, and 19.7\% as High. In contrast, the alternative groupings reduced the High-severity cohort to 13.1\% and 8.9\% of pathways, respectively, which would have resulted in smaller samples for learning the corresponding automata.
+
+\begin{table}[H] 
+    \centering 
+    \begin{tabular}{lrrr} 
+        \toprule 
+        \textbf{Candidate grouping} 
+        & \multicolumn{3}{c}{\textbf{Severity group}} \\ 
+        \cmidrule(lr){2-4} 
+        & \textbf{Low (\%)} 
+        & \textbf{Medium (\%)} 
+        & \textbf{High (\%)} \\ 
+        \midrule 
+        1 / 2--3 / 4+ & 47.6 & 32.7 & 19.7 \\ 
+        1 / 2--4 / 5+ & 47.6 & 39.3 & 13.1 \\ 
+        1--2 / 3--5 / 6+ & 68.5 & 22.6 & 8.9 \\ 
+        \bottomrule 
+    \end{tabular}% 
+    \caption{Proportion of pathways assigned to each severity group under the candidate pathway-length groupings.}\label{tab:cohort_distribution} 
+\end{table}
+
+At a subspecialty level, the distribution of pathways across the three cohorts was broadly similar, with the exception of the `Paediatric Orthopaedics' which had a comparatively larger proportion of Low severity pathways. This difference was considered clinically plausible by the orthopaedic team, who suggested that the larger Low severity cohort was likely to reflect activity associated with the Baby Hip Clinic.
+
+The selected grouping was further supported by differences in the composition of activities across the three cohorts. Low-severity pathways were predominantly characterised by a single new outpatient appointment, while follow-up activities became increasingly prominent within the Medium-severity cohort. Pre-operative assessment and admission activities occurred more frequently within the High-severity cohort. The cohorts therefore differed not only in pathway length, but also in the types of hospital activity represented within them, as shown in Figure~\ref{fig:activity_composition}. 
+
+Pathways limited to a single outpatient appointment may reflect conditions that can be assessed and managed through a comparatively limited episode of secondary care. In contrast, pathways containing repeated outpatient contact, pre-operative assessment, or admission are likely to represent greater treatment complexity. These differences therefore provide further face validity for the use of pathway length as a proxy for severity.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/elective_activity_presence_by_pathway_length.pdf}
+    \caption{Probability of pathways containing at least one of each elective activity type, by pathway length. Pathway lengths with less than 50 samples are excluded.}\label{fig:activity_composition}
+\end{figure}
+
+Taken together, the comparatively balanced cohort sizes, the broadly similar distributions across subspecialties, and the differences in activity composition, supported the use of the selected grouping to construct the three patient cohorts. The final cohorts were therefore defined as Low severity for pathways containing one activity, Medium severity for pathways containing two to three activities, and High severity for pathways containing four or more activities. These pathway-based severity cohorts were used throughout the remainder of this chapter. Separate automata were subsequently learned for each subspecialty-severity cohort, with the selection of $\alpha$ described in the following subsections.
+
+
+\subsection{Pathway Novelty and the \texorpdfstring{$\alpha$}{alpha} Parameter}\label{sec:pathway_novelty}
+
+As outlined in Section~\ref{subsec:alergia}, the $\alpha$ parameter is important in determining the structure of the learned automata, with lower values resulting in simpler, more generalised models, and higher values resulting in more complex models that are more closely aligned to the training data. The selection of an appropriate $\alpha$ value is therefore important in ensuring that the PDFAs are suitable for use in the simulation.
+
+Prior to tuning the $\alpha$ parameter, a preliminary analysis was conducted to examine how frequently new pathway sequences were observed over time within the dataset. This was necessary to determine whether the PDFAs were required only to reproduce pathways observed within the training data, or whether their ability to assign probability to previously unseen pathways should form an important part of the evaluation.
+
+The analysis was conducted separately for each subspecialty and severity cohort using the cleaned pathway sequences described previously. Pathways beginning during the final 12-month period of the dataset, from April 2021 to March 2022, were compared with pathways observed during the preceding one, two, three and four years. A pathway was classified as previously observed where its complete sequence of activities had appeared at least once within the corresponding historical period. Conversely, an unseen pathway was defined as a sequence occurring during the final year that had not been recorded within the selected look-back period.
+
+The classification of pathways as observed or unseen was based on unique activity sequences. However, the resulting proportions were calculated across all pathway instances within the final year. The measure therefore represented the proportion of the empirical pathway probability mass associated with sequences that had not been observed previously, rather than the proportion of unique pathway types that were new.
+
+Increasing the length of the historical period generally reduced the proportion of pathways classified as unseen. The effect differed considerably between the severity cohorts. When the final year was compared with all four preceding years, the proportion of unseen pathway instances ranged from 0.0\% to 0.8\% across the Low-severity cohorts and from 0.2\% to 5.3\% across the Medium-severity cohorts. In contrast, between 12.5\% and 45.6\% of pathway instances within the High-severity cohorts were represented by sequences that had not appeared during the preceding four years. When only the immediately preceding year was considered, the proportion of unseen pathways within the High-severity cohorts ranged from 17.6\% to 65.0\%.
+
+These findings indicate that the historical data captured the majority of shorter and less complex pathways, while new combinations of activities continued to emerge among longer pathways. This may reflect the greater heterogeneity of care represented within the High-severity cohorts, although it is noted that changes in clinical practice and data recording may also have contributed to the appearance of new sequences. The identification of a pathway as unseen should therefore be interpreted as novelty within the recorded activity sequences, rather than necessarily representing an entirely new form of clinical care.
+
+The continued presence of unseen pathways, particularly within the High-severity cohorts, demonstrated that reproducing the pathways contained within the training data was not sufficient on its own. Consequently, the ability of a PDFA to assign a non-zero probability to unseen validation pathways was adopted as the principal indicator when selecting the ALERGIA parameter. 
+
+Measures of agreement between the empirical and learned pathway distributions, together with the complexity of the resulting automata, were considered alongside this measure to ensure that improved generalisation was not achieved at the expense of an excessive loss of fidelity.
+
+
+\subsection{Experimental Design}\label{sec:experimental_design}
+
+Initially it was decided to explore the effect of the $\alpha$ parameter on the learned PDFAs for each subspecialty-severity cohort. For this, the following values of $\alpha$ were considered: 0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.2, 0.3, 0.4, and 0.5. This range was selected to cover values that were associated with both high and low generalisation, while also including intermediate values to allow for a more granular exploration of the effect of $\alpha$ on the learned PDFAs.
+
+Each cohort was randomly split into training and validation sets, with 80\% of the pathways assigned to the training set and 20\% to the validation set. A total of 30 random splits were generated for each cohort, with the ALERGIA algorithm applied to each training set to learn a PDFA for each value of $\alpha$. The use of multiple random splits was intended to reduce the influence of any particular training-validation split on the results, and to provide a more robust assessment of the effect of $\alpha$ on the learned PDFAs. The resulting PDFAs were then evaluated against the corresponding validation sets.
+
+Several complementary measures were used to evaluate the PDFAs learned under each value of $\alpha$. No single measure was considered sufficient, as the intended models were required both to reproduce the empirical distribution of observed pathways and to generalise beyond the sequences included within the training data. The measures therefore considered the agreement between empirical and learned pathway probabilities, the extent to which held-out pathways were represented by the automaton, and the proportion of the learned probability distribution allocated beyond the pathways observed during training.
+
+For each learned PDFA, the empirical probability of each unique pathway in the validation data was calculated from its relative frequency. This was compared with the probability assigned to the same complete sequence by the learned automaton. Two measures were used to assess the agreement between these distributions: the mean absolute distance and Jensen-Shannon divergence. These measures are described in detail in Section~\ref{sec:pdfa_evaluation}.
+
+Two coverage measures were also considered. Sequence coverage represented the proportion of unique pathways in the validation data to which the learned PDFA assigned a non-zero probability. This treated each unique pathway equally, irrespective of how frequently it occurred. Probability-mass coverage instead represented the proportion of the empirical validation probability mass associated with pathways assigned a non-zero probability. This measure therefore gave greater weight to pathways followed by a larger number of patients. Considered together, the measures distinguished between an automaton that represented many rare pathways and one that represented the pathways accounting for the majority of observed patients.
+
+The final two measures examined how the learned probability distribution was allocated in relation to the training data. Training-sequence PDFA mass was calculated as the sum of the probabilities assigned to the unique pathways observed during training. The remaining probability mass, obtained by subtracting this value from one, represented the probability assigned outside the set of observed training pathways. This was referred to within the experimental results as the completely new mass. A larger value indicated that the automaton had retained a greater capacity to generate sequences that were not present within the training data.
+
+Given the continued appearance of previously unseen pathways identified in Section~\ref{sec:pathway_novelty}, particular attention was given to coverage and to the probability mass allocated outside the training sequences. However, these measures were considered alongside the measures of distributional agreement. This was necessary because a model could allocate a large proportion of its probability mass beyond the training data while providing a poor representation of the pathway probabilities observed empirically.
+
+In addition to these evaluation measures, the number of states before and after the application of ALERGIA, the number of attempted and successful merges, and the algorithm runtime were recorded. These were not treated as direct measures of predictive performance, but provided information on the structural complexity and computational requirements of the learned automata. The following subsection first considers the extent to which these results varied across the repeated training-validation splits.
+
+
+\subsection{Variability Across Random Splits}\label{sec:split_variability}
+
+Before considering the effect of the $\alpha$ parameter directly, the variation introduced by the random training-validation split was examined. This was necessary to ensure that the results were not overly sensitive to the particular split used, and to provide a more robust assessment of the effect of $\alpha$ on the learned PDFAs.
+
+Given the number of subspecialty-severity cohorts considered, presenting the full set of seed-sensitivity results would make the results difficult to interpret. The following analysis therefore focuses on the Shoulder \& Elbow subspecialty as an illustrative example, with the results for the remaining subspecialties presented in Appendix~\ref{appendix:split_variability}. This subspecialty demonstrates contrasting pathway distributions across the three severity cohorts and is used to illustrate the effect of repeated training-validation splits. The corresponding analyses for the remaining subspecialties showed broadly similar patterns.
+
+The results for the Shoulder \& Elbow subspecialty indicate that the evaluation measures were generally stable across the repeated training-validation splits. The 95\% confidence intervals were narrow for both the mean absolute distance and Jensen-Shannon divergence, suggesting that the observed trends were not driven by a few favourable or unfavourable random splits. Both the mean absolute distance and the Jensen-Shannon divergence decreased gradually as $\alpha$ increased. This suggests that the relationship between $\alpha$ and distributional agreement was systematic across the repeated splits, as shown in Figure~\ref{fig:shoulder_elbow_distributional_agreement}.
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{.92\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/04_pathway_mining/figures/shoulder_elbow_mean_absolute_distance_by_severity.pdf}
+        \caption{Mean absolute distance.}\label{fig:shoulder_elbow_mean_absolute_distance}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{.92\linewidth}
+        \centering 
+        \includegraphics[width=\textwidth]{chapters/04_pathway_mining/figures/shoulder_elbow_jensen_shannon_divergence_by_severity.pdf}
+        \caption{Jensen-Shannon divergence.}\label{fig:shoulder_elbow_jensen_shannon_divergence}
+    \end{subfigure} 
+
+    \caption{Distributional agreement between empirical and learned pathway probabilities for the Shoulder \& Elbow subspecialty, by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:shoulder_elbow_distributional_agreement}
+\end{figure}
+
+The probability-mass measures also showed a consistent pattern. The validation coverage mass remained high across all values of $\alpha$, indicating that the learned automata assigned non-zero probability to pathways accounting for the majority of the empirical validation probability mass. However, the balance between probability assigned to pathways observed in the training data and probability assigned outside the training set changed as $\alpha$ increased. The training-sequence PDFA mass increased, while the new-pathway probability mass decreased. This indicated that higher values of $\alpha$ produced automata that allocated a greater proportion of their probability distribution to sequences already observed during training, with a corresponding reduction in the probability mass available for pathways outside the training data. Figure~\ref{fig:shoulder_elbow_coverage_and_probability_mass} shows the probability-mass measures for the Shoulder \& Elbow subspecialty, split by severity group and candidate value of $\alpha$. 
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/shoulder_elbow_probability_mass_by_complexity_vs_alpha.pdf}
+    \caption{Probability-mass measures for the Shoulder \& Elbow subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:shoulder_elbow_coverage_and_probability_mass}
+\end{figure}
+
+Further, the structural measures showed a clearer change with $\alpha$ than with the random training-validation split. The number of final states increased as $\alpha$ increased, with a particularly marked rise at the largest values considered, as shown in Figure~\ref{fig:shoulder_elbow_final_states}. As expected, larger values of $\alpha$ resulted in less state merging, producing more complex automata with a greater number of retained states. This demonstrates the expected trade-off between generalisation and structural complexity.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/shoulder_elbow_final_states_by_severity.pdf}
+    \caption{Number of final states for the Shoulder \& Elbow subspecialty, stratified by severity group and candidate value of $\alpha$. Points represent the mean across 30 training-validation splits, with error bars showing the 95\% confidence interval.}\label{fig:shoulder_elbow_final_states}
+\end{figure}
+
+Overall, the narrow confidence intervals across the majority of measures indicate that variation between repeated training-validation splits was limited. Although some variation was expected, particularly for cohorts containing a greater proportion of rare pathways, the choice of random seed did not materially alter the overall relationship between $\alpha$ and the evaluation measures. The same analysis was repeated for the remaining subspecialties, with the corresponding figures presented in Appendix~\ref{appendix:split_variability}. Although the absolute values differed between subspecialty-severity cohorts, the broad interpretation was consistent: variation across random splits was small relative to the systematic effect of $\alpha$. A single fixed split was therefore used for the subsequent cohort-specific selection of $\alpha$, with the results presented in the following subsection. 
+
+
+\subsection{Selection of the Final \texorpdfstring{$\alpha$}{alpha} Values}\label{sec:final_alpha_selection}
+
+The analysis of pathway novelty in Section~\ref{sec:pathway_novelty} showed that, within each subspecialty-severity cohort, a proportion of pathways observed during the final year of the dataset had not been seen in the preceding four years. This proportion was interpreted as an indication of the historic novelty of pathways within each cohort, and was used to inform the selection of the $\alpha$ parameter. A PDFA that allocated no probability to sequences outside the training data would be unable to represent this observed novelty, whereas a PDFA that allocated an excessively large proportion of its probability mass outside the training data may provide a poor representation of the empirical pathway distribution. The $\alpha$ parameter was therefore tuned to balance these competing objectives.
+
+Having established in the previous subsection that the evaluation measures were generally stable across repeated training-validation splits, a single random split was used to select the $\alpha$ parameter for each subspecialty-severity cohort. For each cohort, PDFAs were learned across the candidate $\alpha$ values described in Section~\ref{sec:experimental_design}. This range was subsequently extended through the inclusion of values from 0.6 to 1.9 in increments of 0.1. The evaluation measures were calculated for each learned PDFA, with particular attention given to the completely new mass: the probability mass assigned outside the set of complete pathways observed within the corresponding training data.
+
+Since the final PDFAs were subsequently learned using a training set from the complete five-year dataset, the four-year novelty proportion was treated as a conservative upper bound rather than an exact target. The selected value of $\alpha$ for each cohort was therefore the value that produced a completely new mass that was closest to, but not greater than, the proportion of final-year pathway instances that were unseen during the preceding four years. This ensured that the learned PDFAs retained sufficient capacity to represent previously unseen pathways, while avoiding the allocation of a greater probability mass to new sequences than was supported by the historic data. Figure~\ref{fig:shoulder_elbow_new_mass} illustrates this selection procedure for the Shoulder \& Elbow subspecialty.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{chapters/04_pathway_mining/figures/shoulder_elbow_new_mass.pdf}
+    \caption{Selection of $\alpha$ for the Shoulder and Elbow cohorts. Completely New pathway probability mass is shown across candidate values of $\alpha$, with the horizontal dashed line indicating the four-year novelty target and the vertical dotted line indicating the selected value of $\alpha$ for each severity group.}\label{fig:shoulder_elbow_new_mass}
+\end{figure}
+
+For the Shoulder and Elbow cohorts, the completely new mass decreased as ($\alpha$) increased across all three severity groups. However, the magnitude of this reduction and the associated novelty targets differed substantially by severity. The Low severity cohort contained very limited historic pathway novelty, resulting in a selected value of ($\alpha$ = 0.01). In contrast, the Medium severity cohort had a novelty target of 4.90\%, for which ($\alpha$ = 0.6) produced a completely new mass close to, but not exceeding, the target. The High severity cohort exhibited substantially greater historic novelty, with 45.57\% of final-year pathway instances not observed during the preceding four years. A lower value of ($\alpha$ = 0.4) was therefore selected to retain a correspondingly greater probability mass outside the training pathways.
+
+The selected $\alpha$ values, four-year novelty targets, and corresponding completely new masses for all subspecialty-severity cohorts are presented in Table~\ref{tab:final_alpha_values}. 
+
+\begin{table}[htbp]
+    \centering
+    \small
+    %\setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabular}{llrrr}
+        \toprule
+        \textbf{Subspecialty}
+        & \textbf{Severity}
+        & \textbf{Target (\%)}
+        & \textbf{Selected $\alpha$}
+        & \textbf{New Mass (\%)} \\
+        \midrule
+        Foot \& Ankle & Low    & 0.00 & 0.2 & 0.00 \\
+        Foot \& Ankle & Medium & 0.71 & 1.1 & 0.58 \\
+        Foot \& Ankle & High   & 23.40 & 0.9 & 19.40 \\
+        \addlinespace
+        
+        Hand & Low    & 0.00 & 0.3 & 0.00 \\
+        Hand & Medium & 0.16 & 1.7 & 0.07 \\
+        Hand & High   & 12.61 & 1.1 & 11.29 \\
+        \addlinespace
+        
+        Hip & Low    & 0.00 & 0.2 & 0.00 \\
+        Hip & Medium & 5.26 & 0.4 & 4.79 \\
+        Hip & High   & 43.75 & 0.2 & 42.14 \\
+        \addlinespace
+        
+        Knee & Low    & 0.00 & 0.2 & 0.00 \\
+        Knee & Medium & 0.43 & 1.8 & 0.36 \\
+        Knee & High   & 23.63 & 1.1 &  \\
+        \addlinespace
+        
+        Paediatrics & Low    & 0.00 & 0.2 & 0.00 \\
+        Paediatrics & Medium & 0.25 & 1.8 & 0.22 \\
+        Paediatrics & High   & 12.53 & 1.3 & 10.55 \\
+        \addlinespace
+        
+        Shoulder \& Elbow & Low    & 0.84 & 0.01 & 0.22 \\
+        Shoulder \& Elbow & Medium & 4.90 & 0.6 & 4.80 \\
+        Shoulder \& Elbow & High   & 45.57 & 0.4 & 42.46 \\
+        \addlinespace
+        
+        Spine & Low    & 0.00 & 0.2 & 0.00 \\
+        Spine & Medium & 0.99 & 1.3 & 0.98 \\
+        Spine & High   & 21.48 & 1.1 & 20.21 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Selected values of $\alpha$ for each subspecialty-severity cohort. Novelty targets represent the proportion of final-year pathway instances not observed during the preceding four years, while new mass denotes the completely new mass assigned outside the corresponding training pathways.}\label{tab:final_alpha_values}
+\end{table}
+
+The selected $\alpha$ values varied substantially between cohorts. This was considered appropriate because the cohorts differed in their number of pathways, distribution of pathway lengths, activity composition, and degree of historic novelty. Applying a single common $\alpha$ value across all cohorts would have assumed that the same degree of generalisation was appropriate for all pathway distributions, which was not supported by the observed differences between cohorts. These selected values were then used to learn the final PDFAs that informed patient routing within the discrete-event simulation.
+
+
+\subsection{Learning of the Final PDFAs}\label{sec:final_pdfa_learning}
+
+Following the selection of the cohorts' $\alpha$ parameters, final PDFAs were learned for each subspecialty-severity cohort using the corresponding training pathways from the cleaned dataset described in Section~\ref{sec:pdfa_data_prep}. In total, 21 PDFAs were constructed, with one automaton representing the pathway distribution associated with each combination of orthopaedic subspecialty and severity cohort.
+
+The transition probability matrices and alphabets obtained from each learned automaton were retained to inform patient routing within the discrete-event simulation.
+
+Table~\ref{tab:final_pdfa_structures} summarises the number of learning pathways and unique pathway sequences within each cohort, alongside the size of the initial prefix-tree acceptor (PTA), the final PDFA, and the number of successful state merges.
+
+\begin{table}[htbp]
+    \centering
+
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{llrrrrr}
+        \toprule
+        \multicolumn{2}{c}{\textbf{Cohort}} 
+        & \multicolumn{2}{c}{\textbf{Train Pathways}}
+        & \multicolumn{3}{c}{\textbf{Automaton}} \\
+        \cmidrule(lr){1-2}
+        \cmidrule(lr){3-4}
+        \cmidrule(lr){5-7}
+        \textbf{Subspecialty}
+        & \textbf{Severity}
+        & \textbf{Total}
+        & \textbf{Unique}
+        & \textbf{PTA}
+        & \textbf{PDFA}
+        & \textbf{Merges} \\
+        \midrule
+        Foot \& Ankle & Low    & 3,393 & 7 & 9 & 3 & 6 \\
+        Foot \& Ankle & Medium & 2,435 & 62 & 75 & 15 & 35 \\
+        Foot \& Ankle & High   & 1,669 & 522 & 1,654 & 181 & 315 \\
+        \addlinespace
+
+        Hand & Low    & 7,862 & 7 & 9 & 3 & 6 \\
+        Hand & Medium & 5,259 & 77 & 92 & 22 & 51 \\
+        Hand & High   & 2,894 & 658 & 1,776 & 248 & 411 \\
+        \addlinespace
+
+        Hip & Low    & 1,432 & 7 & 9 & 3 & 6 \\
+        Hip & Medium & 870 & 51 & 62 & 10 & 28 \\
+        Hip & High   & 1,205 & 532 & 1,526 & 23 & 416 \\
+        \addlinespace
+
+        Knee & Low    & 2,948 & 6 & 8 & 3 & 5 \\
+        Knee & Medium & 1,688 & 65 & 79 & 21 & 43 \\
+        Knee & High   & 2,064 & 860 & 2,504 &  &  \\
+        \addlinespace
+
+        Paediatrics & Low    & 10,399 & 7 & 9 & 3 & 6 \\
+        Paediatrics & Medium & 4,377 & 69 & 79 & 25 & 44 \\
+        Paediatrics & High   & 1,444 & 435 & 1,364 & 314 & 252 \\
+        \addlinespace
+
+        Shoulder \& Elbow & Low    & 882 & 5 & 7 & 3 & 4 \\
+        Shoulder \& Elbow & Medium & 717 & 46 & 59 & 9 & 27 \\
+        Shoulder \& Elbow & High   & 752 & 333 & 983 & 31 & 95 \\
+        \addlinespace
+
+        Spine & Low    & 2,107 & 7 & 9 & 3 & 6 \\
+        Spine & Medium & 1,885 & 58 & 70 & 14 & 35 \\
+        Spine & High   & 1,359 & 518 & 1,521 & 187 & 337 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Structural characteristics of the final PDFAs learned for each subspecialty-severity cohort. The PTA and PDFA columns give the number of states before and after ALERGIA state merging, respectively, while Merges gives the number of successful state-merging operations.}\label{tab:final_pdfa_structures}
+\end{table}
+
+The final PDFA structures varied substantially between cohorts. This variation reflected both the number and diversity of observed pathway sequences and the cohort-specific $\alpha$ value used during learning. Cohorts containing many distinct pathways generally produced larger initial PTAs, although final PDFA size was also influenced by the extent to which their states satisfied the compatibility criterion. Consequently, the number of final states should be interpreted as reflecting the combined effects of pathway diversity and the selected degree of generalisation, rather than the number of unique pathways alone.
+
+The resulting automata provided cohort-specific probabilistic representations of elective orthopaedic pathways for use within the discrete-event simulation. The following subsection evaluates the extent to which these learned PDFAs represented the empirical pathway distributions from which they were derived.
+
+
+\subsection{Evaluation of the Learned PDFAs}\label{sec:learned_pdfa_evaluation}
+
+The selected cohort-specific PDFAs were evaluated using the validation pathways associated with the fixed training-validation split. This assessment examined the extent to which each learned automaton reproduced the observed pathway distribution while assigning non-zero probability to pathways encountered beyond the corresponding training data. The evaluation therefore considered both distributional agreement between empirical and PDFA-assigned pathway probabilities and the coverage of pathways observed within the validation data. Together, these measures provide a closer indication of whether the learned PDFAs offered sufficiently faithful, while still flexible, representations of cohort-specific orthopaedic pathways for use within the discrete-event simulation.
+
+Table~\ref{tab:final_pdfa_evaluation} presents four evaluation measures for each subspecialty-severity cohort. Mean absolute distance and Jensen-Shannon divergence assess the agreement between the empirical pathway probabilities observed within the validation data and the probabilities assigned by the corresponding PDFA\@. Sequence coverage gives the proportion of unique validation pathways assigned non-zero probability by the PDFA, while validation mass coverage gives the proportion of empirical validation probability mass represented by these pathways. The latter measure therefore gives greater weight to commonly occurring pathways than to rare pathway sequences.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{llrrrr}
+        \toprule
+        \multicolumn{2}{c}{\textbf{Cohort}}
+        & \multicolumn{2}{c}{\textbf{Distribution}}
+        & \multicolumn{2}{c}{\textbf{Validation Coverage}} \\
+        \cmidrule(lr){1-2}
+        \cmidrule(lr){3-4}
+        \cmidrule(lr){5-6}
+        \textbf{Subspecialty}
+        & \textbf{Severity}
+        & \textbf{MAD}
+        & \textbf{JSD}
+        & \textbf{Sequence (\%)}
+        & \textbf{Mass (\%)} \\
+        \midrule
+        Foot \& Ankle & Low    & 0.0142 & 0.0016 & 100.00 & 100.00 \\
+        Foot \& Ankle & Medium & 0.0025 & 0.0091 & 92.31 & 99.51 \\
+        Foot \& Ankle & High   & 0.0029 & 0.1283 & 77.89 & 89.47 \\
+        \addlinespace
+
+        Hand & Low    & 0.0011 & 0.0001 & 100.00 & 100.00 \\
+        Hand & Medium & 0.0022 & 0.0041 & 93.48 & 99.77 \\
+        Hand & High   & 0.0017 & 0.0897 & 78.39 & 92.54 \\
+        \addlinespace
+
+        Hip & Low    & 0.0054 & 0.0020 & 100.00 & 100.00 \\
+        Hip & Medium & 0.0064 & 0.0208 & 100.00 & 100.00 \\
+        Hip & High   & 0.0036 & 0.1437 & 98.89 & 99.33 \\
+        \addlinespace
+
+        Knee & Low    & 0.0046 & 0.0007 & 100.00 & 100.00 \\
+        Knee & Medium & 0.0069 & 0.0195 & 94.59 & 99.53 \\
+        Knee & High   &  &  &  &  \\
+        \addlinespace
+
+        Paediatrics & Low    & 0.0076 & 0.0003 & 100.00 & 100.00 \\
+        Paediatrics & Medium & 0.0031 & 0.0009 & 84.10 & 99.36 \\
+        Paediatrics & High   & 0.0028 & 0.1235 & 61.64 & 82.83 \\
+        \addlinespace
+
+        Shoulder \& Elbow & Low    & 0.0169 & 0.0013 & 100.00 & 100.00 \\
+        Shoulder \& Elbow & Medium & 0.0080 & 0.0186 & 100.00 & 100.00 \\
+        Shoulder \& Elbow & High   & 0.0060 & 0.1976 & 95.80 & 97.35 \\
+        \addlinespace
+
+        Spine & Low    & 0.0090 & 0.0009 & 100.00 & 100.00 \\
+        Spine & Medium & 0.0050 & 0.0145 & 85.29 & 98.94 \\
+        Spine & High   & 0.0031 & 0.1671 & 75.86 & 85.29 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Evaluation measures for the selected $\alpha$ values in each subspecialty-severity cohort. Mean absolute distance (MAD) and Jensen-Shannon divergence (JSD) assess agreement between empirical and PDFA pathway probabilities, while sequence and mass coverage report the proportion of unique validation pathways and validation probability mass, respectively, assigned non-zero probability by the learned PDFA.}\label{tab:final_pdfa_evaluation}
+\end{table}
+
+The evaluation measures showed a clear pattern across the pathway-based severity cohorts. All Low severity cohorts achieved complete sequence and probability-mass coverage within the validation data. Their Jensen-Shannon divergence values were also low, ranging from 0.0001 to 0.0020, indicating close agreement between the empirical and PDFA-assigned pathway distributions. Although mean absolute distance varied between subspecialties, all values remained small, suggesting that the learned PDFAs provided close representations of the comparatively limited set of unique Low severity pathways.
+
+The Medium severity cohorts showed slightly lower sequence coverage, ranging from 84.10\% to 100\%. However, validation mass coverage remained between 98.94\% and 100\% across all completed cohorts. This indicates that validation sequences not assigned non-zero probability by the PDFA generally accounted for only a small proportion of the empirical pathway distribution.
+
+Greater variation was seen among the High severity cohorts. Sequence coverage ranged from 61.64\% to 98.89\%, while validation mass coverage ranged from 82.83\% to 99.33\%. Jensen-Shannon divergence was also consistently higher than for the Low and Medium severity cohorts, ranging from 0.0897 to 0.1976. These findings are consistent with the greater heterogeneity of pathways within the High severity cohorts. In particular, the difference between sequence coverage and mass coverage indicates that pathways not represented by the learned PDFAs were generally relatively rare. This pattern was most pronounced for the High severity Paediatrics cohort, where 61.64\% of unique validation pathways were covered, but these accounted for 82.83\% of the validation probability mass.
+
+Overall, the results indicate that the selected PDFAs retained close agreement with the observed distributions of the more common pathways, particularly for the Low and Medium severity cohorts. The reduction in coverage and increase in divergence for the High severity cohorts reflects the greater complexity of these pathway distributions, rather than solely a reduction in model performance.
+
+A pathway-level illustration of these findings is provided for the Shoulder and Elbow subspecialty in Figure~\ref{fig:shoulder_elbow_empirical_vs_pdfa}. Each point represents a unique validation pathway, while the dashed diagonal line indicates equal empirical and PDFA-assigned probabilities.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{chapters/04_pathway_mining/figures/shoulder_elbow_empirical_vs_pdfa_by_severity.pdf}
+    \caption{Empirical vs. PDFA-assigned probabilities for the Shoulder and Elbow cohorts.}\label{fig:shoulder_elbow_empirical_vs_pdfa}
+\end{figure}
+
+The Low and Medium severity cohorts show close agreement, with points lying close to the line of equality. Greater dispersion is evident for the High severity cohort, indicating larger differences between empirical and learned probabilities for some pathways. Nevertheless, 95.80\% of unique High severity validation pathways were assigned non-zero probability, accounting for 97.35\% of validation probability mass. The pathways not represented by the PDFA therefore accounted for a relatively small proportion of the observed validation distribution.
+
+Taken together, the evaluation results indicate that the selected PDFAs retained the principal empirical pathway structures within each cohort, particularly for the more commonly observed pathways that account for the majority of validation probability mass. The lower coverage observed within some High severity cohorts reflects the greater diversity of their pathway distributions, while the retained probability-mass coverage indicates that the dominant pathways remained well represented. These findings support the use of the learned PDFAs to generate cohort-specific patient routes within the discrete-event simulation, while retaining a controlled capacity to represent pathway variation beyond the exact sequences observed in the training data.
+
+
+
+
+
+
+
+
+\subsection{Summary}\label{sec:pdfa_application_summary}
+
+

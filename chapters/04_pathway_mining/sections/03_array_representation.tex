@@ -1,8 +1,6 @@
 \section{Array-based Representation of ALERGIA}\label{matrixrepresentation}
 
-\begin{revision}
 The purpose of this section is to translate the state-merging process of the ALERGIA algorithm into an array-based representation that can be implemented in a programming language such as Python. This representation allows for efficient storage and manipulation of the transition probabilities and state information during the merging process, facilitating the implementation of the algorithm in a computationally efficient manner.
-\end{revision}
 
 The initial PTA, the PDFA and algorithmic steps of ALERGIA can be equivalently formulated using an array-based representation. The PTA can be represented as a 3-dimensional array $M$ of size $|\mathit{Z}| \times |\mathcal{Q}| \times |\mathcal{Q}|$. Recall that $\mathit{Z}$ represents the alphabet and $\mathcal{Q}$ is the set of states. 
 

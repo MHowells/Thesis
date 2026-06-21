@@ -114,7 +114,6 @@ Given two states, $q_1$ and $q_2$, the function decides that they can be merged 
     \abs{\pi(q_1, z) - \pi(q_2, z)} < \sqrt{\frac{1}{2}\ln{\frac{2}{\alpha}}} \cdot \left(\frac{1}{\sqrt{n(q_1)}} + \frac{1}{\sqrt{n(q_2)}}\right),\hspace{0.5cm} \forall z \in \mathit{Z} \cup \{\tau\}
 \end{equation}
 
-\begin{revision}
 Here, $\alpha$ is a generalisation parameter, while $n(q_1)$ and $n(q_2)$ are the number of sequences entering $q_1$ and $q_2$, respectively. For notational convenience, the right hand side of Equation~\ref{hoeffding} can be written as $\epsilon(q_1, q_2, \alpha)$. This represents the maximum allowed difference between the outgoing transition probabilities of the two states for a merge to be accepted. 
 
 The compatibility condition can therefore be interpreted as a test to determine if the absolute difference between the outgoing transition probabilities of the two states, for each symbol in the alphabet and the terminating symbol, is less than the threshold $\epsilon(q_1, q_2, \alpha)$.
@@ -128,7 +127,6 @@ The effect of this condition also depends on the number of observations associat
 In contrast, states corresponding to infrequently observed prefixes have small values of $n(q)$, resulting in wider Hoeffding bounds. The outgoing transition probabilities from such states are estimated with greater uncertainty, and differences between them are more likely to be treated as sampling variation rather than evidence of genuinely different behaviour. These states are therefore more likely to be merged with other compatible states. As a result, ALERGIA does not smooth the empirical distribution uniformly across the automaton. Instead, probability mass is preferentially redistributed in regions of the prefix tree where the observed evidence is sparse.
 
 This behaviour provides a useful interpretation of how ALERGIA works in learning a PDFA from pathway data. A lower value of $\alpha$ allows the algorithm to smooth over rare prefixes in the data, allowing the capture of more general patterns in the data. However, excessive generalisation may obscure important details in the data, such as specific sequences that are clinically relevant but infrequent. Conversely, a higher value of $\alpha$ preserves more of the specific structure of the training data, but may aso result in a model that overfits by capturing noisey sequences in the data.
-\end{revision}
 
 Hoeffding's bound is also checked for the successor states of $q_1$ and $q_2$. For a deterministic automaton to be obtained, non-deterministic pairs of offspring states have to be merged as part of a recursive process. In the event that any of these succeeding tests for Hoeffding's bound fail, the initial two states, $q_1$ and $q_2$, cannot be merged.
 
@@ -175,9 +173,9 @@ If desired, new transition probabilities of the resulting automaton can be calcu
 
 Here, $n(q_i, z)$ is the number of sequences outgoing from state $q_i$ via the transition labelled by the symbol $z$. When $z = \tau$, it represents the number of sequences terminating at state $q_i$. 
 
-\textcolor{blue}{This process can result in the generation of unseen strings, that arise through the recombination of prefixes and suffixes that were observed in the original data, but were not observed together as part of the same string. The extent to which this occurs is controlled by the generalisation parameter $\alpha$, as outlined above.} 
+This process can result in the generation of unseen strings, that arise through the recombination of prefixes and suffixes that were observed in the original data, but were not observed together as part of the same string. The extent to which this occurs is controlled by the generalisation parameter $\alpha$, as outlined above.
 
-\textcolor{blue}{In the context of this research, the generation of unseen strings is desirable. The objective is not to merely capture the observed pathway distribution exactly, but to also generate plausible pathway sequences that reflect the underlying structure of the data, and reasonable variations beyond the observed data. The probability mass assigned to these unseen strings therefore provides a useful measure of the novelty of the generated pathways, and the extent to which the model is generalising beyond the observed data.}
+In the context of this research, the generation of unseen strings is desirable. The objective is not to merely capture the observed pathway distribution exactly, but to also generate plausible pathway sequences that reflect the underlying structure of the data, and reasonable variations beyond the observed data. The probability mass assigned to these unseen strings therefore provides a useful measure of the novelty of the generated pathways, and the extent to which the model is generalising beyond the observed data.
 
 \IncMargin{1em}
 \begin{algorithm}
