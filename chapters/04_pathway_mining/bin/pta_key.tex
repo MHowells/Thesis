@@ -25,10 +25,10 @@
     \node[state] (q0) at (4.1,0) {$q_0$};
 
     \node[terminal] (q1) at (9.2,1.25)
-        {$q_1\!:\,\pi_{\tau}(q_1)$};
+        {$q_1\!:\,n_{\tau}(q_1)$};
 
     \node[terminal] (q2) at (9.2,-1.25)
-        {$q_2\!:\,\pi_{\tau}(q_2)$};
+        {$q_2\!:\,n_{\tau}(q_2)$};
 
     \draw[transition]
         (start) -- node[above] {$N$} (q0);
@@ -42,7 +42,7 @@
             inner sep=1pt,
             font=\footnotesize
         ]
-        {$z_0 : \pi(q_1,z_0)$}
+        {$z_0 : n(q_1,z_0)$}
         (q1);
 
     \draw[transition]
@@ -54,7 +54,7 @@
             inner sep=1pt,
             font=\footnotesize
         ]
-        {$z_1 : \pi(q_2,z_1)$}
+        {$z_1 : n(q_2,z_1)$}
         (q2);
 
 \end{tikzpicture}

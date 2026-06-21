@@ -1,14 +1,14 @@
 \section{Learning a Probabilistic Deterministic Finite Automaton (PDFA)}\label{sec:pdfa}
 
-Given that this research is based on historic observational data from the health board, a passive learning approach is used to extract clinical pathways. This work focuses on learning a PDFA from a set of strings, with each string representing a clinical pathway. The deterministic nature of the finite automaton ensures that for each state and input symbol, there is only one possible transition to the next state, so as to obtain a unique pathway. Each state has a probability distribution over the possible transitions to the next state, allowing for the representation of uncertainty in the data. 
+Given that this research is based on historic observational data from the health board, a passive learning approach is used to extract patient pathways. This work focuses on learning a PDFA from a set of strings, with each string representing a patient pathway. The deterministic nature of the finite automaton ensures that for each state and input symbol, there is only one possible transition to the next state to obtain a unique pathway. Each state has a probability distribution over the possible transitions to the next state, allowing for the representation of uncertainty in the data. 
 
 % change q as a function, third bullet
 
 A PDFA $\mathcal{A}$, can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$) where:
 \begin{itemize}
     \item $\mathcal{Q}$ is a finite set of states with state $q_i \in \mathcal{Q}, \forall i \in \mathbb{N}_{\geq0}$.
-    \item $\mathit{Z}$ is an alphabet with letters $z \in \left\{Z, \tau\right\}$, where $\tau$ denotes the terminating letter of a sequence.
-    \item $\nu(q_i, z) \rightarrow  q_j$ is the injective transition function leading to state $q_j$ from state $q_i$ with letter $z$.
+    \item $\mathit{Z}$ is an alphabet with letters $z \in \mathcal{Z} \cup \{\tau\}$, where $\tau$ denotes the terminating letter of a sequence.
+    \item $\nu : Q \times \mathcal{Z} \to Q$ is the deterministic transition function, where $\nu(q_i, z) = q_j$ denotes a transition from state $q_i$ to state $q_j$ on reading symbol $z$. For each state-symbol pair $(q_i, z)$, there is at most one possible successor state.
     \item $q_0 \in \mathcal{Q}$ is the initial state.
     \item $\pi(q_i, z) \in [0, 1]$ is a probabilistic transition function that maps transition to the probability it can be taken.
     \item $\pi_\tau(q_i)$ is a function that assigns each state a probability to be final.
@@ -16,7 +16,7 @@ A PDFA $\mathcal{A}$, can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $\
 
 Additionally, when considering the non-probabilistic case, a deterministic finite automaton (DFA), the following notation can also be defined:
 \begin{itemize}
-    \item $N$ is the total number of sequences in the dataset.
+    \item $N$ is the total number of sequences in the data set.
     \item $n(q_i, z)$ is the number of sequences outgoing from state $q_i$ via the transition labelled by the symbol $z$.
     \item $n_\tau(q_i)$ is the number of sequences terminating at state $q_i$.
 \end{itemize}
@@ -32,7 +32,7 @@ where $\mathit{Z}^*$ is the set of all possible strings over the alphabet $\math
 
 \subsection{The ALERGIA Algorithm}\label{subsec:alergia}
 
-The ALERGIA algorithm (Algorithm~\ref{Alg:Alergia}), developed by \citet{carrasco1994learning}, is one of the first, and well-established, algorithms for learning a PDFA from a set of strings. The algorithm has previously been successfully applied in the extraction of clinical pathways from patient data for hospital layout planning \citep{arnolds2018improving}.
+The ALERGIA algorithm (Algorithm~\ref{Alg:Alergia}), developed by \citet{carrasco1994learning}, is one of the first, and well-established, algorithms for learning a PDFA from a set of strings. The algorithm has previously been successfully applied in the extraction of patient pathways from patient data for hospital layout planning \citep{arnolds2018improving}.
 
 \IncMargin{1em}
 \begin{algorithm}
@@ -64,7 +64,7 @@ The ALERGIA algorithm (Algorithm~\ref{Alg:Alergia}), developed by \citet{carrasc
     \caption{ALERGIA}\label{Alg:Alergia}
 \end{algorithm}\DecMargin{1em}
 
-It first constructs a Prefix-Tree Acceptor (PTA) from the input sequences, which is an exhaustive tree representation of the input data. In this structure, each path from the root node, $q_0$, to a terminating leaf node corresponds to a distinct sequence from the data. Each node in the tree represents a state, which indicates a position within the string, while the edges between nodes denote transitions labelled by possible symbols from the alphabet. These transitions can also include associated transition probabilities, when the PTA is extended to it's probabilistic form, a Probabilistic Prefix-Tree Acceptor (PPTA). Nodes are arranged lexicographically, first ordered by sequence length and then alphabetically within sequences of the same length. Figure~\ref{ppta} illustrates this conept, showing a PTA built from the example dataset of 30 strings given in Table~\ref{tab:toy_model}.
+It first constructs a Prefix-Tree Acceptor (PTA) from the input sequences, which is an exhaustive tree representation of the input data. In this structure, each path from the root node, $q_0$, to a terminating leaf node corresponds to a distinct sequence from the data. Each node in the tree represents a state, which indicates a position within the string, while the edges between nodes denote transitions labelled by possible symbols from the alphabet. These transitions can also include associated transition probabilities, when the PTA is extended to its probabilistic form, a Probabilistic Prefix-Tree Acceptor (PPTA). Nodes are arranged lexicographically, first ordered by sequence length and then alphabetically within sequences of the same length. Figure~\ref{ppta} illustrates this concept, showing a PTA built from the example data set of 30 strings given in Table~\ref{tab:toy_model}.
 
 \begin{table}[tbp]
     \centering
@@ -114,7 +114,7 @@ Given two states, $q_1$ and $q_2$, the function decides that they can be merged 
     \abs{\pi(q_1, z) - \pi(q_2, z)} < \sqrt{\frac{1}{2}\ln{\frac{2}{\alpha}}} \cdot \left(\frac{1}{\sqrt{n(q_1)}} + \frac{1}{\sqrt{n(q_2)}}\right),\hspace{0.5cm} \forall z \in \mathit{Z} \cup \{\tau\}
 \end{equation}
 
-Here, $\alpha$ is a generalisation parameter, while $n(q_1)$ and $n(q_2)$ are the number of sequences entering $q_1$ and $q_2$, respectively. For notational convenience, the right hand side of Equation~\ref{hoeffding} can be written as $\epsilon(q_1, q_2, \alpha)$. This represents the maximum allowed difference between the outgoing transition probabilities of the two states for a merge to be accepted. 
+Here, $\alpha$ is a generalisation parameter, while $n(q_1)$ and $n(q_2)$ are the number of sequences entering $q_1$ and $q_2$, respectively. For notational convenience, the right-hand side of Equation~\ref{hoeffding} can be written as $\epsilon(q_1, q_2, \alpha)$. This represents the maximum allowed difference between the outgoing transition probabilities of the two states for a merge to be accepted. 
 
 The compatibility condition can therefore be interpreted as a test to determine if the absolute difference between the outgoing transition probabilities of the two states, for each symbol in the alphabet and the terminating symbol, is less than the threshold $\epsilon(q_1, q_2, \alpha)$.
 
@@ -126,7 +126,7 @@ The effect of this condition also depends on the number of observations associat
 
 In contrast, states corresponding to infrequently observed prefixes have small values of $n(q)$, resulting in wider Hoeffding bounds. The outgoing transition probabilities from such states are estimated with greater uncertainty, and differences between them are more likely to be treated as sampling variation rather than evidence of genuinely different behaviour. These states are therefore more likely to be merged with other compatible states. As a result, ALERGIA does not smooth the empirical distribution uniformly across the automaton. Instead, probability mass is preferentially redistributed in regions of the prefix tree where the observed evidence is sparse.
 
-This behaviour provides a useful interpretation of how ALERGIA works in learning a PDFA from pathway data. A lower value of $\alpha$ allows the algorithm to smooth over rare prefixes in the data, allowing the capture of more general patterns in the data. However, excessive generalisation may obscure important details in the data, such as specific sequences that are clinically relevant but infrequent. Conversely, a higher value of $\alpha$ preserves more of the specific structure of the training data, but may aso result in a model that overfits by capturing noisey sequences in the data.
+This state-dependent behaviour is particularly relevant for pathway data. Rarely observed prefixes are more readily generalised, whereas pathway structures supported by a larger number of observations are more likely to be retained. Excessive merging may nevertheless obscure infrequent sequences that are important within the patient pathway distribution.
 
 Hoeffding's bound is also checked for the successor states of $q_1$ and $q_2$. For a deterministic automaton to be obtained, non-deterministic pairs of offspring states have to be merged as part of a recursive process. In the event that any of these succeeding tests for Hoeffding's bound fail, the initial two states, $q_1$ and $q_2$, cannot be merged.
 
@@ -189,11 +189,11 @@ In the context of this research, the generation of unseen strings is desirable. 
     \Output{Boolean value indicating if states can be merged}
     \BlankLine{}
     \Begin{
-        \If{$\operatorname{Hoeffding}\bigl(n(q_i), f(q_i,\tau), n(q_j), f(q_j,\tau), \alpha\bigr)$}{
+        \If{$\neg \operatorname{Hoeffding}\bigl(n(q_i), f(q_i,\tau), n(q_j), f(q_j,\tau), \alpha\bigr)$}{
             \Return{false}
         }
         \For{z $\in \mathit{Z}$}{
-            \If{$\operatorname{Hoeffding}\bigl(n(q_i), f(q_i,z), n(q_j), f(q_j,z), \alpha\bigr)$}{
+            \If{$\neg \operatorname{Hoeffding}\bigl(n(q_i), f(q_i,z), n(q_j), f(q_j,z), \alpha\bigr)$}{
                 \Return{false}
             }
             \If{$\neg \operatorname{compatibility}\bigl(\delta(q_i), \delta(q_j), \alpha\bigr)$}{
@@ -216,7 +216,7 @@ To determine compatibility, Hoeffding's bound (Equation~\ref{hoeffding}) must ho
     \vspace{-0.8cm}\caption{The first pair of states checked for this tree are states 0 and 1.}\label{ppta_merge_one}
 \end{figure}
 
-Setting the value of $\alpha$ to 0.2 in this instance, the right hand side of Hoeffding's bound is found to be:
+Setting the value of $\alpha$ to 0.2 in this instance, the right-hand side of Hoeffding's bound is found to be:
 
 \begin{equation}\label{eq:hoeffding_example}
     \sqrt{\frac{1}{2}\ln{\frac{2}{0.2}}} \cdot \left(\frac{1}{\sqrt{n(0)}} + \frac{1}{\sqrt{n(1)}}\right) \approx 0.4729
@@ -263,7 +263,7 @@ ALERGIA terminates when there are no more possible merges according to the compa
     \begin{subfigure}{1.0\linewidth}
         \centering
         \includegraphics[width=1.0\textwidth]{chapters/04_pathway_mining/figures/toy_pdfa.pdf}
-        \caption{An example of a Probabilistic Deterministic Finite Automaton (PDFA), the generalised version of the PPTA in Figure~\ref{ppta}.}\label{pdfa}
+        \caption{An example of a Probabilistic Deterministic Finite Automaton (PDFA), the generalised version of the PTA in Figure~\ref{ppta}.}\label{pdfa}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.8\linewidth}

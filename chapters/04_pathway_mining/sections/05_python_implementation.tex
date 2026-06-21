@@ -1,6 +1,6 @@
 \section{Python Implementation of ALERGIA}\label{sec:python}
 
-The ALERGIA algorithm procedures, as well as the PDFA evaluation methods described in the preceding sections have been implemented in Python as a reusable software package. The implementation makes use of the \texttt{numpy} library~\cite{harris2020array}, a versatile and efficient tool for operations on large, multi-dimensional arrays and matrices. In doing so, the arrays that represent the PDFA can be manipulated through operations (e.g.\ matrix multiplication, addition, etc.) and array manipulations (e.g.\ reshaping, etc.) that are provided by the library. This approach allows for the implementation of the ALERGIA algorithm in a computationally efficient manner, using the array representation introduced in Section~\ref{matrixrepresentation}.
+The ALERGIA algorithm procedures, as well as the PDFA evaluation methods described in the preceding sections have been implemented in Python as a reusable software package. The implementation makes use of the \texttt{numpy} library~\cite{harris2020array}, a versatile and efficient tool for operations on large, multidimensional arrays and matrices. In doing so, the arrays that represent the PDFA can be manipulated through operations (e.g.\ matrix multiplication, addition, etc.) and array manipulations (e.g.\ reshaping, etc.) that are provided by the library. This approach allows for the implementation of the ALERGIA algorithm in a computationally efficient manner, using the array representation introduced in Section~\ref{matrixrepresentation}.
 
 The purpose is not only to demonstrate that the ALERGIA algorithm can be executed in Python. It also provides a transparent and reproducible framework through which PDFAs can be constructed, evaluated, visualised and subsequently used to parameterise simulation models.
 
@@ -24,10 +24,10 @@ The software developed for this research is maintained as an open-source project
         & Validation of sequences, alphabets, transition matrices, states, and algorithm parameters. \\
 
         \texttt{ppta.py}
-        & Construction of the alphabet, prefix states, and transition-count matrix representing the initial PTA/PPTA\@. \\
+        & Construction of the alphabet, prefix states, and transition-count matrix representing the initial PTA\@. \\
 
         \texttt{state\_statistics.py}
-        & Calculation of state entry counts, termination counts, transition probabilities, and termination probabilities. \\
+        & Calculation of state entry counts, termination counts, and the transition and termination probabilities defining the corresponding PPTA\@. \\
 
         \texttt{state\_merging.py}
         & Hoeffding bound calculation, identification of non-deterministic state pairs, and recursive state merging. \\
@@ -53,7 +53,7 @@ The complete source code is maintained in the repository and is therefore not re
 
 \subsection{Initial PTA Construction}
 
-As a starting point, the code requires a set of strings $S$ to construct the initial PTA\@. From this set, the alphabet $\mathit{Z}$ and the transition count matrix that represents the tree structure of the PTA can be derived. The transition count matrix is implemented as a 3-dimensional array, where each entry $m_{z, i, j}$ represents the probability of transitioning from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via the symbol $z \in \mathit{Z}$.
+As a starting point, the code requires a set of strings $S$ to construct the initial PTA\@. From this set, the alphabet $\mathit{Z}$ and the transition count matrix that represents the tree structure of the PTA can be derived. The transition count matrix is implemented as a 3-dimensional array, where each entry $m_{z, i, j}$ represents the number of observed transitions from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via the symbol $z \in \mathit{Z}$.
 
 The \texttt{numpy} library is then used to efficiently calculate the number of sequences entering each state, $n(q_i)$, the number of sequences that terminate at each state, $n_\tau(q_i)$, the probabilities of transitioning between states, $\pi(q_i, z)$, and the probability of a state being final, $\pi_\tau(q_i)$. These calculations are performed using matrix operations on the array, corresponding to Equations~\ref{Eq:entering},~\ref{Eq:terminating},~\ref{Eq:probtransition} and~\ref{Eq:probfinal}, respectively.
 
@@ -241,64 +241,3 @@ The function returns three objects:
 The tracking dictionary records the initial and final numbers of states, the number of candidate merges assessed, the number of successful merges initiated by the main learning procedure, and the numbers of recursive merge attempts and failures. Returning this information supports diagnostic analysis without changing the learned automaton.
 
 The final transition count matrix can then be transformed into a probability transition matrix, representing the resulting PDFA\@.
-
-
-\section{Example Application Using Synthetic Data}\label{sec:examplealergia}
-
-To illustrate the Python implementation of the ALERGIA algorithm, the code was applied to the example set of sequences in Table~\ref{tab:toy_model}. The package is first imported and the sequences are represented as a list of strings. The alphabet, initial state set and transition-count matrix are then constructed from these sequences, as shown in \refcode{lst:toysetup}.
-
-\begin{code}
-\begin{minted}[firstnumber=last]{python3}
->>> import pdfa_learning as pl
-
->>> sequences = [
-...     "A", "A", "A", "A", "A", "A", "A", "A", 
-...     "AB", "AB", "AB", "AB", "AB", "AB", "AB", 
-...     "BA", "BA", "BA", "BA", "BA",
-...     "BB", "BB", "BB", "BB", "BB", 
-...     "BC", "BC", 
-...     "B", "B", "B"
-... ]
->>> alphabet = pl.get_alphabet(sequences)
->>> t_matrix = pl.get_transition_matrix(sequences, alphabet)
->>> states = pl.get_initial_states(sequences)
-\end{minted}
-\caption{Constructing the alphabet, state set and transition count matrix for the example model.}\label{lst:toysetup}
-\end{code}
-
-With all necessary prerequisites set up, the \texttt{alergia} function can then be run on this data, with the generalisation parameter $\alpha$ arbitrarily set to 0.2. 
-
-\begin{code}
-\begin{minted}[firstnumber=last]{python3}
->>> alergia(
-...     transition_matrix=t_matrix, 
-...     states=states, 
-...     alphabet=alphabet, 
-...     alpha=0.2
-... )
-(array([[[ 0, 30,  0,  0],
-         [ 0,  0, 15,  0],
-         [ 0,  0,  5,  0],
-         [ 0,  0,  0,  0]],
- 
-        [[ 0,  0,  0,  0],
-         [ 0,  0, 15,  0],
-         [ 0,  0,  0, 12],
-         [ 0,  0,  0,  0]],
- 
-        [[ 0,  0,  0,  0],
-         [ 0,  0,  0,  0],
-         [ 0,  0,  2,  0],
-         [ 0,  0,  0,  0]]]),
- ['*', 0, 1, 3],
- {'initial_states': 8,
-  'final_states': 4,
-  'attempted_merges': 16,
-  'successful_merges': 3,
-  'recursive_merge_attempts': 5,
-  'recursive_merge_failures': 2})
-\end{minted}
-\caption{Running the ALERGIA algorithm using the example model.}\label{lst:toyalergia}
-\end{code}
-
-As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the PDFA\@. It also matches the PDFA shown in Figure~\ref{pdfa}. This agreement demonstrates that the Python implementation reproduces the state merging calculations earlier in this chapter.

@@ -2,9 +2,47 @@
 
 Reproducibility serves as an important part of scientific integrity, ensuring that the results of a study can be independently verified and recomputed. It guarantees a level of transparency and reliability, allowing errors to be identified and corrected, while providing a solid foundation for future research. This ensures that the credibility of the research is maintained, which helps to maintain the trust of the scientific community and the public in the research process~\cite{peng2015reproducibility}.
 
-Verification of the Python implementation was undertaken in two complementary ways. First, a test suite was developed using the \texttt{pytest} framework to examine the individual functions within the implementation and their interaction as part of the complete PDFA-learning procedure. Second, the implementation was compared with worked examples previously reported in the ALERGIA literature. This provides an additional form of external verification, by assessing whether independently reported automata can be reconstructed using the implementation.
+The Python implementation was verified using two complementary approaches. First, an automated test suite was developed to assess individual functions, invalid inputs, and complete state-merging procedures. Second, worked examples from the ALERGIA literature were reconstructed using the implemented methods and compared with the corresponding published automata.
+
+These exercises assessed both the original Carrasco procedure and the red-blue implementation used in the later application to health-board pathway data. Table~\ref{tab:verification_summary} summarises the verification activities and their principal outcomes.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.12}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}p{0.40\textwidth}p{0.50\textwidth}@{}}
+        \toprule
+        \textbf{Verification exercise}
+        & \textbf{Outcome} \\
+        \midrule
+
+        Test suite
+        & Included expected-output and invalid-input tests passed. \\
+
+        \addlinespace
+
+        Carrasco and Oncina example~\citep{carrasco1994learning}
+        & Published PTA and final PDFA reproduced. \\
+
+        \addlinespace
+
+        Arnolds and Gartner example~\cite{arnolds2018improving}
+        & Published PDFAs reproduced for both reported values of $\alpha$. \\
+
+        \addlinespace
+
+        De la Higuera example~\cite{higuera2010grammatical}
+        & Different final PDFA obtained; divergence traced to a compatibility decision. \\
+
+        \bottomrule
+    \end{tabular}
+    \caption{Summary of verification exercises undertaken for the Python implementation of ALERGIA.}\label{tab:verification_summary}
+\end{table}
 
 The test suite is initiated manually from the terminal. Once the appropriate command has been entered, \texttt{pytest} identifies the tests within the repository, executes them and reports whether the calculated outputs agree with the expected results. The presence of the test suite therefore provides a repeatable means of checking the implementation following changes to the codebase.
+
+The following subsections describe each exercise in detail, including the compatibility decision responsible for the divergence from the De la Higuera example.
 
 \subsection{Test Suite}\label{subsec:automated_test_suite} 
 
@@ -46,7 +84,7 @@ Using the Python implementation developed in this research, the initial PTA reco
     \caption{Reconstruction of the initial PTA reported by \citet{carrasco1994learning}.}\label{carrascopta}
 \end{figure}
 
-The algorithm is then applied to this dataset, using \texttt{method=``carrasco''}, as shown in Source Code~\ref{lst:carrasco}. Although this is the default method in the current implementation, it is specified explicitly here to identify the procedure used in the comparison.
+The algorithm is then applied to this data set, using \texttt{method=``carrasco''}, as shown in Source Code~\ref{lst:carrasco}. Although this is the default method in the current implementation, it is specified explicitly here to identify the procedure used in the comparison.
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
@@ -91,11 +129,7 @@ The resulting transition-count matrix was converted into the graphical represent
 
 \subsection{Arnolds and Gartner (2018)}
 
-\citet{arnolds2018improving} applied the ALERGIA algorithm to extract
-clinical pathways from patient data. Their publication includes a worked
-example of the learning procedure and reports final PDFAs obtained from
-the same synthetic sequence sample using two values of the generalisation
-parameter. Although not specified within the paper, the authors used the red-blue framework for the ALERGIA algorithm, so this approach is used in the Python implementation.
+\citet{arnolds2018improving} applied the ALERGIA algorithm to extract patient pathways from patient data. Their publication includes a worked example of the learning procedure and reports final PDFAs obtained from the same synthetic sequence sample using two values of the generalisation parameter. Although not specified within the paper, the authors used the red-blue framework for the ALERGIA algorithm, so this approach is used in the Python implementation.
 
 The example set of ten training sequences from the paper is as follows:
 
@@ -103,7 +137,7 @@ The example set of ten training sequences from the paper is as follows:
     S = \{\textit{AB}, \textit{ABA}, \textit{ABB}, \textit{ABCA}, \textit{AC}, \textit{ACC}, \textit{BA}, \textit{BAA}, \textit{BC}, \textit{BCA}\}
 \end{equation*}
 
-The worked example in the paper runs the algorithm with a generalisation parameter of $\alpha = 0.2$. The initial PTA constructed from this dataset when run in Python is shown in Figure~\ref{arnoldspta}, matching the PTA constructed by the authors.
+The worked example in the paper runs the algorithm with a generalisation parameter of $\alpha = 0.2$. The initial PTA constructed from this data set when run in Python is shown in Figure~\ref{arnoldspta}, matching the PTA constructed by the authors.
 
 \begin{figure}[H]
     \centering
@@ -155,7 +189,7 @@ automaton reported by \citet{arnolds2018improving}, which is reconstructed in Fi
     \caption{Reconstruction of the final PDFA reported by \citet{arnolds2018improving} and the Python implementation, using $\alpha = 0.2$.}\label{arnoldsdfa}
 \end{figure}
 
-Further to this example, the authors also applied the ALERGIA algorithm to this dataset with a generalisation parameter of $\alpha = 0.8$. Repeating the procedure with this value produces the automaton shown in Figure~\ref{arnoldsdfa2}. This automaton also agrees
+Further to this example, the authors also applied the ALERGIA algorithm to this data set with a generalisation parameter of $\alpha = 0.8$. Repeating the procedure with this value produces the automaton shown in Figure~\ref{arnoldsdfa2}. This automaton also agrees
 with the published result, providing further evidence that the implementation reproduces the reported procedure.
 
 \begin{figure}[H]
@@ -251,7 +285,7 @@ The final PDFA produced by the Python implementation does not agree with the fin
     \caption{Final PDFA obtained from the data in Table~\ref{tab:higuera}.\ (a) Constructed by \citet{higuera2010grammatical}.\ (b) Constructed by the Python implementation.}\label{fig:higuera}
 \end{figure}
 
-The first candidate comparison is between states 0 and 1. The Hoeffding compatibility condition is satisfied and the states are merged. This agrees with the published example and produces the automaton shown in Figure~\ref{fig:higuera_first_merge}.
+The first candidate comparison is between states 0 and 1. The Hoeffding compatibility condition is satisfied, and the states are merged. This agrees with the published example and produces the automaton shown in Figure~\ref{fig:higuera_first_merge}.
 
 \begin{figure}[H]
     \centering
@@ -259,17 +293,17 @@ The first candidate comparison is between states 0 and 1. The Hoeffding compatib
     \caption{The tree produced after merging states 0 and 1 by \citet{higuera2010grammatical} and the Python implementation.}\label{fig:higuera_first_merge}
 \end{figure}
 
-The algorithm next considers states 0 and 2. Both the published example and the Python implementation reject this merge because the Hoeffding compatibility condition is not satisfied.
+The algorithm next considers states 0 and 2. Both the published example and the Python implementation reject this merge because Hoeffding's bound is not satisfied.
 
-The following candidate comparison is between states 0 and 11, corresponding respectively to states $q_{\lambda}$ and $q_{\texttt{ba}}$ in the notation used by \citet{higuera2010grammatical}. The published example rejects this merge on the basis that the Hoeffding compatibility condition is not satisfied. However, this decision appears inconsistent with the condition stated in the publication.
+The following candidate comparison is between states 0 and 11, corresponding respectively to states $q_{\lambda}$ and $q_{\texttt{ba}}$ in the notation used by \citet{higuera2010grammatical}. The published example rejects this merge on the basis that the Hoeffding's is not satisfied. However, this decision appears inconsistent with the condition stated in the publication.
 
-To demonstrate, the right-hand side of the Hoeffding compatibility condition is calculated as
+To demonstrate, the right-hand side of the Hoeffding's is calculated as
 
 \begin{equation*}\label{eq:higuera_hoeffding}
     \sqrt{\frac{1}{2}\ln{\frac{2}{0.05}}} \cdot \left(\frac{1}{\sqrt{n(0)}} + \frac{1}{\sqrt{n(11)}}\right) \approx 0.1919
 \end{equation*}
 
-Whilst the left hand side of Hoeffding's bound for each letter in the alphabet and terminating probability is calculated to be:
+Whilst the left-hand side of Hoeffding's bound for each letter in the alphabet and terminating probability is calculated to be:
 
 {\centering
 $ \displaystyle

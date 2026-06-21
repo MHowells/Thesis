@@ -1,0 +1,128 @@
+\section{Data Introduction}
+
+This section presents an overview of data received from the T\&O department at CVUHB, encompassing patient activity within the department from April 2017 to October 2022. The data comprises four data sets, containing pseudo-anonymised patient information on department referrals, outpatient activity, inpatient activity, and open clock data (patients currently on an active pathway). 
+
+Exploratory data analysis was conducted to quantitatively examine the data sets and develop a deeper understanding of their structure and content. This process enabled the identification of patterns, trends, relationships, and potential anomalies, providing valuable insight to inform subsequent analysis and decision-making within the modelling process.
+
+For each data set, the missing value distribution of each column was examined to identify potentially irrelevant columns for the analysis. Additionally, rows with missing pathway ID values were excluded from the data sets since patients without a unique pathway identifier cannot be tracked through the system effectively.
+
+To investigate the impact of the COVID-19 pandemic, the data sets were divided into two subsets: pre-pandemic (before March 2020) and post-pandemic (from April 2021). This separation enables a focused analysis on how the pandemic may have affected patient activity within the pathway.
+
+
+\subsection{Outpatient Referrals Analysis}
+
+The outpatient referrals data set contains pseudo-anonymised information on patients referred to the T\&O department for treatment. Within this data set, 3,696 patients were found to have multiple referrals  on the same patient pathway recorded on the same day, resulting in 4,566 duplicated referrals. These referrals were confirmed to be errors by the T\&O department, and were subsequently removed from the data set. After this cleaning process, the data set contained 157,740 unique referrals.
+
+The introduction of public health measures during the COVID-19 pandemic had a substantial impact on referral activity, primarily due to the suspension or reduction of hospital activity and access to primary care services. This is evident in Figure~\ref{refrolling}, which shows sharp declines in referrals that coincide with the introduction of the first public health measures in March 2020, and again during the Winter of 2020/21. 
+
+The trend component of the time series shows that referral activity was gradually increasing before the pandemic. A noticeable decline in activity is seen in early 2020, followed by a slow, partial recovery. While referral numbers have risen since the initial drop, they had not yet returned to pre-pandemic levels as of October 2022. This could suggest the presence of unmet demand within the community, where individuals who would ordinarily have been referred may have experienced delayed or missed treatment.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.75\textwidth]{chapters/03_cvuhb/figures/referral_date_counts_rolling.pdf}
+    \end{center}
+    \caption{Decomposition of the daily 7-day moving average of referrals to the CVUHB T\&O department.}\label{refrolling}
+\end{figure}
+
+Further to these changes, the seasonal component reveals trends in referral activity throughout the year, with peaks occurring in early Autumn, and notable declines in late December and over the Easter period. These patterns are likely influenced by the timing of public holidays, where GPs and other healthcare professionals may be less available, leading to a reduction in referrals.
+
+The 157,740 referrals to the T\&O department can be categorised by their referral source. The largest proportion originated from consultants following an A\&E attendance or trauma admission, accounting for 66,084 referrals (41.9\%). GPs were the second most common source, totalling 53,064 referrals (33.6\%), followed by hospital consultants outside the A\&E department, who accounted for 34,286 referrals (21.7\%). The remaining 4,306 referrals (2.7\%) were submitted by other sources, including community healthcare teams, domiciliary visits, and self-referrals.
+
+Table~\ref{tab:refstatus} highlights significant changes in the status of GP referrals following the pandemic. A patients' referral status is determined by the outcome of their referral, as decided by the hospital.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lrrrr}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{Pre-pandemic}}
+        & \multicolumn{2}{c}{\textbf{Post-pandemic}} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+        \textbf{Referral Status} & \textbf{\(n\)} & \textbf{\%}
+        & \textbf{\(n\)} & \textbf{\%} \\
+        \midrule
+        Accepted            & 13,457 & 37.43 & 8,263 & 77.78 \\
+        Completed           & 10,363 & 28.83 & 744 & 7.00  \\
+        Rejected            & 10,276 & 28.58 & 909 & 8.56  \\
+        Cancelled           & 1,697 & 4.72  & 533 & 5.02  \\
+        Reopened after DNA  & 89 & 0.25  & 162 & 1.52  \\
+        Closed due to merge & 24 & 0.07  & 6 & 0.06  \\
+        Requested           & 23 & 0.06  & 5 & 0.05  \\
+        Transferred         & 22 & 0.06  & 2 & 0.02  \\
+        \bottomrule
+    \end{tabular}
+    \caption{Number and proportion of patients by GP referral status description, for the pre-pandemic period (before March 2020) and the post-pandemic period (from April 2021).}\label{tab:refstatus}
+\end{table}
+
+Prior to March 2020, 28.6\% of GP referrals were rejected, while from April 2021 onward, this figure dropped sharply to 8.6\%. It could be hypothesised that in response to the pandemic-induced pressures on the department, GPs referral behaviour may have shifted to only refer the most urgent or clinically appropriate cases, resulting in a higher acceptance rate for referrals.
+
+
+\subsection{Outpatient Activity Analysis}
+
+Outpatient activity within the T\&O department encompasses elective and trauma outpatient clinics, pre-operative assessment clinics, and diagnostic and therapeutic procedures. 
+
+As shown in Figure~\ref{oprolling}, the department has consistently conducted more daily follow-up outpatient appointments than new outpatient appointments across both elective and trauma outpatient clinics. However, this pattern was significantly disrupted by the COVID-19 pandemic, causing a sharp decline in all types of outpatient appointments in March 2020.
+
+Recovery across the service has been uneven. New elective outpatient appointments and follow-up trauma appointments returned to pre-pandemic volumes by mid-2021. In contrast, follow-up elective appointments and new trauma appointments have not demonstrated the same level of recovery, and remain below pre-pandemic baselines. The decline in follow-up appointments could be the effect of less referral and surgical activity following the pandemic, resulting in fewer patients requiring follow-up appointments. On the other hand, the increase in trauma follow-up appointments could suggest unmet needs in this area, with patients presenting to trauma clinics for follow-up care that would have otherwise been managed in elective clinics.
+
+These imbalances have led to notable shifts in the ratio of follow-up to new appointments. For elective clinics, the ratio has narrowed, now averaging approximately 1.5:1, compared to over 2:1 pre-pandemic. In trauma clinics, the ratio has shifted in the opposite direction, where the number of new appointments now exceeds follow-ups by roughly 3:1, compared to a near 1:1 ratio in early 2019.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/op_clinics.pdf}
+    \end{center}
+    \caption{7-day moving average of new and follow-up outpatient appointments in the T\&O department for elective (top) and trauma (bottom) clinics.}\label{oprolling}
+\end{figure}
+
+The pandemic significantly reduced the number of pre-operative assessment clinics, with the reduction in inpatient activity restricting these numbers. As shown in Figure~\ref{fig:preop}, activity in both new and follow-up pre-operative assessments declined sharply in March 2020. While the volume of new pre-operative assessments began to recover in mid-2020, follow-up assessments have remained below pre-pandemic levels.
+
+\begin{figure}[tbp]
+    \begin{center}
+        \includegraphics[width=.8\textwidth]{chapters/03_cvuhb/figures/pre_op_clinics.pdf}
+    \end{center}
+    \caption{7-day moving average of new and follow-up pre-operative assessment clinics in the T\&O department.}\label{fig:preop}
+\end{figure}
+
+The ratio of follow-up to new pre-operative assessments remains high however, with far more follow-up assessments being conducted than new assessments. This could be the result of a number of factors that suggest suboptimal performance within the care process. First, patients referred from primary care are typically not triaged for surgical fitness, meaning many reach the pre-operative assessment stage of their pathway only to be deemed unfit for surgery. These patients may then require a repeat follow-up assessment if and when they become fit for surgery.
+Second, surgical bottlenecks in the inpatient pathway could lead to the expiry of previously completed pre-operative assessments, which are valid for six months, requiring patients to undergo a reassessment before surgery.
+
+
+\subsection{Inpatient Activity Analysis}
+
+The inpatient activity at CVUHB was also significantly impacted by the pandemic. 
+Elective inpatient admissions experienced the most disruption, with nearly all elective inpatient procedures cancelled during the initial phase of public health measures. Since then, the number of elective inpatient admissions has increased, but operates at around half the observed admission volume it did pre-pandemic. This is evident in Figure~\ref{fig:ip_elective}. With elective outpatient referrals and appointments beginning to reach pre-pandemic levels, this highlights a potential bottleneck in the pathway. Discussions with the spinal team at the health board have further supported this finding, confirming that inpatient services have been the most severely impacted and continue to face the greatest constraints.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.7\textwidth]{chapters/03_cvuhb/figures/ip_elective_decompose.pdf}
+    \end{center}
+    \caption{Decomposition of the 7-day moving average of elective inpatient admissions in the T\&O department.}\label{fig:ip_elective}
+\end{figure}
+
+By contrast, trauma inpatient admissions have shown a different pattern. While they experienced a decline during the first period of public health measures, the number of admissions has since recovered to, and actually surpassed pre-pandemic levels. The increasing trend in trauma inpatient admissions is shown in Figure~\ref{fig:ip_trauma}. 
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.7\textwidth]{chapters/03_cvuhb/figures/ip_trauma_decompose.pdf}
+    \end{center}
+    \caption{Decomposition of the 7-day moving average of trauma inpatient admissions in the T\&O department.}\label{fig:ip_trauma}
+\end{figure}
+
+Figure~\ref{agemethodadmission} shows that the age distributions of inpatient admissions differ by admission method. Elective admissions show distinct patterns within two specific age cohorts. The first being patients in their teenage years, likely due to early detection and treatment of musculoskeletal conditions. The second cohort comprises patients aged over 50, who may experience increased frailty and have a greater demand for orthopaedic services. The data does not however establish the reasons for these distributions.
+
+Emergency admissions are distributed more evenly across the age range, although there is a modest concentration among older patients. Transfer admissions show a more pronounced concentration in the oldest age groups. This may be consistent with greater clinical or discharge-planning needs among older patients, although this interpretation cannot be confirmed from admission-method data alone.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.9\textwidth]{chapters/03_cvuhb/figures/age_at_referral_by_admission_method.pdf}
+    \end{center}
+    \caption{Age distribution of inpatient admissions by admission method.}\label{agemethodadmission}
+\end{figure}
+
+The relationship between patient age and inpatient length of stay is shown in Figure~\ref{agelos}. Across the displayed range, the distribution of length of stay generally shifts towards longer durations for older age groups. Older patients also appear to exhibit greater variation in length of stay than younger patients. This pattern may be consistent with age-related frailty, differences in treatment requirements, or more complex discharge arrangements among older patients.
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=.55\textwidth]{chapters/03_cvuhb/figures/age_group_los.pdf}
+    \end{center}
+    \caption{Distribution of inpatient length of stay for patients at CVUHB, by age cohort, displayed up to the 90th percentile.}\label{agelos}
+\end{figure}

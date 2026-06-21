@@ -1,23 +1,23 @@
 \section{Array-based Representation of ALERGIA}\label{matrixrepresentation}
 
-The purpose of this section is to translate the state-merging process of the ALERGIA algorithm into an array-based representation that can be implemented in a programming language such as Python. This representation allows for efficient storage and manipulation of the transition probabilities and state information during the merging process, facilitating the implementation of the algorithm in a computationally efficient manner.
+The purpose of this section is to translate the state-merging process of the ALERGIA algorithm into an array-based representation that can be implemented in a programming language such as Python. This representation allows for efficient storage and manipulation of the transition counts, transition probabilities and state information during the merging process, facilitating the implementation of the algorithm in a computationally efficient manner.
 
-The initial PTA, the PDFA and algorithmic steps of ALERGIA can be equivalently formulated using an array-based representation. The PTA can be represented as a 3-dimensional array $M$ of size $|\mathit{Z}| \times |\mathcal{Q}| \times |\mathcal{Q}|$. Recall that $\mathit{Z}$ represents the alphabet and $\mathcal{Q}$ is the set of states. 
+The initial PTA and the algorithmic steps of ALERGIA can be equivalently formulated using an array-based representation. The PTA can be represented as a 3-dimensional transitional-count array $M$ of size $|\mathit{Z}| \times |\mathcal{Q}| \times |\mathcal{Q}|$. Recall that $\mathit{Z}$ represents the alphabet and $\mathcal{Q}$ is the set of states. 
 
-An entry of the array, $m_{z, i, j}$, corresponds to the probability of transitioning from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via letter $z \in \mathit{Z}$. This array can then be manipulated following the steps of the ALERGIA algorithm, to ultimately obtain the final PDFA\@.
+An entry of the array, $m_{z, i, j}$, corresponds to the number of observed transitions from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via letter $z \in \mathit{Z}$. These transition counts are updated during state merging, after which transition and termination probabilities can be calculated by normalising the resulting counts.
 
-Note that the initial set of states also includes an additional state, the starting state, denoted by $*$. The probability of transitioning from $*$ to $q_0$ is 1 and is stored via the first alphabet layer of the array. While this assumption does not reflect the actual dataset, it has no effect on the results of the algorithm. Instead, it acts as a necessary inclusion for the matrix-based representation, so it is possible to track how many sequences enter and terminate at the true intial state, $q_0$.
+Note that the initial set of states also includes an additional state, the starting state, denoted by $*$. The probability of transitioning from $*$ to $q_0$ is 1 and is stored via the first alphabet layer of the array. While this assumption does not reflect the actual data set, it has no effect on the results of the algorithm. Instead, it acts as a necessary inclusion for the matrix-based representation, so it is possible to track how many sequences enter and terminate at the true initial state, $q_0$.
 
-As a starting point, obtaining the number of sequences entering a given state $n(q_i)$, can be obtained by summing the probabilities of all transitions leading to $q_i$ from all other states. This can be expressed as:
+As a starting point, obtaining the number of sequences entering a given state $n(q_i)$, can be obtained by summing the transition counts of all transitions leading to $q_i$ from all other states. This can be expressed as:
 
 \begin{equation}\label{Eq:entering}
     n(q_i) = \sum_{z \in \mathit{Z}}\sum_{j \in \mathcal{Q}}m_{z, j, i}
 \end{equation}
 
-Similarly, the number of sequences that terminate at a given state, $n_F(q_i)$, can be obtained by subtracting the index of the second dimension containing the number of sequences leaving $q_i$ from the index of the second dimension containing the number of sequences entering $q_i$. This can be expressed as:
+Similarly, the number of sequences that terminate at a given state, $n_\tau(q_i)$, can be obtained by subtracting the index of the second dimension containing the number of sequences leaving $q_i$ from the index of the second dimension containing the number of sequences entering $q_i$. This can be expressed as:
 
 \begin{equation}\label{Eq:terminating}
-    n_F(q_i) = \sum_{z \in \mathit{Z}}\sum_{j \in \mathcal{Q}}(m_{z, i, j} - m_{z, j, i})
+    n_\tau(q_i) = \sum_{z \in \mathit{Z}}\sum_{j \in \mathcal{Q}}(m_{z, j, i} - m_{z, i, j})
 \end{equation}
 
 Using $n(q_i)$, the probability of transitioning from state $q_i$ to state $q_j$ via letter $z$ can be calculated by:
@@ -34,9 +34,9 @@ The probability of a state being the terminating length of a sequence, $\pi_\tau
 
 Now the probabilities of transitioning between states (Equation~\ref{Eq:probtransition}) and the probability of a state being final (Equation~\ref{Eq:probfinal}) have been defined, these can be incorporated into the compatibility function to determine whether two states can be merged. Recall that this is done using Hoeffding's bound, as given in Equation~\ref{hoeffding}.
 
-Should the compatibility function hold for a pair of states, $q_i$ and $q_j$, the algorithm proceeds to explore whether the two can be merged. To perform the merge, the probabilities of transitioning to the two states from all other states are summed, as are the probabilities of transitioning from the two states to all other states. 
+Should the compatibility function hold for a pair of states, $q_i$ and $q_j$, the algorithm proceeds to explore whether the two can be merged. To perform the merge, the transition counts entering and leaving the two states are combined.
 
-The addition performed to create the new index of the second dimension representing the transitions to the new state is described by Equation~\ref{newstaterow}. Here, the new state is indexed by $\min(i,j)$, as it takes the place of the lowest indexed state.
+The addition performed to create the new row representing outgoing transitions from the merged state is described by Equation~\ref{newstaterow}. Here, the new state is indexed by \(\min(i,j)\), as it takes the place of the lowest-indexed state.
 
 % update set Q. Give new column index, add that new index to set Q and remove things from set Q.
 % making new column is i+1
@@ -46,7 +46,7 @@ The addition performed to create the new index of the second dimension represent
     m'_{z, q_{\min(i,j)}, k} = m_{z, i, k} + m_{z, j, k}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall k \in \mathcal{Q},\quad i,j \in \mathbb{N}_{\geq0}
 \end{equation}
 
-Similarly, the addition of columns to represent the transitions from the new state is given by Equation~\ref{newstatecol}. Again, the new state is indexed by $\min(i,j)$, since it takes the place of the lowest indexed state.
+Similarly, the addition of columns representing incoming transitions to the merged state is given by Equation~\ref{newstatecol}. Again, the new state is indexed by \(\min(i,j)\), since it takes the place of the lowest-indexed state.
 
 \begin{equation}\label{newstatecol}
     m'_{z, k, q_{\min(i,j)}} = m_{z, k, i} + m_{z, k, j}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall k \in \mathcal{Q},\quad i,j \in \mathbb{N}_{\geq0}
@@ -60,7 +60,7 @@ During the merging process, non-deterministic pairs of offspring states are iden
     \sum_{j \in \mathit{Q}}1 \cdot [m_{z, i, j} > 0] \leq 1, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall i \in \mathit{Q}
 \end{equation}
 
-Once all pairs of states have been checked for compatibility and merged, the probabilities of each transition can be recalculated, and the final PDFA, $P$, with entries $p_{z, i, j}$, is obtained. 
+Once all compatible pairs of states have been merged, the transition counts stored in \(M\) can be normalised to obtain the transition probabilities of the final PDFA, \(P\), with entries \(p_{z,i,j}\). 
 
 \begin{equation}
     p_{z, i, j} = \frac{m_{z, i, j}}{n(i)}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall i, j \in \mathit{Q}
@@ -69,7 +69,7 @@ Once all pairs of states have been checked for compatibility and merged, the pro
 
 \subsection{Example of ALERGIA in Matrix Form}
 
-To demonstrate the ALERGIA algorithm in the array-based representation, the example followed in Section~\ref{subsec:alergia} will be repeated. This time, the example set of strings of strings in Table~\ref{tab:toy_model} can be represented by the array $T$, with entries $t_{z, i, j}$ where $z \in \mathit{Z}$, $i, j \in \mathcal{Q}$. This array is as follows:
+To demonstrate the ALERGIA algorithm in the array-based representation, the example followed in Section~\ref{subsec:alergia} will be repeated. This time, the example set of strings in Table~\ref{tab:toy_model} can be represented by the transition count array $T$, with entries $t_{z, i, j}$ where $z \in \mathit{Z}$, $i, j \in \mathcal{Q}$. This array is as follows:
 
 {\scriptsize
 \begin{equation*}
@@ -111,7 +111,7 @@ To demonstrate the ALERGIA algorithm in the array-based representation, the exam
 
 The array, $T$, contains the same information as the PTA depicted in Figure~\ref{ppta}. For example, the 15 sequences that transition from $q_0$ to $q_1$ via symbol $A$ in Figure~\ref{ppta} are represented as the value in $m_{A, q_0, q_1}$ within this array. This corresponds to the second index of the second dimension and third index of the third dimension of the first matrix in $T$. 
 
-As before, the value of $\alpha$ is set to 0.2. Recall that the first pair of states to be checked for compatibility are $q_0$ and $q_1$, represented by rows 1 and 2 in the array. The right hand side of Hoeffding's bound was calculated to be approximately 0.4729 in Equation~\ref{eq:hoeffding_example}. Using the array, the left hand side of the bound is then calculated from the transition probabilities in each matrix, as well as the terminating probability, as shown:
+As before, the value of $\alpha$ is set to 0.2. Recall that the first pair of states to be checked for compatibility are $q_0$ and $q_1$, represented by rows 1 and 2 in the array. The right-hand side of Hoeffding's bound was calculated to be approximately 0.4729 in Equation~\ref{eq:hoeffding_example}. Using the array, the left-hand side of the bound is calculated from the transition counts stored in each matrix after normalisation by the corresponding state entry counts, together with the terminating probabilities. This is expressed as:
 
 \begin{subequations}
     \centering
@@ -170,7 +170,7 @@ The array equivalent of the non-deterministic tree produced by merging states $q
     \right)
 \end{equation*}
 
-Recall that $q_0$ and $q_2$ ultimiately could not be merged due to a failure of Hoeffding's bound during the recursive merge process. The next pair of states to be checked for compatibility are $q_1$ and $q_2$, for which, Hoeffding's bound holds. This is also true of the subsequent non-deterministic pair $q_3$ and $q_5$. Following the same steps as above, the array equivalent of the deterministic tree produced from merging $q_1$ and $q_2$, shown in Figure~\ref{ppta_merge_three}, is as follows:
+Recall that $q_0$ and $q_2$ ultimately could not be merged due to a failure of Hoeffding's bound during the recursive merge process. The next pair of states to be checked for compatibility are $q_1$ and $q_2$, for which, Hoeffding's bound holds. This is also true of the subsequent non-deterministic pair $q_3$ and $q_5$. Following the same steps as above, the array equivalent of the deterministic tree produced from merging $q_1$ and $q_2$, shown in Figure~\ref{ppta_merge_three}, is as follows:
 
 \begin{equation*}
     \centering
