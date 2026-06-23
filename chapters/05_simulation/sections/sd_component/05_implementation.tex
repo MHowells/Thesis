@@ -1,0 +1,301 @@
+\subsection{Model Implementation}
+
+The SD component is implemented in Python using a class-based structure. The system of ordinary differential equations that govern the model's behaviour are solved using the \texttt{odeint} function from the \texttt{scipy} library, whilst numerical computation is carried out using the \texttt{numpy} library. The model is represented by an \texttt{SD} class, which encapsulates the initial severity-stock values, model parameters, time-dependent input functions, and numerical solution procedure.
+
+\begin{code}
+\begin{minted}[firstnumber=last]{Python3}
+>>> import numpy as np
+>>> from scipy.integrate import odeint 
+>>> class SD:
+...     """
+...     A class to hold the SD component.
+...     """
+\end{minted}
+\end{code}
+
+On initialisation, the class takes as inputs a population function, an initial unwell proportion, a vector of initial severity splits, a gatekeeping function, a presenting proportion, a deterioration function, an incidence function, and a recovery function. The initial population with musculoskeletal clinical need is calculated by applying the unwell proportion to the population at time $t=0$, before being divided across the three severity stocks according to the specified cohort proportions.
+
+The model accepts the population, incidence, recovery, deterioration, and gatekeeping inputs as callable functions. This allows the same SD structure to be used with either constant or time-varying assumptions. In particular, additional functions are used to construct piecewise-constant population, incidence, and recovery functions from a sequence of values and associated durations. This permits changes in the model inputs to be represented over successive periods of the simulation horizon.
+
+\begin{code}
+\begin{minted}[firstnumber=last]{Python3}
+...     def __init__(
+...         self,
+...         population_function,
+...         initial_unwell_proportion,
+...         unwell_splits,
+...         gatekeeping_function,
+...         presenting_proportion,
+...         deterioration_function,
+...         incidence_function,
+...         recovery_function
+...     ):
+...         """
+...         Initialised the parameters for the SD component
+... 
+...         Parameters
+...         ----------
+...         population_function : function
+...             A function that returns the population size at a given time.
+...         initial_unwell_proportion : a positive float <= 1
+...             proportion of the initial population that is unwell
+...         unwell_splits : a tuple of three floats that sum to 1
+...             representing the proportions of the unwell population in each stock
+...         gatekeeping_function : a function
+...             function to calculate lambda values for each stock
+...         presenting_proportion : a positive float <= 1
+...             proportion of patients presenting for treatment
+...         deterioration_function : a function
+...             function to calculate the rate at which patients deteriorate
+...         incidence_function : a function
+...             function to calculate the rate at which new patients enter the system
+...         """
+...         w = unwell_splits
+...         self.initial_population = population_function
+...         unwell_pop = self.initial_population(t=0) * initial_unwell_proportion
+...         self.P = [unwell_pop * w[0], unwell_pop * w[1], unwell_pop * w[2]]
+...         self.presenting_proportion = presenting_proportion
+...         self.gatekeeping_function = gatekeeping_function
+...         self.deterioration_rate = deterioration_function
+...         self.incidence_rate = incidence_function
+...         self.time = np.array([0])
+...         self.lambdas = None
+\end{minted}
+\end{code}
+
+The system of differential equations described in Section~\ref{sec:diff_eqs} is evaluated numerically using the \texttt{odeint} solver from SciPy. At each integration step, the current stock values are supplied to the selected gatekeeping function, which returns the severity-specific referral flows. The deterioration, incidence, and recovery functions are then evaluated at the corresponding simulation time, and the resulting rates of change in the Low, Medium, and High severity stocks are returned to the numerical solver.
+
+\begin{code}
+\begin{minted}[firstnumber=last]{Python3}
+...     def differential_equations(
+...         self,
+...         y,
+...         time_domain,
+...     ):
+...         """
+...         Defines the system of differential equations that describe the
+...         population model.
+... 
+...         Parameters
+...         ----------
+...         y : a tuple of three integers
+...             representing the populations in each stock
+...         time_domain : a float
+...             representing the time domain for the simulation
+... 
+...         Returns
+...         -------
+...         tuple
+...             dP_onedt, dP_twodt, dP_threedt : floats
+...         """
+...         P_one, P_two, P_three = y
+...         N_current = P_one + P_two + P_three
+...         all_stocks = [P_one, P_two, P_three]
+... 
+...         if N_current == 0:
+...             return 0, 0, 0
+... 
+...         current_population = self.initial_population(t=time_domain)
+... 
+...         lambdas = self.gatekeeping_function(
+...             stocks=all_stocks,
+...             population=N_current,
+...             presenting_proportion=self.presenting_proportion,
+...             t=time_domain,
+...         )
+... 
+...         dP_onedt = -lambdas[0] + self.deterioration_rate(t=time_domain) * P_two
+...         dP_twodt = (
+...             -lambdas[1]
+...             - (self.deterioration_rate(t=time_domain) * P_two)
+...             + (self.deterioration_rate(t=time_domain) * P_three)
+...         )
+...         dP_threedt = (
+...             -lambdas[2]
+...             - (self.deterioration_rate(t=time_domain) * P_three)
+...             + (self.incidence_rate(t=time_domain, population_size=current_population))
+...         )
+...         return dP_onedt, dP_twodt, dP_threedt
+\end{minted}
+\end{code}
+
+Following solution of the differential equations, the gatekeeping function is evaluated over the complete stock trajectories. This produces the time-varying referral flows for each severity cohort, which are retained alongside the simulated stock values for subsequent analysis and for transfer to the DES component.
+
+\begin{code}
+\begin{minted}[firstnumber=last]{Python3}
+...     def solve(
+...         self,
+...         t,
+...     ):
+...         """
+...         Solves the differential equations from the time of the previous event
+...         to time t.
+...         """
+...         # Solve the SD over the relevant time domain
+...         y = self.P
+...         results = odeint(
+...             self.differential_equations,
+...             y,
+...             t,
+...         )
+... 
+...         P1, P2, P3 = results.T
+...         self.P[0] = np.append(self.P[0], P1[1:])
+...         self.P[1] = np.append(self.P[1], P2[1:])
+...         self.P[2] = np.append(self.P[2], P3[1:])
+... 
+...         # Extract the lambdas from the results
+...         self.lambdas = self.gatekeeping_function(
+...             stocks=[P1, P2, P3],
+...             population=P1 + P2 + P3,
+...             presenting_proportion=self.presenting_proportion,
+...             t=t,
+...         )
+\end{minted}
+\end{code}
+
+The gatekeeping policies are implemented separately from the SD class but use a common function interface. Each policy receives the current severity-stock values, presenting proportion, population argument, and simulation time, and returns referral flows in Low, Medium, and High severity order. This modular structure allows alternative referral policies and parameterisations to be substituted without changing the underlying SD model equations.
+
+\begin{code}
+\begin{minted}[firstnumber=last]{Python3}
+>>> def strict_priority_gatekeeping(threshold):
+...     """
+...     Strict severity-priority gatekeeping with a referral cap proportional
+...     to total presenting demand.
+... 
+...     Parameters
+...     ----------
+...     threshold : float in [0, 1]
+...         Proportion of the total presenting demand that can be referred
+...         at each time step.
+...     Returns
+...     -------
+...     function
+...         Function to calculate lambda values for each stock.
+...     """
+... 
+...     def gatekeeping_function(stocks, population, presenting_proportion, t):
+...         """
+...         Calculate referral flows under a strict severity-priority policy,
+...         where the total referral capacity is a proportion of total presenting
+...         demand.
+... 
+...         Parameters
+...         ----------
+...         stocks : list/array of scalars or arrays
+...             Stock levels for each severity group, ordered by priority
+...             (e.g. high, medium, low).
+...         population : float or array
+...             Included for compatibility with the SD framework, but unused.
+...         presenting_proportion : float in [0, 1]
+...             Proportion of each stock presenting to primary care.
+...         t : float or array
+...             Time input (unused here, but included for compatibility).
+... 
+...         Returns
+...         -------
+...         np.ndarray
+...             Referral flows for each stock, either as:
+...             - shape (n_groups,) for scalar input
+...             - shape (n_groups, T) for time-series input
+...         """
+...         stocks = np.array(stocks, dtype=float)
+... 
+...         if stocks.ndim == 1:
+...             demand = presenting_proportion * stocks
+...             total_capacity = threshold * demand.sum()
+...             remaining_capacity = total_capacity
+...             lambdas = np.zeros(len(stocks))
+... 
+...             for i, d in enumerate(demand):
+...                 allowed = min(d, remaining_capacity)
+...                 lambdas[i] = allowed
+...                 remaining_capacity = max(remaining_capacity - allowed, 0.0)
+... 
+...             return lambdas
+... 
+...         elif stocks.ndim == 2:
+...             demand = presenting_proportion * stocks
+...             n_groups, n_times = demand.shape
+...             lambdas = np.zeros((n_groups, n_times))
+...             total_capacity = threshold * demand.sum(axis=0)
+...             remaining_capacity = total_capacity.copy()
+... 
+...             for i in range(n_groups):
+...                 allowed = np.minimum(demand[i], remaining_capacity)
+...                 lambdas[i] = allowed
+...                 remaining_capacity = np.maximum(remaining_capacity - allowed, 0.0)
+... 
+...             return lambdas
+... 
+...         else:
+...             raise ValueError("stocks must be a 1D or 2D array-like structure.")
+... 
+...     return gatekeeping_function
+\end{minted}
+\end{code}
+
+As mentioned above, the implementation includes functions for constructing time-dependent population size, incidence, and recovery inputs. Each of these is implemented as a callable function of time based on a sequence of parameters and associated durations. In this way, the simulation horizon can be partitioned into a set of time intervals, with a different parameter value applying within each interval, creating a piecewise constant function that can represent changes in the system's inputs over time. 
+
+\begin{code}
+\begin{minted}[firstnumber=last]{Python3}
+>>> def get_time_dependent_incidence_rate(incidence_proportions, durations=np.NaN):
+...     """
+...     Returns a function that calculates the incidence rate based on time
+...     and population size, using a list of incidence proportions and durations.
+... 
+...     Parameters
+...     ----------
+...     incidence_proportions : list of float
+...         Incidence proportions (e.g., cases per person per period).
+...     durations : list of int/float
+...         Durations for which each incidence proportion applies.
+... 
+...     Returns
+...     -------
+...     function
+...         A function that takes time t and population size, and returns
+...         the incidence rate at time t.
+...     """
+...     if isinstance(incidence_proportions, (int, float)):
+...         incidence_proportions = [incidence_proportions]
+...     if isinstance(durations, (int, float)):
+...         durations = [durations]
+... 
+...     if len(incidence_proportions) != len(durations):
+...         raise ValueError(
+...             "The lengths of incidence_proportions and durations must match."
+...         )
+... 
+...     change_points = [0]
+...     for d in durations:
+...         change_points.append(change_points[-1] + d)
+... 
+...     def incidence_function(t, population_size):
+...         """
+...         Calculates the incidence rate at time t given a population size.
+... 
+...         Parameters
+...         ----------
+...         t : float
+...             The time at which to calculate the incidence.
+...         population_size : int or float
+...             The population size at time t.
+... 
+...         Returns
+...         -------
+...         float
+...             The incidence rate at time t.
+...         """
+...         if population_size == 0:
+...             return 0.0
+...         for i in range(len(durations)):
+...             if change_points[i] <= t < change_points[i + 1]:
+...                 return incidence_proportions[i] * population_size
+...         return incidence_proportions[-1] * population_size
+... 
+...     return incidence_function
+\end{minted}
+\end{code}
+
+For the population function, this allows for the representation of population growth or decline over the simulation horizon, which can impact the overall demand for healthcare services. For the incidence function, the selected incidence proportion for a given time interval is applied to the population size at each time point, allowing for the representation of changes in the rate at which new cases of MSK conditions arise within the population. For the recovery function, the selected recovery proportion for a given time interval is applied to the number of unwell individuals at each time point, allowing for the representation of changes in the rate at which individuals recover from their conditions. By implementing these time-dependent functions, the model can capture dynamic changes in the system's inputs and their impact on the evolution of patient cohorts over time.

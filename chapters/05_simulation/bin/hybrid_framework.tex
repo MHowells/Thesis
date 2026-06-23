@@ -1,0 +1,276 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+
+\tikzset{
+    hybridModule/.style={
+        draw=black!70,
+        fill=white,
+        rounded corners=2pt,
+        line width=0.6pt,
+        minimum width=1.60cm,
+        minimum height=0.72cm,
+        align=center,
+        font=\scriptsize,
+    },
+    hybridControlArrow/.style={
+        -{Latex[length=1.4mm,width=1.0mm]},
+        draw=black!70,
+        dashed,
+        line width=0.6pt,
+    },
+}
+
+% Panels
+\draw[hybridPanel] (0.00,4.00) rectangle (6.40,8.60);
+\draw[hybridPanel] (6.80,4.00) rectangle (13.20,8.60);
+\draw[hybridPanel] (0.00,-1.15) rectangle (13.20,3.75);
+\draw[hybridPanel] (0.00,-2.20) rectangle (13.20,-1.45);
+
+\node[hybridPanelTitle] at (3.20,8.10) {System Dynamics Model};
+\node[hybridPanelTitle] at (10.00,8.10) {PDFA Pathway Learning};
+\node[hybridPanelTitle] at (6.60,3.40) {Discrete-Event Simulation};
+
+\begin{scope}[xshift=0.35cm]
+
+% Equal-width colour-index cells
+\node[minimum width=4.10cm, minimum height=0.45cm, inner sep=0pt] (legendLowCell)
+    at (2.20,-1.82) {};
+
+\node[minimum width=4.10cm, minimum height=0.45cm, inner sep=0pt] (legendMediumCell)
+    at (6.60,-1.82) {};
+
+\node[minimum width=4.10cm, minimum height=0.45cm, inner sep=0pt] (legendHighCell)
+    at (11.00,-1.82) {};
+
+% Low-severity entry
+\draw[desFlowLow]
+    ([xshift=0.15cm]legendLowCell.west) -- ++(0.50,0);
+
+\node[
+    anchor=west,
+    font=\footnotesize,
+    text width=3.15cm,
+    align=left,
+    inner sep=0pt
+] at ([xshift=0.85cm]legendLowCell.west) {Low Severity};
+
+% Medium-severity entry
+\draw[desFlowMedium]
+    ([xshift=0.15cm]legendMediumCell.west) -- ++(0.50,0);
+
+\node[
+    anchor=west,
+    font=\footnotesize,
+    text width=3.15cm,
+    align=left,
+    inner sep=0pt
+] at ([xshift=0.85cm]legendMediumCell.west) {Medium Severity};
+
+% High-severity entry
+\draw[desFlowHigh]
+    ([xshift=0.15cm]legendHighCell.west) -- ++(0.50,0);
+
+\node[
+    anchor=west,
+    font=\footnotesize,
+    text width=3.15cm,
+    align=left,
+    inner sep=0pt
+] at ([xshift=0.85cm]legendHighCell.west) {High Severity};
+
+\end{scope}
+
+% Centre of the bottom edge of the middle panel
+\coordinate (pdfaPanelSouth) at (10.00,4.00);
+
+% Dotted line downward
+\draw[-Latex, densely dotted, draw=black, line width=0.9pt]
+    (pdfaPanelSouth) -- ++(0,-1.00);
+
+% System dynamics panel
+\begin{scope}[yshift=-0.30cm]
+
+\node[hybridSDStock, minimum width=1.35cm, minimum height=0.85cm, align=center] (sdLow) at (1.25,6.65) {$P_L(t)$\\[-1pt]{\scriptsize Low}};
+\node[hybridSDStock, minimum width=1.55cm, minimum height=0.85cm, align=center] (sdMedium) at (3.20,6.65) {$P_M(t)$\\[-1pt]{\scriptsize Medium}};
+\node[hybridSDStock, minimum width=1.35cm, minimum height=0.85cm, align=center] (sdHigh) at (5.15,6.65) {$P_H(t)$\\[-1pt]{\scriptsize High}};
+
+\def\pipeHalfHeight{0.09}
+\def\arrowLength{0.18}
+\def\arrowHalfHeight{0.15}
+
+\coordinate (lmPipeEnd) at ($(sdMedium.west)+(-\arrowLength,0)$);
+
+\draw[draw=black!70, line width=0.7pt] ($(sdLow.east)+(0,\pipeHalfHeight)$) -- ($(lmPipeEnd)+(0.07,\pipeHalfHeight)$);
+\draw[draw=black!70, line width=0.7pt] ($(sdLow.east)+(0,-\pipeHalfHeight)$) -- ($(lmPipeEnd)+(0.07,-\pipeHalfHeight)$);
+\draw[draw=black!70, line width=0.7pt] ($(sdLow.east)+(0,-\pipeHalfHeight)$) -- ($(sdLow.east)+(0,\pipeHalfHeight)$);
+
+\coordinate (valveLM) at ($(sdLow.east)!0.6!(lmPipeEnd)$);
+\draw[draw=black!70, line width=0.7pt, fill=white] (valveLM) circle [radius=\pipeHalfHeight];
+
+\draw[draw=black!70, line width=0.7pt] ($(lmPipeEnd)+(0,\arrowHalfHeight)$) -- (sdMedium.west);
+\draw[draw=black!70, line width=0.7pt] ($(lmPipeEnd)+(0,-\arrowHalfHeight)$) -- (sdMedium.west);
+
+\coordinate (mhPipeEnd) at ($(sdHigh.west)+(-\arrowLength,0)$);
+
+\draw[draw=black!70, line width=0.7pt] ($(sdMedium.east)+(0,\pipeHalfHeight)$) -- ($(mhPipeEnd)+(0.07,\pipeHalfHeight)$);
+\draw[draw=black!70, line width=0.7pt] ($(sdMedium.east)+(0,-\pipeHalfHeight)$) -- ($(mhPipeEnd)+(0.07,-\pipeHalfHeight)$);
+\draw[draw=black!70, line width=0.7pt] ($(sdMedium.east)+(0,-\pipeHalfHeight)$) -- ($(sdMedium.east)+(0,\pipeHalfHeight)$);
+
+\coordinate (valveMH) at ($(sdMedium.east)!0.6!(mhPipeEnd)$);
+\draw[draw=black!70, line width=0.7pt, fill=white] (valveMH) circle [radius=\pipeHalfHeight];
+
+\draw[draw=black!70, line width=0.7pt] ($(mhPipeEnd)+(0,\arrowHalfHeight)$) -- (sdHigh.west);
+\draw[draw=black!70, line width=0.7pt] ($(mhPipeEnd)+(0,-\arrowHalfHeight)$) -- (sdHigh.west);
+
+% Deterioration labels
+\node[font=\scriptsize] at ($(valveLM)+(0,0.94)$) {$\delta_{LM}(t)$};
+\draw[-{Latex[length=1.4mm,width=1.0mm]}, draw=black!70, line width=0.6pt]
+    ($(valveLM)+(0,0.78)$) -- ($(valveLM)+(0,\pipeHalfHeight)$);
+
+\node[font=\scriptsize] at ($(valveMH)+(0,0.94)$) {$\delta_{MH}(t)$};
+\draw[-{Latex[length=1.4mm,width=1.0mm]}, draw=black!70, line width=0.6pt]
+    ($(valveMH)+(0,0.78)$) -- ($(valveMH)+(0,\pipeHalfHeight)$);
+
+\draw[desFlowLow] (sdLow.south) -- ++(0,-0.52);
+\draw[desFlowMedium] (sdMedium.south) -- ++(0,-0.52);
+\draw[desFlowHigh] (sdHigh.south) -- ++(0,-0.52);
+
+\node[lambdaLabel, text=hybridLow, font=\small] (lambdaLow) at ($(sdLow.south)+(0,-0.75)$) {$\Lambda_L(t)$};
+\node[lambdaLabel, text=hybridMedium, font=\small] (lambdaMedium) at ($(sdMedium.south)+(0,-0.75)$) {$\Lambda_M(t)$};
+\node[lambdaLabel, text=hybridHigh, font=\small] (lambdaHigh) at ($(sdHigh.south)+(0,-0.75)$) {$\Lambda_H(t)$};
+
+\end{scope}
+
+% PDFA pathway-learning panel
+\begin{scope}[xshift=-0.30cm]
+
+% Low-severity illustrative path
+%\node[font=\scriptsize, anchor=east] at (7.65,7.30) {Low};
+\node[pdfaState, draw=hybridLow] (pl0) at (9.15,7.30) {*};
+\node[pdfaState, draw=hybridLow] (pl1) at (10.25,7.30) {0};
+\node[pdfaState, draw=hybridLow] (pl2) at (11.35,7.30) {1};
+\node[pdfaFinal, draw=hybridLow] (pl2f) at (pl2) {};
+
+\draw[pdfaTransition] (pl0) -- node[above, font=\scriptsize] {1.0} (pl1);
+\draw[pdfaTransition] (pl1) -- node[above, font=\scriptsize] {$A$} (pl2);
+\draw[pdfaLoop, draw=black] (pl2f) to[out=15,in=-15] node[right, font=\scriptsize] {$C$} (pl2f);
+
+% Medium-severity illustrative path
+%\node[font=\scriptsize, anchor=east] at (7.65,6.18) {Medium};
+\node[pdfaState, draw=hybridMedium] (pm0) at (8.55,6.35) {*};
+\node[pdfaState, draw=hybridMedium] (pm1) at (9.65,6.35) {0};
+\node[pdfaState, draw=hybridMedium] (pm2) at (10.75,6.35) {1};
+\node[pdfaFinal, draw=hybridMedium] (pm2f) at (pm2) {};
+\node[pdfaState, draw=hybridMedium] (pm3) at (11.85,6.35) {2};
+\node[pdfaFinal, draw=hybridMedium] (pm3f) at (pm3) {};
+
+\draw[pdfaTransition] (pm0) -- node[above, font=\scriptsize] {1.0} (pm1);
+\draw[pdfaTransition] (pm1) -- node[above, font=\scriptsize] {$A$} (pm2f);
+\draw[pdfaTransition] (pm1) to[out=-35,in=-145,looseness=1.0] node[below, font=\scriptsize] {$D$} (pm3f);
+\draw[pdfaTransition] (pm2f) -- node[above, font=\scriptsize] {$C$} (pm3f);
+
+% High-severity illustrative path
+%\node[font=\scriptsize, anchor=east] at (7.65,5.12) {High};
+\node[pdfaState, draw=hybridHigh] (ph0) at (8.05,5.03) {*};
+\node[pdfaState, draw=hybridHigh] (ph1) at (9.15,5.03) {0};
+\node[pdfaState, draw=hybridHigh] (ph2) at (10.25,5.03) {1};
+\node[pdfaState, draw=hybridHigh] (ph3) at (11.35,5.03) {3};
+\node[pdfaState, draw=hybridHigh] (ph4) at (12.45,5.03) {6};
+\node[pdfaFinal, draw=hybridHigh] (ph4f) at (ph4) {};
+
+\draw[pdfaTransition] (ph0) -- node[above, font=\scriptsize] {1.0} (ph1);
+\draw[pdfaTransition] (ph1) -- node[above, font=\scriptsize] {$A$} (ph2);
+\draw[pdfaLoop, draw=black] (ph2) to[out=-70,in=-110,looseness=4] node[below, font=\scriptsize] {$B$} (ph2);
+\draw[pdfaTransition] (ph2) -- node[above, font=\scriptsize] {$E$} (ph3);
+\draw[pdfaTransition] (ph3) -- node[above, font=\scriptsize] {$E$} (ph4f);
+\draw[pdfaTransition] (ph2) to[out=-35,in=-145,looseness=1.0] node[below, font=\scriptsize] {$D$} (ph4f);
+
+%\node[font=\scriptsize, align=center] at (10.00,4.90) {Subspecialty--severity-specific PDFAs $\mathcal{A}_{k,s}$};
+
+\end{scope}
+
+\begin{scope}[xshift=-0.3cm, yshift=-0.30cm]
+
+% DES inputs and processes
+\node[hybridModule, minimum width=1.80cm] (gpInput) at (2.50,2.35) {
+    GP referrals\\[-1pt]
+    \textcolor{hybridLow}{$\Lambda_L(t)$},
+    \textcolor{hybridMedium}{$\Lambda_M(t)$},
+    \textcolor{hybridHigh}{$\Lambda_H(t)$}
+};
+
+\node[hybridModule, minimum width=1.55cm] (otherInput) at (2.50,0.75) {Other referral\\sources};
+
+%\node[hybridModule, minimum width=1.75cm] (allocation) at (4.95,1.72) {Subspecialty\\allocation\\[-1pt]$P(k \mid s)$};
+
+%\node[hybridModule, minimum width=1.80cm] (pdfaRouting) at (10.00,2.65) {PDFA routing\\[-1pt]$\mathcal{A}_{k,s}$};
+
+\node[hybridModule, minimum width=7.65cm, minimum height=3.50cm] (network) at (9.10,1.55) {};
+\node[font=\scriptsize] at ($(network.north)+(0,-0.25)$) {Queues and resources};
+
+% Imported DES process-flow graphic
+\node[
+    inner sep=0pt,
+    anchor=west
+] (network) at (5.20,1.40) {
+    \includegraphics[width=7.5cm]{chapters/05_simulation/hybrid_plots/des_tikz.pdf}
+};
+
+% Referral inputs entering the left-hand side of the imported graphic
+\draw[hybridConnectorArrow]
+    (gpInput.east) -- ++(0.30,0) |- ([yshift=0.25cm]network.west);
+
+\draw[hybridConnectorArrow]
+    (otherInput.east) -- ++(0.70,0) |- ([yshift=-0.00cm]network.west);
+
+% PDFA control input to the imported DES graphic
+%\draw[hybridControlArrow]
+%    (pdfaRouting.south) -- (network.north);
+
+% Start points below the three lambda labels
+\coordinate (lambdaLowStart) at ([yshift=-0.0cm]lambdaLow.south);
+\coordinate (lambdaMediumStart) at ([yshift=-0.0cm]lambdaMedium.south);
+\coordinate (lambdaHighStart) at ([yshift=-0.0cm]lambdaHigh.south);
+
+% Shared horizontal dotted bus, 0.2 cm below the labels
+\coordinate (lambdaBusLevel) at ($(lambdaMediumStart)+(0,-0.35)$);
+
+\coordinate (lambdaLowBus) at (lambdaLowStart |- lambdaBusLevel);
+\coordinate (lambdaMediumBus) at (lambdaMediumStart |- lambdaBusLevel);
+\coordinate (lambdaHighBus) at (lambdaHighStart |- lambdaBusLevel);
+
+% Point on the shared bus directly above the GP-referral input
+\coordinate (lambdaMerge) at (gpInput.north |- lambdaBusLevel);
+
+% Individual vertical connections to the shared bus
+\draw[densely dotted, draw=black, line width=0.9pt]
+    (lambdaLowStart) -- (lambdaLowBus);
+
+\draw[densely dotted, draw=black, line width=0.9pt]
+    (lambdaMediumStart) -- (lambdaMediumBus);
+
+\draw[densely dotted, draw=black, line width=0.9pt]
+    (lambdaHighStart) -- (lambdaHighBus);
+
+% Draw the horizontal bus only once
+\draw[densely dotted, draw=black, line width=0.9pt]
+    (lambdaLowBus) -- (lambdaHighBus);
+
+% One combined arrow into the GP-referral input
+\draw[hybridConnectorArrow, densely dotted, draw=black]
+    (lambdaMerge) -- (gpInput.north);
+
+\end{scope}
+
+\node[font=\scriptsize\itshape, text=black!70, align=center] at (6.60,-0.80) {Sequential linkage: SD component provides input to DES};
+
+
+
+\end{tikzpicture}%
+}
+
+\caption{Structure of the sequential hybrid simulation model. The SD component provides severity-specific GP referral flows to the DES, while PDFA learning provides the subspecialty-severity-specific routing models.}
+\label{fig:hybrid_model_structure}
+\end{figure}

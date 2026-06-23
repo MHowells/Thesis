@@ -1,0 +1,59 @@
+\section{Hybrid Simulation}\label{sec:hybrid_intro}
+
+
+
+More detailed analysis into the sources of referrals to the T\&O department has revealed a change in the referral patterns from primary care since the pandemic, with a reduction in referrals made to the department, as well as to the proportion of these referrals being rejected. It is suspected that a significant number of patients with musculoskeletal conditions are not being referred to secondary care, and are instead remaining in primary care. If these patients are those who would benefit from orthopaedic treatment, as they might have received prior to the pandemic, then this could lead to a further increase in demand for orthopaedic services in the future. Their time spent waiting in primary care could also lead to a deterioration in their condition, resulting in a higher severity of cases being referred to secondary care. An ageing population in Wales, coupled with the increasing prevalence of musculoskeletal conditions, is expected to further increase the demand for orthopaedic services in the coming years.
+
+
+\subsection{Concepts and Modes of Interaction}
+
+Hybrid simulation combines two or more simulation paradigms within a single modelling study. It is used where different elements of a system operate at distinct levels of aggregation, on different time scales, or according to different underlying mechanisms, such that no single simulation paradigm provides an adequate representation of the complete problem~\cite{brailsford2019hybrid}.
+
+The most common paradigms combined within hybrid simulation are discrete-event simulation (DES), system dynamics (SD), and agent-based modelling (ABM). DES is suited to representing the movement of individual entities through processes that are constrained by time, queues, and resources. SD represents the aggregate behaviour of populations through stocks, flows, feedback processes, and time-dependent relationships. ABM represents systems through the behaviours and interactions of individual autonomous entities. Combining these approaches can allow a model to retain the level of detail required for particular decisions while also representing broader system behaviour.
+
+Hybrid simulation is distinguished not only by the paradigms included, but also by the way in which they are connected. Four principal modes of hybridisation can be identified~\cite{brailsford2019hybrid}.
+
+\begin{itemize}
+    \item \textit{Enriching} uses one principal simulation paradigm, with selected elements of another paradigm incorporated to extend or enhance the main model.
+    \item \textit{Sequential} executes component models in a defined order, such that outputs from one component provide inputs to a subsequent component.
+    \item \textit{Interaction} allows component models to exchange information dynamically during model execution, with the operation of one component influencing the other.
+    \item \textit{Integrated} combines the component paradigms within a single inseparable model structure.
+\end{itemize}
+
+These modes represent different degrees of coupling between component models. They provide a useful basis for distinguishing models that use multiple methods within the same study from those in which the methods are substantively linked. The model developed in this research adopts a sequential hybridisation approach. Its rationale, structure, and scope are described in the following subsections.
+
+\subsection{Literature}
+
+Within operational research, hybrid simulation has been applied in various areas, with the complexity of certain systems necessitating the use of multiple simulation approaches to capture different modelling scopes and levels of detail. A recent review of hybrid simulation in operational research is provided in \citet{brailsford2019hybrid}, which identified 139 papers published between 2000 and 2016 that use hybrid simulation. Most commonly, the authors found that hybrid simulation has been applied in healthcare (31 papers), supply chain management (26 papers) and in manufacturing (23 papers). 
+
+\subsection{Rationale for Proposed Hybrid Model}
+
+The proposed model is motivated by continuing pressures across the elective Trauma \& Orthopaedics (T\&O) pathway within Cardiff and Vale University Health Board (CVUHB). The analysis presented in Section~\ref{sec:data_intro} identified substantial disruption to referral activity during the COVID-19 pandemic, followed by a slow and partial recovery. It also identified a marked reduction in the proportion of GP referrals that were rejected by the service. This pattern supports the hypothesis that referral behaviour may have changed following the pandemic, potentially resulting in referrals that were more clinically appropriate for secondary care. However, it is noted that the available data does not establish the causes of these changes or identify the extent to which patients with musculoskeletal clinical need may remain within primary or community care.
+
+This uncertainty is important because observed referral activity alone does not provide a complete representation of the population requiring orthopaedic care. Changes in the prevalence of musculoskeletal conditions, progression in clinical need while awaiting access to secondary care, and alternative referral-access policies may alter both the volume and severity composition of future demand. The modelling objective is therefore not to produce a single forecast of referrals, but to examine how alternative assumptions concerning demand, deterioration, and referral access could affect the need for secondary orthopaedic care.
+
+A population-level representation is required to consider these processes over time. The SD component models the population with musculoskeletal clinical need as severity cohorts, together with the incidence, deterioration, recovery, and referral processes that influence the size and composition of those cohorts. It is therefore suited to examining how changes in community burden and referral policy may affect the volume and severity composition of demand entering secondary care.
+
+However, referral volumes alone are insufficient for assessing the operational implications for the T\&O service. Once referred, patients may experience different subspecialty pathways, compete for constrained outpatient, pre-operative, inpatient, and follow-up resources, and accumulate waiting time at different stages of care. These processes require a patient-level representation that can capture individual arrivals, queues, resource constraints, and heterogeneous pathway progression. The DES component provides this operational representation.
+
+The two modelling perspectives are complementary. SD provides an aggregate representation of the processes that shape demand for orthopaedic care, whereas DES represents the subsequent flow of individual patients through the service. In addition, the learned Probabilistic Deterministic Finite Automata (PDFAs) from Section~\ref{chap:pathway_mining} allow the DES to represent variation in observed patient pathways, rather than imposing a single average route through the department. Together, these elements support the examination of how changes outside and within secondary care may influence patient flow and operational outcomes.
+
+
+\subsection{Proposed Model Structure and Scope}
+
+The proposed hybrid model is structured as a sequentially connected SD component and a discrete-event simulation component. Figure~\ref{fig:hybrid_model_structure} provides a conceptual overview of this structure. The SD component represents the population with musculoskeletal clinical need within the Cardiff and Vale of Glamorgan area, including changes in the severity composition of this population and the resulting flow of GP referrals to secondary care. The DES component represents the subsequent movement of individual patients through the elective T\&O service.
+
+\input{chapters/05_simulation/bin/hybrid_framework.tex}
+
+The link between the two components is formed by the severity-specific GP referral flows generated by the SD model. These flows determine the time-varying arrival rates of Low, Medium, and High severity patients entering the DES. Following arrival, patients are allocated to T\&O subspecialties and progress through the activity network according to the PDFAs learned from the historical pathway data. The PDFAs therefore provide the mechanism through which heterogeneity in observed patient pathways is represented within the operational model.
+
+The model boundary extends from the population with musculoskeletal clinical need in the community to the completion of activities within the elective T\&O pathway. Within the SD component, people with musculoskeletal clinical need may present to primary care and be referred to secondary care; individual consultation and diagnostic processes are not modelled. Referrals through routes other than general practice are incorporated as exogenous arrivals to the DES component.
+
+The linkage is one-way within each scenario. The SD component is solved first and provides a common referral trajectory for the repeated DES replications. The model is therefore intended to examine the operational consequences of alternative assumptions concerning community burden, referral access, and secondary-care capacity, rather than to represent feedback between secondary-care performance and future community demand.
+
+
+
+
+%A key consideration in the technical aspect of hybrid models is the synchronicity. This relates to the time advancement mechanism of the model components and ensuring that this mechanism does not result in causality errors \cite{brailsford2019hybrid}. Following the outline in \citet{palmer2023implementing}, upon each discrete-event, the simulation clock is advanced to the current event. Then, the model numerically solves the differential equations of the SD component for the period of time from the previous event to the current event, using the DES parameters from the previous event. This updates the parameters within the SD component, which are then used to run the discrete-event. Doing so ensures that each time the DES component carries out an event, or each time the SD components are solved, the corresponding component is also kept up to date, and hence no synchronicity issues arise. 
+
+%The inter-arrival times of entities within the DES model is sampled from the exponential distribution using the stock size corresponding to a particular population cohort's patients that have been referred to Secondary care. Relating to this, one caveat to synchronisation that this research will consider is the scenario where the stock level in the SD component is 0 when a discrete-event occurs. In this circumstance, the sampled inter-arrival time would be infinite, meaning that we would not see another discrete-event for the rest of the hybrid model's running time. This would not be reflective of the real world, as although the stock of patients referred to Secondary care would currently be 0, it is very likely that in the future more people would have a need for treatment and be referred. One theorised approach to circumvent this could be to have set times throughout the simulation where an event is triggered and the SD and DES components are solved.

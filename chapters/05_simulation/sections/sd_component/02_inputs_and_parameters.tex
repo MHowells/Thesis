@@ -1,0 +1,73 @@
+\subsection{Model Inputs and Parameterisation}
+
+%The population of this system can be described by the following parameters:
+%
+%\begin{itemize}
+%    \item Let $N_{pop}(t)$ be the function defining total population of the area at %time $t$.
+%    \item Let $\kappa$ be the initial proportion of the total population, $N_{pop}%(0)$, in primary care, that has an orthopaedic condition.
+%    \item Let $w_i$ be initial proportion of the population that has an orthopaedic %condition corresponding to severity stock $P_i$.
+%    \item Let $I(t)$ be the incidence function defining the rate a paediatric %individual develops an orthopaedic clinical need at time $t$.
+%    \item Let $p$ be the proportion of individuals with an orthopaedic condition %that visit their GP on a given day.
+%    \item Let $\Lambda(t)$ be the referral function that defines the policy that a %GP follows in referring an individual to secondary care at time $t$.
+%    \item Let $d(t)$ be the function defining the rate at which an individual with %an orthopaedic condition deteriorates to a more severe state at time $t$.
+%    \item Let $\mathscr{C}$ be the rate at which an individual is cured of their %clinical need.
+%\end{itemize}
+
+The initial conditions and parameters of the SD model define both the starting state of the system and the rates governing the dynamics of the system over time. These parameters are informed by a combination of data sources, including population statistics, epidemiological studies, and healthcare utilisation data. 
+
+Let $N_{pop}(t)$ denote the total population of the Cardiff and Vale of Glamorgan area at time $t$. This population is taken from mid-year population estimates for the Cardiff and Vale of Glamorgan local authorities, which are published by the UK's Office for National Statistics (ONS). Where a dynamic population is considered, changes in population size over time are modelled, otherwise, the initial population $N_{pop}(0)$ provides a static population for the model.
+
+Prevalence, incidence, and recovery parameters of musculoskeletal (MSK) conditions were obtained from the Institute for Health Metrics and Evaluation's Global Burden of Disease (GBD) study. The GBD is a comprehensive global epidemiological study that quantifies the impact of diseases, injuries and risk factors on population health, using metrics such as prevalence, incidence, and Disability-Adjusted Life Years (DALYs). It provides estimates across countries, age groups and time periods. The burden of MSK conditions in the GBD study encompasses six subcategories: rheumatoid arthritis, osteoarthritis, low back pain, neck pain, gout, and a residual category of other musculoskeletal conditions.
+
+Since no equivalent GBD estimate is available directly for Cardiff and Vale, a two-stage approach is adopted. Firstly, national-level epidemiological rates for Wales are derived using GBD Wales epidemiological counts together with the corresponding GBD Wales population denominators, in order to preserve internal consistency between the epidemiological parameters. Secondly, these national-level rates are then transferred to the Cardiff and Vale of Glamorgan area, using StatsWales local population estimates. This approach assumes that the epidemiological rates for MSK conditions are spacially uniform across Wales. It is acknowledged that this assumption may not hold in practice, as there may be regional variations in the prevalence and incidence of MSK conditions due to factors such as socioeconomic status, and access to healthcare services. However, in the absence of more granular data, this approach provides a reasonable estimate for the parameters needed to populate the model.
+
+Let $Prev^{\mathrm{Wales}}_t$, $Inc^{\mathrm{Wales}}_t$, and $N^{\mathrm{Wales}}_t$ denote the prevalence count, incidence count, and population respectively from the GBD estimates for Wales at year $t$. The annual national-level prevalence and incidence rates are then calculated as follows:
+
+\begin{equation}
+    r^{\mathrm{Prev}}_t = \frac{Prev^{\mathrm{Wales}}_t}{N^{\mathrm{Wales}}_t}
+\end{equation}
+
+\begin{equation}
+    i^{\mathrm{Inc}}_t = \frac{Inc^{\mathrm{Wales}}_t}{N^{\mathrm{Wales}}_t}
+\end{equation}
+
+The corresponding recovery rate is then estimated by balancing the change in prevalence with the incidence, as follows:
+
+\begin{equation}
+    r^{\mathrm{Rec}}_t = \frac{Prev^{\mathrm{Wales}}_{t-1} + Inc^{\mathrm{Wales}}_t - Prev^{\mathrm{Wales}}_t}{Prev^{\mathrm{Wales}}_{t-1}}
+\end{equation}
+
+These rates are then transferred to the Cardiff and Vale of Glamorgan area by multiplying them by the local population size, $N_{pop}(t)$, to obtain the corresponding counts for the area. 
+
+The incidence function $I(t)$ defines the inflow of newly arising MSK cases into the system. In annual terms, this is obtained by applying the national-level incidence rate to the Cardiff and Vale population. Where the model is implemented on a daily timescale, the annual incidence is divided by 365 in order to obtain an average daily inflow. This inflow is assumed to enter the low severity stock, $P_3$.
+
+Similarly, the recovery function $\mathscr{C}(t)$ defines the outflow of patients from the system due to recovery. This is obtained by applying the national-level recovery rate to the Cardiff and Vale population, giving the number of patients that recover from their MSK condition each year. This is then converted to a daily recovery count by dividing by 365, which is used as the outflow from the low severity stock, $P_3$, in the model.
+
+The presenting proportion, $p$, represents the proportion of individuals with an MSK clinical need who present to a GP on a given day. In practice, exact counts of MSK-related GP appointments are not available for Cardiff and Vale University Health Board, as published data on GP appointments are not disaggregated by condition. Instead, the number of MSK-related appointments must be approximated from GP activity data, which is available at a local level and published by the Welsh Government, and from published estimates of the proportion of GP appointments that are for MSK conditions. These estimates vary across sources, and include values of up to 30\% from NHS England, approximately one third from the British Orthopaedic Association, 20\% to 30\% in sources cited by the Welsh Government, and 1 in 7 as estimated by Versus Arthritis. 
+
+The referral function $\Lambda(t)$ outlines the policy that a GP follows in referring an individual to secondary care, and returns the number of patients referred to secondary care at time $t$. The function is designed to be flexible, allowing for different referral policies to be implemented and tested within the model. This enables the exploration of various scenarios regarding referral restriction, prioritisation, and responsiveness, and their impact on the downstream system's behaviour and outcomes. The referral function is further detailed in Section~\ref{subsec:gatekeeping}.
+
+The deterioration function $d(t)$ governs the rate at which an individual with an MSK condition progresses to a more severe state of clinical need. Directly capturing this parameter from published evidence is challenging. It is well recognised that MSK conditions are progressive and that patients can deteriorate over time the longer they remain untreated \citep{williams2020yet}. However, there is no blanket deterioration rate that has been established for MSK conditions. Previous studies tend to be condition specific or based on surgical patient cohorts, and are often based on relatively short waiting times of up to one year. Given that some patients on current orthopaedic waiting lists have been waiting much longer than this since the COVID-19 pandemic, these rates may not give the necessary insights into the deterioration of patients over longer time periods \citep{williams2020yet}. 
+
+For example, one study conducted by \citep{morris2020waiting} examined the deterioration of patients with symptomatic joint arthritis while they were left without treatment over a two-month period at the start of the COVID-19 pandemic. The study utilised the EQ-5D-5L questionnaire, which is a standardised instrument for measuring health-related quality of life. The questionnaire covers five dimensions: mobility, self-care, usual activities, pain/discomfort, and anxiety/depression. It includes a visual analogue scale (EQ-VAS) where patients rate their overall health on a scale from 0 (worst imaginable health) to 100 (best imaginable health). Of the 111 patients that completed the study, 79\% reported a deterioration in their health status over the two-month period. Those that reported a deterioration in their condition also reported poorer health status at baseline, with a mean EQ-VAS score of 59.6, compared to 70.6 for those that did not report a deterioration.
+
+Another study conducted during the pandemic by \citep{clement2021number} examined the deterioration of patients waiting for elective primary hip and knee arthroplasty surgery. Of the 843 patients that completed the study, 80\% reported a deterioration in their condition while waiting for surgery. Analysis by the authors found that for each additional six months on the waiting list, patients may experience a clinically significant deterioration in their health-related quality of life, as measured by the EQ-5D index.
+
+While these findings support the inclusion of deterioration rates in the model, they do not provide a single robust rate that can be applied across all MSK conditions. For this reason, the deterioration rates in this model are set as adjustable parameters. This allows for sensitivity analysis to be conducted to understand how changes in these rates impact the model's behaviour and outcomes. 
+
+Overall, this parameterisation of the SD model enables a balance between data-driven insights and flexibility. Population size, prevalence, incidence, and recovery are informed by official demographic and epidemiological sources, while presentation to primary care is approximated using healthcare utilisation data and published evidence on MSK GP demand. By contrast, modelling deterioration remains more uncertain and is therefore treated as a scenario dependent parameter. This combination of evidence-based estimation and transparent modelling assumptions provides a coherent basis for representing the dynamics of orthopaedic clinical need within the primary care population.
+
+
+%\subsection{Balancing Birth and Death Rates}
+
+%When inputting test parameters into the model, we can reach a steady state for the total population size by balancing the birth and death rates within the model. To do so, we can set the following parameter values; $\frac{1}{\alpha} = 18$, $\frac{1}{d_A} = 85 - 18 = 67$, $q = \frac{18}{67}$.
+
+%\begin{align*}
+%    b q (A_N + A_C + A_K) = d_P (P_N + P_C + P_K) + d_A (A_N + A_C + A_K)\\
+%    f_1 (A_N + A_C + A_K) + f_2 (A_N + A_C + A_K) = d_P (P_N + P_C + P_K) + d_A (A_N + A_C + A_K)\\
+%\end{align*}
+
+%\begin{align*}
+%    b q = d_A + \frac{d_A}{\alpha} d_p\\
+%    b = (d_A + \frac{d_A}{\alpha} d_p) \frac{1}{q} 
+%\end{align*}

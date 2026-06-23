@@ -1,0 +1,394 @@
+\subsection{Referral Functions}\label{subsec:gatekeeping}
+
+The analysis presented in Section~\ref{chap:data} identified a substantial reduction in the proportion of GP referrals rejected by the T\&O department following the COVID-19 pandemic. It was hypothesised that, in response to the pressures experienced by the department, GP referral behaviour may have shifted towards patients with more urgent or clinically appropriate orthopaedic needs. The model therefore represents referral to secondary care through a gatekeeping mechanism, allowing alternative assumptions regarding the level and allocation of referral access to be examined.
+
+Here it is assumed that of the proportion of patients with orthopaedic conditions that visit their GP in the Cardiff and Vale area daily, $p$, only a factor $g$ of these patients are referred to secondary care, with those of the highest severity being prioritised. 
+
+A gatekeeping mechanism is implemented within the model in order to represent the constrained transition of patients from primary care presentation to secondary care referral. This mechanism is designed to reflect that in practice, not all patients that present to primary care are referred onwards for secondary care treatment. Rather, a referral is assumed to be governed by an access policy that determines both the overall volume of patients referred and the manner in which referral access is allocated across severity cohorts.
+
+Let $\rho \in [0,1]$ denote the proportion of each severity stock presenting to primary care per unit time. Then, the presenting demand from severity group $i$ is given by
+
+\begin{equation}
+    d_i(t) = \rho P_i(t), \hspace{0.2cm} \forall i \in \{1,2,3\}.
+\end{equation}
+
+The total presenting demand across all severity groups at time $t$ is then given by
+
+\begin{equation}
+    D(t) = \sum_{i=1}^{3} d_i(t).
+\end{equation}
+
+The gatekeeping function determines the referral flow $\Lambda_i(t)$ from each severity stock $i$ to secondary care, such that
+
+\begin{equation}
+    \Lambda_i(t) = G_i(P(t), \rho, t), \hspace{0.2cm} \forall i \in \{1,2,3\},
+\end{equation}
+
+where $G_i(\cdot)$ denotes the gatekeeping policy that is under consideration. By construction, all policies satisfy the constraint that the number referred from each stock cannot exceed the presenting demand from that stock.
+
+The policies considered in this research were designed to represent a range of referral scenarios regarding referral restriction, prioritisation, and responsiveness. These include strict severity-priority policies, proportional access policies, adaptive policies that respond to changes in the system, and policies that vary across time to reflect changes in referral practices. 
+
+\subsubsection{Strict severity-priority gatekeeping with a proportional referral cap}\label{sec:strict_priority_gatekeeping}
+
+The first policy represents strict severity-priority gatekeeping, in which the total number of patients referred is constrained to a fixed proportion of total presenting demand. Let $\theta \in [0,1]$ denote the proportion of all patients presenting to primary care who can be referred to secondary care at time $t$.
+The total referral capacity is therefore defined as
+
+\begin{equation}
+    C(t) = \theta D(t).
+\end{equation}
+
+Under this policy, available referral capacity is allocated sequentially across severity cohorts. Patients with high-severity conditions are considered first, followed by those with medium-severity conditions, and finally those with Low severity conditions. Referral from a lower-severity cohort is therefore only possible where capacity remains after referral demand from higher-severity cohorts has been accommodated.
+
+Let $R_H(t)$, $R_M(t)$, and $R_L(t)$ denote the referral capacity remaining when high-, medium-, and low-severity demand is considered, respectively. The referral flows are calculated as
+\begin{align}
+    R_H(t)
+    &=
+    C(t),
+    \label{eq:strict_priority_residual_high}
+    \\
+    \Lambda_H(t)
+    &=
+    \min \left\{
+    D_H(t), R_H(t)
+    \right\},
+    \label{eq:strict_priority_high}
+    \\
+    R_M(t)
+    &=
+    \max \left\{
+    0, R_H(t) - \Lambda_H(t)
+    \right\},
+    \label{eq:strict_priority_residual_medium}
+    \\
+    \Lambda_M(t)
+    &=
+    \min \left\{
+    D_M(t), R_M(t)
+    \right\},
+    \label{eq:strict_priority_medium}
+    \\
+    R_L(t)
+    &=
+    \max \left\{
+    0, R_M(t) - \Lambda_M(t)
+    \right\},
+    \label{eq:strict_priority_residual_low}
+    \\
+    \Lambda_L(t)
+    &=
+    \min \left\{
+    D_L(t), R_L(t)
+    \right\}.
+    \label{eq:strict_priority_low}
+\end{align}
+
+This formulation ensures that referrals from each cohort cannot exceed the corresponding presenting demand, while the overall referral flow cannot exceed the capacity $C(t)$.
+
+For example, suppose that 1,000 individuals have musculoskeletal clinical need, comprising 600 Low severity individuals, 300 Medium severity individuals, and 100 High severity individuals. If the presenting proportion is $\rho = 0.1$, the corresponding presenting demand is $D_L(t) = 60$, $D_M(t) = 30$, and $D_H(t) = 10$. The total presenting demand is therefore $D(t) = 100$.
+
+If the referral threshold is $\theta = 0.3$, the available referral capacity is $C(t) = 30$. All 10 High-severity presentations are referred first, leaving a residual capacity of 20. Of the 30 Medium-severity presentations, 20 are then referred, exhausting the available capacity. Consequently, no Low severity presentations are referred at that time point. The resulting referral flows are therefore $\Lambda_H(t) = 10$, $\Lambda_M(t) = 20$, and   $\Lambda_L(t) = 0$.
+
+Visually, this can be represented as shown in Figure~\ref{fig:lambda-calculation-example}, where the referral capacity is represented by the horizontal lines, and the presenting demand from each severity stock is represented by the filled regions. 
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    >=Stealth,
+    line join=round,
+    line cap=round,
+    every node/.style={font=\small}
+]
+
+\def\W{1.0}      % width of the vertical bar
+\def\H{6.4}      % total height
+\def\yA{1.25}    % top of P1
+\def\yB{3.20}    % top of P2
+\def\yD{2.62}    % dotted line inside P2
+
+% Main stacked column
+\draw[thick] (0,0) rectangle (\W,\H);
+
+% Filled regions
+\fill[green!50] (0,0) rectangle (\W,\yA);      % P1
+\fill[green!35] (0,\yA) rectangle (\W,\yD);    % P2
+
+% Internal boundaries
+\draw[thick] (0,\yA) -- (\W,\yA);
+\draw[thick] (0,\yB) -- (\W,\yB);
+
+% Dotted line within P2
+\draw[densely dotted, gray] (0,\yD) -- (\W,\yD);
+
+% Labels inside compartments
+\node at (0.5,0.58) {$P_1$};
+\node at (0.5,2.18) {$P_2$};
+\node at (0.5,4.85) {$P_3$};
+
+% Right-hand labels
+\node[anchor=west] at (\W+0.23,\yA) {$\rho.100$};
+\node[anchor=west] at (\W+0.23,\yB) {$\rho.400$};
+\node[anchor=west] at (\W+0.23,\yD) {$\theta.D(t)$};
+
+% Top label
+\node[anchor=east] at (-0.08,\H) {$D(t)\!=\!\rho.1000$};
+
+% Lambda arrows on the left
+\draw[<->,thick] (-0.32,0.00) -- (-0.32,\yA);
+\draw[<->,thick] (-0.32,\yA) -- (-0.32,\yB);
+
+% Small central divider mark between lambda arrows
+\draw[thick] (-0.38,\yA) -- (-0.26,\yA);
+\draw[thick] (-0.35,\yA-0.09) -- (-0.29,\yA+0.09);
+\draw[thick] (-0.35,\yA+0.09) -- (-0.29,\yA-0.09);
+
+% Lambda labels
+\node[anchor=east] at (-0.40,0.63) {$\Lambda_1$};
+\node[anchor=east] at (-0.40,2.02) {$\Lambda_2$};
+
+\end{tikzpicture}
+\caption{Example of the $\Lambda_i(t)$ calculation for a population of 1{,}000 patients with a MSK condition.}\label{fig:lambda-calculation-example}
+\end{figure}
+
+
+\subsubsection{Strict severity-priority gatekeeping with a fixed referral capacity}
+
+A second strict severity-priority policy is considered in which the total referral capacity is fixed, rather than defined as a proportion of the presenting demand. Let $K \geq 0$ denote the maximum number of patients that can be referred to secondary care per unit time. The available referral capacity is therefore given by
+
+\begin{equation}
+    C(t) = K.
+\end{equation}
+
+Referral capacity is allocated according to the same strict severity-priority rule defined in Section~\ref{sec:strict_priority_gatekeeping}. Patients with high severity conditions are considered first, followed by medium severity patients and then low severity patients. The referral flows $\Lambda_H(t)$, $\Lambda_M(t)$, and $\Lambda_L(t)$ are therefore calculated using the same sequential allocation procedure, after substituting $K$ for the proportional capacity $\theta D(t)$.
+
+Unlike the proportional-cap policy, the total referral capacity does not increase or decrease with presenting demand. Consequently, when presenting demand increases, a smaller proportion of patients can be referred, whereas periods of lower demand may leave some referral capacity unused. This policy represents a referral environment in which access to secondary care is constrained by a fixed operational limit, such as a fixed number of referral slots or specialist assessment appointments available during each time period.
+
+\subsubsection{Fixed-capacity proportional gatekeeping}
+
+A fixed-capacity proportional gatekeeping policy is also considered. Under this policy, the total referral capacity remains fixed at $K$ patients per unit time, but this capacity is allocated across severity cohorts in proportion to their presenting demand. Consequently, the policy does not impose a strict severity-priority order.
+
+For total presenting demand $D(t) > 0$, define the proportion of demand that can be referred as
+\begin{equation}
+    \eta(t)
+    =
+    \min\left\{
+    1,
+    \frac{K}{D(t)}
+    \right\}.
+    \label{eq:proportional_referral_proportion}
+\end{equation}
+
+The referral flow from each severity cohort $s \in \{L, M, H\}$ is then given by
+\begin{equation}
+    \Lambda_s(t)
+    =
+    \eta(t)D_s(t).
+    \label{eq:fixed_capacity_proportional_referrals}
+\end{equation}
+
+Equivalently, where the available referral capacity is lower than total presenting demand, each cohort receives a share of capacity corresponding to its proportion of total presenting demand:
+\begin{equation}
+    \Lambda_s(t)
+    =
+    \frac{D_s(t)}{D(t)}K.
+    \label{eq:proportional_capacity_allocation}
+\end{equation}
+
+Where total presenting demand is less than or equal to the fixed capacity, all presenting patients are referred. If $D(t) = 0$, no referrals are made.
+
+This policy preserves a fixed overall referral capacity while avoiding direct competition between severity cohorts. Cohorts with greater presenting demand receive a larger number of referrals, but every cohort with non-zero demand receives some referral access. It may therefore represent a more uniform referral environment in which access is governed by demand volume rather than an explicit severity-priority rule.
+
+
+\subsubsection{Weighted-priority gatekeeping}
+\label{sec:weighted_priority_gatekeeping}
+
+A weighted-priority gatekeeping policy is considered to represent referral systems in which access is influenced by severity, but without imposing the strict sequential allocation used in the strict-priority policies. Let $\theta \in [0,1]$ denote the proportion of total presenting demand that can be referred, and let $w_L$, $w_M$, and $w_H$ denote positive priority weights assigned to the Low, Medium, and High severity cohorts, respectively.
+
+The total referral capacity at time $t$ is defined as
+\begin{equation}
+    C(t) = \theta D(t).
+    \label{eq:weighted_priority_capacity}
+\end{equation}
+
+For each severity cohort $s \in \{L,M,H\}$, weighted presenting demand is calculated as
+\begin{equation}
+    W_s(t) = w_sD_s(t).
+    \label{eq:weighted_presenting_demand}
+\end{equation}
+
+Where total weighted demand is positive, the initial proposed allocation to each cohort is given by
+\begin{equation}
+    \widetilde{\Lambda}_s(t) = C(t)\frac{W_s(t)}{W_L(t) + W_M(t) + W_H(t)}.
+    \label{eq:weighted_priority_initial_allocation}
+\end{equation}
+
+The referral flow is constrained so that no cohort can be referred in excess of its presenting demand:
+\begin{equation}
+    \Lambda_s(t) = \min\left\{D_s(t), \widetilde{\Lambda}_s(t)\right\}.
+    \label{eq:weighted_priority_demand_constraint}
+\end{equation}
+
+Where a cohort reaches its demand limit, any residual referral capacity is redistributed across cohorts with remaining unmet demand using the same weighted allocation principle. This process continues until either the available referral capacity has been allocated or no eligible presenting demand remains.
+
+Higher weights increase the share of referral capacity allocated to the corresponding severity cohort. However, unlike strict severity-priority gatekeeping, the policy does not necessarily exclude lower-severity patients while higher-severity demand remains. Provided that all cohorts have positive weights and presenting demand, each cohort can receive some referral access.
+
+When $w_L = w_M = w_H$, the weighted-priority policy reduces to proportional access gatekeeping, since each cohort receives the same proportion $\theta$ of its presenting demand. Increasing the High severity weight relative to the remaining weights therefore provides a means of representing a gradual preference towards referral of patients with greater clinical need, rather than an absolute priority rule.
+
+
+\subsubsection{Seasonal strict severity-priority gatekeeping}
+
+To represent cyclical variation in referral access, a seasonal strict severity-priority policy is considered. Under this policy, the available referral capacity varies over time according to a sinusoidal function, while the allocation of that capacity follows the strict severity-priority rule defined in Section~\ref{sec:strict_priority_gatekeeping}.
+
+Let $b \geq 0$ denote the baseline referral capacity, $a \geq 0$ the amplitude of seasonal variation, $T > 0$ the period of the cycle, and $\psi$ the phase shift, expressed in units of time. The referral capacity at time $t$ is defined as
+\begin{equation}
+    C(t)
+    =
+    \max\left\{
+    0,
+    b
+    +
+    a \sin\left(
+    \frac{2\pi(t + \psi)}{T}
+    \right)
+    \right\}.
+    \label{eq:seasonal_referral_capacity}
+\end{equation}
+
+The maximum operator ensures that the available capacity remains non-negative throughout the simulation horizon. At each time point, capacity is allocated sequentially to high-, medium-, and then low-severity presenting demand. The seasonal policy therefore combines time-varying referral access with the same severity-priority logic used in the fixed-capacity strict-priority policy.
+
+This policy is intended to provide an exploratory representation of recurring fluctuations in referral access. Such variation may arise from changes in staffing availability, service provision, wider healthcare demand, or other cyclical pressures affecting the referral pathway.
+
+\subsubsection{Proportional access gatekeeping}
+
+A proportional access policy is considered in which the same proportion of presenting demand from each severity cohort is referred to secondary care. Let $\theta \in [0,1]$ denote the common referral proportion. The referral flow from severity cohort $s \in \{L, M, H\}$ is then given by
+\begin{equation}
+    \Lambda_s(t) = \theta D_s(t) = \theta \rho P_s(t).
+    \label{eq:proportional_access_gatekeeping}
+\end{equation}
+
+Under this policy, each severity cohort is treated independently. There is no shared referral-capacity constraint and no sequential prioritisation of patients according to severity. Consequently, each cohort has the same proportion of its presenting demand referred to secondary care, regardless of the demand arising from the other cohorts.
+
+The total referral flow under this policy is equal to $\theta D(t)$, but its composition reflects the severity distribution of presenting demand. This policy therefore provides a comparator to the strict-priority policies, allowing the consequences of equal proportional access across severity cohorts to be examined. It may represent a referral environment in which access to secondary care is governed by clinical thresholds that are applied uniformly across patient cohorts, without an explicit prioritisation of patients with more severe conditions.
+
+
+\subsubsection{Severity-specific access gatekeeping}
+
+A severity-specific access policy generalises the proportional access policy by allowing the proportion of presenting demand referred to secondary care to differ across severity cohorts. Let $\theta_L$, $\theta_M$, and $\theta_H$ denote the referral proportions applied to the low-, medium-, and high-severity cohorts, respectively, where $\theta_s \in [0,1]$ for $s \in \{L, M, H\}$.
+
+The referral flow from each severity cohort is given by
+\begin{align}
+    \Lambda_L(t) &= \theta_L D_L(t), \\
+    \Lambda_M(t) &= \theta_M D_M(t), \\
+    \Lambda_H(t) &= \theta_H D_H(t).
+\end{align}
+
+Equivalently, since $D_s(t) = \rho P_s(t)$, the referral flows may be written as
+\begin{equation}
+    \Lambda_s(t) = \theta_s \rho P_s(t), \qquad s \in \{L, M, H\}.
+    \label{eq:severity_specific_access_gatekeeping}
+\end{equation}
+
+This policy does not impose a shared referral-capacity constraint or a sequential severity-priority rule. Instead, each severity cohort is referred independently according to its specified access proportion. When $\theta_L = \theta_M = \theta_H$, the policy reduces to the proportional access policy defined in Section~\ref{sec:proportional_access_gatekeeping}.
+
+The policy permits alternative referral practices to be represented where the threshold for onward referral differs by severity. For example, the high-severity cohort may be assigned a greater referral proportion than the low-severity cohort, reflecting a scenario in which patients with greater clinical need are more likely to be referred to secondary care. Conversely, the policy can be used to represent a reduction in referral access for a particular cohort without altering access for the remaining cohorts.
+
+\subsubsection{Split-capacity priority gatekeeping}
+
+An intermediate referral policy is considered to represent systems in which some referral capacity is reserved for patients with greater clinical need, while the remaining capacity is distributed more proportionally across severity cohorts. Let $K \geq 0$ denote the total fixed referral capacity and let $\omega \in [0,1]$ denote the priority-relaxation parameter.
+
+The total capacity is divided into a strict-priority component and a proportional component:
+\begin{equation}
+    K^{S} = (1-\omega)K,
+    \label{eq:split_capacity_strict}
+\end{equation}
+\begin{equation}
+    K^{P} = \omega K.
+    \label{eq:split_capacity_proportional}
+\end{equation}
+
+The strict-priority component $K^{S}$ is allocated first according to the High $\rightarrow$ Medium $\rightarrow$ Low severity order defined in Section~\ref{sec:strict_priority_gatekeeping}. Let $\Lambda_s^{S}(t)$ denote the referral flow allocated to severity cohort $s$ under this first stage. The presenting demand remaining after strict-priority allocation is then
+\begin{equation}
+    \widetilde{D}_s(t) = D_s(t) - \Lambda_s^{S}(t),
+    \qquad
+    s \in \{L,M,H\}.
+    \label{eq:split_capacity_remaining_demand}
+\end{equation}
+
+Let
+\begin{equation}
+    \widetilde{D}(t) = \widetilde{D}_L(t) + \widetilde{D}_M(t) + \widetilde{D}_H(t)
+    \label{eq:split_capacity_total_remaining_demand}
+\end{equation}
+denote the remaining total presenting demand. Where $\widetilde{D}(t) > 0$, the proportional component of referral capacity is allocated across the remaining demand according to
+\begin{equation}
+    \Lambda_s^{P}(t) = \min\left\{\widetilde{D}_s(t), \frac{\widetilde{D}_s(t)}{\widetilde{D}(t)}K^{P}\right\}.
+    \label{eq:split_capacity_proportional_allocation}
+\end{equation}
+
+Where no presenting demand remains after the strict-priority allocation, $\Lambda_s^{P}(t)=0$. The total referral flow from each severity cohort is then given by
+\begin{equation}
+    \Lambda_s(t) = \Lambda_s^{S}(t) + \Lambda_s^{P}(t).
+    \label{eq:split_capacity_total_referral_flow}
+\end{equation}
+When $\omega = 0$, all capacity is allocated according to the strict severity-priority rule. When $\omega = 1$, no capacity is reserved for strict priority and the policy reduces to the fixed-capacity proportional allocation rule. Intermediate values of $\omega$ provide a structured means of representing partial priority, whereby higher-severity patients receive preferential access to part of the available referral capacity while the remaining capacity is allocated across unmet presenting demand. 
+
+
+\subsubsection{Severity-responsive gatekeeping}
+
+A severity-responsive gatekeeping policy is considered in which the total referral capacity adapts to the severity composition of presenting demand. Let $\gamma \in [0,1]$ denote the threshold proportion of total presenting demand attributable to the High-severity cohort. The High-severity share of presenting demand is defined as
+\begin{equation}
+q_H(t) =
+\begin{cases}
+\dfrac{D_H(t)}{D(t)}, & \text{if } D(t) > 0, \\
+0, & \text{if } D(t) = 0.
+\end{cases}
+\label{eq:high_severity_demand_share}
+\end{equation}
+
+Let $K_{\mathrm{low}} \geq 0$ denote the referral capacity applied when the High-severity share is below the threshold, and let $K_{\mathrm{high}} \geq 0$ denote the capacity applied when the threshold is met or exceeded. The referral capacity at time $t$ is then given by
+\begin{equation}
+C(t) =
+\begin{cases}
+K_{\mathrm{low}}, & \text{if } q_H(t) < \gamma, \\
+K_{\mathrm{high}}, & \text{if } q_H(t) \geq \gamma.
+\end{cases}
+\label{eq:severity_responsive_capacity}
+\end{equation}
+
+Where no patients are presenting to primary care, no referrals are made. Otherwise, the selected capacity is allocated according to the strict severity-priority rule defined in Section~\ref{sec:strict_priority_gatekeeping}. High-severity presenting demand is considered first, followed by Medium- and then Low-severity demand.
+
+This policy represents a referral environment in which capacity may respond to changes in the observed severity composition of demand. For example, $K_{\mathrm{high}}$ may be greater than $K_{\mathrm{low}}$ where an increased proportion of High-severity presentations triggers additional referral access. Alternatively, the two capacities may be selected to represent a more restrictive response when High-severity demand reaches a specified threshold. The policy therefore allows the effect of threshold-based changes in referral access to be examined.
+
+\subsubsection{Time-phased gatekeeping}
+
+A time-phased gatekeeping policy is considered to represent changes in referral practice over the simulation horizon. Rather than specifying a single referral policy for the full duration of the model, this approach allows different gatekeeping policies to operate over successive time intervals.
+
+Suppose there are $M$ policy phases, with associated gatekeeping functions $G^{(1)}, G^{(2)}, \ldots, G^{(M)}$, and $M-1$ change times $c_1, c_2, \ldots, c_{M-1}$, where $c_1 \leq c_2 \leq \cdots \leq c_{M-1}$. The active gatekeeping function at time $t$ is defined as
+\begin{equation}
+G(t) =
+\begin{cases}
+G^{(1)}, & \text{if } t < c_1, \\
+G^{(2)}, & \text{if } c_1 \leq t < c_2, \\
+\vdots & \vdots \\
+G^{(M)}, & \text{if } c_{M-1} \leq t.
+\end{cases}
+\label{eq:time_phased_gatekeeping_policy}
+\end{equation}
+
+The severity-specific referral flows are then obtained by applying the selected policy to the current severity stocks:
+\begin{equation}
+\boldsymbol{\Lambda}(t) = G(t)\left(P_L(t), P_M(t), P_H(t), \rho, t\right).
+\label{eq:time_phased_referral_flows}
+\end{equation}
+
+The allocation of referral access during each phase is therefore determined by the policy selected for that interval. For example, one phase may use a strict severity-priority policy, while a later phase may use proportional access or a weighted-priority policy. The time-phased mechanism itself does not impose an additional severity-priority order.
+
+This policy provides a means of representing changes in referral access over time, such as those associated with revised clinical guidance, service reconfiguration, changing referral-management arrangements, or a gradual relaxation of restrictions. It is therefore useful for examining how the timing and nature of changes in referral practice influence community demand and the severity composition of referrals entering secondary orthopaedic care.
+
+\subsubsection{Summary}
+
+The gatekeeping functions described in this section provide a flexible means of representing alternative assumptions about access from primary to secondary orthopaedic care. Although all policies determine the severity-specific referral flows generated by the SD model, they differ in both the overall referral capacity imposed, and the mechanism used to allocate access across the Low, Medium, and High severity cohorts.
+
+All gatekeeping functions are implemented using a common interface, receiving the current severity-stock values, the presenting proportion, and the simulation time as inputs, and returning the resulting referral flows. This allows alternative policies to be substituted within the same SD model structure and compared under otherwise equivalent assumptions.
+
+The policies provide an abstract representation of referral access rather than a direct replication of individual clinical decision-making. They assume that referral behaviour can be represented consistently across primary care providers, that the severity cohorts adequately represent differences in clinical need, and that the selected policy parameters remain applicable throughout each scenario. In practice, referral decisions may also be influenced by clinical judgement, patient preferences, local service availability, and wider organisational constraints. Nevertheless, the policies provide a structured basis for examining how alternative assumptions regarding referral restriction and allocation may affect the volume and severity composition of demand entering secondary orthopaedic care.

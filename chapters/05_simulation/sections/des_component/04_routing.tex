@@ -1,0 +1,19 @@
+\subsection{PDFA Guided Routing}\label{sec:des_routing}
+
+Following allocation to an orthopaedic subspecialty, each patient is routed using the PDFA associated with their assigned subspecialty and severity cohort. The selected PDFA determines the sequence of pathway activities that the patient may experience within the corresponding subspecialty-specific activity block of the queueing network.
+
+Let $\mathcal{Z}_{k,s}$ denote the alphabet of activity labels associated with subspecialty $k$ and severity cohort $s$, and let $Q_{k,s}$ denote the corresponding set of PDFA states. At the patient's current state $q \in Q_{k,s}$, each feasible activity $z \in \mathcal{Z}_{k,s}$ is associated with a transition probability $\pi_{k,s}(q,z)$. The probability of terminating the pathway from state $q$ is given by
+\begin{equation}
+\pi_{\tau,k,s}(q) = 1 - \sum_{z \in \mathcal{Z}_{k,s}} \pi_{k,s}(q,z).
+\label{eq:des_pdfa_termination_probability}
+\end{equation}
+
+At each routing decision, an activity is sampled according to these transition probabilities together with the terminating probability. Where an activity is selected, the patient is directed to the corresponding activity node within their subspecialty-specific network block and their PDFA state is updated to the deterministic destination state associated with that activity. Where termination is selected, the patient leaves the DES model. Consequently, pathway completion is governed by the learned PDFA structure rather than by a manually specified routing matrix.
+
+The model includes additional routing logic to represent the validity period of pre-operative assessment. Once a patient has completed a pre-operative assessment, they are recorded as having a current assessment. While this assessment remains current and elective surgery has not yet occurred, a further pre-operative assessment is removed from the set of activities that can be selected through the PDFA routing process. The probabilities of the remaining feasible activities are subsequently renormalised. This prevents repeated pre-operative assessments from being generated immediately through the learned pathway model when an existing assessment remains valid.
+
+In some cases, removing pre-operative assessment from the routing options could create a closed set of PDFA states without an available termination transition. Where this occurs, a small terminating probability is introduced to ensure that the adjusted route remains capable of leaving the model. This is a technical safeguard required only when the pre-operative assessment restriction would otherwise produce a non-terminating route.
+
+Pre-operative assessments are treated as valid for 182 days following their completion. The remaining validity period is calculated using the patient's most recent completed pre-operative assessment and whether elective surgery has subsequently occurred. Where no current assessment exists, or where elective surgery has taken place after the latest assessment, no expiry event is applied.
+
+Where the validity period expires while a patient is waiting for a subsequent activity, the event is recorded using Ciw's reneging mechanism. Rather than representing permanent abandonment from the pathway, this event redirects the patient to the pre-operative assessment node associated with their assigned subspecialty. The reassessment process therefore represents operational rework arising from delays between assessment and surgery, consistent with the six-month validity period applied in the historical pathway preparation. The patient's PDFA state is preserved during this process, so that they return to the same point in their pathway history following reassessment. This allows the model to represent the impact of pre-operative expiry on patient flow without disrupting the underlying pathway structure learned from the data.
