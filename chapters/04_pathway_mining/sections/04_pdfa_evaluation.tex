@@ -149,10 +149,10 @@ where $M = \frac{1}{2}(P + \hat{P})$ is the average distribution of $P$ and $\ha
 
 As discussed in Section~\ref{subsec:alergia}, the PDFA learned from the ALERGIA algorithm is a generalisation of the training data, and so it may assign non-zero probabilities to sequences that were not present in the training data. This becomes more likely particularly as the generalisation parameter $\alpha$ is lowered. In evaluating the probability mass of unseen strings, it is possible to assess the extent to which the learned PDFA generalises to sequences that were not present in the training data.
 
-Let $S_{train}$ denote the set of distinct sequences in the training data. Since the presence of cycles in the learned PDFA allows for the potential generation of an infinite number of sequences, the probability mass of unseen strings can be calculated as the complement of the probability mass of the sequences in the training data, as shown below:
+Let $\mathcal{S}_{\text{train}}$ denote the set of distinct sequences in the training data. Since the presence of cycles in the learned PDFA allows for the potential generation of an infinite number of sequences, the probability mass of unseen strings can be calculated as the complement of the probability mass of the sequences in the training data, as shown below:
 
 \begin{equation}
-    P_{unseen} = 1 - \sum_{\omega \in S_{train}}p(\omega)
+    P_{unseen} = 1 - \sum_{\omega \in \mathcal{S}_{\mathrm{train}}}p(\omega)
 \end{equation}
 
 A lower value of $P_{unseen}$ suggests that the learned PDFA is more closely aligned with the training data, while a higher value of $P_{unseen}$ suggests that the learned PDFA is more generalised and may be able to capture a wider range of sequences. However, it is important to note that a high value of $P_{unseen}$ does not necessarily indicate a better model, as it may also suggest that the model is overgeneralising and assigning non-zero probabilities to sequences that are unlikely to occur in practice.
