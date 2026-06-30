@@ -147,7 +147,7 @@ Visually, this can be represented as shown in Figure~\ref{fig:lambda-calculation
 \node[anchor=east] at (-0.40,2.02) {$\Lambda_2$};
 
 \end{tikzpicture}
-\caption{Example of the $\Lambda_i(t)$ calculation for a population of 1{,}000 patients with a MSK condition.}\label{fig:lambda-calculation-example}
+\caption{Example of the $\Lambda_i(t)$ calculation for a population of 1{,}000 patients with an MSK condition.}\label{fig:lambda-calculation-example}
 \end{figure}
 
 
@@ -199,8 +199,7 @@ Where total presenting demand is less than or equal to the fixed capacity, all p
 This policy preserves a fixed overall referral capacity while avoiding direct competition between severity cohorts. Cohorts with greater presenting demand receive a larger number of referrals, but every cohort with non-zero demand receives some referral access. It may therefore represent a more uniform referral environment in which access is governed by demand volume rather than an explicit severity-priority rule.
 
 
-\subsubsection{Weighted-priority gatekeeping}
-\label{sec:weighted_priority_gatekeeping}
+\subsubsection{Weighted-priority gatekeeping}\label{sec:weighted_priority_gatekeeping}
 
 A weighted-priority gatekeeping policy is considered to represent referral systems in which access is influenced by severity, but without imposing the strict sequential allocation used in the strict-priority policies. Let $\theta \in [0,1]$ denote the proportion of total presenting demand that can be referred, and let $w_L$, $w_M$, and $w_H$ denote positive priority weights assigned to the Low, Medium, and High severity cohorts, respectively.
 
@@ -212,7 +211,7 @@ The total referral capacity at time $t$ is defined as
 
 For each severity cohort $s \in \{L,M,H\}$, weighted presenting demand is calculated as
 \begin{equation}
-    W_s(t) = w_sD_s(t).
+    W_s(t) = w_s D_s(t).
     \label{eq:weighted_presenting_demand}
 \end{equation}
 
@@ -258,7 +257,7 @@ The maximum operator ensures that the available capacity remains non-negative th
 
 This policy is intended to provide an exploratory representation of recurring fluctuations in referral access. Such variation may arise from changes in staffing availability, service provision, wider healthcare demand, or other cyclical pressures affecting the referral pathway.
 
-\subsubsection{Proportional access gatekeeping}
+\subsubsection{Proportional access gatekeeping}\label{sec:proportional_access_gatekeeping}
 
 A proportional access policy is considered in which the same proportion of presenting demand from each severity cohort is referred to secondary care. Let $\theta \in [0,1]$ denote the common referral proportion. The referral flow from severity cohort $s \in \{L, M, H\}$ is then given by
 \begin{equation}
