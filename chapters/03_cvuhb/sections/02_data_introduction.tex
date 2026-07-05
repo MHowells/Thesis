@@ -4,9 +4,9 @@ This section presents an overview of data received from the T\&O department at C
 
 Exploratory data analysis was conducted to quantitatively examine the data sets and develop a deeper understanding of their structure and content. This process enabled the identification of patterns, trends, relationships, and potential anomalies, providing valuable insight to inform subsequent analysis and decision-making within the modelling process.
 
-For each data set, the missing value distribution of each column was examined to identify potentially irrelevant columns for the analysis. Additionally, rows with missing pathway ID values were excluded from the data sets since patients without a unique pathway identifier cannot be tracked through the system effectively.
+For each data set, the missing value distribution of each column was examined to assess data completeness and to inform subsequent data preparation decisions. Additionally, rows with missing pathway ID values were excluded from the data sets since patients without a unique pathway identifier cannot be reliably linked across the data sets. This exclusion resulted in 8 (\(<0.01\)\%), 107 (0.03\%), and 2 (\(<0.01\)\%) rows being removed from the referrals, outpatient activity, and inpatient activity data sets, respectively. This had a negligible impact on the overall data set sizes.
 
-To investigate the impact of the COVID-19 pandemic, the data sets were divided into two subsets: pre-pandemic (before March 2020) and post-pandemic (from April 2021). This separation enables a focused analysis on how the pandemic may have affected patient activity within the pathway.
+% To investigate the impact of the COVID-19 pandemic, the data sets were divided into two subsets: pre-pandemic (before March 2020) and post-pandemic (from April 2021). This separation enables a focused analysis on how the pandemic may have affected patient activity within the pathway.
 
 
 \subsection{Outpatient Referrals Analysis}

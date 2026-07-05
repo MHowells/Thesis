@@ -2,11 +2,11 @@
 
 The ALERGIA algorithm procedures, as well as the PDFA evaluation methods described in the preceding sections have been implemented in Python as a reusable software package. The implementation makes use of the \texttt{numpy} library~\cite{harris2020array}, a versatile and efficient tool for operations on large, multidimensional arrays and matrices. In doing so, the arrays that represent the PDFA can be manipulated through operations (e.g.\ matrix multiplication, addition, etc.) and array manipulations (e.g.\ reshaping, etc.) that are provided by the library. This approach allows for the implementation of the ALERGIA algorithm in a computationally efficient manner, using the array representation introduced in Section~\ref{matrixrepresentation}.
 
-The purpose is not only to demonstrate that the ALERGIA algorithm can be executed in Python. It also provides a transparent and reproducible framework through which PDFAs can be constructed, evaluated, visualised and subsequently used to parameterise simulation models.
+The purpose is to provide a transparent and reproducible framework through which PDFAs can be constructed, evaluated, visualised and subsequently used to parameterise simulation models.
 
 The implementation covers both the original version of ALERGIA as described in \citet{carrasco1994learning}, and the red-blue framework version as described in \citet{de2000identification}. The desired procedure can be selected when the main learning function is called.
 
-The software developed for this research is maintained as an open-source project on GitHub [REFERENCE HERE]. The repository contains the importable Python package \texttt{pdfa\_learning}, together with worked examples, documentation, and a set of unit tests to ensure the correctness of the implementation. The package is further divided up into modules corresponding to the different stages of the ALERGIA algorithm, as well as the PDFA evaluation methods. Table~\ref{tab:pdfa_package_structure} provides an overview of the modules and their corresponding functionality.
+The software developed for this research is maintained as an open-source project on GitHub, with a versioned archival release available on Zenodo~\cite{howells_2026_20932563}. The repository contains the importable Python package \texttt{pdfa\_learning}, together with worked examples, documentation, and an automated test suite to ensure the correctness of the implementation. The package is further divided up into modules corresponding to the different stages of the ALERGIA algorithm, as well as the PDFA evaluation methods. Table~\ref{tab:pdfa_package_structure} provides an overview of the modules and their corresponding functionality.
 
 \begin{table}[H]
     \centering
@@ -22,222 +22,33 @@ The software developed for this research is maintained as an open-source project
 
         \texttt{\_validation.py}
         & Validation of sequences, alphabets, transition matrices, states, and algorithm parameters. \\
-
+        \lightrowrule\
         \texttt{ppta.py}
         & Construction of the alphabet, prefix states, and transition-count matrix representing the initial PTA\@. \\
-
+        \lightrowrule\
         \texttt{state\_statistics.py}
         & Calculation of state entry counts, termination counts, and the transition and termination probabilities defining the corresponding PPTA\@. \\
-
+        \lightrowrule\
         \texttt{state\_merging.py}
         & Hoeffding bound calculation, identification of non-deterministic state pairs, and recursive state merging. \\
-
+        \lightrowrule\
         \texttt{alergia.py}
         & Implementation of the ALERGIA procedures. \\
-
+        \lightrowrule\
         \texttt{probabilities.py}
         & Calculation of the probabilities of individual strings and sequence patterns. \\
-
+        \lightrowrule\
         \texttt{evaluation.py}
         & Construction of sequence probability tables and calculation of PDFA evaluation measures. \\
-
+        \lightrowrule\
         \texttt{visualisation.py}
         & Graphical representation of the PPTA and learned PDFAs. \\
-
         \bottomrule
     \end{tabularx}
     \caption{Modules of the \texttt{pdfa\_learning} package.}\label{tab:pdfa_package_structure}
 \end{table}
 
-The complete source code is maintained in the repository and is therefore not reproduced in full in this thesis. Instead, selected extracts are presented to demonstrate how the principal mathematical operations developed in Section~\ref{matrixrepresentation} are implemented. Routine validation, output formatting and complete function docstrings are omitted from these extracts where they do not contribute directly to the methodological explanation.
+The complete source code is maintained in the repository. Appendix~\ref{appendix:python_alergia} contains selected extracts of the code to demonstrate how the principal mathematical operations developed in Section~\ref{matrixrepresentation} are implemented.
 
-\subsection{Initial PTA Construction}
+Additionally, to support reproducibility and accessibility, the repository contains a set of Jupyter notebooks that provide worked examples of the ALERGIA algorithm and PDFA evaluation methods. There is also a link to a Binder~\cite{ragan2018binder} instance in the repository that allows the notebooks to be run in a web browser without the need for any local installation of Python or the package dependencies. This can be useful for readers who work for organisations that restrict the installation of software on their computers.
 
-As a starting point, the code requires a set of strings $S$ to construct the initial PTA\@. From this set, the alphabet $\mathit{Z}$ and the transition count matrix that represents the tree structure of the PTA can be derived. The transition count matrix is implemented as a 3-dimensional array, where each entry $m_{z, i, j}$ represents the number of observed transitions from state $i \in \mathcal{Q}$ to state $j \in \mathcal{Q}$ via the symbol $z \in \mathit{Z}$.
-
-The \texttt{numpy} library is then used to efficiently calculate the number of sequences entering each state, $n(q_i)$, the number of sequences that terminate at each state, $n_\tau(q_i)$, the probabilities of transitioning between states, $\pi(q_i, z)$, and the probability of a state being final, $\pi_\tau(q_i)$. These calculations are performed using matrix operations on the array, corresponding to Equations~\ref{Eq:entering},~\ref{Eq:terminating},~\ref{Eq:probtransition} and~\ref{Eq:probfinal}, respectively.
-
-\subsection{Hoeffding Bound Calculation}
-
-To determine if two states can be merged, the \texttt{hoeffding\_bound} function (\refcode{lst:hoeffding_bound}) is called to check for compatibility. The function takes any two states, $q_1$ and $q_2$, the generalisation parameter $\alpha$, the pathway matrix, the alphabet, and the ordered set of states as inputs. 
-
-The function proceeds to calculate the right-hand side of Hoeffding's bound for each letter in the alphabet, including the terminating letter. It then checks whether the left-hand side of the bound is less than or equal to the right-hand side for each of these. If the condition is satisfied, the function returns the boolean value \texttt{True}, indicating that the states can be merged. Otherwise, it returns \texttt{False}.
-
-\begin{code}
-\begin{minted}[firstnumber=1]{python3}
->>> def hoeffding_bound(q1, q2, alpha, transition_matrix, alphabet, states):
-...     """
-...     Determine whether two states satisfy the Hoeffding compatibility 
-...     bound.
-... 
-...     The full function docstring is omitted here for conciseness.
-...     """
-...     alpha_constant = (np.log(2 / alpha) / 2) ** 0.5
-... 
-...     rhs = alpha_constant * (
-...         (1 / np.sqrt(get_n(q1, transition_matrix, states)))
-...         + (1 / np.sqrt(get_n(q2, transition_matrix, states)))
-...     )
-... 
-...     for z in range(len(alphabet)):
-...         lhs = abs(
-...             get_pi(q1, z, transition_matrix, states)
-...             - get_pi(q2, z, transition_matrix, states)
-...         )
-... 
-...         if lhs > rhs:
-...             return False
-... 
-...     lhs = abs(
-...         get_pi_endpoint(q1, transition_matrix, alphabet, states)
-...         - get_pi_endpoint(q2, transition_matrix, alphabet, states)
-...     )
-... 
-...     if lhs > rhs:
-...         return False
-... 
-...     return True
-\end{minted}
-\caption{Python implementation of the Hoeffding bound.}\label{lst:hoeffding_bound}
-\end{code}
-
-\subsection{State Merging}
-
-If the two states, $q_1$ and $q_2$, can be merged, the \texttt{\_merge\_two\_states} function (Source Code~\ref{mnt:merge_two_states}) is used to do so. This is the internalised version of the function that contains the merging operations, that is called by the public facing function \texttt{merge\_two\_states} which adds additional checks for validity that are not needed in the internal version.
-
-This function takes the two states, the pathway matrix, and the ordered set of states as inputs, and the list of RED states. It returns the updated pathway matrix and updated set of states. 
-
-The function identifies the positions of the two states within the ordered state set. The lower-indexed state is retained and the higher-indexed state is removed later. The merging process is then carried out by the operations described in Equations~\ref{newstaterow} and~\ref{newstatecol}. 
-
-The row and column associated with the removed state are then deleted. Additionally, if the red-blue procedure is being used, the RED state set is also updated so that references to a removed state are replaced by the surviving state.
-
-\begin{code}
-\begin{minted}[firstnumber=last]{python3}
->>> def _merge_two_states(q1, q2, transition_matrix, states, red_states=None):
-...     """
-...     Internal function that merges two states in a transition-count matrix.
-...
-...     The full function docstring is omitted here for conciseness.
-...     """
-...     i1 = states.index(q1)
-...     i2 = states.index(q2)
-... 
-...     which_min = min(i1, i2)
-...     which_max = max(i1, i2)
-... 
-...     surviving_state = states[which_min]
-...     removed_state = states[which_max]
-... 
-...     transition_matrix_copy = np.copy(transition_matrix)
-...     states_copy = states.copy()
-... 
-...     transition_matrix_copy[:, :, which_min] = (
-...         transition_matrix_copy[:, :, i1] + transition_matrix_copy[:, :, i2]
-...     )
-... 
-...     transition_matrix_copy = np.delete(
-...         transition_matrix_copy,
-...         which_max,
-...         axis=2,
-...     )
-... 
-...     transition_matrix_copy[:, which_min, :] = (
-...         transition_matrix_copy[:, i1, :] 
-...         + transition_matrix_copy[:, i2, :]
-...     )
-... 
-...     transition_matrix_copy = np.delete(
-...         transition_matrix_copy,
-...         which_max,
-...         axis=1,
-...     )
-... 
-...     states_copy.remove(removed_state)
-... 
-...     if red_states is not None:
-...         updated_red_states = [
-...             surviving_state if state == removed_state else state 
-...             for state in red_states
-...         ]
-... 
-...         red_states_copy = list(dict.fromkeys(updated_red_states))
-... 
-...         return (
-...             transition_matrix_copy,
-...             states_copy,
-...             red_states_copy,
-...         )
-... 
-...     return transition_matrix_copy, states_copy
-\end{minted}
-\caption{Python implementation of merging two states.}\label{mnt:merge_two_states}
-\end{code}
-
-After each merge, the \mbox{\texttt{check\_non\_deterministic}} function is used to check the transition count matrix for non-deterministic pairs of offspring states (Source Code~\ref{lst:check_non_deterministic}). Non-deterministic pairs are identified by checking whether any rows sum to more than one and appending these pairs to a list.
-
-If any non-deterministic pairs are found, Hoeffding's bound is checked for each pair. Compatible pairs are merged as part of a recursive process in a separate function, that calls both \texttt{hoeffding\_bound} and \texttt{\_merge\_two\_states}. This process is repeated until the array is fully deterministic.
-
-\begin{code}
-\begin{minted}[firstnumber=last]{python3}
->>> def check_is_deterministic(transition_matrix, states, alphabet):
-...     """
-...     Identify nondeterministic state pairs in a transition matrix.
-... 
-...     The full function docstring is omitted here for conciseness.
-...     """
-...     nondeterministic_pairs = []
-... 
-...     for a in range(len(alphabet)):
-...         rows = np.where((transition_matrix[a, :, :] > 0).sum(axis=1) > 1)[0]
-... 
-...         for row in rows:
-...             where_non_det = np.where(transition_matrix[a, row, :] > 0)[0]
-... 
-...             if len(where_non_det) > 2:
-...                 nond_pairs = np.reshape(where_non_det[:2], (1, 2))
-... 
-...             else:
-...                 nond_pairs = np.reshape(where_non_det, (1, 2))
-... 
-...             nondeterministic_pairs += [
-                    tuple(states[i] for i in r) for r in nond_pairs
-                ]
-... 
-...     return nondeterministic_pairs
-\end{minted}
-\caption{Python implementation of checking for non-deterministic pairs.}\label{lst:check_non_deterministic}
-\end{code}
-
-\subsection{ALERGIA}
-
-These individual functions are combined to create the \texttt{alergia} function. The function accepts the initial transition count matrix, the initial set of states, alphabet, and the generalisation parameter $\alpha$. It also accepts an optional argument specifying the output type, as well as an optional argument specifying the method to use. 
-
-If following the methodology in \citet{carrasco1994learning}, the function then obtains the pairs of states to check, via the \texttt{get\_pairs\_to\_check} function. Alternatively, if following the methodology in \citet{de2000identification}, the function obtains the blue states, via the \texttt{get\_blue\_states} function, and initialises the red states as a list containing only the initial state. Regardless of approach, the function then performs the iterative merging process, checking for compatibility and merging states where possible. 
-
-An example usage of the \texttt{alergia} function is shown below in \refcode{lst:alergia}. The complete implementation is available in the accompanying repository and is not reproduced as a single listing because it also contains validation, output formatting, tracking and method-specific control logic.
-
-\begin{code}
-\begin{minted}[firstnumber=last]{python3}
->>> final_matrix, final_states, tracking = pm.alergia(
-... transition_matrix=transition_matrix,
-... states=states,
-... alphabet=alphabet,
-... alpha=alpha,
-... output_level="Suppressed",
-... method="carrasco",
-... )
-\end{minted}
-\caption{Example usage of the \texttt{alergia} function.}\label{lst:alergia}
-\end{code}
-
-The function returns three objects:
-
-\begin{enumerate}
-\item the final transition count matrix representing the learned DFA\@;
-\item the ordered state set of the learned DFA\@; and
-\item a dictionary containing information about the learning process.
-\end{enumerate}
-
-The tracking dictionary records the initial and final numbers of states, the number of candidate merges assessed, the number of successful merges initiated by the main learning procedure, and the numbers of recursive merge attempts and failures. Returning this information supports diagnostic analysis without changing the learned automaton.
-
-The final transition count matrix can then be transformed into a probability transition matrix, representing the resulting PDFA\@.

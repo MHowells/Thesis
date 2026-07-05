@@ -7,10 +7,10 @@ Given that this research is based on historic observational data from the health
 A PDFA $\mathcal{A}$, can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$) where:
 \begin{itemize}
     \item $\mathcal{Q}$ is a finite set of states with state $q_i \in \mathcal{Q}, \forall i \in \mathbb{N}_{\geq0}$.
-    \item $\mathit{Z}$ is an alphabet with letters $z \in \mathcal{Z} \cup \{\tau\}$, where $\tau$ denotes the terminating letter of a sequence.
-    \item $\nu : Q \times \mathcal{Z} \to Q$ is the deterministic transition function, where $\nu(q_i, z) = q_j$ denotes a transition from state $q_i$ to state $q_j$ on reading symbol $z$. For each state-symbol pair $(q_i, z)$, there is at most one possible successor state.
+    \item $\mathit{Z}$ is an alphabet with letters $z \in \mathit{Z} \cup \{\tau\}$, where $\tau$ denotes the terminating letter of a sequence.
+    \item $\nu : Q \times \mathit{Z} \to Q$ is the deterministic transition function, where $\nu(q_i, z) = q_j$ denotes a transition from state $q_i$ to state $q_j$ on reading symbol $z$. For each state-symbol pair $(q_i, z)$, there is at most one possible successor state.
     \item $q_0 \in \mathcal{Q}$ is the initial state.
-    \item $\pi(q_i, z) \in [0, 1]$ is a probabilistic transition function that maps transition to the probability it can be taken.
+    \item $\pi(q_i, z) \in [0, 1]$ is a probabilistic transition function that maps every transition $\nu$ to the probability it can be taken.
     \item $\pi_\tau(q_i)$ is a function that assigns each state a probability to be final.
 \end{itemize}
 
@@ -249,7 +249,7 @@ The non-deterministic state pairs produced are thus, $q_1$ and $q_4$, and $q_0$ 
 
 Since all successor states of state $q_0$ have been evaluated, the algorithm moves on to $q_1$. The first state considered for compatibility with state $q_1$ is state $q_2$. Again, following the aforementioned procedure, it can be seen that Hoeffding's bound is satisfied for this pair. Once again, this merge produces a non-deterministic state pair, $q_3$ and $q_5$. However, this time, Hoeffding's bound holds for the non-deterministic pair, allowing the states to be merged. As a result, the tree thus becomes deterministic, as shown in Figure~\ref{ppta_merge_three}.
 
-\begin{figure}[H]
+\begin{figure}[]
     \begin{center}
         \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_pta_recursive_merge.pdf}
     \end{center}
@@ -258,7 +258,7 @@ Since all successor states of state $q_0$ have been evaluated, the algorithm mov
 
 ALERGIA terminates when there are no more possible merges according to the compatibility function, producing the final target PDFA\@. At this point, the automaton is as generalised as possible according to the order of which merging was considered. Continuing the algorithm from Figure~\ref{ppta_merge_three}, it can be shown that the original PTA shown in Figure~\ref{ppta} is generalised to the PDFA shown in Figure~\ref{pdfa}.
 
-\begin{figure}[H]
+\begin{figure}[]
     \centering
     \begin{subfigure}{1.0\linewidth}
         \centering

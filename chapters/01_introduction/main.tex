@@ -59,7 +59,7 @@ Operational Research and Management Sciences (OR/MS) methods are well suited to 
 
 However, no single modelling method is likely to be sufficient to capture the full complexity of the problem. For example, system dynamics (SD) models are well suited to representing population-level dynamics and changes over time. Discrete event simulation (DES) models on the other hand, are better suited to representing individual patient-level processes, and capturing stochastic pathway behaviours. Data-driven pathway modelling can also be used to help learn the patient pathways from patient-level data, and capture the complexity and variability of real-world patient pathways. Therefore, a hybrid modelling approach that combines these methods may be necessary to capture the full range of dynamics at play.
 
-This thesis develops a data-driven hybrid simulation framework that integrates SD, DES, and grammatical inference. The framework links community-level MSK burden and referral demand with patient-level T\&O pathways, while using probabilistic deterministic finite automata learned from historical activity data to represent pathway routing within the secondary-care simulation. A conceptual overview of the framework is shown in Figure~\ref{fig:hybrid-framework-overview}.
+This thesis develops a data-driven sequential~\citep{brailsford2019hybrid} hybrid simulation framework that integrates SD, DES, and grammatical inference. The framework links community-level MSK burden and referral demand with patient-level T\&O pathways, while using probabilistic deterministic finite automata learned from historical activity data to represent pathway routing within the secondary-care simulation. A conceptual overview of the framework is shown in Figure~\ref{fig:hybrid-framework-overview}.
 
 \input{chapters/01_introduction/bin/framework}
 
@@ -77,7 +77,7 @@ The hybrid structure links the three modelling layers. The SD component generate
 
 \section{Research Questions}
 
-The overall aim of this thesis is to develop and apply a hybrid simulation framework for investigating how changes in community musculoskeletal demand, referral access, patient cohort composition, and service capacity influence patient flow through T\&O services. This research is based around the central research question of:
+The overall aim of this thesis is to develop and apply a hybrid modelling framework for investigating how changes in community musculoskeletal demand, referral access, patient cohort composition, and service capacity influence patient flow through T\&O services. This research is based around the central research question of:
 
 \newpage
 

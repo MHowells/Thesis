@@ -25,13 +25,15 @@ With all necessary prerequisites set up, the \texttt{alergia} function can then 
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
->>> alergia(
+>>> transitions, states, tracking = pl.alergia(
 ...     transition_matrix=t_matrix, 
 ...     states=states, 
 ...     alphabet=alphabet, 
 ...     alpha=0.2
 ... )
-(array([[[ 0, 30,  0,  0],
+
+>>> transitions
+array([[[ 0, 30,  0,  0],
          [ 0,  0, 15,  0],
          [ 0,  0,  5,  0],
          [ 0,  0,  0,  0]],
@@ -44,16 +46,35 @@ With all necessary prerequisites set up, the \texttt{alergia} function can then 
         [[ 0,  0,  0,  0],
          [ 0,  0,  0,  0],
          [ 0,  0,  2,  0],
-         [ 0,  0,  0,  0]]]),
- ['*', 0, 1, 3],
- {'initial_states': 8,
-  'final_states': 4,
-  'attempted_merges': 16,
-  'successful_merges': 3,
-  'recursive_merge_attempts': 5,
-  'recursive_merge_failures': 2})
+         [ 0,  0,  0,  0]]])
+
+>>> states
+['*', 0, 1, 3]
+
+>>> tracking
+{'initial_states': 8,
+ 'final_states': 4,
+ 'attempted_merges': 16,
+ 'successful_merges': 3,
+ 'recursive_merge_attempts': 5,
+ 'recursive_merge_failures': 2}
 \end{minted}
 \caption{Running the ALERGIA algorithm using the example model.}\label{lst:toyalergia}
 \end{code}
 
-As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the PDFA\@. It also matches the PDFA shown in Figure~\ref{pdfa}. This agreement demonstrates that the Python implementation reproduces the state merging calculations earlier in this chapter.
+As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the DFA\@. Using the code in~\ref{lst:plotalergia}, the learned PDFA can be visualised, that matches the PDFA shown in Figure~\ref{pdfa}. This agreement demonstrates that the Python implementation reproduces the state merging calculations earlier in this chapter.
+
+\begin{code}
+\begin{minted}[firstnumber=last]{python3}
+>>> pl.network_visualisation(
+...     learned_matrix, 
+...     learned_states, 
+...     alphabet, 
+...     filename="figs/example_pdfa", 
+...     save=True, 
+...     probabilities=True, 
+...     graph_format="pdf",
+... )
+\end{minted}
+\caption{Plotting the learned PDFA from the output of the ALERGIA algorithm.}\label{lst:plotalergia}
+\end{code}

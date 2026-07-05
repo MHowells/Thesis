@@ -88,32 +88,43 @@ The algorithm is then applied to this data set, using \texttt{method=``carrasco'
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
->>> carraco_sequences = ['110', '', '', '', '0', '', '00', '00', '', '', '', 
-    '10110', '', '', '100']
+>>> carraco_sequences = [
+...     '110', '', '', '', '0', '', '00', '00', 
+...      '', '', '', '10110', '', '', '100',
+... ]
 >>> carrasco_alphabet = pl.get_alphabet(carraco_sequences)
 >>> carrasco_states = pl.get_initial_states(carraco_sequences)
->>> carrasco_matrix = pl.get_transition_matrix(carraco_sequences, carrasco_alphabet)
->>> pl.alergia(
+>>> carrasco_matrix = pl.get_transition_matrix(
+...     carraco_sequences, 
+...     carrasco_alphabet,
+... )
+>>> transitions, states, tracking = pl.alergia(
 ...     transition_matrix=carrasco_matrix, 
 ...     states=carrasco_states, 
 ...     alphabet=carrasco_alphabet, 
 ...     alpha=0.8
 ...     method="carrasco"
 ... )
-(array([[[ 0, 15,  0],
+
+>>> transitions
+array([[[ 0, 15,  0],
          [ 0,  6,  0],
          [ 0,  4,  0]],
  
         [[ 0,  0,  0],
          [ 0,  0,  4],
-         [ 0,  0,  2]]]),
- ['*', 0, 2],
- {'initial_states': 12,
-  'final_states': 3,
-  'attempted_merges': 7,
-  'successful_merges': 3,
-  'recursive_merge_attempts': 3,
-  'recursive_merge_failures': 0})
+         [ 0,  0,  2]]])
+
+>>> states
+['*', 0, 2]
+
+>>> tracking
+{'initial_states': 12,
+ 'final_states': 3,
+ 'attempted_merges': 7,
+ 'successful_merges': 3,
+ 'recursive_merge_attempts': 3,
+ 'recursive_merge_failures': 0}
 \end{minted}
 \caption{Running the ALERGIA algorithm on the data from \citet{carrasco1994learning}.}\label{lst:carrasco}
 \end{code}
@@ -150,32 +161,44 @@ Using the code in \refcode{lst:arnolds}, the final transition count matrix produ
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
->>> arnolds_sequences = ["AB", "ABA", "ABB", "ABCA", "AC", "ACC", "BA", "BAA", "BC", "BCA"]
+>>> arnolds_sequences = [
+...     "AB", "ABA", "ABB", "ABCA", "AC", 
+...     "ACC", "BA", "BAA", "BC", "BCA",
+... ]
 >>> arnolds_alphabet = pl.get_alphabet(arnolds_sequences)
 >>> arnolds_states = pl.get_initial_states(arnolds_sequences)
->>> arnolds_matrix = pl.get_transition_matrix(arnolds_sequences, arnolds_alphabet)
->>> pl.alergia(
+>>> arnolds_matrix = pl.get_transition_matrix(
+...     arnolds_sequences,
+...     arnolds_alphabet,
+... )
+>>> transitions, states, tracking = pl.alergia(
 ...     transition_matrix=arnolds_matrix, 
 ...     states=arnolds_states, 
 ...     alphabet=arnolds_alphabet, 
 ...     alpha=0.2, 
 ...     method="de_la_higuera",
 ... )
-(array([[[ 0, 10],
+
+>>> transitions
+array([[[ 0, 10],
          [ 0, 12]],
  
         [[ 0,  0],
          [ 0,  9]],
  
         [[ 0,  0],
-         [ 0,  6]]]),
- ['*', 0],
- {'initial_states': 15,
-  'final_states': 2,
-  'attempted_merges': 3,
-  'successful_merges': 3,
-  'recursive_merge_attempts': 3,
-  'recursive_merge_failures': 0})
+         [ 0,  6]]])
+
+>>> states
+['*', 0]
+
+>>> tracking
+{'initial_states': 15,
+ 'final_states': 2,
+ 'attempted_merges': 3,
+ 'successful_merges': 3,
+ 'recursive_merge_attempts': 3,
+ 'recursive_merge_failures': 0}
 \end{minted}
 \caption{Running the ALERGIA algorithm on the data from \citet{arnolds2018improving}.}\label{lst:arnolds}
 \end{code}
@@ -234,7 +257,7 @@ Using \texttt {method=``de\_la\_higuera''}, the red-blue procedure is applied to
 
 \begin{code}
 \begin{minted}[firstnumber=last]{python3}
->>> pl.alergia(
+>>> transitions, states, tracking = pl.alergia(
 ...     transition_matrix=higuera_matrix, 
 ...     states=higuera_states, 
 ...     alphabet=higuera_alphabet, 
@@ -249,20 +272,26 @@ Hoeffding Bound satisfied for (0, 11)
 Recursively merged states. Successfully merged (0, 11)
 Hoeffding Bound satisfied for (0, 13)
 Recursively merged states. Successfully merged (0, 13)
-(array([[[   0, 1000,    0],
+
+>>> transitions
+array([[[   0, 1000,    0],
          [   0,  371,    0],
          [   0,   79,    0]],
  
         [[   0,    0,    0],
          [   0,    0,  361],
-         [   0,   39,    0]]]),
- ['*', 0, 2],
- {'initial_states': 39,
-  'final_states': 3,
-  'attempted_merges': 4,
-  'successful_merges': 3,
-  'recursive_merge_attempts': 3,
-  'recursive_merge_failures': 0})
+         [   0,   39,    0]]])
+
+>>> states
+['*', 0, 2]
+
+>>> tracking
+{'initial_states': 39,
+ 'final_states': 3,
+ 'attempted_merges': 4,
+ 'successful_merges': 3,
+ 'recursive_merge_attempts': 3,
+ 'recursive_merge_failures': 0}
 \end{minted}
 \caption{Running the ALERGIA algorithm on the data from \citet{higuera2010grammatical}.}\label{lst:higuera}
 \end{code}

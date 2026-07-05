@@ -71,7 +71,7 @@ The depth of a node represents the number of activities within the corresponding
 
 Transition probabilities can be estimated from the observed frequencies of pathways passing through each node and edge, producing a Probabilistic Prefix Tree Acceptor (PPTA). This representation provides the initial probabilistic structure from which the PDFA models developed in the following chapter are learned.
 
-A PTA was constructed for each subspecialty to illustrate the observed structure of the elective pathways. Figure~\ref{fig:shoulderpta} presents the PTA for the shoulder and elbow subspecialty, showing how the recorded pathways branch according to successive patient activities.
+A PTA was constructed for each subspecialty to illustrate the observed structure of the elective pathways. Figure~\ref{fig:shoulderpta} presents the PTA for the shoulder and elbow subspecialty, showing how the recorded pathways branch according to successive patient activities. Owing to the number and diversity of observed pathways, the individual states and transitions cannot be interpreted in detail at the scale shown. Instead, the figure illustrates the substantial branching and structural complexity that arise when each observed prefix is represented. This raises an important question of representation, where a model that preserves all observed pathway detail is difficult to interpret and use directly for subsequent simulation. The PDFA models developed in the following chapter address this issue by providing a more parsimonious probabilistic representation of the observed pathways.
 
 \begin{figure}[p]
     \centering

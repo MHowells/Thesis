@@ -10,7 +10,11 @@ Given a PDFA, the probability of a given sequence or a pattern within a sequence
 A sequence $\omega$ is defined as a string of consecutive symbols $<x_1 \cdots x_l>$ where $x_i \in \mathit{Z}$ and $l$ is the length of the sequence. The probability of a sequence $\omega$ is calculated as the product of the transition probabilities along the sequence's path through the states of the PDFA\@. This can be expressed as:
 
 \begin{equation}
-    p(\omega) = \pi(q_0, x_1) \cdot \pi(q_{n_{x_1}}, x_2) \cdots \pi(q_{n_{l-1}}, x_l) \cdot \pi_\tau(q_{n_l})
+\begin{aligned}
+p(\omega)
+&= \pi(q_0, x_1) \cdot \pi(q_{n_1}, x_2) \cdots \pi(q_{n_{\ell-1}}, x_\ell) \cdot \pi_\tau(q_{n_\ell}) \\
+&= \left( \prod_{i=1}^{\ell} \pi(q_{n_{i-1}}, x_i) \right) \pi_\tau(q_{n_\ell}),
+\end{aligned}
 \end{equation}
 
 Here, $q_{n_{x_i}}$ is the state that is reached after reading the symbol $x_i$ from the preceding state $q_{n_{x_{i-1}}}$, with $q_0$ being the initial state. Analogously, this can also be represented as the product of the entries of the transition matrix $M$ for the sequence $\omega$.
@@ -26,7 +30,7 @@ A pattern $\phi$ is a subsequence of a sequence $\omega$, defined as a non-conse
 Consider the pattern $<x_1, x_2>$, a pair of states $q_i$ and $q_j$, and each non-delimiter $x$. The probability $F(q_i, q_j, x)$ of a random path starting at $q_i$ and ending at $q_j$, containing exactly one occurrence of $x$ as the last symbol in the path is calculated as:
 
 \begin{equation}\label{patternprob}
-    F(q_i, q_j, x) = \sum_{z \in \mathcal{Z}\backslash\{x\}}(\pi(q_i, z) \cdot F(q_{n_{z}}, q_j, x)) + \begin{cases}
+    F(q_i, q_j, x) = \sum_{z \in \mathit{Z}\backslash\{x\}}(\pi(q_i, z) \cdot F(q_{n_{z}}, q_j, x)) + \begin{cases}
                \pi(q_i, x), & \text{if $q_{n_{x}} = q_j$},\\
                0, & \text{otherwise}.
            \end{cases}
@@ -161,7 +165,7 @@ In the context of using a PDFA as a generative model for patient pathways, the i
 
 In reality, the heterogeneity of patient pathways means that patients may follow pathways that differ from those observed in previous years, or in this case, from those present in the training data. The probability mass of unseen strings can therefore provide insight into the extent to which the PDFA is able to balance the need to capture the observed pathways in the training data, while also being able to generate novel pathways that may be relevant to future patients.
 
-\subsection{Significant Sequences}\label{subsec:significant}
+%\subsection{Significant Sequences}\label{subsec:significant}
 
 %\begin{itemize}
 %    \item Given maximum length $l$, we can enumerate pathways having length 1, 2, ..., $l$.

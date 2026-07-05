@@ -1,4 +1,17 @@
-\subsection{Differential Equations}\label{sec:diff_eqs}
+\subsection{Model Formulation}\label{sec:diff_eqs}
+
+The system dynamics component represents the population with musculoskeletal clinical need using three stocks: $P_L(t)$, $P_M(t)$, and $P_H(t)$, representing individuals with Low, Medium, and High severity conditions at time $t$ respectively. These stocks provide an abstract representation of clinical severity and anticipated pathway complexity, rather than a direct clinical measure of disease severity. Figure~\ref{fig:stock_flow} presents the stock-and-flow structure of the system dynamics component, including the progression between severity groups and the referral flows to secondary care.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{chapters/05_simulation/figures/SD_stock_flow.pdf}
+    \caption{Stock-and-flow structure of the system dynamics component. The model represents the population with musculoskeletal clinical need across Low, Medium, and High severity stocks.}
+    \label{fig:stock_flow}
+\end{figure}
+
+We consider a patient of Low severity to be one with a mild condition that likely requires minimal intervention, resulting a less `complex' treatment pathway when they are referred to secondary care. Conversely, a patient of High severity is one with a severe condition that likely requires significant intervention, resulting in a more `complex' treatment pathway when they are referred to secondary care. A more complex treatment pathway may involve multiple consultations in outpatients, and potentially at least one surgical intervention, whereas a less complex treatment pathway may involve only one or two outpatient consultations and no surgical intervention.
+
+Together, these cohorts provide a population-level representation of variation in musculoskeletal clinical need and anticipated pathway complexity. They form the basis for modelling changes in community burden, referral to secondary care, and the composition of demand subsequently entering the discrete-event simulation component. 
 
 The evolution of the three severity stocks is represented using a system of ordinary differential equations. Let $N_U(t)$ denote the total population with musculoskeletal clinical need at time $t$, such that
 \begin{equation}

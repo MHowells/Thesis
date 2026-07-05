@@ -115,6 +115,7 @@
 \usepackage{boldline} 
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage{colortbl}
 \usepackage{longtable}
 \usepackage{makecell}
 \usepackage{stackengine}
@@ -128,6 +129,13 @@
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{ragged2e}
+
+
+\newcommand{\lightrowrule}{%
+    \arrayrulecolor{black!40}%
+    \specialrule{0.3pt}{0pt}{0pt}%
+    \arrayrulecolor{black}%
+}
 
 % Custom listings style for search strings
 \lstdefinestyle{searchstring}{
@@ -345,6 +353,12 @@ numbers=none
 \definecolor{keywordcolor1}{RGB}{9, 130, 39}
 \definecolor{keywordcolor2}{RGB}{1, 1, 190}
 \definecolor{keywordcolor3}{RGB}{255, 0 255}
+
+
+% Allow figures to share pages with text more readily
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
 
 
 \usepackage[toc,page]{appendix}
