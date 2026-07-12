@@ -1,0 +1,105 @@
+\section{Software, Reproducibility and Reuse}\label{sec:reproducibility}
+
+As discussed in Section~\ref{sec:considerations}, transparency in a hybrid simulation study requires more than making the principal model code available. The software and supporting artefacts required to reconstruct the SD component, DES component, interface logic, experimental scenarios and reported results must also be identified. In this section, reproducibility refers to the ability to regenerate the reported results using the supplied code and data \citep{heather2025reproducibility}, while reuse refers to the ability to inspect, modify and understand the software so it can be modified or extended \citep{omfreusability}. This section describes the arrangements used to support both.
+
+Reproducibility is particularly important in this research because the reported results depend on a sequence of computational steps across the SD and DES components and the interface between them. Maintaining a reproducible workflow preserves a record of how the model was configured and analysed, allowing the experiments to be revisited, explained and modified without reconstructing earlier decisions. It also allows others to inspect whether the implementation corresponds with the methods described in the thesis, regenerate the reported outputs and identify errors or inconsistencies before they are carried into subsequent research. Reproducibility therefore supports the rigour, transparency and trustworthiness of the study, while also making it easier to respond to revisions or undertake further analyses as the research develops \citep{alston2021beginner}.
+
+Reuse also extends the value of the research beyond the application considered in this thesis. The individual components, interface structure and experimental workflow may be adapted to examine related healthcare pathways, alternative populations or different service configurations, reducing the need for future researchers to reconstruct the complete modelling framework from the outset. Additionally, where certain parameters or assumptions are uncertain, the ability to inspect and modify the model allows alternative values to be explored without requiring access to the original research team. 
+
+The hybrid simulation model was implemented in Python, a Free and Open-Source Software (FOSS) programming language widely used in scientific computing and data analysis. Using a common programming environment allowed the SD and DES components, together with the code linking them, to be maintained within the same codebase. It also permits the model implementation to be inspected and modified without access to proprietary simulation software.
+
+The use of a FOSS programming language such as Python nevertheless presents some challenges, particularly concerning the programming expertise required to implement and maintain the model \citep{palmer2023implementing}. This may form a barrier to its use by researchers and healthcare professionals without the necessary technical experience or resources. In order to mitigate this, the \textit{Sharing Tools and Artefacts for Reusable Simulations} (STARS) framework \citep{monks2025towards} was used to guide the organisation, documentation and sharing of the associated Python artefacts.
+
+The essential and optional STARS components, together with their implementation in this study, are summarised in Table~\ref{tab:stars}. STARS was developed for healthcare DES models, but its principles also apply to the present hybrid model. For this study, the term `DES software' in the original framework has therefore been replaced with `Simulation software'.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{p{0.12\textwidth} p{0.36\textwidth} p{0.42\textwidth}}
+\toprule
+\multicolumn{2}{l}{\textbf{STARS Components}} &
+\textbf{Implementation} \\
+\midrule
+
+\textit{Essential}
+& \textit{1. Open Licence}
+& MIT \\
+
+& \textit{2. Dependency management}
+& conda, pip \\
+
+& \textit{3. Simulation software}
+& SciPy (SD), Ciw (DES)\\
+
+& \textit{4. Code repository}
+& GitHub \\
+
+& \textit{5. Metadata}
+& \texttt{CITATION.cff}, ORCID \\
+
+& \textit{6. Minimum documentation}
+& \texttt{README.md} \\
+
+& \textit{7. Open science repository}
+& Zenodo \\[2pt]
+\lightrowrule\
+\textit{Optional}
+& \textit{8. Online coding environment}
+& Binder \\
+
+& \textit{9. Enhanced documentation}
+& Electronic Notebook \\
+
+& \textit{10. Documentation hosting}
+& \\
+
+& \textit{11. Model interface}
+& \\
+
+& \textit{12. Web app hosting}
+& \\
+
+\bottomrule
+\end{tabular}
+\caption{Application of the STARS framework to the simulation software.}
+\label{tab:stars}
+\end{table}
+
+While STARS provides a strong basis for reproducibility, \citet{heather2025reproducibility} found that adherance to the framework was not associated with reproducibility in practice. Their findings identified the completeness and consistency of the shared computational workflow as an additional requirement, including the provision of model parameters, scenario definitions and result-processing code. 
+
+Five principal recommendations arose from their study:
+
+\begin{enumerate}
+    \item Share code with an open licence.
+    \item Ensure that the parameters used in the study are correct.
+    \item Include code to calculate all required outputs.
+    \item Provide code for all scenarios and sensitivity analyses.
+    \item Include code to generate all tables, figures and other reported results.
+\end{enumerate}
+
+These recommendations were used alongside STARS to guide the preparation of the research software. The first overlaps directly with the open-licence component of STARS, while the remaining recommendations concern the completeness of the model parameters, experimental definitions, outputs and analysis code. The remainder of this section describes how the two sets of recommendations were applied.
+
+The source code is released under the MIT licence, which allows others to use, modify, and distribute the code with minimal restrictions. The computational environment is defined primarily through the conda \texttt{environment.yml} file, which records the Python version, required libraries and their versions. A corresponding \texttt{requirements.txt} file is provided as a secondary dependency specification for users installing the libraries through pip.
+
+The implementation of the simulation software has been described in detail in Sections~\ref{sec:sd_implementation} and \ref{sec:des_implementation}. In brief, the SD component was implemented using SciPy, while the DES component was implemented using Ciw. The two components are contained within separate modules, with further modules providing the interface between them, the experimental configurations and the processing of model outputs. This structure allows the components to be executed separately before they are combined within the hybrid model.
+
+The parameter values used in the experiments are defined within [ADD HERE], providing a common source for the values used by the SD and DES components. The scenario and sensitivity-analysis definitions are included within [ADD HERE], avoiding the need to reconstruct the experiments from their written descriptions. The codebase also contains the functions used to calculate the required model outputs, together with [ADD HERE] that process these outputs and generate the reported tables and figures. These artefacts provide the computational workflow linking the experimental inputs to the results presented in this thesis.
+
+Development was managed using Git, with the remote repository hosted on GitHub. Git records changes to the codebase and allows particular versions of the model to be identified. The version used for the final thesis experiments is recorded by the release tag [ADD HERE] and commit [ADD HERE]. This release was archived on Zenodo under DOI [ADD HERE]. GitHub therefore contains the developing codebase and its version history, while the Zenodo record preserves the fixed release corresponding to the results reported in this thesis. The archive supports the longer-term preservation and citation of the software, even where later changes are made to the GitHub repository.
+
+The software metadata are provided through a \texttt{CITATION.cff} file and the contributor ORCID identifiers. The \texttt{CITATION.cff} file provides information on how to cite the software, to allow for proper attribution and relevant signposting. The ORCID identifiers for the authors are included within the \texttt{README.md} file.
+
+The minimum documentation is provided through the \texttt{README.md} file.This gives an overview of the hybrid model, its intended purpose and the structure of the repository. It also describes how to create the computational environment, execute the model, select experimental scenarios and locate the generated results. The order in which the scripts should be executed is stated explicitly, together with the commands required to run them. The documentation also contains the licence, citation information, project funding and links to the archived release.
+
+The codebase extends on this by including Jupyter notebooks containing worked examples of the model structure, assumptions and implementation. These notebooks include code examples and visualisations intended to aid understanding of the individual components and their integration. They can be viewed through GitHub and executed remotely using Binder, which provides an online environment for running the notebooks without requiring a local installation.
+
+The long-term preservation of the codebase is ensured by archiving it on Zenodo, which provides a DOI for the codebase and ensures that it is publicly accessible and citable. The Zenodo archive includes the source code, documentation, and metadata, allowing for reproducibility and transparency in research.
+
+\citet{heather2025reproducibility} also identify several code-design practices that can enhance readability and reduce the time and effort required to reproduce a study. Repeated code was minimised through the use of common functions and classes, reducing the likelihood that the same parameter or operation is defined inconsistently in different parts of the codebase. The code follows the PEP 8 style guide (https://peps.python.org/pep-0008/), while docstrings follow the conventions set out in PEP 257 (https://peps.python.org/pep-0257/). Concise comments are also included where the purpose or operation of a section of code may not otherwise be clear.
+
+Randomness within the DES component was controlled using Ciw's random-seed functionality. When used with the archived software environment, these allow the same pseudo-random sequences to be generated for repeated executions of an experiment. Model outputs are saved to [ADD HERE] before the subsequent analysis is undertaken. Separating model execution from result processing allows tables and figures to be regenerated without rerunning the complete simulation and provides an intermediate record of the experimental results.
+
+The full set of recommendations proposed by \citet{heather2025reproducibility}, together with details of how they were addressed in this study, is provided in Appendix~[ADD HERE]. The arrangements described in this section cannot guarantee that the software will remain executable under every future operating system or library version. They do, however, identify the version used for the thesis experiments, record its computational environment, preserve the associated software and documentation, and provide the artefacts required to trace the reported results back to the experimental configurations from which they were produced.
+

@@ -1,0 +1,26 @@
+\subsection{Behavioural Assessment}\label{sec:sd_behaviour}
+
+The SD component was assessed using simplified scenarios designed to isolate the effects of deterioration and referral access. These checks considered whether the simulated stock and referral trajectories followed from the specified model equations and gatekeeping rules. They were not intended to demonstrate that the model can reproduce historical or future orthopaedic referral volumes.
+
+
+Figure~\ref{fig:sd_deterioration_behaviour} shows the effect of varying the deterioration interval when incidence, recovery, and referral flows are removed. Under these conditions, the total population with musculoskeletal clinical need remains constant, while individuals move from the Low to Medium and High severity stocks. Shorter deterioration intervals result in a more rapid reduction in the Low severity stock and a corresponding increase in the High severity stock. When deterioration is removed, the initial distribution between severity groups remains unchanged. This is consistent with the intended representation of deterioration within the SD component.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{chapters/05_simulation/figures/deterioration_step_size_stacked_stocks.pdf}
+    \caption{Effect of varying the deterioration interval on stock trajectories. Incidence, recovery, and deterioration flows are removed.}\label{fig:sd_deterioration_behaviour}
+\end{figure}
+
+Figure~\ref{fig:sd_strict_priority_thresholds} examines the strict severity-priority gatekeeping policy under alternative referral thresholds. Incidence, recovery, and deterioration flows are removed so that changes in the severity stocks arise only through referral. At a threshold of zero, no referrals are generated, and the severity stocks remain unchanged. Increasing the threshold increases the number of patients referred from the SD component and reduces the population remaining in the severity stocks. Where referral capacity is constrained, the High severity cohort receives referral access before the Medium- and Low severity cohorts. The resulting trajectories are consistent with the definition of the strict-priority policy and demonstrate the effect of changing referral access independently of the subsequent DES component.
+
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{chapters/05_simulation/figures/strict_priority_threshold_comparison.pdf}
+    \caption{Effect of varying the referral threshold on stock trajectories with strict priority gatekeeping. Incidence, recovery, and deterioration flows are removed.}\label{fig:sd_strict_priority_thresholds}
+\end{figure}
+
+Additional checks considered the effects of varying incidence, recovery, the presenting proportion, the initial severity composition, and alternative gatekeeping policies. Higher incidence increased the inflow to the Low severity stock, while higher recovery increased the outflow from that stock. For policies in which referral capacity is defined as a proportion of presenting demand, increasing the presenting proportion increased the resulting referral flows for a given stock configuration. The associated figures are provided in Appendix~\ref{app:sd_behaviour}.
+
+
+Together with the implementation-verification tests described above, these checks provide evidence that the SD component behaves consistently with its stated assumptions. The experimental scenarios presented in Chapter~\ref{chap:experiments} subsequently use the model to examine the implications of alternative deterioration and gatekeeping assumptions for referral demand and operational performance.

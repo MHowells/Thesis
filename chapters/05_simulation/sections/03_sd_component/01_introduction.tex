@@ -1,0 +1,11 @@
+\section{System Dynamics Component}\label{sec:system_dynamics}
+
+System dynamics (SD) emerged during the 1950s for industrial engineering, as an approach to study complex systems and their behaviour over time. By incorporating feedback loops, stocks and flow interactions and time delays, it allows us to gain insights into how various components influence each other and the system's overall behaviour~\cite{mustafee2010profiling}. 
+
+Stocks in SD models represent the accumulations of dynamic objects that flow through the system. These stocks change in quantity over time due to inflows and outflows. Flows, on the other hand, describe the movement of these objects over specific time periods in the model~\cite{mielczarek2016review}. 
+
+In this context, the SD component represents the population within the Cardiff and Vale of Glamorgan area with MSK clinical need who have not yet entered elective secondary orthopaedic care through a GP referral. Given the high-level nature of this analysis, SD is a suitable approach to capture the macro-level dynamics of the system and provide insights into the burden of MSK conditions in the population.
+
+The model represents changes in the community population with MSK clinical need, the proportion of each severity cohort presenting to a GP, and the allocation of available referral access across those cohorts. GP referrals form outflows from the SD component and provide the severity-specific demand passed to the DES\@. 
+
+The following subsections describe the population structure, the flows governing changes in clinical need, and the referral and gatekeeping framework. Parameter values, technical implementation, and verification are described separately in the following chapters.

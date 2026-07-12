@@ -1,0 +1,15 @@
+\section{Hybrid Model Operationalisation}\label{sec:hybrid_param}
+
+Having considered the parametrisation and implementation of the two simulation components separately, this section describes how the two components are operationally linked to form a single hybrid simulation model. The section is organised into three subsections:
+
+\begin{itemize}
+    \item Subsection~\ref{subsec:sd_des_arrivals} describes the conversion of system dynamics referral flows into discrete-event arrivals, including the representation of arrivals within each system dynamics time interval.
+    \item Subsection~\ref{sec:hybrid_warmup_time_scale} describes the warm-up period used to initialise the discrete-event simulation component, as well as the common time scale used by both simulation components.
+    \item Subsection~\ref{sec:sd_des_linkage_verification} describes the verification checks conducted to ensure that the hybrid model is implemented correctly, including the verification of the operational linkage between the two simulation components.
+\end{itemize}
+
+\input{chapters/06_parametrisation/sections/04_hybrid/01_linkage.tex}
+
+\input{chapters/06_parametrisation/sections/04_hybrid/02_warm_up.tex}
+
+\input{chapters/06_parametrisation/sections/04_hybrid/03_verification.tex}

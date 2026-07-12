@@ -1,0 +1,25 @@
+\subsection{Queueing Network Structure}
+
+The DES comprises a queueing network in which each node represents either an entry point to the model or an activity that may occur within an orthopaedic patient pathway. Patients arrive at one of the referral-entry nodes, are allocated to an orthopaedic subspecialty, and subsequently progress only through the activity nodes associated with that subspecialty.
+
+\subsubsection*{Network Nodes}
+
+%At each activity node, a patient may wait in a queue if service capacity is fully utilised, begin service when capacity becomes available, or, where a pre-operative assessment has expired before elective surgery has taken place, leave the current queue and return to pre-operative assessment. For this purpose, a pre-operative assessment is assumed to remain valid for 182 days following its completion.
+
+The network contains two dummy referral nodes. The first represents referrals entering the service from GPs, while the second represents referrals from other sources. These nodes are used to distinguish referral source, retain the initial severity cohort, and assign patients probabilistically to an orthopaedic subspecialty. They do not represent clinical activities and therefore do not generate treatment time or queueing delay.
+
+The remaining nodes represent the clinical activities contained within the observed elective pathways. A common set of activity labels is constructed from the union of the alphabets associated with the learned PDFAs. This set is then repeated for each modelled orthopaedic subspecialty. If there are $K$ subspecialties and $A$ distinct activity labels, the network therefore contains $2 + KA$ nodes: two referral-entry nodes and $A$ activity nodes for each subspecialty.
+
+This structure ensures that patients remain within separate subspecialty-specific activity blocks following their initial allocation. A patient assigned to one subspecialty is therefore routed only through the corresponding nodes for that subspecialty. The model can consequently apply subspecialty-specific service assumptions and pathway-routing logic while retaining a common network structure across the elective T\&O service.
+
+\subsubsection*{Service Distributions and Capacities}
+
+At each clinical activity node, patients may wait in a queue where all available servers are occupied. Once service capacity becomes available, the patient receives service before being routed to a subsequent activity or leaving the model.
+
+Service times at clinical activity nodes are deterministic and are specified separately for each activity-subspecialty combination. These values represent the assumed duration for which a patient occupies the corresponding service resource within the model. The service-time values used in the experiments are described in Chapter~\ref{sec:des_param}.
+
+Unless an activity is designated as an emergency activity, each clinical activity node is assigned a single server. Patients requiring the same activity within the same subspecialty therefore compete for a shared resource, generating queues and waiting times when demand exceeds the available capacity.
+
+Activities designated as emergency activities are assigned unconstrained service capacity, meaning that patients do not queue for the corresponding activity. This assumption represents a simplified treatment of emergency activity within the elective pathway model and does not imply that emergency care is unconstrained in practice. It means that an emergency activity is logged within a patient's pathway, but it does not contribute to the time taken for the patient to progress through the pathway. Service-time assumptions continue to apply at these nodes, but their capacity does not generate waiting-time pressure within the model.
+
+The resulting queueing network provides the operational structure through which referral demand, subspecialty allocation, pathway routing, and service capacity interact. The following subsection describes how the learned PDFA models are used to determine each patient's progression between activity nodes, including the treatment of pre-operative assessment expiry.

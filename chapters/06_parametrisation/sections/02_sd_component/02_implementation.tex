@@ -1,0 +1,163 @@
+\subsection{Model Implementation}\label{sec:sd_implementation}
+
+The SD component was implemented in Python using a class-based structure. Numerical computation was carried out using \texttt{numpy}, while the system of ordinary differential equations defined in Section~\ref{sec:diff_eqs} was solved using the \texttt{odeint} function from the \texttt{scipy.integrate} module. The model was represented by an \texttt{SD} class, which stored the initial severity-stock values, model inputs, time-dependent functions, and simulated referral flows.
+
+
+%\begin{code}
+%\begin{minted}[firstnumber=last]{Python3}
+%>>> import numpy as np
+%>>> from scipy.integrate import odeint 
+%
+%LOW = 0
+%MEDIUM = 1
+%HIGH = 2
+%
+%>>> class SD:
+%...     """
+%...     A class to hold the SD component.
+%...     """
+%\end{minted}
+%\end{code}
+
+On initialisation, the class received a population function, an initial proportion of the population with musculoskeletal clinical need, the initial severity-stock proportions, a gatekeeping function, a presenting proportion, and functions representing deterioration, incidence, and recovery. The initial population with musculoskeletal clinical need was calculated by applying the specified proportion to the population at $t = 0$, before being divided across the three severity stocks according to the initial severity proportions.
+
+The population, incidence, recovery, deterioration, and gatekeeping inputs were implemented as callable functions. This allowed the same SD structure to be used with either constant or time-varying assumptions. In particular, helper functions were used to construct piecewise-constant population, incidence, and recovery functions from sequences of values and associated durations. This allowed input values to change across successive periods of the simulation horizon without altering the underlying system of equations.
+
+
+%\begin{code}
+%\begin{minted}[firstnumber=last]{Python3}
+%...     def __init__(
+%...         self,
+%...         population_function,
+%...         initial_unwell_proportion,
+%...         unwell_splits,
+%...         gatekeeping_function,
+%...         presenting_proportion,
+%...         deterioration_function,
+%...         incidence_function,
+%...         recovery_function,
+%...     ):
+%...         (
+%...             initial_unwell_proportion,
+%...             unwell_splits,
+%...         ) = validate_initial_state_inputs(
+%...             initial_unwell_proportion,
+%...             unwell_splits,
+%...         )
+%... 
+%...         w = unwell_splits
+%...         self.population_size = population_function
+%...         unwell_pop = self.population_size(t=0) * initial_unwell_proportion
+%...         self.P = [
+%...             unwell_pop * w[0], 
+%...             unwell_pop * w[1], 
+%...             unwell_pop * w[2]
+%...         ]
+%...         self.presenting_proportion = presenting_proportion
+%...         self.gatekeeping_function = gatekeeping_function
+%...         self.deterioration_rate = deterioration_function
+%...         self.incidence_rate = incidence_function
+%...         self.recovery_rate = recovery_function
+%...         self.time = np.array([0])
+%...         self.lambdas = None
+%\end{minted}
+%\end{code}
+
+During numerical solution, the current values of the Low, Medium, and High severity stocks were supplied to the selected gatekeeping function, which returned the corresponding severity-specific referral flows. The population, deterioration, incidence, and recovery functions were then evaluated at the current simulation time. Where the deterioration function returned a single value, this rate was applied to both severity transitions. Where it returned two values, the Low-to-Medium and Medium-to-High deterioration rates were specified separately. The resulting rates of change in the three severity stocks were then returned to the numerical solver.
+
+
+%\begin{code}
+%\begin{minted}[firstnumber=last]{Python3}
+%...     def differential_equations(
+%...         self,
+%...         y,
+%...         time_domain,
+%...     ):
+%...         P_low, P_medium, P_high = y
+%...         N_current = P_low + P_medium + P_high
+%...         all_stocks = [P_low, P_medium, P_high]
+%... 
+%...         if N_current == 0:
+%...             return 0, 0, 0
+%... 
+%...         current_population = max(
+%...             self.population_size(t=time_domain), 
+%...             0,
+%...         )
+%...         
+%...         lambdas = self.gatekeeping_function(
+%...             stocks=all_stocks,
+%...             population=N_current,
+%...             presenting_proportion=self.presenting_proportion,
+%...             t=time_domain,
+%...         )
+%... 
+%...         deterioration = self.deterioration_rate(t=time_domain)
+%... 
+%...         if np.isscalar(deterioration):
+%...             low_to_medium_rate = deterioration
+%...             medium_to_high_rate = deterioration
+%...         else:
+%...             low_to_medium_rate, medium_to_high_rate = deterioration
+%... 
+%...         dP_lowdt = (
+%...             -lambdas[LOW]
+%...             - (low_to_medium_rate * P_low)
+%...             - self.recovery_rate(
+%...                 t=time_domain, 
+%...                 stock_size=N_current,
+%...             )
+%...             + self.incidence_rate(
+%...                 t=time_domain, 
+%...                 population_size=current_population
+%...             )
+%...         )
+%... 
+%...         dP_mediumdt = (
+%...             (low_to_medium_rate * P_low)
+%...             - (medium_to_high_rate * P_medium)
+%...             - lambdas[MEDIUM]
+%...         )
+%... 
+%...         dP_highdt = (
+%...             (medium_to_high_rate * P_medium)
+%...             - lambdas[HIGH]
+%...         )
+%...         return dP_lowdt, dP_mediumdt, dP_highdt
+%\end{minted}
+%\end{code}
+
+Following solution of the differential equations, the gatekeeping function was evaluated over the complete stock trajectories. This produced the time-varying referral flows for each severity cohort, which were retained alongside the simulated stock values for subsequent analysis and for transfer to the DES component.
+
+%\begin{code}
+%\begin{minted}[firstnumber=last]{Python3}
+%...     def solve(
+%...         self,
+%...         t,
+%...     ):
+%...         # Solve the SD over the relevant time domain
+%...         y = self.P
+%...         results = odeint(
+%...             self.differential_equations,
+%...             y,
+%...             t,
+%...         )
+%... 
+%...         P_low, P_medium, P_high = results.T
+%...         self.P[LOW] = np.append(self.P[LOW], P_low[1:])
+%...         self.P[MEDIUM] = np.append(self.P[MEDIUM], P_medium[1:])
+%...         self.P[HIGH] = np.append(self.P[HIGH], P_high[1:])
+%... 
+%...         # Extract the lambdas from the results
+%...         self.lambdas = self.gatekeeping_function(
+%...             stocks=[P_low, P_medium, P_high],
+%...             population=P_low + P_medium + P_high,
+%...             presenting_proportion=self.presenting_proportion,
+%...             t=t,
+%...         )
+%\end{minted}
+%\end{code}
+
+The gatekeeping policies were implemented separately from the \texttt{SD} class using a common function interface. Each policy received the current severity-stock values, total population with musculoskeletal clinical need, presenting proportion, and simulation time, and returned the resulting referral flows in Low, Medium, and High severity order. This allowed alternative gatekeeping policies to be substituted within the same SD model structure without modification to the differential-equation solver.
+
+The SD class and gatekeeping policies were maintained as separate modules within the same Python package. This helped to ensure that the SD component and gatekeeping policies could be developed and tested independently, while still allowing the SD component to be used with any of the implemented gatekeeping policies.

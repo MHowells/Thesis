@@ -1,0 +1,169 @@
+\subsection{Model Inputs and Parametrisation}\label{sec:sd_inputs}
+
+The parametrisation of the SD component specifies the initial state of the model and the inputs governing changes in the severity stocks over time. Population estimates, prevalence, incidence, and recovery are informed by published demographic and epidemiological data. By contrast, the presenting proportion and deterioration transitions cannot be identified directly from local data and are treated as modelling assumptions. The values used in individual experimental scenarios are described in the experimental chapter.
+
+\subsubsection*{Simulation Time Horizon}
+
+The SD component was simulated over a five-year time horizon, in order to capture the medium-term dynamics of the system. The five-year period was chosen to balance the need for a sufficiently long time horizon to observe the effects of the modelled processes, while also remaining within a timeframe where the underlying assumptions and parameter estimates are likely to remain valid.
+
+The model outputs were evaluated at 100,001 equally spaced time points, including the beginning and end of the simulation, corresponding to 100,000 intervals across the five-year period. These time points defined the values at which the stock populations and referral flows were recorded, while the underlying differential equations were solved using numerical integration methods.
+
+\subsubsection*{Population Estimates}
+
+Let $N_{\mathrm{pop}}(t)$ denote the total population of the Cardiff and Vale of Glamorgan area at time $t$. This population is taken from mid-year population estimates for the Cardiff and Vale of Glamorgan local authorities, which are published by the UK's Office for National Statistics (ONS) \citep{ons2023population}. Where a dynamic population is considered, changes in population size over time are modelled, otherwise, the initial population $N_{\mathrm{pop}}(0)$ provides a static population for the model.
+
+For the scenarios considered in this thesis, the mid-year population estimates for 2022 are used, in order to align with the end of the T\&O activity data period provided by the health board. The total population of the Cardiff and Vale of Glamorgan area for this year was estimated to be 492,315, with 359,824 from Cardiff and 132,491 from the Vale of Glamorgan. The population was assumed to be static over the modelled period, with no births, deaths, or migration considered. This assumption is considered reasonable for the purposes of this model, given that the modelled period of five years is relatively short in comparison to the timeframes over which significant population changes would be expected to occur. 
+
+\subsubsection*{Prevalence, Incidence, and Recovery}
+
+Prevalence and incidence estimates for musculoskeletal (MSK) conditions were obtained from the Institute for Health Metrics and Evaluation's Global Burden of Disease (GBD) Study 2023 \citep{gbdresults}. The GBD is a comprehensive global epidemiological study that quantifies the impact of diseases, injuries and risk factors on population health, using metrics such as prevalence, incidence, and Disability-Adjusted Life Years (DALYs). It provides estimates across countries, age groups and time periods. The burden of MSK conditions in the GBD study encompasses six subcategories: rheumatoid arthritis, osteoarthritis, low back pain, neck pain, gout, and a residual category of other musculoskeletal conditions.
+
+Since no equivalent GBD estimate is available directly for Cardiff and Vale, a two-stage approach is adopted. Firstly, national-level epidemiological rates for Wales are derived using GBD Wales epidemiological counts together with the corresponding GBD Wales population denominators, in order to preserve internal consistency between the epidemiological parameters. Secondly, these national-level rates are then transferred to the Cardiff and Vale of Glamorgan area, using the local population estimates from the ONS \citep{ons2023population}. This assumes that the epidemiological rates for MSK conditions are spatially uniform across Wales. It is acknowledged that this assumption may not hold in practice, as there may be regional variations in the prevalence and incidence of MSK conditions due to factors such as socioeconomic status, and access to healthcare services. However, in the absence of more granular data, this approach provides a reasonable estimate for the parameters needed to populate the model.
+
+Let $Prev^{\mathrm{Wales}}_t$, $Inc^{\mathrm{Wales}}_t$, and $N^{\mathrm{Wales}}_t$ denote the prevalence count, incidence count, and population estimate respectively from the GBD estimates for Wales in year $t$. The annual national-level prevalence and incidence rates are then calculated as follows:
+
+\begin{equation}
+    r^{\mathrm{Prev}}_t = \frac{Prev^{\mathrm{Wales}}_t}{N^{\mathrm{Wales}}_t}
+\end{equation}
+
+\begin{equation}
+    i^{\mathrm{Inc}}_t = \frac{Inc^{\mathrm{Wales}}_t}{N^{\mathrm{Wales}}_t}
+\end{equation}
+
+The annual recovery rate was estimated by balancing the observed change in prevalence with the estimated number of incident cases:
+
+\begin{equation}
+    r^{\mathrm{Rec}}_t = \frac{Prev^{\mathrm{Wales}}_{t-1} + Inc^{\mathrm{Wales}}_t - Prev^{\mathrm{Wales}}_t}{Prev^{\mathrm{Wales}}_{t-1}}
+\label{eq:recovery_rate}
+\end{equation}
+
+These rates are then transferred to the Cardiff and Vale of Glamorgan area by multiplying them by the local population size, $N_{\mathrm{pop}}(t)$, to obtain the corresponding counts for the area. 
+
+The incidence function $I(t)$ defines the inflow of newly arising MSK cases into the system. In annual terms, this is obtained by applying the national-level incidence rate to the Cardiff and Vale population. Where the model is implemented on a daily timescale, the annual incidence is divided by 365 in order to obtain an average daily inflow. This inflow is assumed to enter the Low severity stock, $P_L(t)$.
+
+Similarly, the recovery function $R(t,N_U(t))$ defines the outflow of patients from the system due to recovery. This is obtained by applying the national-level recovery rate to the Cardiff and Vale population, giving the number of patients that recover from their MSK condition each year. This is then converted to a daily recovery count by dividing by 365, which is used as the outflow from the Low severity stock, $P_L(t)$, in line with the simplified stock structure defined in the conceptual model.
+
+%Similarly, the recovery flow $R(t,N_U(t))$ defines the outflow of individuals from the community MSK population due to recovery. The annual recovery rate is estimated from the national-level prevalence balance in Equation~\ref{eq:recovery_rate}, rather than observed directly in the local data. In the implementation, this rate is applied to the current modelled population with MSK clinical need, $N_U(t)$, and converted to the corresponding daily recovery flow. This recovery flow is removed from the Low-severity stock, $P_L(t)$, in line with the simplified stock structure defined in the conceptual model.
+
+\subsubsection*{Initial Conditions and Severity Allocation}
+
+The initial total population with MSK clinical need was calculated by applying the estimated prevalence rate to the study-area population:
+\begin{equation}
+    N_U(0) = \pi_0 N_{\mathrm{pop}}(0).
+    \label{eq:initial_unwell_population}
+\end{equation}
+
+This population was then distributed across the Low, Medium, and High severity stocks using severity proportions $w_L$, $w_M$, and $w_H$, respectively, where
+\begin{equation}
+    w_L + w_M + w_H = 1.
+    \label{eq:severity_proportions}
+\end{equation}
+
+The initial stock values were therefore defined as
+\begin{align}
+    P_L(0) &= w_L N_U(0), \label{eq:initial_low_stock} \\
+    P_M(0) &= w_M N_U(0), \label{eq:initial_medium_stock} \\
+    P_H(0) &= w_H N_U(0). \label{eq:initial_high_stock}
+\end{align}
+
+Given how the severity stocks are defined, the initial severity proportions could not be directly derived from the prevalence data, and were instead treated as adjustable parameters. Depending on the scenario and gatekeeping policy being considered, the initial severity proportions could subsequently be back-calculated from the observed severity composition of the initial referral flows. The initial severity proportions calculated for each scenario is outlined in the following chapter.
+
+\subsubsection*{Presenting Proportion}
+
+The presenting proportion, $\rho$, represents the proportion of individuals with an MSK clinical need who are presumed to present to a GP on a given day. Condition-specific GP appointment counts were not available for Cardiff and Vale University Health Board. Instead, the potential scale of MSK-related appointments was informed by GP activity data, published at a local level by the Welsh Government~\citep{statswalesgps}, and by published estimates of the proportion of GP appointments that are for MSK conditions. These estimates vary across sources, and include values of up to 30\% from NHS England~\citep{nhsenglandmskhealth}, approximately one third from the British Orthopaedic Association~\citep{boapresenting}, 20\% to 30\% in sources cited by the Welsh Government~\citep{welshgovpresenting}, and 1 in 7 as estimated by Versus Arthritis~\citep{jordan2010annual}. 
+
+These sources indicate that MSK conditions account for a substantial proportion of primary care activity, but they do not provide a direct estimate of the daily probability that an individual with MSK clinical need presents to a GP. The presenting proportion is therefore treated as an explicit modelling assumption rather than a directly observed local parameter.
+
+For this research, the total number of daily GP appointments in Cardiff and Vale was calculated for the year 2022, to remain consistent with the other epidemiological parameters. A value of 30\% was used for the proportion of GP appointments attributable to MSK conditions. This value falls within the range reported in sources cited by the Welsh Government, is consistent with the upper estimate reported by NHS England, and is close to the approximately one-third estimate reported by the British Orthopaedic Association. It is also a more recent reference than the 1 in 7 reported by Versus Arthritis. It was therefore considered a reasonable reference assumption in the absence of an equivalent estimate derived directly for Cardiff and Vale.
+
+A total of 3,321,309 GP appointments were recorded for Cardiff and Vale in 2022. Applying the assumed MSK appointment share of 30\% gave an estimated 996,393 MSK-related appointments during the year, corresponding to an average of approximately 2,729 appointments per day. The daily presenting proportion was calculated by dividing this average by the initial population with MSK clinical need, $N_U(0)$:
+\begin{equation}
+\rho
+=
+\frac{0.30 \times 3{,}321{,}309}{365N_U(0)}
+=
+0.005521.
+\end{equation}
+
+The reference value therefore assumes that approximately 0.552\% of the population with MSK clinical need presents to primary care on an average day. Since the underlying activity data record appointments rather than unique individuals, they may include repeated attendances by the same person. The resulting value should consequently be interpreted as an approximation of daily presentation demand rather than a directly observed probability of individual presentation.
+
+\subsubsection*{GP Referral Flows}
+
+The number of referrals from primary care to the T\&O department at CVUHB was obtained from the health board's referral data. To estimate the aggregate relationship between MSK-related GP activity and referral to secondary orthopaedic care, the overlapping period from October 2021 to June 2022 was used. October 2021 was the earliest month for which GP appointment data were available within the StatsWales dataset, while June 2022 was the final month covered by the health board referral extract.
+
+Over this period, with the number of MSK GP appointments estimated as described above, the estimated total number of MSK GP appointments was 2,709 per working day. The average number of daily referrals to the T\&O department over the same period was approximately 15 referrals per day. The resulting proportion of MSK GP appointments that resulted in a referral to the T\&O department was therefore estimated as 0.55\%.
+
+
+\subsubsection*{Deterioration Assumptions}
+
+The transition rates $\delta_{LM}(t)$ and $\delta_{MH}(t)$ represent deterioration in MSK clinical need while individuals remain within the community model. Directly capturing this parameter from published evidence is challenging. It is well recognised that MSK conditions are progressive and that patients can deteriorate over time the longer they remain untreated \citep{williams2020yet}. However, there is no blanket deterioration rate that has been established for MSK conditions. Previous studies tend to be condition specific or based on surgical patient cohorts, and are often based on relatively short waiting times of up to one year. Given that some patients on current orthopaedic waiting lists have been waiting much longer than this since the COVID-19 pandemic, these rates may not give the necessary insights into the deterioration of patients over longer time periods \citep{williams2020yet}. 
+
+For example, one study conducted by \citep{morris2020waiting} examined the deterioration of patients with symptomatic joint arthritis while they were left without treatment over a two-month period at the start of the COVID-19 pandemic. The study utilised the EQ-5D-5L questionnaire, which is a standardised instrument for measuring health-related quality of life. The questionnaire covers five dimensions: mobility, self-care, usual activities, pain/discomfort, and anxiety/depression. It includes a visual analogue scale (EQ-VAS) where patients rate their overall health on a scale from 0 (worst imaginable health) to 100 (best imaginable health). Of the 111 patients that completed the study, 79\% reported a deterioration in their health status over the two-month period. Those that reported a deterioration in their condition also reported poorer health status at baseline, with a mean EQ-VAS score of 59.6, compared to 70.6 for those that did not report a deterioration.
+
+Another study conducted during the pandemic by \citep{clement2021number} examined the deterioration of patients waiting for elective primary hip and knee arthroplasty surgery. Of the 843 patients that completed the study, 80\% reported a deterioration in their condition while waiting for surgery. Analysis by the authors found that for each additional six months on the waiting list, patients may experience a clinically significant deterioration in their health-related quality of life, as measured by the EQ-5D index.
+
+While these findings support the inclusion of deterioration rates in the model, they do not provide a single robust rate that can be applied across all MSK conditions. For this reason, the deterioration transitions in this model are set as adjustable parameters. This allows for sensitivity analysis to be conducted to understand how changes in these rates impact the model's behaviour and outcomes. This is considered in more detail in Chapter~\ref{chap:experiments}. 
+
+The deterioration function converts an assumed movement along an underlying
+severity scale into transition rates between the Low, Medium, and High severity
+stocks. The severity scale is normalised to the interval $[0,1]$ and divided into
+three bordering regions with widths $w_L$, $w_M$, and $w_H$, where
+%
+\begin{equation}
+    w_L+w_M+w_H=1.
+\end{equation}
+%
+These regions correspond to the Low, Medium, and High severity cohorts,
+respectively. The widths determine how much of the underlying severity scale is
+represented by each cohort, rather than the initial proportion of patients
+assigned to that cohort.
+
+Let $\phi$ denote the distance moved along the severity scale over a deterioration
+interval of $T$ days. Patients are assumed to be uniformly distributed across the
+severity range represented by their current cohort. Under this assumption, the
+proportion of the Low severity region lying within a distance $\phi$ of the
+Low-to-Medium boundary is $\phi/w_L$. The corresponding proportion for the
+Medium severity region is $\phi/w_M$. These proportions are converted into the
+constant daily deterioration rates
+%
+\begin{equation}
+    \delta_{LM}=\frac{\phi}{w_LT}
+    \label{eq:low_medium_deterioration_rate}
+\end{equation}
+%
+and
+%
+\begin{equation}
+    \delta_{MH}=\frac{\phi}{w_MT},
+    \label{eq:medium_high_deterioration_rate}
+\end{equation}
+%
+where $\delta_{LM}$ governs movement from the Low to the Medium severity
+stock, and $\delta_{MH}$ governs movement from the Medium to the High severity
+stock.
+
+The resulting deterioration flows at time $t$ are therefore given by
+%
+\begin{equation}
+    D_{LM}(t)=\delta_{LM}P_L(t)
+\end{equation}
+%
+and
+%
+\begin{equation}
+    D_{MH}(t)=\delta_{MH}P_M(t).
+\end{equation}
+%
+The same absolute movement along the severity scale is applied to both
+transitions. Consequently, a narrower severity region produces a greater
+transition rate, since a larger proportion of that region lies within the
+specified distance of its upper boundary. No further deterioration flow is
+defined from the High severity stock, as this represents the highest level of
+clinical need considered within the model.
+
+The value of $\phi$ is restricted so that it cannot exceed the width of either
+the Low or Medium severity region. This prevents the calculated proportion
+crossing either boundary from exceeding one and avoids representing movement
+across more than one severity category during a single deterioration interval.
+
+Overall, the SD parametrisation combines published demographic and epidemiological estimates with explicit assumptions where directly applicable evidence was unavailable. Population size, prevalence, incidence, and recovery are informed by external data sources, while presentation to primary care and deterioration are represented through uncertain parameters examined within the experimental design. This distinction is important when interpreting the model outputs where the results describe the consequences of the stated assumptions rather than predictions of future orthopaedic demand.

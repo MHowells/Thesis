@@ -1,0 +1,25 @@
+\chapter{Implementation of the Hybrid Model}\label{chap:parametrisation}
+
+This chapter describes the parametrisation and implementation of the hybrid simulation model that was introduced conceptually in Chapter~\ref{chap:simulation}. The preceding chapter defined the structure, scope, and assumptions of the model. This chapter instead focuses on the data sources, parameter choices, computational implementation, verification checks, and operational procedures used to make the model executable.
+
+The chapter is organised into five sections:
+\begin{itemize}
+    \item Section~\ref{sec:considerations} discusses implementation considerations relevant to hybrid simulation, including type of integration, software environment, verification, validation, and reporting.
+    \item Section~\ref{sec:sd_param} describes the parametrisation and implementation of the system dynamics (SD) component, including the demographic and epidemiological inputs, uncertain assumptions, software structure, and verification tests.
+    \item Section~\ref{sec:des_param} describes the parametrisation and implementation of the discrete-event simulation (DES) component, including patient initialisation, input parameters, implementation and verification.
+    \item Section~\ref{sec:hybrid_param} describes the operational linkage between the two simulation components, including the conversion of system dynamics referral flows into discrete-event arrivals, the warm-up period, and the common simulation time scale.
+    \item Section~\ref{sec:reproducibility} describes the research software and practices used to support reproducibility and reuse, including the software environment, version control, and data management.
+    \item Section~\ref{sec:param_summary} provides a summary of the chapter.
+\end{itemize}
+
+\input{chapters/06_parametrisation/sections/01_considerations/main.tex}
+
+\input{chapters/06_parametrisation/sections/02_sd_component/00_main.tex}
+
+\input{chapters/06_parametrisation/sections/03_des_component/00_main.tex}
+
+\input{chapters/06_parametrisation/sections/04_hybrid/00_main.tex}
+
+\input{chapters/06_parametrisation/sections/05_reproducibility/main.tex}
+
+\input{chapters/06_parametrisation/sections/06_summary/main.tex}
