@@ -1,0 +1,29 @@
+\section{Future Work}
+
+The research could be extended in several areas. The reproducible and modular implementation developed within this thesis provides a basis for these extensions, allowing new data, parameter estimates, pathway models, and experimental scenarios to be incorporated into the existing framework.
+
+\begin{enumerate}
+    \item \textbf{Link pathway data with measures of clinical need and severity.}
+
+    Future work could incorporate diagnoses, patient-reported outcome measures, primary-care records, waiting-list information, and longitudinal measures of symptoms or functional impairment. This would allow the relationship between clinical severity and pathway complexity to be estimated rather than assumed. It would also support a more detailed representation of deterioration before and after referral.
+
+    \item \textbf{Calibrate the SD component using longitudinal community data.}
+
+    Linked primary-care, population-health, and clinical-severity data would allow incidence, recovery, deterioration, presentation, and referral processes to be estimated more directly. Variation by age, diagnosis, deprivation, geography, and prior treatment could also be incorporated. This would allow the model to move from broad severity groups and behavioural assumptions towards a more empirically supported representation of the community MSK population.
+
+    \item \textbf{Develop a bidirectional hybrid linkage.}
+
+    An interacting model could allow DES waiting times and congestion to affect the SD component. Patients might deteriorate while awaiting treatment, delay presentation in response to expected waiting times, seek alternative care, or return to primary care following rejection or prolonged delay. Representing these feedback processes would provide a fuller account of how pressure is transferred between community and secondary care.
+
+    \item \textbf{Evaluate a wider set of outcomes and equity considerations.}
+
+    The current analysis considers community burden, waiting time, pathway completion, and pre-operative reassessment. Future applications could include health outcomes, patient-reported outcomes, quality-adjusted life years, costs, detailed resource utilisation, and the distribution of access and waiting times across different population groups. Extending the patient attributes to include age, deprivation, geography, diagnosis, or other relevant characteristics would allow the distributional consequences of alternative gatekeeping policies to be examined alongside their aggregate effects. This would provide a broader basis for considering whether a policy improves system performance and for whom those improvements occur.
+
+    \item \textbf{Undertake external and prospective evaluation.}
+
+    The methodology could be adapted and tested using data from another Health Board or orthopaedic service. This would help distinguish findings that are particular to CVUHB from relationships that remain consistent across different service configurations. Prospective work with patients, clinicians, primary-care representatives, and service managers could also assess whether the model structure, policy comparisons, and reported trade-offs are credible and useful within planning discussions. The shared code, documentation, dependency specifications, scenario definitions, and archived artefacts reduce the amount of reconstruction required for such an application. Local pathway data and parameters could instead be introduced within the existing workflow, providing a practical basis for external evaluation and continued development.
+\end{enumerate}
+
+In conclusion, this thesis has developed a methodology for connecting community MSK clinical need, GP referral gatekeeping, learned patient pathways, and secondary-care patient flow. The results demonstrate that the consequences of referral policy cannot be understood through referral volume alone. Changes in access also alter the composition of the referred population and, through the pathways followed by those patients, the pressure experienced within secondary care.
+
+Policies prioritising High-severity patients reduced the severity-weighted burden remaining within the community, but could produce greater waiting times, lower completion, and additional pre-operative reassessment within T\&O. More proportional policies protected secondary-care performance but retained a greater modelled burden outside the service. The hybrid methodology does not identify a single policy that resolves this tension. It instead provides a means of making the tension visible, tracing how it arises, and examining the consequences of the assumptions and values used when referral access is allocated.

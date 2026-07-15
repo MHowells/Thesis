@@ -1,0 +1,100 @@
+\section{Deterioration Experiments}\label{sec:deterioration}
+
+In order to assess the effect of patient deterioration on the population with musculoskeletal clinical need, and on the severity composition of referrals entering secondary care, a series of controlled experiments were conducted using the SD component of the hybrid model. As previously discussed in Chapter~\ref{sec:sd_inputs}, there is no generally applicable deterioration rate for patients with MSK conditions. Available evidence is typically condition-specific, based on patients already awaiting a particular treatment, and measured using outcomes that do not correspond directly to the severity cohorts represented within the model.
+
+\citet{clement2021number} found that each additional six months spent waiting for treatment was associated with a clinically significant deterioration in health-related quality of life. This finding supports the inclusion of deterioration within the model and provides an indicative timescale over which a meaningful change in patient condition may occur. It does not, however, define the proportion of a heterogeneous MSK population that would move between the Low, Medium, and High severity cohorts. The six-month period was therefore used to define the deterioration interval, while the magnitude of deterioration over that interval was treated as an uncertain model parameter.
+
+
+\subsection{Experimental Design}
+\label{subsec:deterioration_experimental_design}
+
+The deterioration function was described in Section~\ref{sec:sd_inputs}. In brief, the Low-, Medium-, and High-severity cohorts represent contiguous regions of an underlying severity scale normalised to the interval $[0,1]$. The severity-shift parameter, denoted by $\phi$, represents the assumed distance moved along this scale over a fixed interval of $T$ days. The function converts this movement into the corresponding Low-to-Medium and Medium-to-High daily transition rates, taking account of the width of each severity region.
+
+The deterioration interval was fixed at $T=182.5$ days. Six candidate values of the severity-shift parameter were considered:
+%
+\begin{equation}
+    \phi\in
+    \left\{
+        0.01,
+        0.02,
+        0.025,
+        0.05,
+        0.075,
+        0.1
+    \right\}.
+    \label{eq:deterioration_candidate_shifts}
+\end{equation}
+%
+A value of $\phi=0.01$, for example, represents movement equivalent to one percentage point of the complete normalised severity scale over six months. It does not mean that one per cent of patients deteriorate. The proportion moving between stocks depends on the width of the current severity region.
+
+All remaining SD inputs were held constant across the experiments, including the initial population and severity distribution, incidence, recovery, primary-care presenting proportion, and overall level of referral access. Each scenario was run over a five-year horizon.
+
+A proportional-access gatekeeping policy was used throughout the experiment. This was implemented using the weighted-priority gatekeeping function with equal weights assigned to the three severity cohorts:
+%
+\begin{equation}
+    w_L=w_M=w_H=1.
+    \label{eq:deterioration_equal_weights}
+\end{equation}
+%
+Under this configuration, each cohort receives the same proportional level of referral access.
+
+The equal-weight policy was selected to reduce the influence of gatekeeping on the deterioration analysis. Since the same proportion of each cohort is removed through referral, the policy does not preferentially refer patients from any particular severity stock. Differences between the scenarios can therefore be attributed more directly to the severity-shift parameter than would be possible under a strict-priority policy, where the changing severity distribution would also alter the allocation of referral access.
+
+The SD component is deterministic under the stated inputs. Each scenario therefore produces a single set of stock and referral trajectories, and repeated simulation runs are not required. The experiment represents a sensitivity analysis in which $\phi$ is varied while the remaining model configuration is held constant.
+
+
+\subsection{Effect on the Population Severity Distribution}\label{subsec:deterioration_stock_results}
+
+Figure~\ref{fig:deterioration_weighted_equal_stocks} shows the Low, Medium, and High severity stock trajectories under the six candidate values of $\phi$. The total population with MSK clinical need follows the same trajectory in each scenario, although the distribution of this population across the severity cohorts changes substantially.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{chapters/07_experiments/figures/det_weighted_equal_stocks.pdf}
+    \caption{Population with MSK clinical need by severity cohort under the
+    six candidate severity-shift parameters. All scenarios use the
+    weighted-priority gatekeeping function with equal Low, Medium, and
+    High severity weights.}\label{fig:deterioration_weighted_equal_stocks}
+\end{figure}
+
+At $\phi=0.01$, the Low-severity stock remains the largest cohort throughout the five-year horizon. The High-severity stock increases only gradually, while the Medium-severity stock remains comparatively stable. The small shift therefore produces some deterioration, but its effect on the overall severity distribution remains limited.
+
+Increasing $\phi$ to $0.02$ and $0.025$ produces a more visible movement through the severity structure. The High severity stock increases throughout the experiment, while the growth of the Low severity stock is reduced. The Medium severity cohort acts as an intermediate stock: it receives patients deteriorating from Low severity while simultaneously losing patients through the Medium-to-High transition. Its trajectory is therefore determined by the balance between these two flows, rather than by either transition in isolation.
+
+The effect becomes more substantial for $\phi=0.05$, $0.075$, and $0.1$. Under these assumptions, the Low severity stock falls over time and a progressively greater proportion of the population accumulates within the High severity cohort. By the end of the five-year horizon, High severity patients form the largest cohort under each of these three scenarios.
+
+This accumulation reflects both the sequential structure of deterioration and the absence of a further deterioration outflow from the High severity stock. Patients may move from Low to Medium severity and subsequently from Medium to High severity during the simulation horizon. Once within the High severity stock, they may leave through referral but cannot progress to a further severity category. The effect of increasing $\phi$ is therefore cumulative, despite the transition rates themselves increasing linearly with the shift parameter.
+
+
+\subsection{Effect on the Referral Case Mix}\label{subsec:deterioration_referral_results}
+
+Figure~\ref{fig:deterioration_weighted_equal_case_mix} shows the corresponding severity composition of referrals entering secondary care. As the severity-shift parameter increases, a greater proportion of referrals is drawn from the High severity cohort, while the Low severity share declines.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{chapters/07_experiments/figures/det_weighted_equal_referral_case_mix.pdf}
+    \caption{Severity composition of referrals under the six candidate
+    severity-shift parameters. The weighted-priority gatekeeping function uses
+    equal weights for the three severity cohorts, such that changes in referral
+    composition reflect changes in the underlying population severity
+    distribution.}
+    \label{fig:deterioration_weighted_equal_case_mix}
+\end{figure}
+
+At $\phi=0.01$, the referral composition changes only slightly over the five-year period. Low severity patients continue to account for approximately half of referrals, while the High severity share increases only modestly. Values of $0.02$ and $0.025$ produce a more gradual redistribution, with the High severity share increasing and the Low severity share decreasing while all three cohorts remain materially represented.
+
+For $\phi=0.05$, High severity patients account for approximately half of referrals by the end of the experiment. This proportion increases further under $\phi=0.075$ and $0.1$, with High severity referrals dominating the case mix towards the end of the horizon. The Medium severity share decreases under the larger shift values because patients pass through this cohort more quickly before entering the High severity stock.
+
+The gradual response across the six scenarios is a consequence of using equal proportional referral access. Unlike strict severity-priority gatekeeping, the policy does not introduce a threshold at which one cohort consumes the full referral capacity. All three cohorts retain referral access throughout the experiment, allowing the effect of the deterioration assumption to be examined without an additional priority-allocation mechanism.
+
+
+\subsection{Selection of the Reference Deterioration Parameter} \label{subsec:deterioration_parameter_selection}
+
+The results demonstrate that the selected severity-shift parameter has a substantial effect on the longer-term composition of both the population with MSK clinical need and referrals entering secondary care. However, the experiment does not provide a basis for estimating a unique clinical deterioration rate. There is no observed longitudinal measure against which the modelled severity stocks can be calibrated, and the underlying severity scale is an abstract representation rather than a directly observed clinical instrument.
+
+The selection of $\phi$ was therefore based on the behavioural requirements of the subsequent gatekeeping experiments. A suitable reference value needed to generate a visible movement between severity cohorts without causing the population and referral flows to become dominated by High severity patients over most of the five-year horizon. Retaining a mixed referral case also allows the later experiments to distinguish between policies that allocate referral access differently across the three severity cohorts.
+
+The value $\phi=0.01$ produces relatively limited deterioration and only a small change in referral composition. Conversely, values of $0.05$ and above result in the High severity cohort becoming the largest component of both the community population and referral case mix. These larger values remain useful as stress-test assumptions, but their use as the reference case would place considerable weight on a rate of deterioration that cannot be supported directly by the available evidence.
+
+The values $0.02$ and $0.025$ provide intermediate cases. Both produce sustained movement into the higher severity cohorts while maintaining a mixed population and referral case over the five-year period. 
+
+Of these, $\phi=0.025$ was selected as the reference deterioration assumption. This provides a conservative parameterisation in light of the available evidence, while still generating sufficient change in cohort composition for the effects of alternative gatekeeping policies to be observed. Leading into the subsequent experiments, the deterioration function was therefore configured with a six-month interval and a severity-shift parameter of $\phi=0.025$.

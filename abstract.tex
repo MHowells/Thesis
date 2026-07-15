@@ -1,0 +1,13 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Trauma \& Orthopaedics services are under sustained pressure from the increasing burden of musculoskeletal conditions, long elective waiting lists, and constrained capacity. Decisions governing referral access affect both patients who remain within the community and the services receiving those who are referred. This research was jointly funded by the Engineering and Physical Sciences Research Council and Cardiff and Vale University Health Board.
+
+This thesis develops a hybrid modelling methodology to examine the relationship between community musculoskeletal clinical need, General Practitioner referral access, patient cohort composition, and patient flow through elective Trauma \& Orthopaedics services. A structured review of 492 publications identifies limited modelling across complete orthopaedic pathways, particularly across the interface between community and secondary care.
+
+Historical patient-level activity data was used to reconstruct elective orthopaedic pathways as sequences of clinical activities. Cohort-specific Probabilistic Deterministic Finite Automata are learned using the ALERGIA algorithm. An array-based formulation and Python implementation are developed to construct, evaluate, and visualise the learned models, while allowing for variation beyond the exact pathways observed within the training data.
+
+A sequential hybrid simulation model is then developed. A system dynamics component represents musculoskeletal clinical need, deterioration, recovery, presentation, and referral. Its severity-specific referral flows parametrise arrivals to a discrete-event simulation of patient progression, queueing, and capacity constraints. Patient routing is determined by learned pathway models for each subspecialty and pathway-complexity cohort.
+
+Experimental analysis investigates patient deterioration and alternative gatekeeping policies. Strict severity prioritisation reduces severity-weighted community burden, but can increase waiting times, unfinished pathways, and pre-operative reassessment. Proportional policies preserve more stable secondary-care performance while leaving greater accumulated need outside the service. The key contribution is an integrated and reproducible framework connecting decisions made before referral with their patient-level consequences within secondary care.
+

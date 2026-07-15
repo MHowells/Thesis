@@ -1,0 +1,33 @@
+\section{Research Contributions}
+
+This thesis makes the following contributions:
+
+\begin{enumerate}
+    \item \textbf{A taxonomic review of OR/MS applications to orthopaedic care.}
+
+    The literature review classified 492 publications according to their general, medical, and methodological characteristics. It identified areas in which OR/MS methods have been applied extensively and areas receiving less attention, including primary and community care, holistic pathway representation, time-related outcomes, resource planning, and hybrid simulation. The taxonomy, classifications, and supporting analysis provide a reproducible basis from which the orthopaedic OR/MS literature can be updated or compared with other healthcare specialties.
+
+    \item \textbf{An array-based formulation and Python implementation of the ALERGIA algorithm.}
+
+    The thesis developed an implementation supporting PDFA construction, state merging, probability calculation, evaluation, and visualisation. The implementation was accompanied by automated tests and comparisons with published examples. In addition to supporting the application within this thesis, the work provides a basis for the further use of grammatical inference within patient-pathway modelling.
+
+    \item \textbf{An evaluation procedure for selecting cohort-specific probabilistic pathway models.}
+
+    The learned PDFAs were assessed using measures of distributional agreement, sequence coverage, probability-mass coverage, and the mass assigned beyond observed training pathways. Historic pathway novelty was used alongside these measures to select different levels of generalisation for different pathway cohorts. This avoided assuming that one degree of generalisation was suitable for all subspecialties and levels of pathway complexity.
+
+    \item \textbf{The use of learned PDFAs as generative routing models within a DES.}
+
+    The pathway-learning models were not retained only as visual or descriptive summaries. They were incorporated directly into the simulation as cohort-specific routing structures. This provides an alternative to manually specifying pathway probabilities and allows the simulated routes to retain an empirically informed degree of variation.
+
+    \item \textbf{A sequential hybrid methodology linking community musculoskeletal clinical need to secondary-care T\&O patient flow.}
+
+    The SD component represented the population with MSK clinical need and generated time-varying, severity-specific GP referral flows. These flows were linked to a patient-level DES representing capacity-constrained elective pathways. The methodology brought together population-level changes, referral access, data-driven pathway routing, and operational service outcomes within a common modelling study.
+
+    \item \textbf{An analysis of gatekeeping as a change in both referral volume and referral composition.}
+
+    The experimental results demonstrated that policies restricting GP referral access do not act only by reducing the number of referrals. They also determine which severity groups enter the service and therefore affect the pathway complexity of the referred population. This explains the non-monotonic relationship observed between referral access and aggregate waiting-time outcomes.
+
+    \item \textbf{A reproducible and reusable computational implementation.}
+
+    The research software was developed using version control, modular code, documented dependencies, automated testing, and structured data-management practices. These arrangements support scrutiny of the modelling process and provide a foundation from which the methodology can be extended or adapted to other services and settings.
+\end{enumerate}

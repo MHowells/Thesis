@@ -1,58 +1,85 @@
 \subsection{Model Inputs and Patient Initialisation}\label{sec:des_inputs}
 
-The DES component requires inputs describing referral demand, allocation to orthopaedic subspecialties, pathway-routing models, service times, and resource capacities. Table~\ref{tab:des_parameters} summarises the principal inputs used to parameterise the DES component.
+The DES component requires inputs describing referral demand, allocation to orthopaedic subspecialties, pathway-routing models, service times, and resource capacities. Table~\ref{tab:des_parameters} summarises the principal inputs used to parametrise the DES component, while a full list of inputs and parameters is provided in Appendix~\ref{app:des_inputs}. 
 
-\begin{longtable}{
-    @{}
-    >{\RaggedRight\arraybackslash}p{4.6cm}
-    >{\RaggedRight\arraybackslash}p{
-        \dimexpr\textwidth-4.6cm-2\tabcolsep\relax
+\begin{table}[htbp]
+    \centering
+    \caption{Inputs and parameters used in the discrete-event simulation component.}
+    \label{tab:des_parameters}
+    \small
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{\raggedright\arraybackslash}X
+        >{\centering\arraybackslash}p{2.7cm}
+        >{\centering\arraybackslash}p{4.2cm}
+        >{\centering\arraybackslash}p{2.7cm}
+        @{}
     }
-    @{}
-}
-    \toprule
-    \textbf{Input or parameter} & \textbf{Description} \\
-    \midrule
-    \endhead{}
-    GP referral arrival rates
-    &
-    Time-varying expected arrival rates for GP referrals in the Low, Medium-, and High severity cohorts. These are derived from the SD referral flows through the hybrid conversion procedure described in Section~\ref{subsec:sd_des_arrivals}. \\
-    \lightrowrule\
-    Other referral arrival rates
-    &
-    Expected arrival rates for referrals entering through non-GP routes, specified by weekday and divided across severity cohorts using fixed severity proportions. \\
-    \lightrowrule\
-    Subspecialty allocation probabilities
-    &
-    Severity-specific probabilities used at the dummy entry nodes to assign arriving entities to subspecialty classes. \\
-    \lightrowrule\
-    PDFA models
-    &
-    Cohort-specific PDFA alphabets and transition matrices used to govern routing through the department after subspecialty assignment. A separate PDFA is used for each subspecialty and severity cohort. \\
-    \lightrowrule\
-    Service time distributions
-    &
-    Service-time values or distributions associated with each activity node and subspecialty pathway. \\
-    \lightrowrule\
-    Server capacities
-    &
-    Number of servers available at each activity node. \\
-    \lightrowrule\
-    Emergency activity set
-    &
-    Set of activities designated as emergency nodes, which are assigned infinite server capacity. \\
-    \lightrowrule\
-    Pre-operative expiry rule
-    &
-    The period for which a completed pre-operative assessment remains valid before elective surgery. Where this period expires before surgery occurs, a further pre-operative assessment may be required. \\
-    \lightrowrule\
-    Pre-operative and elective surgery activity labels 
-    & 
-    Activity labels used to identify pre-operative assessment and elective surgery events within the routing and expiry logic. \\
+        \toprule
+        Input or parameter
+        & Symbol
+        & Reference specification
+        & Unit or type \\
+        \midrule
 
-    \bottomrule
-    \caption{Inputs and parameters of the DES component.}\label{tab:des_parameters}
-\end{longtable}
+        GP referral arrival rate
+        & $\lambda^{\mathrm{GP}}_s(u)$
+        & Scenario-specific and time-varying
+        & referrals per day \\
+
+        Other-referral base rate
+        & $r_d(u)$
+        & Weekday-specific
+        & referrals per day \\
+
+        Other-referral severity proportion
+        & $\omega_s$
+        & Fixed by severity cohort
+        & proportion \\
+
+        Subspecialty allocation probability
+        & $p_{k}$
+        & Fixed by subspecialty
+        & proportion \\
+
+        PDFA routing model
+        & $\mathcal{P}_{k,s}$
+        & One per subspecialty and severity combination
+        & model object \\
+
+        Service-time distribution
+        & $\mathcal{S}_{a,k}$
+        & Activity- and subspecialty-specific
+        & distribution \\
+
+        Server capacity
+        & $c_a$
+        & Activity-specific
+        & servers \\
+
+        Emergency activity set
+        & $\mathcal{E}$
+        & Specified set of activity labels
+        & set \\
+
+        Pre-operative validity period
+        & $T_{\mathrm{pre}}$
+        & $182$
+        & days \\
+
+        Pre-operative assessment label
+        & $a_{\mathrm{pre}}$
+        & Specified activity label
+        & label \\
+
+        Elective surgery label
+        & $a_{\mathrm{surg}}$
+        & Specified activity label
+        & label \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
 The GP referral arrival rates are supplied by the SD component and therefore vary according to the gatekeeping policy and scenario assumptions. These rates are not estimated directly within the DES component. Instead, the DES receives the severity-specific referral flows generated by the SD model and converts them into arrival processes through the hybrid operationalisation described in Section~\ref{subsec:sd_des_arrivals}.
 

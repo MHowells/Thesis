@@ -1,6 +1,6 @@
 \subsection{Model Inputs and Parametrisation}\label{sec:sd_inputs}
 
-The parametrisation of the SD component specifies the initial state of the model and the inputs governing changes in the severity stocks over time. Population estimates, prevalence, incidence, and recovery are informed by published demographic and epidemiological data. By contrast, the presenting proportion and deterioration transitions cannot be identified directly from local data and are treated as modelling assumptions. The values used in individual experimental scenarios are described in the experimental chapter.
+The parametrisation of the SD component specifies the initial state of the model and the inputs governing changes in the severity stocks over time. Population estimates, prevalence, incidence, and recovery are informed by published demographic and epidemiological data. By contrast, the presenting proportion and deterioration transitions cannot be identified directly from local data and are treated as modelling assumptions. The values used in individual experimental scenarios are described in the experimental chapter, while a summary of the principal model inputs and parameters is provided in Table~\ref{tab:sd_model_parameters}.
 
 \subsubsection*{Simulation Time Horizon}
 
@@ -107,10 +107,10 @@ While these findings support the inclusion of deterioration rates in the model, 
 The deterioration function converts an assumed movement along an underlying
 severity scale into transition rates between the Low, Medium, and High severity
 stocks. The severity scale is normalised to the interval $[0,1]$ and divided into
-three bordering regions with widths $w_L$, $w_M$, and $w_H$, where
+three bordering regions with widths $b_L$, $b_M$, and $b_H$, where
 %
 \begin{equation}
-    w_L+w_M+w_H=1.
+    b_L+b_M+b_H=1.
 \end{equation}
 %
 These regions correspond to the Low, Medium, and High severity cohorts,
@@ -122,19 +122,19 @@ Let $\phi$ denote the distance moved along the severity scale over a deteriorati
 interval of $T$ days. Patients are assumed to be uniformly distributed across the
 severity range represented by their current cohort. Under this assumption, the
 proportion of the Low severity region lying within a distance $\phi$ of the
-Low-to-Medium boundary is $\phi/w_L$. The corresponding proportion for the
-Medium severity region is $\phi/w_M$. These proportions are converted into the
+Low-to-Medium boundary is $\phi/b_L$. The corresponding proportion for the
+Medium severity region is $\phi/b_M$. These proportions are converted into the
 constant daily deterioration rates
 %
 \begin{equation}
-    \delta_{LM}=\frac{\phi}{w_LT}
+    \delta_{LM}=\frac{\phi}{b_LT}
     \label{eq:low_medium_deterioration_rate}
 \end{equation}
 %
 and
 %
 \begin{equation}
-    \delta_{MH}=\frac{\phi}{w_MT},
+    \delta_{MH}=\frac{\phi}{b_MT},
     \label{eq:medium_high_deterioration_rate}
 \end{equation}
 %
@@ -166,4 +166,148 @@ the Low or Medium severity region. This prevents the calculated proportion
 crossing either boundary from exceeding one and avoids representing movement
 across more than one severity category during a single deterioration interval.
 
-Overall, the SD parametrisation combines published demographic and epidemiological estimates with explicit assumptions where directly applicable evidence was unavailable. Population size, prevalence, incidence, and recovery are informed by external data sources, while presentation to primary care and deterioration are represented through uncertain parameters examined within the experimental design. This distinction is important when interpreting the model outputs where the results describe the consequences of the stated assumptions rather than predictions of future orthopaedic demand.
+Overall, the SD parametrisation combines published demographic and epidemiological estimates with explicit assumptions where directly applicable evidence was unavailable. Population size, prevalence, incidence, and recovery are informed by external data sources, while presentation to primary care and deterioration are represented through uncertain parameters examined within the experimental design. This distinction is important when interpreting the model outputs where the results describe the consequences of the stated assumptions rather than predictions of future orthopaedic demand. The principal inputs and parameters used within the SD component are summarised in Table~\ref{tab:sd_model_parameters}.
+
+% Required packages:
+% \usepackage{booktabs}
+% \usepackage{tabularx}
+% \usepackage{threeparttable}
+
+\begin{table}[htbp]
+    \centering
+    \begin{threeparttable}
+        \caption{Inputs and parameters used in the system dynamics model.}
+        \label{tab:sd_model_parameters}
+        \small
+        \begin{tabularx}{\textwidth}{
+            @{}
+            >{\raggedright\arraybackslash}X
+            >{\centering\arraybackslash}p{2.2cm}
+            >{\centering\arraybackslash}p{2.5cm}
+            >{\centering\arraybackslash}p{2.0cm}
+            >{\raggedright\arraybackslash}p{3.1cm}
+            @{}
+        }
+            \toprule
+            Parameter
+            & Symbol
+            & Reference value
+            & Unit
+            & Basis \\
+            \midrule
+
+            Simulation horizon
+            %& $T_{\mathrm{sim}}$
+            & $T$
+            & $1825 + 30$
+            & days
+            & Modelling assumption \\
+            \lightrowrule\
+            Number of evaluation points
+            & $n_t$
+            & $100{,}001$
+            & time points
+            & Model specification \\
+            \lightrowrule\
+            Cardiff population
+            & $N_{\mathrm{Cardiff}}$
+            & $359{,}824$
+            & people
+            & ONS estimate, 2022 \\
+            \lightrowrule\
+            Vale of Glamorgan population
+            & $N_{\mathrm{Vale}}$
+            & $132{,}491$
+            & people
+            & ONS estimate, 2022 \\
+            \lightrowrule\
+            Total study-area population
+            & $N_{\mathrm{pop}}(0)$
+            & $492{,}315$
+            & people
+            & ONS estimate, 2022 \\
+            \lightrowrule\
+            Initial MSK prevalence proportion
+            & $\pi_0$
+            & 0.3145
+            & proportion
+            & GBD estimate \\
+            \lightrowrule\
+            Annual incidence proportion
+            & $i^{\mathrm{Inc}}$
+            & 0.0730
+            & proportion
+            & GBD estimate \\
+            \lightrowrule\
+            Annual recovery proportion
+            & $r^{\mathrm{Rec}}$
+            & 0.1695
+            & proportion
+            & Derived from GBD estimates \\
+            \lightrowrule\
+            Initial Low-severity proportion
+            & $w_L$
+            & Scenario-specific
+            & proportion
+            & Modelling assumption \\
+            \lightrowrule\
+            Initial Medium-severity proportion
+            & $w_M$
+            & Scenario-specific
+            & proportion
+            & Modelling assumption \\
+            \lightrowrule\
+            Initial High-severity proportion
+            & $w_H$
+            & Scenario-specific
+            & proportion
+            & Modelling assumption \\
+            \lightrowrule\
+            Daily presenting proportion
+            & $\rho$
+            & $0.0176$
+            & day$^{-1}$
+            & Derived from GP activity \\
+            \lightrowrule\
+            GP-to-T\&O referral proportion
+            & $p_{\mathrm{ref}}$
+            & $0.0055$
+            & proportion
+            & Derived from referral data \\
+            \lightrowrule\
+            Severity-scale movement
+            & $\phi$
+            & Scenario-specific
+            & severity-scale units
+            & Modelling assumption \\
+            \lightrowrule\
+            Deterioration interval
+            & $T$
+            & Scenario-specific
+            & days
+            & Modelling assumption \\
+            \lightrowrule\
+            Low-to-Medium deterioration rate
+            & $\delta_{LM}$
+            & $\displaystyle\frac{\phi}{w_LT}$
+            & day$^{-1}$
+            & Derived assumption \\
+            \lightrowrule\
+            Medium-to-High deterioration rate
+            & $\delta_{MH}$
+            & $\displaystyle\frac{\phi}{w_MT}$
+            & day$^{-1}$
+            & Derived assumption \\
+
+            \bottomrule
+        \end{tabularx}
+
+        \begin{tablenotes}[flushleft]
+            \footnotesize
+            \item Notes: Values identified as scenario-specific are varied within
+            the experimental design. Epidemiological rates are derived from the
+            Global Burden of Disease estimates for Wales and transferred to the
+            Cardiff and Vale of Glamorgan population.
+        \end{tablenotes}
+    \end{threeparttable}
+\end{table}

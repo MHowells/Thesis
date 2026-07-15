@@ -77,12 +77,12 @@ The hybrid structure links the three modelling layers. The SD component generate
 
 \section{Research Questions}
 
-The overall aim of this thesis is to develop and apply a hybrid modelling framework for investigating how changes in community musculoskeletal demand, referral access, patient cohort composition, and service capacity influence patient flow through T\&O services. This research is based around the central research question of:
+The overall aim of this thesis is to develop and apply a sequential hybrid modelling framework for examining how community musculoskeletal clinical need and alternative gatekeeping policies governing GP referral access influence the volume and severity composition of referrals entering elective T\&O care, and the resulting flow of patients through a capacity-constrained secondary-care service. This research is based around the central research question of:
 
 \newpage
 
 \begin{quote}
-\textit{How can a hybrid simulation framework, integrating probabilistic pathway learning, system dynamics, and discrete-event simulation, be used to examine how changes in community musculoskeletal demand, referral access, patient cohort composition, and service capacity affect patient flow and waiting times in Trauma \& Orthopaedics services?}
+\textit{How can a hybrid methodology, integrating probabilistic pathway learning, system dynamics, and discrete-event simulation, be used to examine how assumptions concerning patient deterioration and alternative gatekeeping policies governing GP referral access affect community musculoskeletal burden, the volume and severity composition of GP referrals, and patient flow through elective T\&O services?}
 \end{quote}
 
 This central question is supported by a number of sub-questions, which can be broadly categorised into methodological questions about the use of hybrid simulation, and practical implementation questions about the application of the framework to the T\&O services at CVUHB\@. These questions are outlined below:
@@ -91,14 +91,14 @@ This central question is supported by a number of sub-questions, which can be br
     \item Methodological questions:
     \begin{enumerate}
         \item How can historical patient-level activity data be used to learn and evaluate probabilistic deterministic finite automata that represent observed elective T\&O pathway variation across subspecialties and pathway-complexity cohorts?
-        \item How can a SD model represent community musculoskeletal burden, deterioration, recovery, presentation, and gatekeeping in order to generate time-varying, severity-specific referral demand for secondary T\&O care?
-        \item How can Probabilistic Deterministic Finite Automata (PDFA) derived pathway routing and SD generated referral flows be integrated within a DES to represent patient-level activity, queueing, and capacity constraints across T\&O pathways?
-        \item What are the benefits, limitations and validation challenges of using a hybrid modelling framework that combines SD, DES and grammatical inference in the context of modelling T\&O services?
+        \item How can an SD model represent community musculoskeletal clinical need, deterioration, recovery, presentation, and alternative gatekeeping policies governing GP referral access in order to generate time-varying referral flows by modelled severity?
+        \item How can system-dynamics-generated, severity-specific GP referral flows be linked sequentially to a discrete-event simulation whose routing is informed by subspecialty- and cohort-specific probabilistic deterministic finite automata, in order to represent patient arrivals, pathway progression, queueing, and capacity constraints within elective T\&O services?
+        %\item What are the benefits, limitations and validation challenges of using a hybrid modelling framework that combines SD, DES and grammatical inference in the context of modelling T\&O services?
     \end{enumerate}
     \item Applied questions:
     \begin{enumerate}
-        \item How do changes in community musculoskeletal burden, deterioration, recovery, presentation and referral behaviour affect future demand for T\&O services?
-        \item How do changes in demand, cohort composition, pathway routing, and service capacity affect waiting times, throughput, completion, and other measures of performance within the secondary care T\&O service?
+        \item How do alternative assumptions concerning patient deterioration affect the modelled severity distribution of the population with musculoskeletal clinical need and the severity composition of GP referrals entering secondary T\&O care?
+        \item How do alternative gatekeeping policies governing GP referral access, through their effects on referral volume and severity composition, affect waiting times, pathway completion, pre-operative reassessment, and the trade-off between community burden and secondary-care performance within the modelled elective T\&O service at CVUHB?
     \end{enumerate}
 \end{itemize}
 

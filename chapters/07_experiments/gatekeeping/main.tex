@@ -1,0 +1,395 @@
+\section{Effects of Alternative Gatekeeping Policies}\label{sec:gatekeeping_results}
+
+This section considers the principal policy experiment of the thesis: how alternative gatekeeping policies affect the volume and severity composition of GP referrals entering secondary care, and the subsequent performance of the T\&O service.
+
+The gatekeeping policies differ in two respects. First, they differ in how the total volume of referral access is defined. Some policies constrain referrals to a proportion of presenting demand, while others impose a fixed numerical capacity. Second, they differ in how the available access is allocated across the Low, Medium, and High severity cohorts. The policies therefore change both the number of GP referrals and the types of patients entering the DES component. These effects cannot be separated when interpreting the downstream results. A change in waiting time may arise from a change in demand volume, a change in patient case mix, or an interaction between the two.
+
+Six gatekeeping policies were considered. These are summarised in Table~\ref{tab:gatekeeping_experimental_policies}.
+
+\begin{table}[htbp]
+    \centering
+
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{6pt}
+
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{0.24\textwidth}
+        >{\raggedright\arraybackslash}p{0.23\textwidth}
+        >{\raggedright\arraybackslash}X
+    }
+        \toprule
+        \textbf{Policy}
+        & \textbf{Referral limit}
+        & \textbf{Allocation rule} \\
+        \midrule
+
+        Strict priority
+        & Proportion of presenting demand
+        & High-severity demand is accommodated first, followed by Medium
+        and Low severity. \\
+        \lightrowrule\
+        Weighted 1-2-3
+        & Proportion of presenting demand
+        & Access is allocated using Low-, Medium-, and High-severity
+        weights of 1, 2, and 3. \\
+        \lightrowrule\
+        Strict-priority fixed capacity
+        & Fixed number of referrals
+        & High-severity demand is accommodated first, followed by Medium
+        and Low severity. \\
+        \lightrowrule\
+        Proportional fixed capacity
+        & Fixed number of referrals
+        & Capacity is allocated in proportion to presenting demand from
+        each severity cohort. \\
+        \lightrowrule\
+        Proportional access
+        & Proportion of presenting demand
+        & Equal proportional access is provided across the three severity
+        cohorts. \\
+        \lightrowrule\
+        Split capacity 50:50
+        & Fixed number of referrals
+        & Half of capacity is allocated by strict priority and half
+        proportionally. \\
+
+        \bottomrule
+    \end{tabularx}
+    \caption{Gatekeeping policies included within the experimental analysis.}
+    \label{tab:gatekeeping_experimental_policies}
+\end{table}
+
+These policies represent different assumptions regarding the restriction and allocation of access, rather than direct replications of individual GP decision-making. Their purpose is to provide a common framework through which the consequences of alternative referral arrangements can be compared. The referral functions themselves were defined in Section~\ref{subsec:gatekeeping}.
+
+
+
+
+
+
+
+
+
+The severity-allocation settings were held constant across the scenarios. The Weighted 1-2-3 policy retained the weights 1, 2, and 3; the proportional-access policy retained equal weights; and the Split-Capacity policy retained an equal division between its strict-priority and proportional components. All other SD and DES inputs were held at their reference values, including the deterioration shift of $\phi=0.025$.
+
+The analysis first considers waiting times across all patients entering the T\&O model, including those arriving through GP and non-GP referral routes. The results are then restricted to GP-referred patients to isolate the demand directly affected by the gatekeeping policy. Waiting times are reported for both all observed patients and the subset completing their modelled pathways.
+
+These two measures require joint interpretation. The all-patient measure includes patients who have not completed by the end of the analysis horizon and is therefore affected by end-of-horizon censoring. The completed-patient measure avoids the inclusion of unfinished pathways but conditions on successful completion. It may therefore produce a favourable estimate where patients with the greatest waits remain incomplete. Completion and reneging measures were examined alongside waiting time to identify where this selection materially affected the interpretation.
+
+
+\subsection{Effect on Waiting Times Across the T\&O Service}\label{subsec:gatekeeping_overall_waiting_times}
+
+Figure~\ref{fig:gatekeeping_overall_waiting_times} presents the mean total waiting time for all patients and for patients who completed their pathways. The results show that the relationship between referral access and service waiting time is not monotonic, and that its form differs substantially between gatekeeping policies.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/07_experiments/figures/lineplot_mean_total_waiting_time_all_policies_all_patients.pdf}        \caption{All patients.}
+        \label{fig:gatekeeping_waiting_all_patients}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/07_experiments/figures/lineplot_mean_total_waiting_time_all_policies_completed_patients.pdf}
+        \caption{Patients who completed their pathways.}
+        \label{fig:gatekeeping_waiting_completed_patients}
+    \end{subfigure}
+
+    \caption{Mean total waiting time under alternative gatekeeping policies and
+    changes in the policy-specific referral-access parameter. Points represent
+    the mean across DES replications, with error bars showing
+    \textit{[confidence interval definition]}.}
+    \label{fig:gatekeeping_overall_waiting_times}
+\end{figure}
+
+
+At the baseline scenario, the strict-priority policies produce the greatest mean waiting times across all patients. Mean total waiting time is approximately 164 days under proportional-cap strict priority and 165 days under strict-priority fixed capacity. This compares with approximately 151 days under Weighted 1-2-3, proportional fixed capacity, and proportional access. The Split-Capacity policy produces an intermediate mean of approximately 154 days.
+
+The difference cannot be explained by referral volume alone. Both strict-priority policies allocate available access first to High-severity patients, who are represented by the more complex pathway models. The resulting arrival stream therefore places a greater concentration of demand on patients likely to require longer pathways and a wider range of capacity-constrained activities.
+
+The two strict-priority policies display a pronounced inverted-U relationship. Under proportional-cap strict priority, mean waiting time increases from approximately 146 days at the $-100\%$ boundary scenario to around 167 days between the $-50\%$ and $-40\%$ scenarios. It subsequently falls as the referral-access parameter is increased, reaching approximately 156 days at $+100\%$. A similar pattern is observed under strict-priority fixed capacity.
+
+The initially low all-patient mean under the most restrictive scenarios should not be interpreted as evidence that severe restriction improves access. At $-100\%$, the proportional referral capacity is zero and the T\&O service receives no GP referrals under the affected policy. The reported outcome is consequently determined by the non-GP arrival streams, which are unchanged by gatekeeping. As GP access is introduced, the model receives an increasing number of predominantly High-severity patients, causing the mean to rise.
+
+Beyond the intermediate scenarios, further increases in referral access admit progressively larger numbers of Medium- and Low-severity patients. The average pathway composition therefore becomes less concentrated in the High-severity cohort. The decline in mean waiting time at the less restrictive end of the strict-priority curves reflects this change in case mix, rather than a reduction in the total volume of GP demand.
+
+The proportional and weighted policies produce a different response. Under Weighted 1-1-1 and proportional fixed-capacity gatekeeping, the mean waiting time remains relatively stable across the restrictive and baseline scenarios before increasing gradually as referral access expands. The Weighted 1-2-3 policy behaves similarly, although it produces slightly greater waiting times at the largest referral-access values. Since these policies retain access for all three severity cohorts, changes in their control parameters alter demand volume without producing the same abrupt exclusion of the lower-severity cohorts.
+
+The Split-Capacity policy lies between these patterns. Its strict-priority component creates some sensitivity to severity composition, while its proportional component prevents the entire available capacity from being concentrated in the High-severity cohort. Mean waiting time increases under the more restrictive scenarios, but the response is less pronounced than under full strict priority. At larger referral capacities, the policy produces some of the lowest all-patient means among the fixed-capacity policies.
+
+These findings demonstrate that an aggregate mean waiting time is jointly determined by service congestion and referral composition. A policy may increase the number of arrivals while reducing the average pathway complexity of those arrivals. Conversely, restricting referrals may reduce the number entering the service while concentrating demand among patients who require the most resource-intensive pathways.
+
+
+\subsection{Waiting Times Among Completed Patients}\label{subsec:gatekeeping_completed_waiting_times}
+
+Figure~\ref{fig:gatekeeping_waiting_completed_patients} restricts the analysis to patients who completed their pathways during the analysis horizon. Mean waiting times are lower than those calculated across all patients, ranging broadly between 106 and 120 days.
+
+At baseline, completed patients wait approximately 117 days under the two strict-priority policies. This remains greater than the approximately 108 days observed under proportional fixed capacity, proportional access, Weighted 1-2-3, and Split-Capacity gatekeeping.
+
+The strict-priority and strict-priority fixed-capacity policies again produce higher waiting times across much of the scenario range. Their completed-patient means reach their greatest values under restrictive referral access and generally fall as the policy is relaxed, before increasing slightly at the largest values. The proportional and partially proportional policies instead display shallow U-shaped relationships, with their lowest completed-patient waiting times generally occurring between the baseline and $+50\%$ scenarios.
+
+The lower completed-patient means should not be considered separately from the proportion of patients completing. Conditioning on completion removes patients who remain within queues at the end of the analysis horizon. A policy under which a greater number of long-waiting patients remain incomplete may therefore produce a low mean among those who finish, while leaving a less favourable experience among the full patient population.
+
+For this reason, the results do not support ranking policies using the completed-patient mean alone. It instead provides information on the experience of patients whose complete modelled pathways are observed, and should be considered alongside the all-patient mean and completion proportion.
+
+
+\subsection{Completion and Pre-operative Reassessment}\label{subsec:gatekeeping_completion_reneging}
+
+Figure~\ref{fig:gatekeeping_completion_reneging} presents the mean completion and reneging proportions. In this model, reneging does not represent permanent abandonment of the pathway. It occurs when a pre-operative assessment expires before surgery, causing the patient to return for reassessment. It is therefore interpreted as operational rework arising from an extended delay between pre-operative assessment and elective surgery.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        % Replace with corrected figure containing all policies.
+        \includegraphics[width=\textwidth]{chapters/07_experiments/figures/lineplot_mean_completion_rate_all_policies_completed_patients.pdf}
+        \caption{Completion proportion.}
+        \label{fig:gatekeeping_completion_proportion}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/07_experiments/figures/lineplot_mean_reneging_rate_all_policies_completed_patients.pdf}
+        \caption{Reneging proportion.}
+        \label{fig:gatekeeping_reneging_proportion}
+    \end{subfigure}
+
+    \caption{Mean completion and reneging proportions under alternative
+    gatekeeping policies. Reneging represents expiry of a pre-operative
+    assessment and return for reassessment, rather than abandonment from the
+    pathway.}
+    \label{fig:gatekeeping_completion_reneging}
+\end{figure}
+
+
+The completion results broadly support the waiting-time findings. Around the baseline scenarios, the strict-priority and strict-priority fixed-capacity policies produce completion proportions of approximately 89.5\%. The proportional and weighted policies generally produce values closer to 92\%, while the Split-Capacity policy lies between these groups.
+
+The lower completion proportions under strict priority indicate that its higher waiting times are not confined to patients who successfully complete their pathways. A greater proportion remains within the system at the end of the horizon. This explains part of the difference between the all-patient and completed-patient waiting-time measures.
+
+The reneging proportions provide further evidence of this pressure. Under the strict-priority and strict-priority fixed-capacity policies, approximately 5\%\% of patients experience reneging around the restrictive-to-baseline scenarios. This compares with approximately 4.4\% under the proportional, weighted, and split-capacity policies.
+
+The greater reneging proportion under strict priority is consistent with a referral case mix containing a larger concentration of High-severity patients. These patients are more likely to progress through pathways containing pre-operative assessment and surgery, and are consequently more exposed to the six-month assessment-expiry rule. Congestion at the activities between assessment and surgery may therefore generate both longer waits and additional reassessment activity.
+
+The mean number of patients reneging increases with referral access for most policies. This absolute measure should be interpreted cautiously because the number of patients exposed to the risk of reneging also changes. A policy may produce more reneged patients simply because it refers more patients. The reneging proportion is therefore the more appropriate measure for comparing the incidence of reassessment across policies, while the absolute number remains useful when considering the total operational workload generated.
+
+
+
+
+
+\subsection{Replication-Level Variation Under Strict-Priority Gatekeeping}\label{subsec:gatekeeping_strict_boxplots}
+
+The line plots summarise each scenario using a mean and confidence interval. To examine whether the non-monotonic strict-priority result was driven by a small number of replications, Figure~\ref{fig:gatekeeping_strict_all_patient_boxplots} presents the replication-level distributions of mean total waiting time for all patients.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{chapters/07_experiments/figures/boxplot_mean_total_waiting_time_by_scenario_all_patients.pdf}
+    \caption{Distribution of replication-level mean total waiting times under
+    proportional-cap strict-priority gatekeeping. The orange line shows the
+    median and the dashed green line shows the mean. The vertical dashed line
+    identifies the baseline scenario.}
+    \label{fig:gatekeeping_strict_all_patient_boxplots}
+\end{figure}
+
+The replication distributions follow the same relationship as the line plot. Waiting time increases sharply between the most restrictive boundary scenarios and the intermediate scenarios, reaches its greatest level around a $40\%$ to $50\%$ reduction from baseline, and then declines as referral access increases.
+
+The replication medians remain close to their corresponding means across the scenario range. The interquartile ranges are also small relative to the systematic difference between the most restrictive, intermediate, and less restrictive scenarios. Although isolated outlying replications are present, they do not account for the observed relationship. The non-monotonic response is therefore a consistent consequence of the scenario configuration and not an artefact of a single stochastic run.
+
+The adjacent scenario distributions overlap in several parts of the range. The boxplots should therefore not be interpreted as evidence that every incremental change produces a statistically distinct outcome. Their purpose is instead to show that the broad shape of the response is stable across replications. Equivalent boxplots for the remaining policies and for completed patients are presented in Appendix~\ref{app:gatekeeping_results}.
+
+
+\subsection{Referral Case Mix as the Mechanism of Change}\label{subsec:gatekeeping_case_mix_mechanism}
+
+The waiting-time results can be better understood by examining the composition of the referral flows generated by the SD component. Figure~\ref{fig:gatekeeping_selected_case_mix} shows the strict-priority referral case mix under a restrictive $-80\%$ scenario, the baseline scenario, and an expanded $+80\%$ scenario.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{chapters/07_experiments/figures/referral_case_mix_over_time_trend.pdf}
+    \caption{Referral case mix under selected strict-priority gatekeeping
+    scenarios. The panels show a restrictive scenario, the baseline scenario,
+    and an expanded referral-access scenario.}
+    \label{fig:gatekeeping_selected_case_mix}
+\end{figure}
+
+Under restrictive strict-priority scenarios, the available referral access is used almost entirely by High severity patients. Medium severity patients receive access only once High severity demand falls below the available capacity, while Low severity patients are referred only after the demand from both higher-severity cohorts has been accommodated.
+
+Relaxing the referral cap therefore has two consequences. It increases the number of GP referrals entering the service, but it also changes the severity composition of those referrals. The latter effect is substantial. Medium and Low severity patients form a progressively larger share of the referral stream as access increases.
+
+The complete stock, referral-volume, and referral-case-mix trajectories for all scenarios are presented in Appendix~\ref{app:gatekeeping_results}. These provide the upstream context needed to interpret the service outcomes and prevent a reduction in hospital waiting times from being treated as an improvement where it has been achieved principally by leaving more patients outside secondary care.
+
+
+
+
+
+\subsection{Effect on GP-Referred Patients}\label{subsec:gatekeeping_gp_referred_results}
+
+The preceding analyses include patients entering through non-GP routes, whose arrival processes do not change with the gatekeeping policy. The results may therefore dilute the effect of the intervention. Figure~\ref{fig:gatekeeping_gp_waiting_times} filters the analysis to GP-referred patients, who are directly affected by the gatekeeping functions.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/07_experiments/figures/lineplot_mean_total_waiting_time_all_policies_all_patients_gp.pdf}
+        \caption{All GP-referred patients.}
+        \label{fig:gatekeeping_gp_all_patient_waiting}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{chapters/07_experiments/figures/lineplot_mean_total_waiting_time_all_policies_completed_patients_gp.pdf}
+        \caption{GP-referred patients completing their modelled pathways.}
+        \label{fig:gatekeeping_gp_completed_waiting}
+    \end{subfigure}
+
+    \caption{Mean total waiting time among GP-referred patients under
+    alternative gatekeeping policies. Scenarios producing no GP referrals are
+    omitted because a GP-specific mean is undefined.}
+    \label{fig:gatekeeping_gp_waiting_times}
+\end{figure}
+
+
+The GP-specific results differ markedly from the overall service results. Under the strict-priority and strict-priority fixed-capacity policies, restrictive referral access produces very high waiting times among the patients who are referred. Mean total waiting time approaches 300 days at the most restrictive non-zero scenarios. This falls steadily as referral access increases, reaching approximately 160 days at the upper end of the scenario range.
+
+The result explains why the overall all-patient mean is low at the $-100\%$ strict-priority boundary. That scenario contains no GP-referred patients and therefore reports only the performance of the unchanged non-GP arrival streams. Once the analysis is restricted to the small number of GP patients referred under the neighbouring restrictive scenarios, their waiting times are substantially greater than the overall service mean.
+
+The high GP-specific waiting times arise because strict priority selects a narrow and highly complex patient cohort. At low referral capacities, almost all GP arrivals are High severity patients. Although their number is comparatively small, their pathways contain more activities and place greater demand on the constrained parts of the service. As referral access expands, Medium and Low severity patients enter the GP referral stream, reducing the average complexity of the referred population. The declining mean is therefore produced by a change in case mix alongside the change in volume.
+
+The strict-priority fixed-capacity policy produces the same broad relationship, with GP-specific waiting times initially exceeding those under proportional-cap strict priority. Unlike a proportional cap, the fixed capacity does not respond to changes in presenting demand. The resulting relationship depends on both the size of the fixed capacity and the evolving community stocks.
+
+The Split-Capacity policy produces an intermediate response. Mean GP waiting time falls from approximately 208 days under the most restrictive reported scenario to around 150 days at $+100\%$. Reserving only half of the capacity for strict priority prevents the referral stream from becoming as concentrated in High severity patients as under full priority.
+
+The Weighted 1-2-3, proportional fixed-capacity, and proportional-access policies are considerably less sensitive to the scenario change. Mean waiting times for all GP-referred patients remain broadly between 150 and 168 days. These policies preserve some access for each severity cohort and therefore maintain a more stable referral case mix as their control parameters are varied.
+
+The completed GP-referred results show the same ordering, but at lower levels. Under strict priority and strict-priority fixed capacity, completed GP patients wait approximately 175 days under the most restrictive scenarios, falling towards 127 days as access increases. The other weighted and proportional policies remain broadly between 108 and 117 days.
+
+The difference between the all-GP and completed-GP measures is particularly large for the restrictive strict-priority policies. This indicates that the patients remaining incomplete at the end of the horizon have accumulated substantially longer waits than those whose pathways are observed to completion. Reporting the completed-patient result alone would therefore omit an important part of the effect of strict prioritisation.
+
+These findings also demonstrate why changes in aggregate means should not be interpreted as changes in the experience of an otherwise identical patient. A decline in the mean GP waiting time as referral access increases can occur because lower-severity patients with shorter pathways are added to the denominator. A further severity-specific analysis should therefore be used to establish whether waiting times within the High, Medium, and Low severity cohorts also change, or whether the result is principally compositional.
+
+
+\subsection{Combined Community and Service Trade-off}\label{subsec:combined_policy_tradeoff}
+
+The preceding results demonstrate that the gatekeeping policies affect both the population remaining outside secondary care and the performance of the T\&O service. Consideration of either component in isolation may therefore produce a misleading policy comparison. A restrictive policy may reduce pressure within T\&O while leaving a greater burden within the community. Conversely, a policy that reduces the severity of unmet community need may direct a more complex case mix into secondary care and worsen service performance. A combined analysis was therefore undertaken to examine the trade-off between these two effects.
+
+For each policy-scenario combination, the community burden was calculated from the area under the Low-, Medium-, and High-severity stock trajectories. Let $A_{s,j}$ denote the cumulative patient-time within severity cohort $s$ under policy-scenario combination $j$, such that
+%
+\begin{equation}
+    A_{s,j}
+    =
+    \int_0^T P_{s,j}(t)\,\mathrm{d}t,
+    \qquad
+    s\in\{L,M,H\}.
+    \label{eq:gatekeeping_stock_auc}
+\end{equation}
+%
+The areas were weighted according to the midpoint of each cohort on the normalised severity scale. The resulting weights were $q_L=0.25$, $q_M=0.65$, and $q_H=0.90$. The severity-weighted community burden was therefore calculated as 
+%
+\begin{equation}
+    B^{SD}_j
+    =
+    0.25A_{L,j}
+    +
+    0.65A_{M,j}
+    +
+    0.90A_{H,j}.
+    \label{eq:gatekeeping_community_burden}
+\end{equation}
+%
+This measure increases where a greater number of patients remain outside secondary care, where patients remain within the community for longer, or where a greater proportion of community patient-time is accumulated within the higher-severity cohorts. 
+
+Performance within T\&O was represented using mean total waiting time across all patients, the proportion of patients who did not complete their pathway, and the reneging proportion. The use of all-patient waiting time ensured that patients remaining incomplete at the end of the analysis horizon continued to contribute to the service assessment. Completion was converted into a loss according to
+%
+\begin{equation}
+    F_j=1-C_j,
+    \label{eq:gatekeeping_noncompletion_loss}
+\end{equation}
+%
+where $C_j$ denotes the completion proportion. Each of the three DES outcomes was then normalised across the complete set of policy-scenario combinations:
+%
+\begin{equation}
+    \widetilde{X}_j
+    =
+    \frac{X_j-X_{\min}}
+    {X_{\max}-X_{\min}}.
+    \label{eq:gatekeeping_loss_normalisation}
+\end{equation}
+%
+The T\&O performance loss was defined as the equally weighted sum
+%
+\begin{equation}
+    B^{DES}_j
+    =
+    \frac{1}{3}\widetilde{W}_j
+    +
+    \frac{1}{3}\widetilde{F}_j
+    +
+    \frac{1}{3}\widetilde{R}_j,
+    \label{eq:gatekeeping_des_loss}
+\end{equation}
+%
+where $\widetilde{W}_j$, $\widetilde{F}_j$, and $\widetilde{R}_j$ denote the normalised waiting-time, non-completion, and reneging losses, respectively. A lower value therefore represents shorter waiting times, greater pathway completion, and less pre-operative reassessment.
+
+The community burden was similarly normalised across the complete set of matched policy-scenario combinations:
+%
+\begin{equation}
+    C^{SD}_j
+    =
+    \frac{
+        B^{SD}_j-B^{SD}_{\min}
+    }{
+        B^{SD}_{\max}-B^{SD}_{\min}
+    }.
+    \label{eq:gatekeeping_normalised_community_burden}
+\end{equation}
+%
+Both axes in Figure~\ref{fig:gatekeeping_tradeoff} therefore represent relative losses, with the lower-left corner corresponding to a lower severity-weighted community burden and more favourable T\&O performance.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{chapters/07_experiments/figures/trade_off_plot.pdf}
+    \caption{Trade-off between the normalised severity-weighted community
+    burden and T\&O performance loss under the alternative gatekeeping
+    policies. Connected points represent changes in the policy-specific
+    referral-access parameter, while diamonds identify the baseline scenarios.
+    Vertical error bars show the 95\% confidence interval around the mean DES
+    performance loss. The $-100\%$ scenarios are shown as structural boundary
+    cases but are excluded from the policy-relevant Pareto frontier.}
+    \label{fig:gatekeeping_tradeoff}
+\end{figure}
+
+The results separate the six policies into three broad regions. The strict-priority and strict-priority fixed-capacity policies occupy the left-hand side of the figure. These policies generally produce the lowest severity-weighted burden within the community, but are associated with some of the greatest losses in T\&O performance. This reflects the preferential removal of High-severity patients from the community stocks. Although this reduces the weighted severity burden remaining outside secondary care, it concentrates the GP referral stream among patients represented by the more complex pathway models.
+
+The trajectories of the two strict-priority policies are strongly non-monotonic. Their T\&O performance loss initially increases as referral access changes from the most restrictive scenarios, reaches its greatest value across the intermediate scenarios, and subsequently declines. This is consistent with the waiting-time results reported previously. At restrictive but non-zero levels of access, the GP referral stream is concentrated among High-severity patients. Further expansion of access subsequently admits a greater proportion of Medium and Low severity patients, changing the average pathway composition and reducing the aggregate DES loss.
+
+The $-100\%$ strict-priority scenario produces a T\&O performance loss close to zero because no GP-referred patients enter the service. Its favourable DES outcome is therefore achieved through the complete exclusion of GP demand rather than an improvement in the processing of referred patients. This scenario was retained in the figure as a structural boundary case but excluded from the calculation of the policy-relevant Pareto frontier.
+
+The proportional-access and proportional fixed-capacity policies occupy the lower-right region of the figure. These policies generally produce the most favourable T\&O outcomes, but leave a greater severity-weighted burden within the community. Their referral streams remain more representative of the three community severity cohorts and do not concentrate demand exclusively among High-severity patients. The resulting case mix places less average pathway demand on T\&O, although this is achieved alongside a larger burden remaining outside secondary care.
+
+Weighted 1-2-3 and Split-Capacity 50:50 occupy intermediate positions. Weighted 1-2-3 produces a lower community burden than the proportional policies while avoiding the very high T\&O losses generated by the intermediate strict-priority scenarios. Split-Capacity 50:50 extends further towards the community-benefit side of the figure. Its proportional component prevents the complete exclusion of lower-severity patients, while its strict-priority component continues to direct part of the available access towards High-severity demand.
+
+The dashed line in Figure~\ref{fig:gatekeeping_tradeoff} identifies the Pareto-efficient policy-scenario combinations. A combination was considered dominated where another scenario produced both a lower community burden and a lower T\&O performance loss, with at least one of these differences being strict. The frontier does not identify a single optimal policy. It identifies the scenarios for which an improvement in one objective cannot be achieved without worsening the other.
+
+The policy-relevant frontier is formed by selected scenarios from the strict-priority, Split-Capacity, Weighted 1-2-3, and proportional-access policies. The strict-priority end of the frontier represents the greatest reduction in severity-weighted community burden, but at a comparatively high cost to T\&O performance. Moving along the frontier towards Split-Capacity reduces the DES loss substantially for a comparatively small increase in community burden. Weighted 1-2-3 and proportional access subsequently provide further improvements in T\&O performance, although these are accompanied by progressively larger increases in the burden retained within the community.
+
+The shape of the frontier indicates that the marginal trade-off is not constant. Some movements between scenarios produce a substantial improvement in T\&O performance for a relatively small increase in community burden, while other movements produce only a limited service improvement despite a considerable deterioration in the community outcome. In particular, the final movement towards the proportional-access extreme appears to provide only a small additional reduction in T\&O loss relative to the increase in community burden. This suggests diminishing operational returns from further prioritisation of secondary-care performance at that end of the frontier.
+
+The combined analysis demonstrates that the gatekeeping policies redistribute
+pressure between the community and secondary care rather than removing it from
+the system. Strict prioritisation reduces the weighted severity burden remaining
+outside T\&O, but may do so by concentrating complex demand within the
+service. Proportional policies preserve T\&O performance but leave a greater
+burden in the community. The intermediate policies provide alternative
+compromises, with selected Split-Capacity and Weighted 1-2-3 scenarios
+appearing to offer the most balanced non-dominated configurations within the
+tested range.
+
+The model does not determine which point on the frontier should be preferred.
+Such a decision requires an explicit valuation of community burden relative to
+secondary-care performance. The Pareto analysis instead narrows the policy
+comparison to combinations for which neither objective can be improved without
+worsening the other.

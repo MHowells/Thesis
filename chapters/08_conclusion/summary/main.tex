@@ -1,0 +1,91 @@
+\section{Research Summary}
+
+The overall aim of this thesis was to develop and apply a hybrid modelling methodology for examining the relationship between community musculoskeletal clinical need, GP referral access, patient cohort composition, and patient flow through elective Trauma \& Orthopaedics services. The research was motivated by the pressure facing T\&O services, the continued accumulation of patients waiting for elective care, and the need to consider how decisions made before referral affect both the patients remaining within the community and the service receiving those who are referred.
+
+The central research question asked:
+
+\begin{quote}
+\textit{How can a hybrid methodology, integrating probabilistic pathway learning, system dynamics, and discrete-event simulation, be used to examine how assumptions concerning patient deterioration and alternative gatekeeping policies governing GP referral access affect community musculoskeletal burden, the volume and severity composition of GP referrals, and patient flow through elective T\&O services?}
+\end{quote}
+
+This question was addressed through the development of three connected methodological components. Historical patient-level activity data was first used to reconstruct observed T\&O pathways and learn probabilistic routing models. An SD model was then developed to represent changes in the population with MSK clinical need and the processes governing presentation and GP referral. The resulting severity-specific referral flows were passed sequentially into a DES representing individual patient progression through a capacity-constrained elective T\&O service. Together, these components allowed assumptions made within the community model to affect both the number and types of patients entering secondary care, and allowed their subsequent effects on waiting times and pathway outcomes to be examined.
+
+Chapter 1 introduced the context of the research. It described the burden associated with MSK conditions, the pressures affecting elective T\&O services, and the relationship between community need, referral access, waiting lists, and secondary-care capacity. The chapter also introduced the rationale for using a hybrid methodology. The problem contains processes operating at different levels of aggregation: changes in clinical need and referral demand occur at a population level, while queues, resource constraints, and pathway progression occur at the level of individual patients. The research questions were therefore developed around the need to represent both parts of the system and to establish a connection between them.
+
+Chapter 2 reviewed the application of Operational Research and Management Science methods to orthopaedic settings and treatments. A total of 492 publications were identified and classified using a taxonomy covering their general, medical, and methodological contexts. The review demonstrated the breadth of existing OR/MS applications within orthopaedics, but also identified a concentration on economic evaluation, individual procedures, and restricted sections of the secondary-care pathway. Primary and community care received substantially less attention, while relatively few studies represented the complete movement of patients from community need and referral through to secondary-care treatment and follow-up. The review also identified limited use of hybrid simulation and a continuing need for transparent reporting, reproducible analysis, and modelling approaches capable of supporting demand and capacity planning across wider care pathways. These findings informed the scope and methodological direction of the subsequent chapters.
+
+Chapter 3 introduced the elective and trauma pathways within CVUHB and examined the patient-level activity data used within the research. Referral, outpatient, inpatient, and open-pathway records were cleaned and linked using patient pathway identifiers. This produced 204,119 extracted pathways, of which 131,179 were classified as complete. The completed pathways were subsequently categorised into elective and trauma pathways and, where possible, allocated to one of the seven principal T\&O subspecialties.
+
+The chapter demonstrated that patient pathways could not be adequately represented by a single standard sequence of activities. Considerable variation was observed both within and between subspecialties, with differences in pathway volume, the number of unique activity sequences, and the distribution of activity across those sequences. The descriptive analysis also demonstrated the disruption associated with the COVID-19 pandemic, particularly within elective inpatient activity. This analysis provided the empirical basis for the pathway-learning work in Chapter 4 and established the need for a routing approach capable of retaining observed pathway variation without requiring every possible route to be specified manually.
+
+Chapter 4 addressed the first methodological research question:
+
+\begin{quote}
+\textit{How can historical patient-level activity data be used to learn and evaluate probabilistic deterministic finite automata that represent observed elective T\&O pathway variation across subspecialties and pathway-complexity cohorts?}
+\end{quote}
+
+The chapter developed an array-based formulation and Python implementation of the ALERGIA grammatical-inference algorithm. Functions were developed to construct Prefix Tree Acceptors, assess state compatibility, merge states, calculate sequence and pattern probabilities, evaluate distributional agreement, and visualise the resulting automata. The implementation was assessed using automated tests, a synthetic example, and attempts to reproduce previously published applications of the algorithm. These comparisons demonstrated agreement with several published examples and also identified cases in which incomplete methodological reporting prevented exact reproduction.
+
+The implementation was subsequently applied to the completed elective pathways extracted from the CVUHB data. The pathways were represented as sequences of clinical activities and separated by subspecialty and pathway-complexity cohort. Low, Medium, and High cohorts were defined using observed pathway length, providing a means of representing differences in pathway complexity within the learned models.
+
+The degree of pathway novelty and variation differed between cohorts. A single value of the ALERGIA generalisation parameter was therefore not imposed across all subspecialties and cohorts. Instead, cohort-specific values were selected using measures of empirical and learned distributional agreement, validation coverage, and the probability mass assigned outside the pathways observed during training. The learned PDFAs retained the principal observed pathway structures, particularly those accounting for the majority of patient activity. Greater variation remained within several of the High-complexity cohorts, where the underlying empirical pathway distributions were themselves more diverse.
+
+The first methodological question was therefore addressed by demonstrating how historical activity records can be converted into pathway sequences, separated into clinically relevant service groupings, and used to learn evaluated probabilistic routing structures. The resulting PDFAs were not used only as descriptive summaries. They were retained as generative models governing pathway progression within the DES component of the hybrid methodology.
+
+Chapter 5 developed the conceptual design of the hybrid model and addressed the second and third methodological questions. The second question asked:
+
+\begin{quote}
+\textit{How can an SD model represent community musculoskeletal clinical need, deterioration, recovery, presentation, and alternative gatekeeping policies governing GP referral access in order to generate time-varying referral flows by modelled severity?}
+\end{quote}
+
+The SD component represented the population with MSK clinical need using Low, Medium, and High severity stocks. Movements into, between, and out of these stocks were governed by incidence, deterioration, recovery, presentation, and referral processes. Alternative gatekeeping policies determined how presenting demand was converted into GP referrals entering secondary care. This allowed the model to retain patients who were not referred within the community stocks, rather than treating a reduction in referrals as a reduction in underlying clinical need.
+
+The SD model was not intended to provide a single forecast of future referral volumes. Its purpose was to examine how alternative assumptions and policy rules affected the development of the modelled population, the number of patients referred, and the severity composition of those referrals. The second methodological question was therefore addressed through the development of a population-level model capable of generating time-varying, severity-specific GP referral trajectories under alternative deterioration and gatekeeping assumptions.
+
+The third methodological question asked:
+
+\begin{quote}
+\textit{How can system-dynamics-generated, severity-specific GP referral flows be linked sequentially to a discrete-event simulation whose routing is informed by subspecialty- and cohort-specific probabilistic deterministic finite automata, in order to represent patient arrivals, pathway progression, queueing, and capacity constraints within elective T\&O services?}
+\end{quote}
+
+The DES component represented the progression of individual patients through outpatient, diagnostic, pre-operative, inpatient, surgical, and follow-up activities. Patients competed for finite resources, allowing waiting times, incomplete pathways, and the expiry of pre-operative assessments to emerge from the interaction between demand, pathway routing, and capacity constraints. The PDFAs learned in Chapter 4 provided the routing logic following allocation to a subspecialty and cohort.
+
+The SD and DES components were connected sequentially. The SD model was solved first for each scenario, producing time-varying GP referral flows for the three modelled severity groups. These flows were converted into DES arrival processes. The severity label assigned within the SD component was retained and used, following subspecialty allocation, to select the corresponding PDFA routing model.
+
+This linkage required an explicit assumption that modelled clinical severity within the SD component was associated with pathway complexity within the DES. The Low, Medium, and High PDFA cohorts were derived from pathway length and did not provide direct measurements of patients' clinical severity. The link therefore provided a structured means of examining how changes in referral composition could affect downstream pathway complexity, rather than evidence that clinical severity can be inferred from administrative activity sequences.
+
+Chapter 6 described the implementation, parametrisation, verification, and reporting of the hybrid model. Both simulation components and the linkage between them were implemented within a common Python workflow. The chapter described the conversion of continuous SD referral trajectories into stochastic DES arrivals, the treatment of the common time scale and warm-up period, and the allocation of patients to subspecialty and pathway-routing models.
+
+Verification was undertaken at the level of the individual components and the interface between them. This included checking the direction and conservation of the SD flows, the DES routing and queueing processes, the transfer of referral volumes, and the preservation of severity classifications across the linkage. The chapter also described the software environment, version control, automated testing, and data-management practices used to support the reproduction and future development of the work.
+
+Chapter 7 addressed the two applied research questions through behavioural analysis and experimental application of the hybrid model. The first applied question asked:
+
+\begin{quote}
+\textit{How do alternative assumptions concerning patient deterioration affect the modelled severity distribution of the population with musculoskeletal clinical need and the severity composition of GP referrals entering secondary T\&O care?}
+\end{quote}
+
+The deterioration experiments demonstrated that the assumed movement between severity states materially affected the longer-term distribution of the modelled community population. Smaller severity-shift assumptions produced limited movement into the High-severity cohort. Larger values resulted in a greater accumulation of High-severity patient-time over the five-year horizon. Under proportional referral access, these changes were transferred into the composition of the GP referral stream.
+
+An intermediate deterioration assumption was selected for the subsequent gatekeeping experiments. This retained movement between severity groups without causing the population and referral stream to become dominated by the High-severity cohort. This value was selected as a behavioural reference assumption rather than as a clinically estimated deterioration rate, since the available data did not contain longitudinal measurements of clinical severity.
+
+The first applied question was therefore answered by demonstrating that deterioration affects more than the total level of modelled community need. It also changes the distribution of that need between severity groups and, through the gatekeeping process, the composition of demand reaching secondary care.
+
+The second applied question asked:
+
+\begin{quote}
+\textit{How do alternative gatekeeping policies governing GP referral access, through their effects on referral volume and severity composition, affect waiting times, pathway completion, pre-operative reassessment, and the trade-off between community burden and secondary-care performance within the modelled elective T\&O service at CVUHB?}
+\end{quote}
+
+Six gatekeeping policies were examined. These differed in how the total level of referral access was defined and how that access was allocated between the Low, Medium, and High severity groups. Some policies prioritised High-severity demand, while others allocated access proportionally or used a combination of prioritised and proportional allocation.
+
+The results demonstrated that the effect of gatekeeping could not be explained by referral volume alone. Gatekeeping also changed the composition of the patients entering T\&O and therefore the mixture of pathway-routing models used within the DES. Under strict-priority policies, restrictive but non-zero referral access concentrated the GP referral stream among High-severity patients associated with the more complex pathway cohorts. These scenarios produced some of the greatest waiting times, lowest pathway-completion proportions, and highest levels of pre-operative reassessment.
+
+The relationship between referral access and secondary-care performance was therefore not monotonic. Increasing referral access did not produce a uniform increase in mean waiting time. Under strict priority, the initial introduction of predominantly High-severity GP referrals could worsen performance, while subsequent increases in access admitted a greater proportion of Medium- and Low-severity patients and changed the average complexity of the referred cohort. In some scenarios, this reduced aggregate waiting-time and performance-loss measures despite an increase in referral volume.
+
+The proportional and weighted policies produced more stable outcomes across the experimental range because they retained some access for each severity cohort. However, their more favourable secondary-care outcomes could not be interpreted independently of the patients remaining outside the service. Policies providing proportional access generally preserved T\&O performance but left a greater severity-weighted burden within the community. Strict-priority policies reduced the modelled community burden by preferentially referring High-severity patients, but transferred a greater operational burden into secondary care.
+
+The distinction between all patients and completed patients was also important. Waiting times calculated only among patients completing their pathways excluded those remaining in queues at the end of the simulation horizon. These results therefore had to be considered alongside pathway-completion proportions and pre-operative reassessment. A lower mean among completed patients did not necessarily indicate a better overall experience where a larger proportion of patients remained incomplete.
+
+The combined analysis identified a set of policy and scenario combinations forming a Pareto frontier between severity-weighted community burden and T\&O performance. No single policy was preferable across all assumptions and outcomes. The selection of a preferred policy depended upon the relative value placed on reducing unmet clinical need within the community and protecting operational performance within secondary care. This judgement could not be determined by the simulation alone.
+
+Taken together, the research answers the central question by demonstrating how probabilistic pathway learning, SD, and DES can be connected to represent the movement from community MSK clinical need to GP referral and subsequent secondary-care activity. The methodology made it possible to observe how deterioration and gatekeeping assumptions propagated through the model, changing not only referral volume but also referral composition, pathway complexity, waiting times, completion, and pre-operative reassessment. Its principal value was therefore in representing the transfer of burden between connected parts of the system and showing why referral policies should not be evaluated using referral numbers or secondary-care waiting times in isolation.
