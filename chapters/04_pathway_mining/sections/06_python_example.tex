@@ -62,10 +62,10 @@ array([[[ 0, 30,  0,  0],
 \caption{Running the ALERGIA algorithm using the example model.}\label{lst:toyalergia}
 \end{code}
 
-As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the DFA\@. Using the code in~\ref{lst:plotalergia}, the learned PDFA can be visualised, that matches the PDFA shown in Figure~\ref{pdfa}. This agreement demonstrates that the Python implementation reproduces the state merging calculations earlier in this chapter.
+As evidenced by the output, the algorithm has successfully merged the states, resulting in a final transition matrix that represents the DFA\@. Using Code Snippet~\ref{lst:plotalergia}, the learned PDFA can be visualised, that matches the PDFA shown in Figure~\ref{pdfa}. This agreement demonstrates that the Python implementation reproduces the state merging calculations earlier in this chapter.
 
 \begin{code}
-\begin{minted}[firstnumber=last]{python3}
+\begin{minted}[firstnumber=last, stripnl=false]{python3}
 >>> pl.network_visualisation(
 ...     learned_matrix, 
 ...     learned_states, 

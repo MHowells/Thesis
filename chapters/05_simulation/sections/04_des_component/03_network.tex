@@ -16,7 +16,7 @@ This structure ensures that patients remain within separate subspecialty-specifi
 
 At each clinical activity node, patients may wait in a queue where all available servers are occupied. Once service capacity becomes available, the patient receives service before being routed to a subsequent activity or leaving the model.
 
-Service times at clinical activity nodes are deterministic and are specified separately for each activity-subspecialty combination. These values represent the assumed duration for which a patient occupies the corresponding service resource within the model. The service-time values used in the experiments are described in Chapter~\ref{sec:des_param}.
+Service times at clinical activity nodes are deterministic and are specified separately for each activity-subspecialty combination. These values represent the assumed duration for which a patient occupies the corresponding service resource within the model. The service-time values used in the experiments are described in Section~\ref{sec:des_param}.
 
 Unless an activity is designated as an emergency activity, each clinical activity node is assigned a single server. Patients requiring the same activity within the same subspecialty therefore compete for a shared resource, generating queues and waiting times when demand exceeds the available capacity.
 

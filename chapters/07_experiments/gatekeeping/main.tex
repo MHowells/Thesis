@@ -78,7 +78,10 @@ These two measures require joint interpretation. The all-patient measure include
 
 \subsection{Effect on Waiting Times Across the T\&O Service}\label{subsec:gatekeeping_overall_waiting_times}
 
-Figure~\ref{fig:gatekeeping_overall_waiting_times} presents the mean total waiting time for all patients and for patients who completed their pathways. The results show that the relationship between referral access and service waiting time is not monotonic, and that its form differs substantially between gatekeeping policies.
+Figure~\ref{fig:gatekeeping_overall_waiting_times} presents the mean total waiting time for all patients and for patients who completed their pathways. The policies were assessed across changes in their policy-specific referral-access parameter, ranging from a \(100\%\) reduction to a \(100\%\) increase relative to baseline. The baseline parameter for each policy was calibrated to produce approximately 15 GP referrals per day under the reference conditions, consistent with the average historical referral volume. A \(-10\%\) scenario therefore reduces the corresponding baseline parameter to \(90\%\) of its original value, while a \(+10\%\) scenario increases it to \(110\%\). For policies defined by a proportional referral cap, this change is applied to the proportion of presenting demand that can be referred. For fixed-capacity policies, it is applied to the maximum number of referrals permitted per day. The \(-100\%\) scenario sets the corresponding parameter to zero and therefore represents a structural boundary case in which no GP referrals enter the T\&O service under the affected policy.
+
+
+The results show that the relationship between referral access and service waiting time is not monotonic, and that its form differs substantially between gatekeeping policies.
 
 \begin{figure}[htbp]
     \centering
@@ -99,8 +102,7 @@ Figure~\ref{fig:gatekeeping_overall_waiting_times} presents the mean total waiti
 
     \caption{Mean total waiting time under alternative gatekeeping policies and
     changes in the policy-specific referral-access parameter. Points represent
-    the mean across DES replications, with error bars showing
-    \textit{[confidence interval definition]}.}
+    the mean across DES replications, with error bars showing the 95\% confidence interval.}
     \label{fig:gatekeeping_overall_waiting_times}
 \end{figure}
 
@@ -170,7 +172,7 @@ The completion results broadly support the waiting-time findings. Around the bas
 
 The lower completion proportions under strict priority indicate that its higher waiting times are not confined to patients who successfully complete their pathways. A greater proportion remains within the system at the end of the horizon. This explains part of the difference between the all-patient and completed-patient waiting-time measures.
 
-The reneging proportions provide further evidence of this pressure. Under the strict-priority and strict-priority fixed-capacity policies, approximately 5\%\% of patients experience reneging around the restrictive-to-baseline scenarios. This compares with approximately 4.4\% under the proportional, weighted, and split-capacity policies.
+The reneging proportions provide further evidence of this pressure. Under the strict-priority and strict-priority fixed-capacity policies, approximately 5\% of patients experience reneging around the restrictive-to-baseline scenarios. This compares with approximately 4.4\% under the proportional, weighted, and split-capacity policies.
 
 The greater reneging proportion under strict priority is consistent with a referral case mix containing a larger concentration of High-severity patients. These patients are more likely to progress through pathways containing pre-operative assessment and surgery, and are consequently more exposed to the six-month assessment-expiry rule. Congestion at the activities between assessment and surgery may therefore generate both longer waits and additional reassessment activity.
 
@@ -180,25 +182,25 @@ The mean number of patients reneging increases with referral access for most pol
 
 
 
-\subsection{Replication-Level Variation Under Strict-Priority Gatekeeping}\label{subsec:gatekeeping_strict_boxplots}
+%\subsection{Replication-Level Variation Under Strict-Priority Gatekeeping}\label{subsec:gatekeeping_strict_boxplots}
 
-The line plots summarise each scenario using a mean and confidence interval. To examine whether the non-monotonic strict-priority result was driven by a small number of replications, Figure~\ref{fig:gatekeeping_strict_all_patient_boxplots} presents the replication-level distributions of mean total waiting time for all patients.
+%The line plots summarise each scenario using a mean and confidence interval. To examine whether the non-monotonic strict-priority result was driven by a small number of replications, Figure~\ref{fig:gatekeeping_strict_all_patient_boxplots} presents the replication-level distributions of mean total waiting time for all patients.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{chapters/07_experiments/figures/boxplot_mean_total_waiting_time_by_scenario_all_patients.pdf}
-    \caption{Distribution of replication-level mean total waiting times under
-    proportional-cap strict-priority gatekeeping. The orange line shows the
-    median and the dashed green line shows the mean. The vertical dashed line
-    identifies the baseline scenario.}
-    \label{fig:gatekeeping_strict_all_patient_boxplots}
-\end{figure}
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=\textwidth]{chapters/07_experiments/figures/boxplot_mean_total_waiting_time_by_scenario_all_patients.pdf}
+%    \caption{Distribution of replication-level mean total waiting times under
+%    proportional-cap strict-priority gatekeeping. The orange line shows the
+%    median and the dashed green line shows the mean. The vertical dashed line
+%    identifies the baseline scenario.}
+%    \label{fig:gatekeeping_strict_all_patient_boxplots}
+%\end{figure}
 
-The replication distributions follow the same relationship as the line plot. Waiting time increases sharply between the most restrictive boundary scenarios and the intermediate scenarios, reaches its greatest level around a $40\%$ to $50\%$ reduction from baseline, and then declines as referral access increases.
+%The replication distributions follow the same relationship as the line plot. Waiting time increases sharply between the most restrictive boundary scenarios and the intermediate scenarios, reaches its greatest level around a $40\%$ to $50\%$ reduction from baseline, and then declines as referral access increases.
 
-The replication medians remain close to their corresponding means across the scenario range. The interquartile ranges are also small relative to the systematic difference between the most restrictive, intermediate, and less restrictive scenarios. Although isolated outlying replications are present, they do not account for the observed relationship. The non-monotonic response is therefore a consistent consequence of the scenario configuration and not an artefact of a single stochastic run.
+%The replication medians remain close to their corresponding means across the scenario range. The interquartile ranges are also small relative to the systematic difference between the most restrictive, intermediate, and less restrictive scenarios. Although isolated outlying replications are present, they do not account for the observed relationship. The non-monotonic response is therefore a consistent consequence of the scenario configuration and not an artefact of a single stochastic run.
 
-The adjacent scenario distributions overlap in several parts of the range. The boxplots should therefore not be interpreted as evidence that every incremental change produces a statistically distinct outcome. Their purpose is instead to show that the broad shape of the response is stable across replications. Equivalent boxplots for the remaining policies and for completed patients are presented in Appendix~\ref{app:gatekeeping_results}.
+%The adjacent scenario distributions overlap in several parts of the range. The boxplots should therefore not be interpreted as evidence that every incremental change produces a statistically distinct outcome. Their purpose is instead to show that the broad shape of the response is stable across replications. Equivalent boxplots for the remaining policies and for completed patients are presented in Appendix~\ref{app:gatekeeping_results}.
 
 
 \subsection{Referral Case Mix as the Mechanism of Change}\label{subsec:gatekeeping_case_mix_mechanism}
@@ -218,7 +220,7 @@ Under restrictive strict-priority scenarios, the available referral access is us
 
 Relaxing the referral cap therefore has two consequences. It increases the number of GP referrals entering the service, but it also changes the severity composition of those referrals. The latter effect is substantial. Medium and Low severity patients form a progressively larger share of the referral stream as access increases.
 
-The complete stock, referral-volume, and referral-case-mix trajectories for all scenarios are presented in Appendix~\ref{app:gatekeeping_results}. These provide the upstream context needed to interpret the service outcomes and prevent a reduction in hospital waiting times from being treated as an improvement where it has been achieved principally by leaving more patients outside secondary care.
+The complete stock and referral-case-mix trajectories for all scenarios are presented in Appendix~\ref{app:gatekeeping_results}. These provide the upstream context needed to interpret the service outcomes and prevent a reduction in hospital waiting times from being treated as an improvement where it has been achieved principally by leaving more patients outside secondary care.
 
 
 
@@ -233,8 +235,7 @@ The preceding analyses include patients entering through non-GP routes, whose ar
     \begin{subfigure}[t]{\textwidth}
         \centering
         \includegraphics[width=\textwidth]{chapters/07_experiments/figures/lineplot_mean_total_waiting_time_all_policies_all_patients_gp.pdf}
-        \caption{All GP-referred patients.}
-        \label{fig:gatekeeping_gp_all_patient_waiting}
+        \caption{All GP-referred patients.}\label{fig:gatekeeping_gp_all_patient_waiting}
     \end{subfigure}
 
     \vspace{0.5cm}
@@ -242,14 +243,12 @@ The preceding analyses include patients entering through non-GP routes, whose ar
     \begin{subfigure}[t]{\textwidth}
         \centering
         \includegraphics[width=\textwidth]{chapters/07_experiments/figures/lineplot_mean_total_waiting_time_all_policies_completed_patients_gp.pdf}
-        \caption{GP-referred patients completing their modelled pathways.}
-        \label{fig:gatekeeping_gp_completed_waiting}
+        \caption{GP-referred patients completing their modelled pathways.}\label{fig:gatekeeping_gp_completed_waiting}
     \end{subfigure}
 
     \caption{Mean total waiting time among GP-referred patients under
     alternative gatekeeping policies. Scenarios producing no GP referrals are
-    omitted because a GP-specific mean is undefined.}
-    \label{fig:gatekeeping_gp_waiting_times}
+    omitted because a GP-specific mean is undefined.}\label{fig:gatekeeping_gp_waiting_times}
 \end{figure}
 
 
@@ -302,7 +301,7 @@ The areas were weighted according to the midpoint of each cohort on the normalis
 %
 This measure increases where a greater number of patients remain outside secondary care, where patients remain within the community for longer, or where a greater proportion of community patient-time is accumulated within the higher-severity cohorts. 
 
-Performance within T\&O was represented using mean total waiting time across all patients, the proportion of patients who did not complete their pathway, and the reneging proportion. The use of all-patient waiting time ensured that patients remaining incomplete at the end of the analysis horizon continued to contribute to the service assessment. Completion was converted into a loss according to
+Performance within T\&O was represented using three outcomes for each policy-scenario combination \(j\): mean total waiting time across all patients, denoted by \(W_j\); the proportion of patients who did not complete their pathway, denoted by \(F_j\); and the reneging proportion, denoted by \(R_j\). The use of all-patient waiting time ensured that patients remaining incomplete at the end of the analysis horizon continued to contribute to the service assessment. The non-completion proportion was calculated from the completion proportion \(C_j\) as
 %
 \begin{equation}
     F_j=1-C_j,

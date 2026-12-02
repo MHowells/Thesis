@@ -1,4 +1,4 @@
-\section{Summary} 
+\section{Summary}\label{sec:data_conclusions}
 
 This chapter explored and analysed the patient pathway within the T\&O department at CVUHB using historic patient-level activity data recorded between April 2017 and October 2022. Close collaboration with the T\&O department was essential for interpreting the data and the clinical processes within it. Through data cleaning, pathway extraction, and activity categorisation, the raw records were transformed into a structured representation of observed patient activity.
 
@@ -8,7 +8,7 @@ Although the reasons for the lower observed referral activity cannot be establis
 
 The pathway-extraction process also demonstrated variation in the observed activity sequences across subspecialties. Normalised Shannon entropy indicated that pathways within the knee and shoulder and elbow subspecialties were distributed across a broader range of observed sequences, whereas paediatric and hand pathways were more concentrated within a smaller number of commonly occurring sequences. The analyses of patient age, admission method, and length of stay further demonstrated differences in the patients and activity patterns represented within the available data. Together, these findings support the use of subspecialty- and cohort-specific representations in the subsequent pathway and simulation modelling.
 
-A methodology was developed alongside the T\&O department to extract and classify patient pathways from the activity data. Pathways were temporally ordered and encoded as strings, allowing for a compact and interpretable representation of patient care processes. The encoded pathway sequences provide the empirical basis for the pathway-mining analyses presented in the following chapter. Probabilistic Deterministic Finite Automata are learned from the observed sequences using the ALERGIA algorithm, providing probabilistic representations of activity patterns within the T\&O service. The observed demand patterns, pathway variation, and patient heterogeneity also inform the later system dynamics, discrete-event simulation, and hybrid modelling analyses.
+A methodology was developed in collaboration with the T\&O department to extract and classify patient pathways from the activity data. Pathways were temporally ordered and encoded as strings, allowing for a compact and interpretable representation of patient care processes. The encoded pathway sequences provide the empirical basis for the pathway-mining analyses presented in the following chapter. Probabilistic Deterministic Finite Automata are learned from the observed sequences using the ALERGIA algorithm, providing probabilistic representations of activity patterns within the T\&O service. The observed demand patterns, pathway variation, and patient heterogeneity also inform the later system dynamics, discrete-event simulation, and hybrid modelling analyses.
 
 These findings motivate several questions for the subsequent chapters:
 

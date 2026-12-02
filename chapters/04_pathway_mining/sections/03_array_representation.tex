@@ -8,7 +8,7 @@ An entry of the array, $m_{z, i, j}$, corresponds to the number of observed tran
 
 Note that the initial set of states also includes an additional state, the starting state, denoted by $*$. The probability of transitioning from $*$ to $q_0$ is 1 and is stored via the first alphabet layer of the array. While this assumption does not reflect the actual data set, it has no effect on the results of the algorithm. Instead, it acts as a necessary inclusion for the matrix-based representation, so it is possible to track how many sequences enter and terminate at the true initial state, $q_0$.
 
-As a starting point, obtaining the number of sequences entering a given state $n(q_i)$, can be obtained by summing the transition counts of all transitions leading to $q_i$ from all other states. This can be expressed as:
+As a starting point, the number of sequences entering a given state $n(q_i)$ can be obtained by summing the transition counts of all transitions leading to $q_i$ from all other states. This can be expressed as:
 
 \begin{equation}\label{Eq:entering}
     n(q_i) = \sum_{z \in \mathit{Z}}\sum_{j \in \mathcal{Q}}m_{z, j, i}
@@ -52,9 +52,9 @@ Similarly, the addition of columns representing incoming transitions to the merg
     m'_{z, k, q_{\min(i,j)}} = m_{z, k, i} + m_{z, k, j}, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall k \in \mathcal{Q},\quad i,j \in \mathbb{N}_{\geq0}
 \end{equation}
 
-After merging, the index of the second and third dimensions of the highest indexed state ($\max(i,j)$) are removed from the array, resulting in a new, reduced state set $\mathcal{Q}\setminus q_{\max(i,j)}$. Simultaneously, this produces a new matrix $M'$ of size $|\mathit{Z}| \times |\mathcal{Q}\setminus\max(i,j)| \times |\mathcal{Q}\setminus\max(i,j)|$, with updated entries $m'_{z,i,j}$. The new matrix $M'$ is then used as $M$ in the next iteration of the algorithm, to ensure the structure is kept consistent. 
+After merging, the index of the second and third dimensions of the highest-indexed state ($\max(i,j)$) are removed from the array, resulting in a new, reduced state set $\mathcal{Q}\setminus q_{\max(i,j)}$. Simultaneously, this produces a new matrix $M'$ of size $|\mathit{Z}| \times |\mathcal{Q}\setminus\max(i,j)| \times |\mathcal{Q}\setminus\max(i,j)|$, with updated entries $m'_{z,i,j}$. The new matrix $M'$ is then used as $M$ in the next iteration of the algorithm, to ensure the structure is kept consistent. 
 
-During the merging process, non-deterministic pairs of offspring states are identified through the presence of multiple non-zero entries existing in a single index of the second dimension. This corresponds to a state-symbol pair having multiple transitions. As previously outlined, all non-deterministic pairs of states are recursively merged. This recursive process continues until each index of the second dimension has at most only one non-zero entry, ensuring that the automaton is deterministic. This can be expressed as:
+During the merging process, non-deterministic pairs of offspring states are identified through the presence of multiple non-zero entries existing in a single index of the second dimension. This corresponds to a state-symbol pair having multiple transitions. As previously outlined, all non-deterministic pairs of states are recursively merged. This recursive process continues until each index of the second dimension has at most one non-zero entry, ensuring that the automaton is deterministic. This can be expressed as:
 
 \begin{equation}\label{non-deterministic}
     \sum_{j \in \mathit{Q}}1 \cdot [m_{z, i, j} > 0] \leq 1, \hspace{0.5cm} \forall z \in \mathit{Z}, \forall i \in \mathit{Q}

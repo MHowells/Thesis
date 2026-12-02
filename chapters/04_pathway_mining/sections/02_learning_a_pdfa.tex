@@ -4,7 +4,7 @@ Given that this research is based on historic observational data from the health
 
 % change q as a function, third bullet
 
-A PDFA $\mathcal{A}$, can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$) where:
+A PDFA $\mathcal{A}$ can be defined as a tuple ($\mathcal{Q}$, $\mathit{Z}$, $\nu(q_i, z)$, ${q}_0$, $\pi(q_i, z)$, $\pi_\tau(q_i)$) where:
 \begin{itemize}
     \item $\mathcal{Q}$ is a finite set of states with state $q_i \in \mathcal{Q}, \forall i \in \mathbb{N}_{\geq0}$.
     \item $\mathit{Z}$ is an alphabet with letters $z \in \mathit{Z} \cup \{\tau\}$, where $\tau$ denotes the terminating letter of a sequence.
@@ -205,11 +205,11 @@ In the context of this research, the generation of unseen strings is desirable. 
     \caption{CompatibilityTest}\label{Alg:compatibility}
 \end{algorithm}\DecMargin{1em}
 
-The example in Figure~\ref{ppta} and Table~\ref{tab:toy_model} will be used to illustrate the merging process of the algorithm. The first state to consider is state $q_0$. By line 3 of Algorithm~\ref{Alg:Alergia}, our options for merging are states $q_0$ and $q_1$. Lexicographically, the first state to check for compatibility with state $q_0$ is state $q_1$, as highlighted in Figure~\ref{ppta_merge_one}. 
+The example in Figure~\ref{ppta} and Table~\ref{tab:toy_model} will be used to illustrate the merging process of the algorithm. The first state to consider is state $q_0$. By line 3 of Algorithm~\ref{Alg:Alergia}, the options for merging are states $q_0$ and $q_1$. Lexicographically, the first state to check for compatibility with state $q_0$ is state $q_1$, as highlighted in Figure~\ref{ppta_merge_one}. 
 
 To determine compatibility, Hoeffding's bound (Equation~\ref{hoeffding}) must hold for all symbols in the alphabet, including the terminating symbol $\tau$. If the condition is satisfied, and also verified for the successor states of $q_0$ and $q_1$, then the two states can be merged.
 
-\begin{figure}[H]
+\begin{figure}[]
     \begin{center}
         \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_pta_check_first_merge.pdf}
     \end{center}
@@ -238,7 +238,7 @@ It can be seen then Hoeffding's bound does not hold for symbols $A$ (\ref{eq:sub
 
 The algorithm then considers the next possible merge for state $q_0$, which is with state $q_2$. By repeating the previously outlined steps, it can be calculated that Hoeffding's bound is satisfied for this pair. However, as seen in Figure {\ref{ppta_merge_two}}, this merge results in the tree becoming non-deterministic, with two possible transitions from state $q_0$ to state $q_1$ via both symbols $A$ and $B$.
 
-\begin{figure}[H]
+\begin{figure}[]
     \begin{center}
         \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/toy_pta_first_merge.pdf}
     \end{center}
@@ -312,4 +312,4 @@ The flow of the algorithm was adapted by \citet{higuera2010grammatical}, to inco
 
 In this version, the algorithm maintains two sets of states, RED and BLUE\@. The RED states are those that have been merged and will be included in the final PDFA, while the BLUE states are those that are candidates for merging. On initialisation, the RED set contains only the initial state $q_0$, and the BLUE set is composed of all immediate successors of $q_0$. 
 
-The algorithm proceeds by iterating through the BLUE set in lexicographical order, starting with the minimal state. For each BLUE state, the algorithm then attempts to merge it with a state in the RED set. If that merge is successful, the BLUE set is updated to include the immediate successors the newly merged state. If there are no viable merges for a BLUE state, it is then `promoted' to the RED set, and the BLUE set is updated to include its immediate successors. This process repeats until the BLUE set is depleted, at which point the final PDFA is returned.
+The algorithm proceeds by iterating through the BLUE set in a lexicographical order, starting with the minimal state. For each BLUE state, the algorithm then attempts to merge it with a state in the RED set. If that merge is successful, the BLUE set is updated to include the immediate successors of the newly merged state. If there are no viable merges for a BLUE state, it is then `promoted' to the RED set, and the BLUE set is updated to include its immediate successors. This process repeats until the BLUE set is depleted, at which point the final PDFA is returned.

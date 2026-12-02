@@ -24,76 +24,45 @@ The deterministic service times were based on the effective annual activity capa
 \]
 where \(s_j\) is the deterministic service time in days. The resulting capacities were approximately \(3.34\) patients per day at \(A\), \(1.60\) at \(C\), \(1.26\) at \(D\), and \(3.51\) at \(F\). Activity \(D\) therefore had the lowest service capacity of the activities visited by both Medium and High severity patients. Activities \(B\), \(E\), and \(G\) were not visited under the simplified pathways and were assigned zero service times.
 
-The scenarios examined whether queues formed under four intended loading conditions: no arrivals, workload below capacity at every activity, isolated overload at activity \(D\), and severe overload across the network.
+The scenarios examined whether the DES responded as expected under four loading conditions: no arrivals, demand below capacity at every activity, isolated overload at activity \(D\), and severe overload across the network.
 
-For constant Low, Medium, and High severity arrival rates, denoted by \(\lambda_L\), \(\lambda_M\), and \(\lambda_H\), the pathway definitions imply the following offered arrival rates at each activity:
-\[
-\begin{aligned}
-\lambda_A &= \lambda_L+\lambda_M+\lambda_H,\\
-\lambda_C &= \lambda_M+\lambda_H,\\
-\lambda_D &= \lambda_M+\lambda_H,\\
-\lambda_F &= \lambda_L+2\lambda_H.
-\end{aligned}
-\]
+The external arrival rates for the Low-, Medium-, and High-severity cohorts are denoted by \(\lambda_L\), \(\lambda_M\), and \(\lambda_H\), respectively. The demand placed on each activity also depends on the simplified pathways described above. All patients visit activity \(A\); Medium- and High-severity patients visit activities \(C\) and \(D\); Low-severity patients visit activity \(F\) once; and High-severity patients visit activity \(F\) twice.
 
-The traffic intensity implied by the imposed workload at activity \(j\) was calculated as
-\[
-\rho_j=\frac{\lambda_j}{\mu_j},
-\]
-where \(\mu_j\) is the service capacity of the activity. A value below one indicates that the offered workload is below the nominal service capacity, while a value above one indicates that the imposed workload exceeds capacity. As these calculations are based on the external arrivals and pathway visit counts, they do not account for upstream congestion restricting the realised flow into later activities.
+The external arrival rates were selected relative to the activity service capacities to produce the four intended loading conditions. Table~\ref{tab:des_behavioural_tests} presents the rates used and the queueing behaviour observed over the 365-day simulation horizon.
 
-For the three non-zero scenarios, the resulting traffic-intensity vectors \((\rho_A,\rho_C,\rho_D,\rho_F)\) were
-\[
-(0.22,\,0.34,\,0.44,\,0.23),
-\qquad
-(0.45,\,0.81,\,1.03,\,0.46),
-\qquad
-(1.80,\,2.50,\,3.18,\,1.71),
-\]
-respectively. Table~\ref{tab:des_congestion_results} presents the corresponding mean waiting times. 
 
-\begin{table}[htbp]
-    \centering
-    \begin{tabular}{llcccc}
-        \toprule
-        & &
-        \multicolumn{4}{c}{Mean Wait Time (Days)} \\
-        \cmidrule(lr){3-6}
-        Scenario &
-        \((\lambda_L,\lambda_M,\lambda_H)\) &
-        \(A\) &
-        \(C\) &
-        \(D\) &
-        \(F\) \\
-        \midrule
-        No arrivals &
-        \((0.0,\,0.0,\,0.0)\) &
-        -- & -- & -- & -- \\
+\begin{table}[ht]
+\centering
+\begin{tabular}{p{0.22\linewidth} c p{0.46\linewidth}}
+\toprule
+Scenario &
+\(\left(\lambda_L,\lambda_M,\lambda_H\right)\) &
+Observed Behaviour\\
+\midrule
+No arrivals &
+\((0.0,0.0,0.0)\) &
+No queues formed \\
 
-        Below capacity &
-        \((0.2,\,0.25,\,0.3)\) &
-        0.08 & 0.02 & 0.04 & 0.04 \\
+Below capacity &
+\((0.2,0.25,0.3)\) &
+No sustained queueing \\
 
-        Activity \(D\) overloaded &
-        \((0.2,\,0.6,\,0.7)\) &
-        0.09 & 0.10 & 6.05 & 0.02 \\
+\(D\) overloaded &
+\((0.2,0.6,0.7)\) &
+Queue developed at \(D\) \\
 
-        Severe overload &
-        \((2.0,\,2.0,\,2.0)\) &
-        80.80 & 50.91 & 39.09 & 0.07 \\
-        \bottomrule
-    \end{tabular}
-    \caption{Mean waiting times under four deterministic external
-    arrival-rate scenarios.}
-    \label{tab:des_congestion_results}
+Severe overload &
+\((2.0,2.0,2.0)\) &
+Queues developed at \(A\), \(C\), and \(D\); upstream congestion restricted flow into \(F\) \\
+\bottomrule
+\end{tabular}
+\caption{External arrival rates and observed queueing behaviour under the deterministic loading scenarios. Letters represent the activities in the model.}\label{tab:des_behavioural_tests}
 \end{table}
 
-Under the below-capacity scenario, every activity had sufficient nominal capacity to process its offered workload. Mean waiting times remained below \(0.1\) days throughout the network. The small positive values reflected short-lived competition for service rather than sustained queue formation.
+Under the no-arrivals scenario, no patients entered the model and no queues formed. Under the below-capacity scenario, the demand generated at each activity remained below its nominal service capacity, and no sustained queueing was observed.
 
-Increasing the Medium- and High-severity arrival rates to \(0.6\) and \(0.7\) patients per day increased the traffic intensity at activity \(D\) to \(1.03\), while activities \(A\), \(C\), and \(F\) remained below capacity. The mean waiting time at \(D\) consequently increased to \(6.05\) days, compared with no more than \(0.10\) days at the other activities. Congestion was therefore concentrated at the only activity for which the offered workload exceeded capacity.
+In the isolated-overload scenario, the Medium- and High-severity arrival rates were increased to 0.6 and 0.7 patients per day. This produced demand above the service capacity of activity \(D\), while activities \(A\), \(C\), and \(F\) remained below capacity. A queue consequently developed at \(D\), with no sustained queue growth observed elsewhere in the network.
 
-The final scenario imposed severe overload across the network. Substantial waiting developed at activities \(A\), \(C\), and \(D\), where mean waiting times reached \(80.80\), \(50.91\), and \(39.09\) days, respectively. Although the offered workload at \(F\) also exceeded its nominal capacity, the mean waiting time at this activity remained at \(0.07\) days.
+The severe-overload scenario generated demand above the nominal capacity of every visited activity. Queues developed at activities \(A\), \(C\), and \(D\). Little queueing was observed at \(F\) during the simulation horizon because patients were required to pass through the overloaded upstream activities before reaching it. Congestion earlier in the pathway therefore restricted the realised flow into \(F\), rather than indicating that the activity had sufficient capacity.
 
-This result arose from congestion earlier in the pathway rather than spare capacity at \(F\). Every patient reaching \(F\) was first required to pass through \(A\), while High-severity patients were also required to pass through \(C\) and \(D\). The queues at these preceding activities restricted the realised rate at which patients reached \(F\) during the finite simulation horizon. The low observed waiting time at \(F\) therefore reflected the restriction of downstream demand by upstream congestion.
-
-The scenarios show that the DES formed queues under the intended loading conditions. Waiting remained negligible when every activity operated below capacity, became concentrated at \(D\) when that activity alone was overloaded, and increased across the upstream pathway under severe overload. Because scenarios containing traffic intensities above one do not have a stable long-run queueing regime, the reported waiting times are dependent on the simulation horizon and are not interpreted as steady-state estimates. They are instead used to assess whether congestion occurred at the expected activities and whether upstream capacity constraints affected downstream patient flow.
+These scenarios provide evidence that the DES responds consistently to the imposed demand and capacity conditions. No sustained queues formed when demand remained below capacity, queue growth was concentrated at \(D\) when that activity alone was overloaded, and severe overload generated congestion across the upstream pathway. The overloaded scenarios are interpreted as finite-horizon extreme-condition tests rather than estimates of steady-state waiting-time performance.

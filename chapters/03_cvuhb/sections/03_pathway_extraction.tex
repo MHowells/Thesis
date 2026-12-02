@@ -23,156 +23,38 @@ The categorisation of pathways into elective and trauma types is crucial for und
 
 Throughout a patient's pathway, they may transition between elective and trauma activities, depending on their health condition and the urgency of their treatment. Of the 131,179 complete pathways extracted, 60,933 (46.5\%) contained at least one trauma activity. As such, care must be taken when deciding if a patient is on an elective or a trauma pathway.
 
-In accordance with the T\&O department's clinical expertise, the most important characteristics of a pathway to be categorised as elective are the inclusion of a pre-operative assessment or elective surgery. Additionally, any pathways outside of this that solely contain elective activities or trauma activities are categorised as elective or trauma respectively.
+In accordance with the T\&O department's clinical expertise, the most important characteristics of a pathway to be categorised as elective are the inclusion of a pre-operative assessment or elective surgery. Additionally, any pathways outside of this that solely contain elective activities or trauma activities are categorised as elective or trauma, respectively.
 
 Through inspecting the remaining pathways, the remaining pathways were made up of amalgamations of elective and trauma activities. From here, it was decided that pathways that have an elective referral, but the remainder of the pathway is trauma, are categorised as trauma. Outside of these, any pathways containing at least one elective activity are categorised as elective, since the patient was at some point added to an elective outpatient waiting list. Any remaining pathways are categorised as trauma.
 
-Combining these steps, this process can be summarised algorithmically by Algorithm~\ref{Alg:Elem}. Through following this process, the 131,179 complete pathways were categorised into 122,100 elective pathways and 9,079 trauma pathways.
+This process is visualised through Figure~\ref{fig:pathway_type}. Through following this process, the 131,179 complete pathways were categorised into 122,100 elective pathways and 9,079 trauma pathways.
 
-\IncMargin{1em}
-\begin{algorithm}
-    \SetKwData{Left}{left}\SetKwData{This}{this}\SetKwData{Up}{up}
-    \SetKwFunction{Union}{Union}\SetKwFunction{FindCompress}{FindCompress}
-    \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output}
-    
-    \Input{A list of activities in a pathway}
-    \Output{A categorisation of the pathway as elective or trauma}
-    \BlankLine{}
-    \Begin{
-        $\mathcal{P}$ = list of activities in pathway\\
-        $\mathcal{C}$ = unknown\\
-        \If{$\mathcal{P}$ contains pre-operative assessment or elective surgery}{
-            $\mathcal{C}$ = Elective\\
-        }
-        \ElseIf{all activities in $\mathcal{P}$ are elective}{
-            $\mathcal{C}$ = Elective\\
-        }
-        \ElseIf{all activities in $\mathcal{P}$ are trauma}{
-            $\mathcal{C}$ = Trauma\\
-        }
-        \ElseIf{pathway contains an elective referral}{
-            remove elective referral from $\mathcal{P}$\\
-            \If{all activities in $\mathcal{P}$ are trauma}{
-                $\mathcal{C}$ = Trauma\\
-            }
-            \Else{
-                $\mathcal{C}$ = Elective\\
-            }
-        }
-        \ElseIf{$\mathcal{P}$ contains an elective appointment}{
-            $\mathcal{C}$ = Elective\\
-        }
-        \Else{
-            $\mathcal{C}$ = Trauma\\
-        }
-    }
-    \caption{Pathway Type}\label{Alg:Elem}
-\end{algorithm}\DecMargin{1em}
+\begin{figure}[]
+    \begin{center}
+        \includegraphics[width=.9\textwidth]{chapters/03_cvuhb/figures/PathwayTypeTree.pdf}
+    \end{center}
+    \caption{Decision tree for pathway type categorisation.}\label{fig:pathway_type}
+\end{figure}
 
 
 \subsection{Pathway Subspecialty Categorisation}
 
-Pathways were further categorised into the T\&O subspecialties at CVUHB\@. These subspecialties are: foot and ankle, hand, hip, knee, paediatrics, shoulder and elbow, and spine. Due to inconsistencies in the data, some pathways could not be categorised into a single subspecialty, and instead were categorised as one of: knee/shoulder, hip/knee, or unknown. Separating the pathways into subspecialties allows for the analysis and comparison of pathway adherence and variations within and across subspecialties.
+Pathways were further categorised into the T\&O subspecialties at CVUHB\@. These subspecialties were foot and ankle, hand, hip, knee, paediatrics, shoulder and elbow, and spine. Due to inconsistencies in the data, some pathways could not be categorised into a single subspecialty, and instead were categorised as one of: knee/shoulder, hip/knee, or unknown. Separating pathways by subspecialty allowed pathway adherence and variation to be analysed both within and across the different subspecialties.
 
-The first step was to define the criteria for categorising each individual activity in a pathway to a subspecialty. For referrals, this was straightforward, as the subspecialty of the consultant the patient was the referred to was the sole indicator. 
+The first stage involved assigning a subspecialty to each individual activity within a pathway. For referrals, the subspecialty of the consultant to whom the patient was referred was used as the sole indicator.
 
-Outpatient activities followed a similar process, with the subspecialty of the consultant the patient saw, or was under, being the primary indicator. If this was unknown or mixed, the subspecialty of the clinic code was used instead.
+Outpatient activities followed a similar process. The primary indicator was the subspecialty of the consultant whom the patient saw, or under whose care the patient was recorded. Where this was unknown or mixed, the subspecialty associated with the clinic code was used instead.
 
-Classifying inpatient activities followed a more intricate procedure. First, the subspecialty of the procedure code was used as the identifier. If this was not available, the subspecialty of the consultant who performed the procedure was used. As before, if this was unknown or mixed, the subspecialty of the Healthcare Resource Groups (HRG) code for the activity was used instead, if available.
+The classification of inpatient activities required a wider set of indicators. The subspecialty associated with the procedure code was used first. Where this was unavailable, the subspecialty of the consultant who performed the procedure was used. If the consultant subspecialty was unknown or mixed, the subspecialty associated with the Healthcare Resource Group (HRG) code was used, where available.
 
-Once individual activities had been categorised, each pathway was assigned a pathway-level subspecialty according to a set of sequential rules. For clarity, these rules are presented in two parts. Algorithm~\ref{Alg:subspecialty_part1} applies the primary categorisation rules based on elective inpatient admissions and elective events leading up to admission. 
+Once the individual activities had been categorised, a pathway-level subspecialty was assigned using a sequence of rules. The pathway was first examined for an elective inpatient admission. Where one was present, the elective procedures within the pathway were identified, excluding any procedures categorised as unknown. If all remaining procedures belonged to the same subspecialty, the pathway was assigned to that subspecialty. Where the procedures contained exactly two subspecialty categories, with one being a mixed category and the other being one of its constituent subspecialties, the pathway was assigned to the more specific, non-mixed subspecialty.
 
-\IncMargin{1em}
-\begin{algorithm}
-    \small
-    \SetKwInOut{Input}{Input}
-    \SetKwInOut{Output}{Output}
-    \SetKw{Return}{return}
-    
-    \Input{A list of activities in a pathway}
-    \Output{A provisional subspecialty categorisation or Unresolved}
-    \BlankLine{}
-    \Begin{
-        $\mathcal{P}$ = list of activities in pathway\
-        $\mathcal{C}$ = Unresolved\
-        \BlankLine{}   
-        \If{$\mathcal{P}$ contains an elective inpatient admission}{
-            $\mathcal{P}_1$ = elective procedures in $\mathcal{P}$, excluding activities categorised as Unknown\
-            
-            \If{$\mathcal{P}_1$ is non-empty and all activities in $\mathcal{P}_1$ are of the same subspecialty}{
-                $\mathcal{C}$ = that subspecialty\
-            }
-            \If{$\mathcal{P}_1$ contains exactly two subspecialties, one being a mixed subspecialty and the other being one of its constituent subspecialties}{
-                $\mathcal{C}$ = subspecialty of the non-mixed activity\
-            }
-        }
-        
-        $\mathcal{P}_2$ = elective events in $\mathcal{P}$ up to the elective inpatient admission, if present\
-        ignore activities in $\mathcal{P}_2$ categorised as Unknown\;
-        \If{$\mathcal{P}_2$ is non-empty and all remaining activities in $\mathcal{P}_2$ are of the same subspecialty}{
-            $\mathcal{C}$ = that subspecialty\
-        }
-        \If{$\mathcal{P}_2$ contains exactly two subspecialties, one being a mixed subspecialty and the other being one of its constituent subspecialties}{
-            $\mathcal{C}$ = subspecialty of the non-mixed activity\
-        }
-    }
-    \caption{Subspecialty Categorisation: Part I}\label{Alg:subspecialty_part1}
-\end{algorithm}
-\DecMargin{1em}
+The elective events leading up to and including the elective inpatient admission were then considered. Where no elective inpatient admission was present, all elective events in the pathway were considered. Activities categorised as unknown were again excluded. If all remaining elective events belonged to the same subspecialty, the pathway was assigned to that subspecialty. Where exactly two categories were present, with one being a mixed category and the other being one of its constituent subspecialties, the non-mixed subspecialty was assigned. A categorisation obtained from this wider set of elective events took precedence over one based only on the elective procedures.
 
-Pathways that remained unresolved after the first stage were then categorised according to the additional rules in Algorithm~\ref{Alg:subspecialty_part2}.
+For pathways that remained unresolved, all activities leading up to and including the elective inpatient admission were considered. If no such admission was present, all activities in the pathway were used. Activities categorised as unknown or trauma were excluded. Where the remaining activities all belonged to the same subspecialty, that subspecialty was assigned to the pathway. The same rule for mixed categories was also applied: where exactly two categories were present, one mixed and one corresponding to a constituent of that mixed category, the pathway was assigned to the non-mixed subspecialty.
 
-\IncMargin{1em}
-\begin{algorithm}
-    \small
-    \SetKwInOut{Input}{Input}
-    \SetKwInOut{Output}{Output}
-    \SetKw{Return}{return}
-    
-    \Input{An unresolved pathway from Algorithm~\ref{Alg:subspecialty_part1}}
-    \Output{A subspecialty categorisation}
-    \BlankLine{}
-    \Begin{
-        $\mathcal{P}$ = list of activities in pathway\
-        $\mathcal{C}$ = Unknown\
-        \BlankLine{}
-        
-        $\mathcal{P}_3$ = activities in $\mathcal{P}$ up to the elective inpatient admission, if present, excluding activities categorised as Unknown or Trauma\
+Some pathways contained more than one mixed subspecialty category. In these cases, the pathway was assigned to a single subspecialty only where that subspecialty was shared by every mixed category and was also consistent with all other activities in the pathway. If no common subspecialty could be identified, the pathway remained categorised as unknown.
 
-        \If{$\mathcal{P}_3$ is non-empty and all activities in $\mathcal{P}_3$ are of the same subspecialty}{
-            $\mathcal{C}$ = that subspecialty\
-        }
-        \If{$\mathcal{P}_3$ contains exactly two subspecialties, one being a mixed subspecialty and the other being one of its constituent subspecialties}{
-            $\mathcal{C}$ = subspecialty of the non-mixed activity\
-        }
-        
-        \If{$\mathcal{P}_3$ contains more than one mixed subspecialty}{
-            \If{there exists a subspecialty shared by all mixed subspecialties in $\mathcal{P}_3$, and that subspecialty is part of all other activities in $\mathcal{P}_3$}{
-                $\mathcal{C}$ = shared subspecialty\
-            }
-            \Else{
-                $\mathcal{C}$ = Unknown\
-            }
-        }
-        
-        \If{$\mathcal{P}$ contains both an elective referral and an elective surgery}{
-            \If{the subspecialty of the referral and the subspecialty of the surgery are the same}{
-                $\mathcal{C}$ = subspecialty of the elective referral\
-            }
-            \Else{
-                $\mathcal{C}$ = subspecialty of the elective surgery\
-            }
-        }
-        
-        \If{$\mathcal{P}$ contains an elective referral}{
-            $\mathcal{C}$ = subspecialty of the first elective activity after the referral\
-        }
-        \Else{
-            $\mathcal{C}$ = subspecialty of the first elective activity in $\mathcal{P}$\
-        }
-    }
-    \caption{Subspecialty Categorisation: Part II}\label{Alg:subspecialty_part2}
-\end{algorithm}
-\DecMargin{1em}
+Further rules were applied where these activity-level comparisons did not produce a categorisation. For pathways containing both an elective referral and elective surgery, the subspecialties of these activities were compared. If they were the same, this common subspecialty was assigned. If they differed, the subspecialty of the elective surgery was used. Where this comparison could not be made, but an elective referral was present, the pathway was assigned according to the first elective activity following the referral. For pathways without an elective referral, the subspecialty of the first elective activity in the pathway was used.
 
-Once this process was completed, a final adjustment was made to ensure that the subspecialty categorisation was accurate. For all the pathways that were not categorised as `Spine', if the patient was under the age of 17 at referral or at the start of their pathway, the pathway was recategorised as `Paediatrics'. 
+Following this process, a final adjustment was made to account for paediatric pathways. For any pathway not already categorised as spine, the pathway was recategorised as paediatrics if the patient was under 17 years of age at referral or at the beginning of the pathway.

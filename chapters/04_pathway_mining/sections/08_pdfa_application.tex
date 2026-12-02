@@ -4,9 +4,9 @@
 
 The Python implementation of the ALERGIA algorithm was applied to a large data set of patient pathways obtained from the Trauma \& Orthopaedics (T\&O) department in Cardiff and Vale University Health Board (CVUHB). 
 
-Initially, the data consisted of four separate data sets: referral data, outpatient activity, inpatient data, and open clock data relating to pathways that were active at the time of data collection. These data sets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with input from the orthopaedic team at the health board. The pathway extraction and classification process is outlined in detail in Chapter~\ref{sec:pathway_extraction}.
+Initially, the data consisted of four separate data sets: referral data, outpatient activity, inpatient data, and open clock data relating to pathways that were active at the time of data collection. These data sets underwent a rigorous data cleaning process to ensure that the data was accurate and consistent, with input from the T\&O team at the health board. The pathway extraction and classification process is outlined in detail in Section~\ref{sec:pathway_extraction}.
 
-A total of 204,119 pathways were extracted from the data. Of these, 131,179 were considered complete, as they were included within the referral data set but were not present within the open-clock data set. Pathways were subsequently categorised into the seven subspecialties of the department, and further disaggregated into whether they were an elective or emergency pathway. The distribution of pathways across subspecialties and pathway types is given in Chapter~\ref{sec:pathway_analysis}.
+A total of 204,119 pathways were extracted from the data. Of these, 131,179 were considered complete, as they were included within the referral data set but were not present within the open-clock data set. Pathways were subsequently categorised into the seven subspecialties of the department, and further disaggregated into whether they were an elective or emergency pathway. The distribution of pathways across subspecialties and pathway types is given in Section~\ref{sec:pathway_analysis}.
 
 Given the focus of this research is the elective orthopaedic pathway, the subset of completed elective pathways was then selected for further analysis here. This resulted in a data set of 104,242 completed elective pathways. 
 
@@ -14,7 +14,7 @@ As previously outlined in Chapter~\ref{sec:pathway_analysis}, the pathways thems
 
 Prior to the learning process, the pathways underwent further restructuring to ensure that the resulting activity sequences were suitable for informing the discrete-event simulation. First, the referral activity was removed from each sequence. A referral does not represent a clinical activity undertaken within the hospital and can instead be considered to represent the arrival of the patient into the system.
 
-Additionally, the number of pre-operative assessment appointments within the pathways underwent a cleaning process. In practice, a patient's pre-operative assessment appointment is subject to a 6-month time limit, and so should a patient not have received their elective admission within this period, their assessment expires and they must undergo a new one. As a result, patients who received multiple pre-operative assessment appointments prior to their admission, where the time between these appointments was greater than 6 months, subsequently had all pre-operative assessment appointments between the first one and their elective admission removed from their pathway. Since these are time-dependent activities, leaving them in the sequences would result in an inaccurate representation of these activities within the simulation, potentially leading to an overestimation of the number of pre-operative assessment appointments that occur within the system.
+Additionally, the number of pre-operative assessment appointments within the pathways underwent a cleaning process. In practice, a patient's pre-operative assessment appointment is subject to a six-month time limit, and so should a patient not have received their elective admission within this period, their assessment expires and they must undergo a new one. As a result, patients who received multiple pre-operative assessment appointments prior to their admission, where the time between these appointments was greater than 6 months, subsequently had all pre-operative assessment appointments between the first one and their elective admission removed from their pathway. Since these are time-dependent activities, leaving them in the sequences would result in an inaccurate representation of these activities within the simulation, potentially leading to an overestimation of the number of pre-operative assessment appointments that occur within the system.
 
 A dictionary was created to link each activity to a letter, with the resulting seven symbols forming the alphabet used to construct the automata. The dictionary created is shown in Table~\ref{tab:alphabet}.
 
@@ -59,13 +59,13 @@ Alternative approaches were therefore considered based on the composition of the
 
 It was therefore decided to use the number of activities within each pathway as a proxy for patient severity, on the basis that pathways containing a greater number of hospital activities may reflect greater treatment complexity. This measure does not provide a direct assessment of the patient's clinical condition at the point of referral. The resulting groups should therefore be interpreted as pathway-based severity cohorts, rather than as clinically validated classifications of patient health status. It is acknowledged that this is a simplification, and that there are likely to be other factors that influence the complexity of a patient's pathway including the type of condition, comorbidities, and events that occur during the patient's time in the system. However, given the available data, this was considered to be a reasonable approach. How this assumption is mitigated is discussed in detail in Section~\ref{sec:limitations}.
 
-Upon exploring the distribution of the number of activities within the pathways, it was found that lengths were strongly concentrated among shorter pathways, with one activity pathways forming the largest individual group and progressively fewer observed as length increased. Three candidate cohort constructions were considered, each using different pathway-length thresholds to distinguish between the Low, Medium-, and High severity groups. These candidate groupings and their resulting cohort distributions are presented in Table~\ref{tab:cohort_distribution}.
+Upon exploring the distribution of the number of activities within the pathways, it was found that lengths were strongly concentrated among shorter pathways, with one activity pathways forming the largest individual group and progressively fewer observed as length increased. Three candidate cohort constructions were considered, each using different pathway-length thresholds to distinguish between the Low, Medium, and High severity groups. These candidate groupings and their resulting cohort distributions are presented in Table~\ref{tab:cohort_distribution}.
 
 % These values are taken from the CAV_Explore_Splits_Length.ipynb file
 
 The first of these groupings was selected, defining Low severity as one activity, Medium severity as two to three activities, and High severity as four or more activities. This division produced comparatively balanced cohort sizes, with 47.6\% of pathways classified as Low, 32.7\% as Medium, and 19.7\% as High. In contrast, the alternative groupings reduced the High severity cohort to 13.1\% and 8.9\% of pathways, respectively, which would have resulted in smaller samples for learning the corresponding automata.
 
-\begin{table}[H] 
+\begin{table}[] 
     \centering 
     \begin{tabular}{lrrr} 
         \toprule 
@@ -93,14 +93,14 @@ Pathways limited to a single outpatient appointment may reflect conditions that 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{chapters/04_pathway_mining/figures/elective_activity_presence_by_pathway_length.pdf}
-    \caption{Probability of pathways containing at least one of each elective activity type, by pathway length. Pathway lengths with less than 50 samples are excluded.}\label{fig:activity_composition}
+    \caption{Proportion of pathways containing at least one of each elective activity type, by pathway length. Pathway lengths with fewer than 50 samples are excluded.}\label{fig:activity_composition}
 \end{figure}
 
 Taken together, the comparatively balanced cohort sizes, the broadly similar distributions across subspecialties, and the differences in activity composition supported the use of the selected grouping to construct the three patient cohorts. These pathway-based severity cohorts were used throughout the remainder of this chapter, with separate automata learned for each subspecialty-severity cohort. 
 
 \subsection{Pathway Novelty and the \texorpdfstring{$\alpha$}{alpha} Parameter}\label{sec:pathway_novelty}
 
-As described in Section~\ref{subsec:alergia}, the parameter $\alpha$ controls the degree of generalisation permitted during ALERGIA state merging. Its selection was therefore important in determining the extent to which the learned PDFAs reproduced observed pathways while retaining capacity to represent pathway variation.
+As described in Section~\ref{subsec:alergia}, the parameter $\alpha$ controls the degree of generalisation permitted during ALERGIA state merging. Its selection was therefore important in determining the extent to which the learned PDFAs reproduced observed pathways while retaining the capacity to represent pathway variation.
 
 Prior to tuning the $\alpha$ parameter, a preliminary analysis was conducted to examine how frequently new pathway sequences were observed over time within the data set. This was necessary to determine whether the PDFAs were required only to reproduce pathways observed within the training data, or whether their ability to assign probability to previously unseen pathways should form an important part of the evaluation.
 
@@ -142,7 +142,7 @@ Given the number of subspecialty-severity cohorts considered, presenting the ful
 
 The results for the Shoulder \& Elbow subspecialty indicate that the evaluation measures were generally stable across the repeated training-validation splits. The 95\% confidence intervals were narrow for both the mean absolute distance and Jensen-Shannon divergence, suggesting that the observed trends were not driven by a few favourable or unfavourable random splits. Both the mean absolute distance and the Jensen-Shannon divergence decreased gradually as $\alpha$ increased. This suggests that the relationship between $\alpha$ and distributional agreement was systematic across the repeated splits, as shown in Figure~\ref{fig:shoulder_elbow_distributional_agreement}.
 
-\begin{figure}[H]
+\begin{figure}[]
     \centering
 
     \begin{subfigure}{.92\linewidth}
@@ -195,7 +195,7 @@ Since the final PDFAs were subsequently learned using a training set from the co
     \caption{Selection of $\alpha$ for the Shoulder and Elbow cohorts. Completely New pathway probability mass is shown across candidate values of $\alpha$, with the horizontal dashed line indicating the four-year novelty target and the vertical dotted line indicating the selected value of $\alpha$ for each severity group.}\label{fig:shoulder_elbow_new_mass}
 \end{figure}
 
-For the Shoulder and Elbow cohorts, the completely new mass decreased as ($\alpha$) increased across all three severity groups. However, the magnitude of this reduction and the associated novelty targets differed substantially by severity. The Low severity cohort contained very limited historic pathway novelty, resulting in a selected value of ($\alpha$ = 0.01). In contrast, the Medium severity cohort had a novelty target of 4.90\%, for which ($\alpha$ = 0.6) produced a completely new mass close to, but not exceeding, the target. The High severity cohort exhibited substantially greater historic novelty, with 45.57\% of final-year pathway instances not observed during the preceding four years. A lower value of ($\alpha$ = 0.4) was therefore selected to retain a correspondingly greater probability mass outside the training pathways.
+For the Shoulder and Elbow cohorts, the completely new mass decreased as $\alpha$ increased across all three severity groups. However, the magnitude of this reduction and the associated novelty targets differed substantially by severity. The Low severity cohort contained very limited historic pathway novelty, resulting in a selected value of $\alpha$ = 0.01. In contrast, the Medium severity cohort had a novelty target of 4.90\%, for which $\alpha$ = 0.6 produced a completely new mass close to, but not exceeding, the target. The High severity cohort exhibited substantially greater historic novelty, with 45.57\% of final-year pathway instances not observed during the preceding four years. A lower value of $\alpha$ = 0.4 was therefore selected to retain a correspondingly greater probability mass outside the training pathways.
 
 The selected $\alpha$ values, four-year novelty targets, and corresponding completely new masses for all subspecialty-severity cohorts are presented in Table~\ref{tab:final_alpha_values}. 
 
@@ -418,4 +418,4 @@ A temporal analysis of pathway novelty indicated that the frequency of previousl
 
 The resulting PDFAs provided probabilistic representations of pathways for each subspecialty-severity cohort. The evaluation results indicated close agreement with the dominant observed pathway structures, particularly within the Low and Medium severity cohorts. Although sequence coverage was lower and distributional divergence greater within some High severity cohorts, these cohorts also contained the most diverse pathway distributions. In most cases, the probability-mass coverage remained high, indicating that the learned PDFAs retained the pathway sequences accounting for the majority of observed validation activity.
 
-The learned PDFAs were retained to inform patient routing within the discrete-event simulation. Consequently, the models provide a data-driven mechanism through which simulated patients can follow cohort-specific orthopaedic pathways while retaining an empirically informed degree of variation beyond the exact pathway sequences observed during training.
+The learned PDFAs were retained to inform patient routing within the discrete-event simulation. Consequently, the models provide a data-driven mechanism through which simulated patients can follow cohort-specific T\&O pathways while retaining an empirically informed degree of variation beyond the exact pathway sequences observed during training.

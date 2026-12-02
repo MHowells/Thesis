@@ -1,18 +1,28 @@
 \chapter{Experimental Results}\label{chap:experiments}
 
-This chapter presents the experimental analysis undertaken using the hybrid simulation model developed in Chapter~\ref{chap:simulation_modelling}. The purpose of the experiments was to examine how assumptions concerning patient deterioration and primary-care gatekeeping affect the population with musculoskeletal clinical need, the severity composition of referrals entering secondary care, and the subsequent performance of the T\&O service.
+This chapter presents the experimental analysis conducted using the hybrid
+simulation model developed in this research. The preceding chapters defined the
+conceptual structure of the model and described its parametrisation and
+computational implementation. This chapter instead focuses on assessing the
+behaviour of the implemented model, and using it to examine how assumptions
+concerning patient deterioration and primary-care gatekeeping affect the
+population with musculoskeletal clinical need, the volume and severity
+composition of referrals entering secondary care, and the subsequent performance
+of the Trauma \& Orthopaedics service.
 
-The general layout of the scenarios to be tested will be as follows:
+The chapter is organised into four sections:
+\begin{itemize}
+    \item Section~\ref{sec:behavioural} assesses the behaviour of the system dynamics and discrete-event simulation components through a series of simplified and extreme-condition scenarios. These experiments consider whether the stock trajectories, referral flows, patient routing, resource loading and queue formation produced by the model are consistent with its specified assumptions.
 
-\begin{enumerate}
-    \item \textbf{Traditional ``What if'' Scenarios:} Evaluating the impact of changes in patient demand, resource availability, and care pathways on system performance and patient outcomes.
-    \item \textbf{Methodology/Deterioration Scenarios:} 
-    \begin{itemize}
-        \item Assessing the impact of different patient deterioration rates on care pathways and resource utilization.
-        \item Answering if there is a need for a hybrid methodology.
-    \end{itemize}
-    \item \textbf{Hybrid Simulation Linkage:} Evaluating the different gatekeeping policies and their impact on the system. Assessing how different linkages between the simulation models affect the overall performance and outcomes.
-\end{enumerate}
+    \item Section~\ref{sec:deterioration} examines the sensitivity of the system dynamics component to alternative assumptions concerning
+    patient deterioration. The experiments consider the effect of the severity-shift parameter on the distribution of the population with MSK clinical need and the severity composition of referrals, and inform the selection of a reference deterioration assumption for the subsequent experiments.
+
+    \item Section~\ref{sec:gatekeeping_results} presents the principal experimental analysis of the complete hybrid model. Six alternative gatekeeping policies are compared across different levels of referral access, considering their effects on referral volume and case mix, waiting times, pathway completion, pre-operative reassessment, the severity-weighted burden remaining within the community, and the trade-off between community and secondary-care outcomes.
+
+    \item Section~\ref{sec:experimental_results_summary} provides a summary of the chapter.
+\end{itemize}
+
+Together, these experiments consider outcomes arising across both components of the hybrid model. This allows changes in population-level clinical need and referral access to be interpreted alongside their subsequent operational effects within the T\&O service.
 
 %\input{chapters/07_experiments/design/main.tex}
 
