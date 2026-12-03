@@ -15,9 +15,9 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {listing}{\numberline {B.1}{\ignorespaces Python implementation of the Hoeffding bound.}}{312}{listing.caption.112}%
-\contentsline {listing}{\numberline {B.2}{\ignorespaces Python implementation of merging two states.}}{314}{listing.caption.113}%
-\contentsline {listing}{\numberline {B.3}{\ignorespaces Python implementation of checking for non-deterministic pairs.}}{315}{listing.caption.114}%
-\contentsline {listing}{\numberline {B.4}{\ignorespaces Example usage of the \texttt {alergia} function.}}{316}{listing.caption.115}%
+\contentsline {listing}{\numberline {B.1}{\ignorespaces Python implementation of the Hoeffding bound.}}{314}{listing.caption.112}%
+\contentsline {listing}{\numberline {B.2}{\ignorespaces Python implementation of merging two states.}}{316}{listing.caption.113}%
+\contentsline {listing}{\numberline {B.3}{\ignorespaces Python implementation of checking for non-deterministic pairs.}}{317}{listing.caption.114}%
+\contentsline {listing}{\numberline {B.4}{\ignorespaces Example usage of the \texttt {alergia} function.}}{318}{listing.caption.115}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
