@@ -311,11 +311,13 @@ numbers=none
 }
 
 
-% Revision environment for highlighting changes in blue
-\newenvironment{revision}
+% Highlight inline revisions
+\newcommand{\revision}[1]{\textcolor{blue}{#1}}
+
+% Highlight larger blocks of revised text
+\newenvironment{revisionblock}
   {\begingroup\color{blue}}
   {\endgroup}
-
 
 % Specifications for listings package
 \SetupFloatingEnvironment{listing}{name=Code Snippet, listname=List of Code Snippets}

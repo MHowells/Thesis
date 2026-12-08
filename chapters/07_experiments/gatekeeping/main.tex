@@ -61,15 +61,66 @@ Six gatekeeping policies were considered. These are summarised in Table~\ref{tab
 
 These policies represent different assumptions regarding the restriction and allocation of access, rather than direct replications of individual GP decision-making. Their purpose is to provide a common framework through which the consequences of alternative referral arrangements can be compared. The referral functions themselves were defined in Section~\ref{subsec:gatekeeping}.
 
-
-
-
-
-
-
-
-
 The severity-allocation settings were held constant across the scenarios. The Weighted 1-2-3 policy retained the weights 1, 2, and 3; the proportional-access policy retained equal weights; and the Split-Capacity policy retained an equal division between its strict-priority and proportional components. All other SD and DES inputs were held at their reference values, including the deterioration shift of $\phi=0.025$.
+
+\begin{revisionblock}
+For each experimental scenario, 30 replications of the DES component were undertaken to account for the stochastic variation arising from patient arrivals, subspecialty allocation, and PDFA-guided routing. Under a given scenario configuration, the SD component is deterministic, and the same severity-specific referral trajectories were therefore supplied to each replication of the DES component.
+
+The number of replications was selected pragmatically, balancing the need to obtain sufficiently precise estimates of the performance measures against the computational requirements associated with the experimental analysis. The execution time of an individual DES replication ranged from approximately 1.5 to 3 hours, depending on the complexity of the patient pathways generated. Given the number of experimental scenarios considered, increasing the number of replications would have substantially increased the computational requirements of the analysis. The selection of 30 replications was also informed by the commonly adopted rule of thumb for applying a normal approximation to the sampling distribution of the sample mean, motivated by the Central Limit Theorem. Further details of the computational environment and the parallelisation of the DES replications are provided in Section~\ref{sec:reproducibility}.
+
+While the Central Limit Theorem provides a basis for approximating the sampling distribution of the mean, it does not establish that a given number of replications provides sufficient precision.\ \citet{hoad2010automated} discuss the use of confidence interval half-widths as a statistical measure of the precision of simulation output estimates and propose a sequential procedure for determining the number of replications required to achieve a specified level of precision. Although this sequential procedure was not employed in the present research, the underlying measure of precision was used to retrospectively assess the estimates obtained using 30 replications. The relative half-widths of the 95\% confidence intervals were calculated for five overall performance measures across the 91 experimental scenarios.
+
+Let $\bar{x}$ and $s$ denote the sample mean and sample standard deviation, respectively, of a given performance measure across $n$ independent replications. Following the measure of relative precision described in \citet{hoad2010automated}, the relative half-width of the 95\% confidence interval, expressed as a percentage of the magnitude of the estimated mean, is given by
+
+\begin{equation}
+    r = \frac{t_{0.975,n-1}s}{\sqrt{n}|\bar{x}|}
+    \times 100,
+    \label{eq:replication_relative_half_width}
+\end{equation}
+
+where $t_{0.975,n-1}$ denotes the 97.5th percentile of Student's $t$-distribution with $n-1$ degrees of freedom.
+
+\begin{table}[htbp]
+    \centering
+
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{6pt}
+
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}X
+        rrr
+    }
+        \toprule
+        \textbf{Performance Measure}
+        & \textbf{Minimum}
+        & \textbf{Median}
+        & \textbf{Maximum} \\
+        \midrule
+        Mean total waiting time (all patients)
+        & 0.22 & 0.31 & 0.45 \\
+        \lightrowrule\
+        Mean total waiting time (completed patients)
+        & 0.20 & 0.51 & 0.90 \\
+        \lightrowrule\
+        Number of completed pathways
+        & 0.09 & 0.16 & 0.29 \\
+        \lightrowrule\
+        Completion proportion
+        & 0.03 & 0.14 & 0.28 \\
+        \lightrowrule\
+        Reneging proportion
+        & 0.30 & 0.52 & 0.82 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Summary of the relative half-widths of the 95\%
+    confidence intervals obtained using 30 replications
+    across the 91 experimental scenarios. All values are
+    expressed as percentages.}
+    \label{tab:replication_precision}
+\end{table}
+
+Table~\ref{tab:replication_precision} summarises the relative half-widths obtained for each performance measure across the experimental scenarios. For all five performance measures, the relative half-width remained below 1\% across all 91 scenarios. In particular, the median relative half-widths associated with mean total waiting time for all patients and completed patients were 0.31\% and 0.51\%, respectively. These values are considerably smaller than the typical relative half-width requirements of 5-10\% discussed in \citet{hoad2010automated}. While the number of replications was not determined using a formal procedure based on a specified level of precision, these results provide retrospective support for the use of 30 replications for estimating the overall performance measures considered, given the computational constraints associated with the experimental analysis. It is acknowledged that the precision of estimates associated with individual subspecialties, severity cohorts, and activities may differ from that observed for the overall performance measures.
+\end{revisionblock}
 
 The analysis first considers waiting times across all patients entering the T\&O model, including those arriving through GP and non-GP referral routes. The results are then restricted to GP-referred patients to isolate the demand directly affected by the gatekeeping policy. Waiting times are reported for both all observed patients and the subset completing their modelled pathways.
 
